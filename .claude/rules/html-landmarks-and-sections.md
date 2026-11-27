@@ -1,0 +1,1 @@
+../../.agents/rules/html-landmarks-and-sections.md

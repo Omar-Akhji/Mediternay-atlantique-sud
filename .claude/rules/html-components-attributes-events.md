@@ -1,0 +1,1 @@
+../../.agents/rules/html-components-attributes-events.md

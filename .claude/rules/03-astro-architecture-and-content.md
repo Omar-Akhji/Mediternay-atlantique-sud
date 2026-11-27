@@ -1,0 +1,1 @@
+../../.agents/rules/03-astro-architecture-and-content.md

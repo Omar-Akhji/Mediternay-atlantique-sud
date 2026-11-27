@@ -1,0 +1,1 @@
+../../.agents/rules/08-workflow-and-anti-patterns.md

@@ -1,0 +1,1 @@
+../../.agents/rules/html-images-video-and-embeds.md

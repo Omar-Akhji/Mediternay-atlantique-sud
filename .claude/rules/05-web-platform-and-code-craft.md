@@ -1,0 +1,1 @@
+../../.agents/rules/05-web-platform-and-code-craft.md

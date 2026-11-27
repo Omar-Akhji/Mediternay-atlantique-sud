@@ -1,0 +1,1 @@
+../../.agents/rules/04-server-and-security.md

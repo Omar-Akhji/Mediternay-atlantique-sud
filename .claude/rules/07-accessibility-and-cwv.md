@@ -1,0 +1,1 @@
+../../.agents/rules/07-accessibility-and-cwv.md

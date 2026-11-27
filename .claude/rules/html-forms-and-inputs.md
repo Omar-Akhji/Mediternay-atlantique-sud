@@ -1,0 +1,1 @@
+../../.agents/rules/html-forms-and-inputs.md

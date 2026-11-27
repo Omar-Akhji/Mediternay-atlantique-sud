@@ -1,0 +1,1 @@
+../../.agents/rules/06-i18n-rtl-and-seo.md
