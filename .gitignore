@@ -29,3 +29,13 @@ pnpm-lock.yaml
 .eslintcache
 .stylelintcache
 tsconfig.tsbuildinfo
+
+# design source files and large local assets (kept on disk, not in git)
+*.psd
+*.glb
+model.glb
+FORD.jpg
+Pasted image*.png
+Screenshot From*.png
+Nike Air Verde*.jpeg
+Semantic HTML.md
