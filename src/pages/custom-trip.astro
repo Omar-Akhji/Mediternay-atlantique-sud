@@ -1,0 +1,53 @@
+---
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import PageHero from "@/components/content/PageHero.astro";
+import TrustStrip from "@/components/content/TrustStrip.astro";
+import CustomTripWizard from "@/components/islands/CustomTripWizard.vue";
+import Section from "@/components/wrapper/Section.astro";
+import { TRUST_PILLARS } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Plan a Custom Trip", path: "/custom-trip" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTravelAgencySchema(Astro.site),
+];
+---
+
+<BaseLayout
+  description="Design your private Morocco itinerary step by step. Choose Mediterranean, Imperial, Sahara, or Atlantic South regions, preview live EUR/USD/MAD estimates, and connect with a local specialist."
+  {schema}
+  title="Plan a Custom Morocco Trip: Interactive Route Builder"
+>
+  <PageHero
+    {breadcrumbs}
+    description="Select your regions, travel window, and comfort tier to preview an instant planning estimate, then send your route directly to our Marrakech and Tangier specialists."
+    image={heroMarrakech}
+    imageAlt="Marrakech skyline and High Atlas peaks at sunrise"
+    pageNumber="06"
+    subtitle="DESIGN YOUR PRIVATE MOROCCO BLUEPRINT"
+    titleLeft="CUSTOM"
+    titleRight="JOURNEY"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CustomTripWizard client:load />
+  </Section>
+
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TrustStrip items={TRUST_PILLARS} />
+  </Section>
+</BaseLayout>

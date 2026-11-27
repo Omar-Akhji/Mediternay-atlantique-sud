@@ -1,0 +1,245 @@
+/* Native MPA cross-document View Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .nav-rail_wrap {
+    view-transition-name: site-nav-rail;
+  }
+
+  .nav_wrap {
+    view-transition-name: site-nav-pill;
+  }
+
+  .whatsapp-float_wrap {
+    view-transition-name: site-whatsapp-cta;
+  }
+}
+
+@layer components {
+  /* Single calm entrance: short 10px rise and fade on one unified curve */
+  @keyframes reveal-enter {
+    from {
+      opacity: 0.001;
+      transform: translate3d(0, 0.625rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Gated behind html.scroll-init so SSR and no-JS stay visible */
+  .scroll-init [data-animate],
+  .scroll-init [data-stagger] > * {
+    opacity: 0.001;
+
+    &.is-visible {
+      animation-name: reveal-enter;
+      animation-duration: var(--reveal-duration, 420ms);
+      animation-timing-function: var(--ease-snappy);
+      animation-delay: var(--animate-delay, 0ms);
+      animation-fill-mode: both;
+    }
+
+    /* Release compositor layers once animation finishes */
+    &.is-done {
+      opacity: 1;
+      animation: none;
+      will-change: auto;
+    }
+  }
+
+  @keyframes page-transition-out {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translate3d(0, -0.5rem, 0);
+    }
+  }
+
+  @keyframes page-transition-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.5rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 280ms;
+      animation-timing-function: var(--ease-snappy);
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      animation-name: page-transition-out;
+    }
+
+    ::view-transition-new(root) {
+      animation-name: page-transition-in;
+    }
+
+    ::view-transition-group(site-nav-rail),
+    ::view-transition-group(site-nav-pill),
+    ::view-transition-group(site-whatsapp-cta) {
+      animation-duration: 200ms;
+      animation-timing-function: var(--ease-snappy);
+    }
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.625rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-pill-drop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -0.5rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-anim_pill {
+      animation: hero-pill-drop 380ms var(--ease-snappy) 40ms both;
+    }
+
+    .hero-anim_eyebrow {
+      animation: hero-enter 380ms var(--ease-snappy) 60ms both;
+    }
+
+    .hero-anim_title-left {
+      animation: hero-enter 420ms var(--ease-snappy) 110ms both;
+    }
+
+    .hero-anim_title-right {
+      animation: hero-enter 420ms var(--ease-snappy) 160ms both;
+    }
+
+    .hero-anim_subtitle {
+      animation: hero-enter 400ms var(--ease-snappy) 210ms both;
+    }
+
+    .hero-anim_desc {
+      animation: hero-enter 400ms var(--ease-snappy) 250ms both;
+    }
+
+    .hero-anim_cta {
+      animation: hero-enter 400ms var(--ease-snappy) 290ms both;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-progress-fill {
+      0% {
+        transform: scaleY(0);
+        opacity: 0;
+      }
+
+      0.1% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    .scroll-progress_bar {
+      transform-origin: top center;
+      animation: scroll-progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .review-card_wrap,
+    .trust-strip_item,
+    .checklist-card_wrap {
+      transition:
+        border-color var(--hover-duration) var(--ease-snappy),
+        background-color var(--hover-duration) var(--ease-snappy);
+    }
+
+    .review-card_wrap:hover,
+    .trust-strip_item:hover,
+    .checklist-card_wrap:hover {
+      border-color: color-mix(in sRGB, var(--text) 24%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-init [data-animate],
+    .scroll-init [data-animate].is-visible,
+    .scroll-init [data-stagger] > *,
+    .scroll-init [data-stagger] > *.is-visible {
+      opacity: 1;
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .hero-anim_pill,
+    .hero-anim_eyebrow,
+    .hero-anim_title-left,
+    .hero-anim_title-right,
+    .hero-anim_subtitle,
+    .hero-anim_desc,
+    .hero-anim_cta {
+      animation: none;
+      transform: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-group(*) {
+      animation: none;
+    }
+  }
+
+  @media (scripting: none) {
+    [data-animate],
+    [data-stagger] > * {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Unlayered reduced-motion override takes precedence over all @layer styles without !important */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}

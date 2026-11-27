@@ -1,0 +1,41 @@
+---
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Layout from "@/layouts/BaseLayout.astro";
+---
+
+<Layout
+  description="The page you're looking for doesn't exist."
+  navOverlap={true}
+  title="Page not found"
+>
+  <Section
+    class="flex-grow"
+    paddingBottom="navoverlap"
+    paddingTop="navoverlap"
+  >
+    <ContentWrapper centered={true}>
+      <Heading
+        maxWidth={17}
+        tag="h1"
+        variant="h3"
+      >
+        This page doesn't exist
+      </Heading>
+      <Paragraph
+        maxWidth={36}
+        variant="large"
+      >
+        The page you're looking for may have moved, or the link that brought you here might be out
+        of date.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Back to home</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</Layout>

@@ -1,0 +1,435 @@
+---
+import type { ImageMetadata } from "astro";
+import type { HTMLAttributes } from "astro/types";
+
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import type { BreadcrumbItem } from "@/utils/schema.ts";
+
+interface Props extends HTMLAttributes<"section"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Left half of the staggered display headline with chalk texture. */
+  titleLeft: string;
+  /** Right half of the staggered display headline. */
+  titleRight: string;
+  /** Uppercase subheading beneath the display title. */
+  subtitle?: string;
+  /** Concise intro copy beneath the subheading. */
+  description: string;
+  /** Background hero photograph. */
+  image: ImageMetadata;
+  /** Descriptive alt text for the hero photograph. */
+  imageAlt: string;
+  /** Optional breadcrumb trail rendered inside the frosted panel. */
+  breadcrumbs?: BreadcrumbItem[];
+  /** Optional circular-arrow action label. */
+  ctaLabel?: string;
+  /** Optional action link destination. */
+  ctaHref?: string;
+  /** Two-digit section number shown in the hero-scoped petrol-teal rail. Defaults to `02`. */
+  pageNumber?: string;
+}
+
+const {
+  render = true,
+  titleLeft,
+  titleRight,
+  subtitle,
+  description,
+  image,
+  imageAlt,
+  breadcrumbs = [],
+  ctaLabel,
+  ctaHref,
+  pageNumber = "02",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const activeDot = (Math.max(1, Math.trunc(Number(pageNumber)) || 1) - 1) % 4;
+---
+
+{render && titleLeft && (
+  <section
+    class:list={["page-hero_wrap theme-dark", className]}
+    {...rest}
+  >
+    <!-- Hero-scoped left petrol-teal rail (matches Home Hero and ends cleanly with the hero) -->
+    <aside
+      aria-label="Page section indicator"
+      class="page-hero_rail"
+    >
+      <div
+        aria-hidden="true"
+        class="page-hero_pager"
+      >
+        <div class="page-hero_dots">
+          {[0, 1, 2, 3].map((idx) => (
+            <span class:list={["page-hero_dot", idx === activeDot && "is-active"]} />
+          ))}
+        </div>
+        <svg
+          class="page-hero_arrow"
+          viewBox="0 0 24 116"
+        >
+          <line
+            x1="12"
+            x2="12"
+            y1="0"
+            y2="110"
+          />
+          <polyline points="4,101 12,111 20,101" />
+        </svg>
+        <span class="page-hero_counter">{pageNumber}</span>
+      </div>
+    </aside>
+
+    <!-- Main hero stage matching HeroStage.vue -->
+    <div class="page-hero_stage">
+      <img
+        alt={imageAlt}
+        class="page-hero_bg"
+        decoding="async"
+        fetchpriority="high"
+        height={image.height}
+        loading="eager"
+        src={image.src}
+        width={image.width}
+      />
+      <div
+        aria-hidden="true"
+        class="page-hero_blur-pane"
+      />
+
+      <div class="page-hero_inner">
+        {breadcrumbs.length > 0 && (
+          <div class="page-hero_crumbs hero-anim_eyebrow">
+            <Breadcrumbs items={breadcrumbs} />
+          </div>
+        )}
+
+        <div class="page-hero_headline-group">
+          <h1 class="page-hero_title">
+            <span class="page-hero_title-left hero-anim_title-left">
+              <svg
+                aria-hidden="true"
+                class="page-hero_texture-defs"
+                focusable="false"
+              >
+                <defs>
+                  <filter
+                    height="110%"
+                    id="page-chalk-texture"
+                    width="110%"
+                    x="-5%"
+                    y="-5%"
+                  >
+                    <feTurbulence
+                      baseFrequency="0.68"
+                      numOctaves="3"
+                      result="noise"
+                      seed="7"
+                      type="fractalNoise"
+                    />
+                    <feColorMatrix
+                      in="noise"
+                      result="grain"
+                      type="matrix"
+                      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
+                    />
+                    <feComposite
+                      in="SourceGraphic"
+                      in2="grain"
+                      operator="in"
+                    />
+                  </filter>
+                </defs>
+              </svg>
+              <span class="page-hero_title-textured">{titleLeft}</span>
+            </span>
+            <span class="page-hero_title-right hero-anim_title-right">
+              <span class="page-hero_title-solid">{titleRight}</span>
+            </span>
+          </h1>
+        </div>
+
+        <div class="page-hero_copy">
+          {subtitle && <p class="page-hero_subtitle hero-anim_subtitle">{subtitle}</p>}
+          <p class="page-hero_desc hero-anim_desc">{description}</p>
+          {ctaLabel && ctaHref && (
+            <a
+              class="button_wrap page-hero_cta hero-anim_cta"
+              href={ctaHref}
+            >
+              <span class="button_text text-style-trim">{ctaLabel}</span>
+              <span
+                aria-hidden="true"
+                class="button_badge"
+              >
+                <span class="button_arrows">
+                  <svg
+                    class="button_arrow button_arrow-default"
+                    fill="none"
+                    focusable="false"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
+                  </svg>
+                  <svg
+                    class="button_arrow button_arrow-hover"
+                    fill="none"
+                    focusable="false"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+          )}
+        </div>
+
+        <slot />
+      </div>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .page-hero_wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
+      min-height: 100svh;
+      background-color: var(--dark-900);
+      color: var(--light-100);
+      overflow: clip;
+
+      @media (width < 48rem) {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    /* Hero-scoped left petrol-teal rail matching HeroStage.vue */
+    .page-hero_rail {
+      position: relative;
+      z-index: 30;
+      background-color: var(--dark-900);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-block: clamp(1.5rem, 3.5vh, 2.5rem);
+      border-inline-end: var(--border-width) solid
+        color-mix(in sRGB, var(--light-100) 8%, transparent);
+
+      @media (width < 48rem) {
+        display: none;
+      }
+    }
+
+    .page-hero_pager {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.125rem;
+      margin-block: auto;
+    }
+
+    .page-hero_dots {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .page-hero_dot {
+      width: 0.5625rem;
+      height: 0.5625rem;
+      border-radius: var(--radius-round);
+      border: 0.0938rem solid var(--sahara-400);
+      background-color: transparent;
+
+      &.is-active {
+        width: 0.875rem;
+        height: 0.875rem;
+        background-color: var(--sahara-400);
+        border-color: var(--sahara-400);
+      }
+    }
+
+    .page-hero_arrow {
+      width: 1.25rem;
+      height: clamp(4.5rem, 11vh, 7.25rem);
+      stroke: var(--sahara-400);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .page-hero_counter {
+      font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--sahara-400);
+    }
+
+    /* Main Hero Stage matching HeroStage.vue */
+    .page-hero_stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+      padding-top: clamp(8.5rem, 15vh, 11rem);
+      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+      isolation: isolate;
+
+      @media (width < 48rem) {
+        min-height: min(44rem, 84svh);
+        padding-top: var(--space-7);
+        padding-bottom: var(--section-space-small);
+      }
+    }
+
+    .page-hero_bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Signature split frosted-blur canvas: Full on Mobile, 62% on Tablet, 45% on Laptop & Desktop */
+    .page-hero_blur-pane {
+      position: absolute;
+      inset: 0 55% 0 0;
+      z-index: -1;
+      backdrop-filter: blur(2.25rem) saturate(1.08);
+      background: linear-gradient(
+        180deg,
+        rgb(6 63 77 / 0.16) 0%,
+        rgb(6 63 77 / 0.56) 54%,
+        rgb(3 24 30 / 0.86) 100%
+      );
+      pointer-events: none;
+
+      @media (48rem <= width < 64rem) {
+        inset: 0 38% 0 0;
+      }
+
+      @media (width < 48rem) {
+        inset: 0;
+        backdrop-filter: blur(1.25rem);
+        background: linear-gradient(180deg, rgb(6 63 77 / 0.36) 0%, rgb(3 24 30 / 0.78) 100%);
+      }
+    }
+
+    .page-hero_inner {
+      width: 100%;
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+      padding-inline: clamp(1.5rem, 6vw, 5.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.5rem, 4vh, 3rem);
+      text-shadow: 0 0.125rem 1rem rgb(5 46 56 / 0.28);
+    }
+
+    .page-hero_crumbs {
+      max-width: 34rem;
+    }
+
+    .page-hero_headline-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .page-hero_title {
+      display: flex;
+      flex-direction: column;
+      font-size: clamp(2rem, 6.8vw, 6.75rem);
+      font-weight: var(--primary-bold);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      overflow-wrap: break-word;
+      text-box: normal;
+    }
+
+    .page-hero_texture-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .page-hero_title-left {
+      display: block;
+      color: var(--light-100);
+    }
+
+    .page-hero_title-right {
+      display: block;
+      margin-inline-start: clamp(0rem, calc(var(--phi-minor) * 100%), 42%);
+      margin-top: clamp(0.25rem, 0.9vw, 0.75rem);
+
+      @media (width < 48rem) {
+        margin-inline-start: 0;
+      }
+    }
+
+    .page-hero_title-solid {
+      display: inline-block;
+      color: var(--light-100);
+    }
+
+    .page-hero_title-textured {
+      display: inline-block;
+      color: var(--light-100);
+      filter: url("#page-chalk-texture");
+    }
+
+    .page-hero_copy {
+      max-width: 34rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .page-hero_subtitle {
+      font-size: clamp(1rem, 1.65vw, 1.65rem);
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--light-100);
+      line-height: 1.25;
+    }
+
+    .page-hero_desc {
+      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+      line-height: 1.65;
+      color: color-mix(in sRGB, var(--light-100) 84%, transparent);
+      max-width: 48ch;
+    }
+
+    .page-hero_cta {
+      margin-top: 0.5rem;
+      align-self: flex-start;
+      text-shadow: none;
+    }
+  }
+</style>

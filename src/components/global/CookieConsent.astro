@@ -1,0 +1,671 @@
+---
+import TactileSwitch from "@/components/form/TactileSwitch.astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <Fragment>
+    <aside
+      aria-labelledby="cookie-consent-title"
+      class="cookie-consent_wrap theme-dark"
+      data-cookie-banner
+      hidden
+    >
+      <div class="cookie-consent_copy">
+        <h2
+          class="cookie-consent_title"
+          id="cookie-consent-title"
+        >
+          Cookie and storage preferences
+        </h2>
+        <p class="cookie-consent_desc text-style-small">
+          This site uses essential storage to save your privacy choice. Optional preference and
+          analytics storage stay off unless you allow them. Read our{" "}
+          <a
+            class="cookie-consent_link"
+            href="/cookie-policy"
+          >
+            Cookie Policy
+          </a>{" "}
+          and{" "}
+          <a
+            class="cookie-consent_link"
+            href="/privacy-policy"
+          >
+            Privacy Policy
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="cookie-consent_actions">
+        <button
+          class="cookie-consent_btn is-primary"
+          data-cookie-accept
+          type="button"
+        >
+          Accept all
+        </button>
+        <button
+          class="cookie-consent_btn is-secondary"
+          data-cookie-essential
+          type="button"
+        >
+          Essential only
+        </button>
+        <button
+          class="cookie-consent_btn is-quiet"
+          data-open-cookie-settings
+          type="button"
+        >
+          Customize
+        </button>
+      </div>
+    </aside>
+
+    <dialog
+      aria-describedby="cookie-dialog-desc"
+      aria-labelledby="cookie-dialog-title"
+      class="cookie-consent_dialog"
+      data-cookie-dialog
+    >
+      <div class="cookie-consent_card theme-light">
+        <div class="cookie-consent_header">
+          <div>
+            <p class="cookie-consent_eyebrow">Privacy Controls</p>
+            <h2
+              class="text-style-h4"
+              id="cookie-dialog-title"
+            >
+              Manage cookie preferences
+            </h2>
+          </div>
+          <button
+            aria-label="Close cookie preferences"
+            class="cookie-consent_close"
+            data-cookie-close
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Inset custom scrollbar body matching AmsirarTrip cookie modal -->
+        <div class="cookie-consent_scroll-shell">
+          <div class="cookie-consent_scroll">
+            <div class="cookie-consent_body">
+              <p
+                class="cookie-consent_dialog-desc text-style-small"
+                id="cookie-dialog-desc"
+              >
+                Select which optional browser storage categories Mediterany Atlantic Sud may use.
+                Essential storage stays active so your choice is remembered across visits.
+              </p>
+
+              <fieldset class="cookie-consent_fieldset">
+                <legend class="sr-only">Cookie and browser storage categories</legend>
+
+                <div class="cookie-consent_category">
+                  <div class="cookie-consent_category-head">
+                    <div class="cookie-consent_category-meta">
+                      <h3 class="cookie-consent_category-label">Strictly necessary</h3>
+                      <span class="cookie-consent_state-tag is-locked">Always active</span>
+                    </div>
+                    <TactileSwitch
+                      ariaLabel="Strictly necessary storage"
+                      checked={true}
+                      disabled={true}
+                      id="cookie-toggle-essential"
+                    />
+                  </div>
+                  <p class="cookie-consent_category-text text-style-small">
+                    Saves your consent record (<code>mas_cookie_consent</code>) in first-party
+                    storage for 180 days so this notice does not reappear on every page.
+                  </p>
+                </div>
+
+                <div class="cookie-consent_category">
+                  <div class="cookie-consent_category-head">
+                    <div class="cookie-consent_category-meta">
+                      <h3 class="cookie-consent_category-label">
+                        Experience and route preferences
+                      </h3>
+                      <span
+                        class="cookie-consent_state-tag"
+                        data-cookie-label="preferences"
+                      >
+                        Off
+                      </span>
+                    </div>
+                    <TactileSwitch
+                      ariaLabel="Experience and route preferences"
+                      id="cookie-toggle-preferences"
+                    />
+                  </div>
+                  <p class="cookie-consent_category-text text-style-small">
+                    Allows this browser to remember optional interface choices such as currency
+                    display or itinerary filter selections on future visits.
+                  </p>
+                </div>
+
+                <div class="cookie-consent_category">
+                  <div class="cookie-consent_category-head">
+                    <div class="cookie-consent_category-meta">
+                      <h3 class="cookie-consent_category-label">Privacy-first analytics</h3>
+                      <span
+                        class="cookie-consent_state-tag"
+                        data-cookie-label="analytics"
+                      >
+                        Off
+                      </span>
+                    </div>
+                    <TactileSwitch
+                      ariaLabel="Privacy-first analytics"
+                      id="cookie-toggle-analytics"
+                    />
+                  </div>
+                  <p class="cookie-consent_category-text text-style-small">
+                    No third-party advertising pixels or analytics trackers are loaded on this
+                    website. Leaving this off keeps any future aggregate traffic measurement
+                    disabled.
+                  </p>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+
+        <div class="cookie-consent_footer">
+          <output
+            aria-live="polite"
+            class="cookie-consent_status text-style-small"
+            data-cookie-status
+            hidden
+          />
+
+          <div class="cookie-consent_dialog-actions">
+            <button
+              class="cookie-consent_btn is-dark-primary"
+              data-cookie-save
+              type="button"
+            >
+              Save preferences
+            </button>
+            <button
+              class="cookie-consent_btn is-light-secondary"
+              data-cookie-essential
+              type="button"
+            >
+              Essential only
+            </button>
+            <button
+              class="cookie-consent_btn is-light-secondary"
+              data-cookie-accept
+              type="button"
+            >
+              Accept all
+            </button>
+          </div>
+
+          <p class="cookie-consent_footer-note text-style-small">
+            Review full storage details in our <a href="/cookie-policy">Cookie Policy</a>,{" "}
+            <a href="/privacy-policy">Privacy Policy</a>, and{" "}
+            <a href="/terms-and-conditions">Terms of Use</a>.
+          </p>
+        </div>
+      </div>
+    </dialog>
+  </Fragment>
+)}
+
+<script src="../../scripts/cookie-consent.ts"></script>
+
+<style is:global>
+  @layer components {
+    /* Bottom-start floating cookie notice, opposite WhatsAppFloat and above MobileBottomNav */
+    .cookie-consent_wrap {
+      position: fixed;
+      inset-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0rem));
+      inset-inline: max(1rem, var(--site-margin));
+      z-index: 95;
+      max-width: 36rem;
+      padding: var(--card-padding);
+      border-radius: var(--card-radius);
+      background-color: var(--dark-900);
+      color: var(--light-100);
+      border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 20%, transparent);
+      box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      &[hidden] {
+        display: none;
+      }
+
+      @media (width >= 48rem) {
+        inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
+        inset-inline: max(1.25rem, var(--space-4)) auto;
+        padding: 1.75rem 2rem;
+      }
+    }
+
+    .cookie-consent_copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cookie-consent_title {
+      font-size: 1rem;
+      font-weight: var(--primary-semibold);
+      line-height: 1.3;
+      color: var(--light-100);
+      margin: 0;
+    }
+
+    .cookie-consent_desc {
+      color: color-mix(in sRGB, var(--light-100) 88%, transparent);
+      margin: 0;
+    }
+
+    .cookie-consent_link {
+      color: var(--sahara-400);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      font-weight: var(--primary-medium);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--light-100);
+        }
+      }
+    }
+
+    .cookie-consent_actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cookie-consent_btn {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.125rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid transparent;
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--ease-snappy),
+        border-color var(--hover-duration) var(--ease-snappy),
+        color var(--hover-duration) var(--ease-snappy),
+        transform var(--hover-duration) var(--ease-snappy);
+
+      &:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      &.is-primary {
+        background-color: var(--light-100);
+        color: var(--dark-900);
+        border-color: var(--light-100);
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--sahara-300);
+            border-color: var(--sahara-300);
+          }
+        }
+      }
+
+      &.is-secondary {
+        background-color: transparent;
+        color: var(--light-100);
+        border-color: color-mix(in sRGB, var(--light-100) 42%, transparent);
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--dark-800);
+            border-color: var(--light-100);
+          }
+        }
+      }
+
+      &.is-quiet {
+        background-color: transparent;
+        color: var(--sahara-400);
+        padding-inline: 0.75rem;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+
+        @media (hover: hover) {
+          &:hover {
+            color: var(--light-100);
+          }
+        }
+      }
+
+      &.is-dark-primary {
+        background-color: var(--dark-900);
+        color: var(--light-100);
+        border-color: var(--dark-900);
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--brand-500);
+            border-color: var(--brand-500);
+          }
+        }
+      }
+
+      &.is-light-secondary {
+        background-color: var(--light-200);
+        color: var(--dark-900);
+        border-color: color-mix(in sRGB, var(--dark-900) 24%, transparent);
+
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--light-300);
+            border-color: var(--dark-900);
+          }
+        }
+      }
+    }
+
+    /* Native Preferences Dialog */
+    .cookie-consent_dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      border: 0;
+      padding: var(--space-4);
+      background-color: transparent;
+      color: inherit;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+
+      &:not([open]) {
+        display: none;
+      }
+
+      &::backdrop {
+        background-color: color-mix(in sRGB, var(--dark-900) 76%, transparent);
+      }
+    }
+
+    .cookie-consent_card {
+      width: min(100%, 46rem);
+      max-height: min(46rem, calc(100dvh - 2rem));
+      border-radius: var(--card-radius);
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      border: var(--border-width) solid var(--light-300);
+      box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.32);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      @media (width >= 48rem) {
+        min-height: min(34rem, calc(100dvh - 4rem));
+        max-height: min(48rem, calc(100dvh - 3rem));
+      }
+    }
+
+    .cookie-consent_header {
+      flex: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 1.25rem 1.25rem;
+      background-color: var(--light-200);
+      border-bottom: var(--border-width) solid var(--light-300);
+
+      @media (width >= 48rem) {
+        padding: 1.5rem 1.5rem 1.375rem;
+      }
+    }
+
+    .cookie-consent_eyebrow {
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      color: var(--sahara-600);
+      margin-bottom: 0.75rem;
+    }
+
+    .cookie-consent_close {
+      width: 2.75rem;
+      height: 2.75rem;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid color-mix(in sRGB, var(--dark-900) 18%, transparent);
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      cursor: pointer;
+      transition: background-color var(--hover-duration) var(--ease-snappy);
+
+      & svg {
+        width: 1.125rem;
+        height: 1.125rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--light-300);
+        }
+      }
+    }
+
+    /* AmsirarTrip inset pill scrollbar inside cookie preferences dialog */
+    .cookie-consent_scroll-shell {
+      --scrollbar-space: 0.875rem;
+      --scrollbar-theme: var(--dark-900);
+
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding-inline-end: var(--scrollbar-space);
+    }
+
+    .cookie-consent_scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden auto;
+      overscroll-behavior-y: contain;
+
+      &::-webkit-scrollbar {
+        width: 0.625rem;
+      }
+
+      &::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 82%);
+        border-radius: var(--radius-round);
+        background-clip: padding-box;
+        margin-block: 1.25rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%);
+        border-radius: var(--radius-round);
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 12%);
+      }
+
+      @supports (-moz-appearance: none) {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%) transparent;
+      }
+    }
+
+    .cookie-consent_body {
+      padding: 1.25rem 0.625rem 1.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      @media (width >= 48rem) {
+        padding: 1.5rem 0.625rem 1.5rem 1.5rem;
+      }
+    }
+
+    .cookie-consent_dialog-desc {
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-main);
+      border: var(--border-width) solid var(--light-300);
+      background-color: var(--light-200);
+      color: var(--dark-800);
+      margin: 0;
+    }
+
+    .cookie-consent_fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cookie-consent_category {
+      padding: 1.125rem;
+      border-radius: var(--radius-main);
+      border: var(--border-width) solid var(--light-300);
+      background-color: var(--light-200);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cookie-consent_category-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .cookie-consent_category-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cookie-consent_category-label {
+      font-size: 0.9375rem;
+      font-weight: var(--primary-semibold);
+      color: var(--dark-900);
+      margin: 0;
+    }
+
+    .cookie-consent_state-tag {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
+      color: var(--sahara-600);
+
+      &.is-locked {
+        color: var(--brand-500);
+      }
+    }
+
+    .cookie-consent_category-text {
+      color: var(--dark-800);
+      margin: 0;
+
+      & code {
+        font-family: var(--mono-family);
+        font-size: 0.8125rem;
+      }
+    }
+
+    .cookie-consent_footer {
+      flex: none;
+      padding: 1rem 1.25rem 1.25rem;
+      background-color: var(--light-200);
+      border-top: var(--border-width) solid var(--light-300);
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+
+      @media (width >= 48rem) {
+        padding: 1.125rem 1.5rem 1.25rem;
+      }
+    }
+
+    .cookie-consent_status {
+      padding: 0.625rem 0.875rem;
+      border-radius: var(--radius-small);
+      background-color: var(--sahara-100);
+      border: var(--border-width) solid var(--sahara-600);
+      color: var(--dark-900);
+      font-weight: var(--primary-medium);
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .cookie-consent_dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cookie-consent_footer-note {
+      color: var(--dark-800);
+      margin: 0;
+
+      & a {
+        color: var(--brand-500);
+        font-weight: var(--primary-medium);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cookie-consent_btn:active:not(:disabled) {
+        transition: none;
+      }
+    }
+  }
+</style>

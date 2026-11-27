@@ -1,0 +1,138 @@
+---
+import { getCollection } from "astro:content";
+
+import destFes from "@/assets/images/dest-fes-imperial.webp";
+import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
+import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import GatewayCard from "@/components/content/GatewayCard.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TourFilter from "@/components/islands/TourFilter.vue";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+import { serializeTour } from "@/utils/tours.ts";
+
+const gatewayImages = {
+  marrakech: {
+    image: heroMarrakech,
+    alt: "Marrakech riad rooftops facing the High Atlas mountains at sunset",
+  },
+  casablanca: {
+    image: heroAtlantic,
+    alt: "Morocco Atlantic coastline and sandstone sea arch at sunset",
+  },
+  tangier: {
+    image: heroMed,
+    alt: "Mediterranean turquoise cove along northern Morocco near Tangier",
+  },
+  fes: {
+    image: destFes,
+    alt: "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
+  },
+} as const;
+
+const allTours = await getCollection("tours");
+const sortedTours = allTours.toSorted((a, b) => a.data.durationDays - b.data.durationDays);
+const serializedTours = sortedTours.map((tour) => serializeTour(tour));
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Morocco Tours", path: "/tours" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildItemListSchema(
+    "Private Morocco Tours",
+    sortedTours.map((t) => ({ name: t.data.title, path: `/tours/${t.id}` })),
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description="Browse private Morocco itineraries from 3 to 12 days: Sahara Erg Chebbi & Chigaga expeditions, Mediterranean North coves, Imperial Cities, and Atlantic South road trips."
+  {schema}
+  schemaType="CollectionPage"
+  title="Private Morocco Tours & Custom Itineraries"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/custom-trip"
+    ctaLabel="Build Custom Route"
+    description="Every itinerary below is 100% private and adaptable to your dates, departure airport, and riad tier. Compare transparent rates in EUR, USD, or MAD."
+    image={heroSahara}
+    imageAlt="Golden Erg Chebbi Sahara desert dunes at sunset with camel caravan and luxury Berber camp"
+    pageNumber="02"
+    subtitle="PRIVATE CIRCUITS FROM COAST TO SAHARA"
+    titleLeft="MOROCCO"
+    titleRight="TOURS"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <TourFilter
+      client:load
+      tours={serializedTours}
+    />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper data-animate="fade-up">
+      <Eyebrow>Start Where You Land</Eyebrow>
+      <Heading tag="h2">Browse tours by Moroccan departure gateway</Heading>
+      <Paragraph maxWidth={58}>
+        Already booked flights or a Spain-to-Tangier ferry? Explore dedicated routes engineered
+        around your arrival hub.
+      </Paragraph>
+    </ContentWrapper>
+    <Grid
+      data-stagger="step-unfold"
+      medium={2}
+      xlarge={4}
+    >
+      {DEPARTURE_GATEWAYS.map((gw) => {
+        const asset = gatewayImages[gw.slug];
+        return (
+          <GatewayCard
+            buttonHref={`/tours/from/${gw.slug}`}
+            buttonLabel={`From ${gw.city}`}
+            code={gw.airportCode}
+            heading={`Tours from ${gw.city}`}
+            image={asset.image}
+            imageAlt={asset.alt}
+            tags={["Direct Pickup", `${gw.bestRoutes.length} Circuits`]}
+            text={gw.arrivalHub}
+          />
+        );
+      })}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Need a custom route from scratch?"
+      text="Combine Mediterranean beaches, Fes, Merzouga, and Dakhla in a custom-paced itinerary built around your flight schedule."
+    />
+  </Section>
+</BaseLayout>

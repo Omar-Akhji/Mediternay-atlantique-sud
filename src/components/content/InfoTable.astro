@@ -1,0 +1,104 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Column header labels. */
+  headers: readonly string[];
+  /** Table body rows matching the header columns. */
+  rows: readonly (readonly string[])[];
+  /** Accessible table caption. */
+  caption?: string;
+}
+
+const { render = true, headers, rows, caption, class: className, ...rest } = Astro.props;
+---
+
+{render && headers.length > 0 && rows.length > 0 && (
+  <div
+    class:list={["info-table_wrap", className]}
+    data-animate="curtain-up"
+    {...rest}
+  >
+    <table class="info-table_table">
+      {caption && <caption class="sr-only">{caption}</caption>}
+      <thead>
+        <tr>
+          {headers.map((header) => (
+            <th scope="col">{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            {row.map((cell, idx) => (idx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .info-table_wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--card-radius);
+      background-color: var(--background-3);
+    }
+
+    .info-table_table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: var(--text-small);
+      font-variant-numeric: tabular-nums;
+
+      &:has(thead th:nth-child(4)) {
+        min-width: 36rem;
+      }
+    }
+
+    .info-table_table th,
+    .info-table_table td {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: var(--border-width) solid var(--border);
+      vertical-align: top;
+
+      @media (width >= 48rem) {
+        padding: var(--space-3) var(--space-4);
+      }
+    }
+
+    .info-table_table thead th {
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      color: var(--text-2);
+      background-color: var(--background-2);
+    }
+
+    .info-table_table tbody tr {
+      transition: background-color var(--hover-duration) var(--ease-snappy);
+    }
+
+    .info-table_table tbody tr:hover {
+      background-color: color-mix(in sRGB, var(--text) 4%, transparent);
+    }
+
+    .info-table_table tbody tr:last-child th,
+    .info-table_table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .info-table_table tbody th {
+      font-weight: var(--primary-medium);
+      color: var(--text);
+    }
+  }
+</style>

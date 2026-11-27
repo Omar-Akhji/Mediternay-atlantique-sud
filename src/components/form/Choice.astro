@@ -1,0 +1,284 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import check from "@/assets/icons/check.svg";
+import Icon from "@/components/media/Icon.astro";
+import { slug } from "@/utils/slug.ts";
+
+type Base = {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Control label. */
+  label?: string;
+  /** Submitted value. Defaults to `on`. */
+  value?: string;
+};
+
+type Kind =
+  | {
+      /** Input type. */
+      type?: "checkbox";
+      /** Submitted name. Defaults to the label slug. */
+      name?: string;
+    }
+  | {
+      /** Input type. */
+      type: "radio";
+      /** Shared name for the radio group. */
+      name: string;
+    };
+
+type Settings = {
+  /** Control style. */
+  variant?: "default" | "toggle" | "chip";
+  /** Start selected. */
+  checked?: boolean;
+  /** Require a selection. */
+  required?: boolean;
+};
+
+type Props = Omit<HTMLAttributes<"input">, "type" | "value"> & Base & Kind & Settings;
+
+type AllProps = Omit<HTMLAttributes<"input">, "type" | "value">
+  & Base & { type?: "checkbox" | "radio"; name?: string } & Settings;
+
+const {
+  render = true,
+  label,
+  value,
+  type = "checkbox",
+  name,
+  variant = "default",
+  checked = false,
+  required = false,
+  class: className,
+  ...rest
+} = Astro.props as AllProps;
+---
+
+{render && label && (
+  <label class:list={["form-choice", variant !== "default" && variant, className]}>
+    <input
+      checked={checked || undefined}
+      class="form-choice_input"
+      name={name ?? slug(label)}
+      required={required || undefined}
+      {type}
+      {value}
+      {...rest}
+    />
+    <span
+      aria-hidden="true"
+      class="form-choice_mark"
+    >
+      {type === "radio" ?
+        <span class="form-choice_dot" />
+      : <Icon
+          class="form-choice_tick"
+          src={check}
+          variant="small"
+        />
+      }
+    </span>
+    <span class="form-choice_text text-style-main">{label}</span>
+  </label>
+)}
+
+<style is:global>
+  @layer components {
+    .form-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .form-choice_input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-choice_mark {
+      --_mark: var(--background-2);
+      --_mark-hover: var(--background-3);
+      --_mark-chosen: var(--text);
+      --_ink: var(--background);
+
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: var(--space-4);
+      height: var(--space-4);
+      background-color: var(--_mark);
+      border: var(--border-width) solid transparent;
+      border-radius: var(--radius-small);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+    }
+
+    .form-choice_mark:has(.form-choice_dot) {
+      border-radius: var(--radius-round);
+    }
+
+    .form-choice_tick {
+      color: var(--_ink);
+      opacity: 0;
+      transition: opacity var(--hover-duration) var(--hover-ease);
+    }
+
+    .form-choice_dot {
+      width: var(--space-3);
+      height: var(--space-3);
+      background-color: var(--_ink);
+      border-radius: var(--radius-round);
+      scale: 0;
+      transition: scale var(--hover-duration) var(--hover-ease);
+    }
+
+    .form-choice:has(:checked) {
+      & .form-choice_mark {
+        background-color: var(--_mark-chosen);
+      }
+
+      & .form-choice_tick {
+        opacity: 1;
+      }
+
+      & .form-choice_dot {
+        scale: 1;
+      }
+    }
+
+    @media (hover: hover) {
+      .form-choice:hover .form-choice_input:not(:checked) ~ .form-choice_mark {
+        background-color: var(--_mark-hover);
+      }
+    }
+
+    .form-choice_input:focus-visible ~ .form-choice_mark {
+      outline: var(--focus-width) solid var(--text);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* Toggle (AmsirarTrip tactile switch geometry: recessed channel + sliding knob) */
+    .form-choice.toggle {
+      & .form-choice_mark {
+        --_mark: #ddd;
+        --_mark-hover: #ddd;
+        --_mark-chosen: #ddd;
+
+        position: relative;
+        font-size: 0.5rem;
+        width: 5.5em;
+        height: 3em;
+        border: 0;
+        border-radius: 1.5em;
+        background-color: var(--_mark);
+        background-image: linear-gradient(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0));
+        box-shadow:
+          inset 0 0.07em 0.1em -0.1em rgb(0 0 0 / 0.4),
+          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7);
+        transition:
+          box-shadow 300ms ease,
+          opacity 300ms ease;
+      }
+
+      & :is(.form-choice_tick, .form-choice_dot) {
+        display: none;
+      }
+
+      & .form-choice_mark::before {
+        content: "";
+        position: absolute;
+        inset: 0.75em;
+        width: 4em;
+        height: 1.5em;
+        border-radius: 0.75em;
+        background-color: #d0d0d0;
+        background-image: linear-gradient(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
+        box-shadow:
+          inset 0 0.08em 0.15em -0.1em rgb(0 0 0 / 0.5),
+          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7),
+          inset 0 0 0 0 rgb(68 204 102 / 0.75);
+        transition: box-shadow 250ms ease-in-out;
+      }
+
+      & .form-choice_mark::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.5em;
+        inset-inline-start: 0.5em;
+        width: 2em;
+        height: 2em;
+        border-radius: var(--radius-round);
+        background-image: linear-gradient(#f5f5f5 10%, #eee);
+        box-shadow:
+          inset 0 0.1em 0.15em -0.05em rgb(255 255 255 / 0.9),
+          0 0.2em 0.25em -0.12em rgb(0 0 0 / 0.45);
+        transition: transform 250ms ease-in-out;
+      }
+
+      &:has(:checked) .form-choice_mark::before {
+        box-shadow:
+          inset 0 0.08em 0.15em -0.1em rgb(0 0 0 / 0.5),
+          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7),
+          inset 3em 0 0 0 rgb(68 204 102 / 0.85);
+      }
+
+      &:has(:checked) .form-choice_mark::after {
+        transform: translateX(2.5em);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        & .form-choice_mark,
+        & .form-choice_mark::before,
+        & .form-choice_mark::after {
+          transition: none;
+        }
+      }
+    }
+
+    /* Chip */
+    .form-choice.chip {
+      padding: var(--space-2) var(--space-4);
+      background-color: var(--background-2);
+      border: var(--border-width) solid transparent;
+      border-radius: var(--radius-round);
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease);
+
+      & .form-choice_mark {
+        --_mark: var(--background);
+        --_mark-hover: var(--background);
+        --_mark-chosen: var(--background);
+        --_ink: var(--text);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:has(:checked)) {
+          background-color: var(--background-3);
+        }
+      }
+
+      &:has(:checked) {
+        background-color: var(--text);
+        color: var(--background);
+      }
+
+      & .form-choice_input:focus-visible ~ .form-choice_mark {
+        outline: 0;
+      }
+
+      &:has(.form-choice_input:focus-visible) {
+        outline: var(--focus-width) solid var(--text);
+        outline-offset: var(--focus-offset);
+      }
+    }
+  }
+</style>

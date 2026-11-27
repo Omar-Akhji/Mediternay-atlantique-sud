@@ -1,0 +1,751 @@
+/* Design tokens: 2026 Anti-Slop Golden Ratio (φ = 1.618) & OKLCH Editorial System */
+:root {
+  /* Core OKLCH palette: 61.8% Chalk Canvas, 23.6% Mist Structure, 14.6% Atlantic Ink & Sahara Focal (< 8%) */
+  --light-100: oklch(98.2% 0.004 210deg);
+  --light-200: oklch(95.4% 0.009 214deg);
+  --light-300: oklch(91.2% 0.014 214deg);
+  --dark-700: oklch(42.5% 0.064 214deg);
+  --dark-800: oklch(36.2% 0.066 214deg);
+  --dark-900: oklch(34.5% 0.068 214deg);
+  --brand-500: oklch(44.2% 0.072 214deg);
+  --accent-500: oklch(52.5% 0.082 214deg);
+  --accent-soft: oklch(78.2% 0.085 212deg);
+  --sahara-100: oklch(96.4% 0.022 72deg);
+  --sahara-300: oklch(86.2% 0.078 72deg);
+  --sahara-400: oklch(75.8% 0.105 68deg);
+  --sahara-500: oklch(68.4% 0.128 60deg);
+  --sahara-600: oklch(50.2% 0.118 57deg);
+  --sahara-gradient: linear-gradient(135deg, oklch(82% 0.095 72deg) 0%, var(--sahara-400) 58%, var(--sahara-500) 100%);
+  --brand-text: var(--light-100);
+
+  /* Typography primitives */
+  --primary-family: var(--font-montserrat, system-ui, sans-serif);
+  --mono-family: var(--font-jetbrains-mono, ui-monospace, monospace);
+  --primary-light: 300;
+  --primary-regular: 400;
+  --primary-medium: 500;
+  --primary-semibold: 600;
+  --primary-bold: 700;
+
+  /* Golden Spiral (φ) & Racine Golden Spiral (√φ) mathematical constants */
+  --phi: 1.618;
+  --phi-root: 1.272;
+  --phi-inv: 0.618;
+  --phi-minor: 0.382;
+  --phi-sq: 2.618;
+  --phi-cube: 4.2361;
+  --aspect-golden: 1.618 / 1;
+  --aspect-golden-root: 1.272 / 1;
+  --aspect-golden-portrait: 1 / 1.618;
+
+  /* Fibonacci fluid spatial rhythm (8, 13, 21, 34, 55, 89, 144) */
+  --fib-xs: 0.5rem;
+  --fib-sm: 0.8125rem;
+  --fib-md: 1.3125rem;
+  --fib-lg: clamp(1.3125rem, 2.5vw, 2.125rem);
+  --fib-xl: clamp(2.125rem, 4.5vw, 3.4375rem);
+  --fib-2xl: clamp(3.4375rem, 7vw, 5.5625rem);
+  --fib-3xl: clamp(5.5625rem, 11vw, 9rem);
+
+  /* Letter spacing */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+
+  /* Line height (Golden Spiral & Root-Phi rhythm) */
+  --line-height-small: 1.08;
+  --line-height-medium: 1.14;
+  --line-height-large: 1.272;
+  --line-height-huge: 1.618;
+
+  /* Borders & focus */
+  --border-width: 0.0625rem;
+  --focus-width: 0.125rem;
+  --focus-offset: 0.1875rem;
+  --focus-offset-inner: calc(var(--focus-width) * -1);
+
+  /* Golden motion durations & editorial deceleration */
+  --hover-duration: 236ms;
+  --duration-base: 382ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 618ms;
+
+  /* Opening motion */
+  --open-duration: var(--hover-duration);
+  --open-ease: var(--hover-ease);
+
+  /* Concentric Card Geometry (outer = inner + shell padding) */
+  --radius-small: 0.5rem;
+  --radius-main: 0.8125rem;
+  --radius-round: 100vw;
+  --card-shell-padding: 0.5rem;
+  --card-padding: var(--fib-md);
+  --card-gap: var(--fib-md);
+  --card-detail-gap: var(--fib-xs);
+  --card-radius: 1.3125rem;
+  --card-inner-radius: calc(var(--card-radius) - var(--card-shell-padding));
+  --card-border: var(--border-width) solid var(--border);
+  --card-border-hover: color-mix(in oklch, var(--gold) 55%, transparent);
+
+  /* Fluid scale range & 4-tier responsive breakpoints (Mobile < 48rem, Tablet 48rem, Laptop 64rem, Desktop 80rem) */
+  --viewport-min: 320;
+  --viewport-max: 1440;
+  --bp-phone-lg: 30rem;
+  --bp-tablet: 48rem;
+  --bp-laptop: 64rem;
+  --bp-desktop: 80rem;
+
+  /* Max width (84rem editorial frame) */
+  --max-width-small: 70rem;
+  --max-width-main: 84rem;
+  --max-width-full: 100%;
+
+  /* Nav & Persistent Left Rail (scales cleanly across Tablet -> Laptop -> Desktop) */
+  --nav-height: 6.5rem;
+  --rail-width: 3.5rem;
+
+  /* Typography styles: Root-Phi (1.272) and Golden Ratio (1.618) modular scale */
+  --display: clamp(var(--display-min) / 16 * 1rem, ((var(--display-min) - ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--display-max) / 16 * 1rem);
+  --display-min: 44;
+  --display-max: 109.67;
+  --display-line-height: var(--line-height-small);
+  --display-letter-spacing: var(--letter-spacing-tight);
+  --display-text-transform: none;
+  --display-margin-top: var(--space-7);
+  --display-margin-bottom: var(--space-6);
+  --display-font-family: var(--primary-family);
+  --display-font-weight: var(--primary-medium);
+  --display-text-wrap: balance;
+  --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
+  --h1-min: 34;
+  --h1-max: 67.78;
+  --h1-line-height: var(--line-height-small);
+  --h1-letter-spacing: var(--letter-spacing-tight);
+  --h1-text-transform: none;
+  --h1-margin-top: var(--space-7);
+  --h1-margin-bottom: var(--space-6);
+  --h1-font-family: var(--primary-family);
+  --h1-font-weight: var(--primary-medium);
+  --h1-text-wrap: balance;
+  --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
+  --h2-min: 28;
+  --h2-max: 53.28;
+  --h2-line-height: var(--line-height-small);
+  --h2-letter-spacing: var(--letter-spacing-tight);
+  --h2-text-transform: none;
+  --h2-margin-top: var(--space-7);
+  --h2-margin-bottom: var(--space-5);
+  --h2-font-family: var(--primary-family);
+  --h2-font-weight: var(--primary-medium);
+  --h2-text-wrap: balance;
+  --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
+  --h3-min: 24;
+  --h3-max: 41.89;
+  --h3-line-height: var(--line-height-medium);
+  --h3-letter-spacing: var(--letter-spacing-tight);
+  --h3-text-transform: none;
+  --h3-margin-top: var(--space-6);
+  --h3-margin-bottom: var(--space-5);
+  --h3-font-family: var(--primary-family);
+  --h3-font-weight: var(--primary-medium);
+  --h3-text-wrap: balance;
+  --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
+  --h4-min: 20;
+  --h4-max: 32.93;
+  --h4-line-height: var(--line-height-medium);
+  --h4-letter-spacing: -0.01em;
+  --h4-text-transform: none;
+  --h4-margin-top: var(--space-6);
+  --h4-margin-bottom: var(--space-4);
+  --h4-font-family: var(--primary-family);
+  --h4-font-weight: var(--primary-medium);
+  --h4-text-wrap: balance;
+  --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
+  --h5-min: 20.35;
+  --h5-max: 25.89;
+  --h5-line-height: var(--line-height-medium);
+  --h5-letter-spacing: var(--letter-spacing-normal);
+  --h5-text-transform: none;
+  --h5-margin-top: var(--space-5);
+  --h5-margin-bottom: var(--space-4);
+  --h5-font-family: var(--primary-family);
+  --h5-font-weight: var(--primary-medium);
+  --h5-text-wrap: balance;
+  --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
+  --h6-min: 16;
+  --h6-max: 20.35;
+  --h6-line-height: var(--line-height-large);
+  --h6-letter-spacing: var(--letter-spacing-normal);
+  --h6-text-transform: none;
+  --h6-margin-top: var(--space-5);
+  --h6-margin-bottom: var(--space-3);
+  --h6-font-family: var(--primary-family);
+  --h6-font-weight: var(--primary-medium);
+  --h6-text-wrap: balance;
+  --text-large: clamp(var(--text-large-min) / 16 * 1rem, ((var(--text-large-min) - ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-large-max) / 16 * 1rem);
+  --text-large-min: 18;
+  --text-large-max: 20.35;
+  --text-large-line-height: var(--line-height-huge);
+  --text-large-letter-spacing: var(--letter-spacing-normal);
+  --text-large-text-transform: none;
+  --text-large-margin-top: var(--space-4);
+  --text-large-margin-bottom: var(--space-4);
+  --text-large-font-family: var(--primary-family);
+  --text-large-font-weight: var(--primary-regular);
+  --text-large-text-wrap: pretty;
+  --text-main: clamp(var(--text-main-min) / 16 * 1rem, ((var(--text-main-min) - ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-main-max) / 16 * 1rem);
+  --text-main-min: 16;
+  --text-main-max: 17.5;
+  --text-main-line-height: var(--line-height-huge);
+  --text-main-letter-spacing: var(--letter-spacing-normal);
+  --text-main-text-transform: none;
+  --text-main-margin-top: var(--space-4);
+  --text-main-margin-bottom: var(--space-4);
+  --text-main-font-family: var(--primary-family);
+  --text-main-font-weight: var(--primary-regular);
+  --text-main-text-wrap: pretty;
+  --text-small: clamp(var(--text-small-min) / 16 * 1rem, ((var(--text-small-min) - ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-small-max) / 16 * 1rem);
+  --text-small-min: 14;
+  --text-small-max: 15.5;
+  --text-small-line-height: var(--line-height-huge);
+  --text-small-letter-spacing: var(--letter-spacing-normal);
+  --text-small-text-transform: none;
+  --text-small-margin-top: var(--space-4);
+  --text-small-margin-bottom: var(--space-4);
+  --text-small-font-family: var(--primary-family);
+  --text-small-font-weight: var(--primary-regular);
+  --text-small-text-wrap: pretty;
+
+  /* Site layout: Fibonacci fluid outer margins (21px -> 89px) & card gutters (21px -> 34px) */
+  --site-margin: clamp(1.3125rem, 5vw, 5.5625rem);
+  --site-margin-min: 21;
+  --site-margin-max: 89;
+  --site-gutter: var(--fib-lg);
+  --site-gutter-min: 21;
+  --site-gutter-max: 34;
+  --site-width: calc(100% - var(--site-margin) * 2);
+
+  /* Spacing: Fibonacci scale mapped onto Lumos slots */
+  --space-1: clamp(var(--space-1-min) / 16 * 1rem, ((var(--space-1-min) - ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--space-1-max) / 16 * 1rem);
+  --space-1-min: 5;
+  --space-1-max: 8;
+  --space-2: var(--fib-xs);
+  --space-2-min: 8;
+  --space-2-max: 8;
+  --space-3: var(--fib-sm);
+  --space-3-min: 13;
+  --space-3-max: 13;
+  --space-4: var(--fib-md);
+  --space-4-min: 21;
+  --space-4-max: 21;
+  --space-5: var(--fib-lg);
+  --space-5-min: 21;
+  --space-5-max: 34;
+  --space-6: var(--fib-lg);
+  --space-6-min: 21;
+  --space-6-max: 34;
+  --space-7: var(--fib-xl);
+  --space-7-min: 34;
+  --space-7-max: 55;
+  --space-8: var(--fib-xl);
+  --space-8-min: 34;
+  --space-8-max: 55;
+  --section-space-small: var(--fib-xl);
+  --section-space-small-min: 34;
+  --section-space-small-max: 55;
+  --section-space-medium: var(--fib-2xl);
+  --section-space-medium-min: 55;
+  --section-space-medium-max: 89;
+  --section-space-large: var(--fib-3xl);
+  --section-space-large-min: 89;
+  --section-space-large-max: 144;
+  --section-space-nav-overlap: clamp(var(--section-space-nav-overlap-min) / 16 * 1rem, ((var(--section-space-nav-overlap-min) - ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-nav-overlap-max) / 16 * 1rem);
+  --section-space-nav-overlap-min: 80;
+  --section-space-nav-overlap-max: 176;
+}
+
+/* Tiered shell dimensions across Tablet (48rem), Laptop (64rem), and Desktop (80rem) */
+@media (width >= 48rem) {
+  :root {
+    --rail-width: 3.75rem;
+    --card-padding: 1.25rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --rail-width: 4.25rem;
+    --card-padding: 1.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --rail-width: 5rem;
+  }
+}
+
+/* Color themes (60% Primary Chalk / 30% Secondary Petrol Teal / 10% Accent Sahara Gold) */
+:root,
+.theme-light,
+.theme-dark .theme-invert,
+.theme-brand .theme-invert {
+  color-scheme: light;
+
+  --background: var(--light-200);
+  --background-2: var(--light-100);
+  --background-3: var(--light-100);
+  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --text: var(--dark-900);
+  --text-2: color-mix(in lab, currentcolor 78%, transparent);
+  --border: color-mix(in lab, var(--text) 12%, transparent);
+  --gold: var(--sahara-600);
+  --gold-soft: var(--sahara-100);
+  --heading-accent: var(--sahara-600);
+  --selection-background: var(--text);
+  --selection-text: var(--background);
+  --button-background: var(--dark-900);
+  --button-border: color-mix(in srgb, var(--light-100) 14%, var(--dark-900));
+  --button-text: var(--light-100);
+  --button-background-hover: #042c36;
+  --button-border-hover: color-mix(in srgb, var(--sahara-400) 44%, var(--dark-900));
+  --button-text-hover: var(--light-100);
+  --button-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.08), 0 0.5rem 1.25rem -0.25rem rgb(0 0 0 / 0.14);
+  --button-shadow-hover: 0 0.25rem 0.75rem rgb(0 0 0 / 0.12), 0 0.75rem 1.5rem -0.25rem rgb(0 0 0 / 0.18);
+  --button-2-background: var(--light-100);
+  --button-2-border: color-mix(in srgb, var(--dark-900) 14%, transparent);
+  --button-2-text: var(--dark-900);
+  --button-2-background-hover: var(--light-100);
+  --button-2-border-hover: color-mix(in srgb, var(--sahara-600) 48%, transparent);
+  --button-2-text-hover: var(--dark-900);
+  --button-2-badge: color-mix(in srgb, var(--dark-900) 8%, transparent);
+  --button-2-badge-text: var(--dark-900);
+  --button-badge-bg: var(--sahara-gradient);
+  --button-badge-text: var(--dark-900);
+  --button-badge-shadow: inset 0 0.0625rem 0 rgb(255 255 255 / 0.32);
+  --link-text: var(--text);
+  --link-border: var(--border);
+  --link-text-hover: var(--text);
+  --link-border-hover: var(--gold);
+}
+
+.theme-dark,
+.theme-light .theme-invert {
+  color-scheme: dark;
+
+  --background: var(--dark-900);
+  --background-2: var(--dark-800);
+  --background-3: var(--dark-700);
+  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --text: var(--light-100);
+  --text-2: color-mix(in lab, currentcolor 78%, transparent);
+  --border: color-mix(in lab, var(--text) 12%, transparent);
+  --gold: var(--sahara-400);
+  --gold-soft: color-mix(in srgb, var(--sahara-400) 16%, transparent);
+  --heading-accent: var(--sahara-400);
+  --selection-background: var(--text);
+  --selection-text: var(--background);
+  --button-background: var(--light-100);
+  --button-border: color-mix(in srgb, var(--light-100) 88%, transparent);
+  --button-text: var(--dark-900);
+  --button-background-hover: var(--light-100);
+  --button-border-hover: var(--sahara-400);
+  --button-text-hover: var(--dark-900);
+  --button-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.14), 0 0.5rem 1.25rem -0.25rem rgb(0 0 0 / 0.18);
+  --button-shadow-hover: 0 0.25rem 0.75rem rgb(0 0 0 / 0.18), 0 0.75rem 1.5rem -0.25rem rgb(0 0 0 / 0.24);
+  --button-2-background: color-mix(in srgb, var(--light-100) 8%, transparent);
+  --button-2-border: color-mix(in srgb, var(--light-100) 24%, transparent);
+  --button-2-text: var(--light-100);
+  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-border-hover: color-mix(in srgb, var(--sahara-400) 56%, transparent);
+  --button-2-text-hover: var(--light-100);
+  --button-2-badge: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-badge-text: var(--light-100);
+  --button-badge-bg: var(--sahara-gradient);
+  --button-badge-text: var(--dark-900);
+  --button-badge-shadow: inset 0 0.0625rem 0 rgb(255 255 255 / 0.32);
+  --link-text: var(--text);
+  --link-border: var(--border);
+  --link-text-hover: var(--text);
+  --link-border-hover: var(--gold);
+}
+
+.theme-brand {
+  color-scheme: dark;
+
+  --background: var(--brand-500);
+  --background-2: color-mix(in lab, var(--background) 90%, var(--text));
+  --background-3: color-mix(in lab, var(--background) 80%, var(--text));
+  --background-skeleton: color-mix(in lab, currentcolor 10%, transparent);
+  --text: var(--brand-text);
+  --text-2: color-mix(in lab, currentcolor 85%, transparent);
+  --border: color-mix(in lab, var(--text) 14%, transparent);
+  --gold: var(--sahara-300);
+  --gold-soft: color-mix(in srgb, var(--sahara-300) 18%, transparent);
+  --heading-accent: var(--sahara-300);
+  --selection-background: var(--text);
+  --selection-text: var(--background);
+  --button-background: var(--light-100);
+  --button-border: color-mix(in srgb, var(--light-100) 88%, transparent);
+  --button-text: var(--dark-900);
+  --button-background-hover: var(--light-100);
+  --button-border-hover: var(--sahara-300);
+  --button-text-hover: var(--dark-900);
+  --button-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.14), 0 0.5rem 1.25rem -0.25rem rgb(0 0 0 / 0.18);
+  --button-shadow-hover: 0 0.25rem 0.75rem rgb(0 0 0 / 0.18), 0 0.75rem 1.5rem -0.25rem rgb(0 0 0 / 0.24);
+  --button-2-background: color-mix(in srgb, var(--light-100) 8%, transparent);
+  --button-2-border: color-mix(in srgb, var(--light-100) 24%, transparent);
+  --button-2-text: var(--light-100);
+  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-border-hover: color-mix(in srgb, var(--sahara-300) 56%, transparent);
+  --button-2-text-hover: var(--light-100);
+  --button-2-badge: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-badge-text: var(--light-100);
+  --button-badge-bg: var(--sahara-gradient);
+  --button-badge-text: var(--dark-900);
+  --button-badge-shadow: inset 0 0.0625rem 0 rgb(255 255 255 / 0.32);
+  --link-text: var(--text);
+  --link-border: var(--border);
+  --link-text-hover: var(--text);
+  --link-border-hover: var(--gold);
+}
+
+:root,
+[class*="theme-"] {
+  background-color: var(--background);
+  color: var(--text);
+}
+
+/* Reset & base */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+
+  > main {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+}
+
+blockquote {
+  hanging-punctuation: first last;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:not([class]) {
+  text-decoration: underline;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  width: 100%;
+  object-fit: cover;
+}
+
+img {
+  height: auto;
+  overflow: clip;
+  user-select: none;
+}
+
+button {
+  background-color: transparent;
+  text-align: inherit;
+  text-transform: inherit;
+  padding: 0;
+  border: 0;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"],
+[role="tab"],
+[role="option"] {
+  cursor: pointer;
+}
+
+button,
+label:has(input:is([type="radio"], [type="checkbox"])) {
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  scroll-margin-bottom: 6.5rem;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+  list-style-type: "";
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+label {
+  font-weight: inherit;
+}
+
+select:has(option[value=""]:checked) {
+  color: color-mix(in lab, currentColor 60%, transparent);
+}
+
+:target,
+[id] {
+  scroll-margin-block-start: calc(var(--nav-height) + var(--space-4));
+}
+
+:focus-visible {
+  outline: var(--gold) solid var(--focus-width);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background-color: var(--selection-background);
+  color: var(--selection-text);
+}
+
+/* Text styles */
+body,
+.text-style-main {
+  font-family: var(--text-main-font-family);
+  font-size: var(--text-main);
+  font-weight: var(--text-main-font-weight);
+  line-height: var(--text-main-line-height);
+  letter-spacing: var(--text-main-letter-spacing);
+  text-transform: var(--text-main-text-transform);
+  text-wrap: var(--text-main-text-wrap);
+
+  --_margin-top: var(--text-main-margin-top);
+  --_margin-bottom: var(--text-main-margin-bottom);
+}
+
+.text-style-small {
+  font-family: var(--text-small-font-family);
+  font-size: var(--text-small);
+  font-weight: var(--text-small-font-weight);
+  line-height: var(--text-small-line-height);
+  letter-spacing: var(--text-small-letter-spacing);
+  text-transform: var(--text-small-text-transform);
+  text-wrap: var(--text-small-text-wrap);
+
+  --_margin-top: var(--text-small-margin-top);
+  --_margin-bottom: var(--text-small-margin-bottom);
+}
+
+.text-style-large {
+  font-family: var(--text-large-font-family);
+  font-size: var(--text-large);
+  font-weight: var(--text-large-font-weight);
+  line-height: var(--text-large-line-height);
+  letter-spacing: var(--text-large-letter-spacing);
+  text-transform: var(--text-large-text-transform);
+  text-wrap: var(--text-large-text-wrap);
+
+  --_margin-top: var(--text-large-margin-top);
+  --_margin-bottom: var(--text-large-margin-bottom);
+}
+
+.text-style-display {
+  font-family: var(--display-font-family);
+  font-size: var(--display);
+  font-weight: var(--display-font-weight);
+  line-height: var(--display-line-height);
+  letter-spacing: var(--display-letter-spacing);
+  text-transform: var(--display-text-transform);
+  text-wrap: var(--display-text-wrap);
+
+  --_margin-top: var(--display-margin-top);
+  --_margin-bottom: var(--display-margin-bottom);
+}
+
+h1,
+.text-style-h1 {
+  font-family: var(--h1-font-family);
+  font-size: var(--h1);
+  font-weight: var(--h1-font-weight);
+  line-height: var(--h1-line-height);
+  letter-spacing: var(--h1-letter-spacing);
+  text-transform: var(--h1-text-transform);
+  text-wrap: var(--h1-text-wrap);
+
+  --_margin-top: var(--h1-margin-top);
+  --_margin-bottom: var(--h1-margin-bottom);
+}
+
+h2,
+.text-style-h2 {
+  font-family: var(--h2-font-family);
+  font-size: var(--h2);
+  font-weight: var(--h2-font-weight);
+  line-height: var(--h2-line-height);
+  letter-spacing: var(--h2-letter-spacing);
+  text-transform: var(--h2-text-transform);
+  text-wrap: var(--h2-text-wrap);
+
+  --_margin-top: var(--h2-margin-top);
+  --_margin-bottom: var(--h2-margin-bottom);
+}
+
+h3,
+.text-style-h3 {
+  font-family: var(--h3-font-family);
+  font-size: var(--h3);
+  font-weight: var(--h3-font-weight);
+  line-height: var(--h3-line-height);
+  letter-spacing: var(--h3-letter-spacing);
+  text-transform: var(--h3-text-transform);
+  text-wrap: var(--h3-text-wrap);
+
+  --_margin-top: var(--h3-margin-top);
+  --_margin-bottom: var(--h3-margin-bottom);
+}
+
+h4,
+.text-style-h4 {
+  font-family: var(--h4-font-family);
+  font-size: var(--h4);
+  font-weight: var(--h4-font-weight);
+  line-height: var(--h4-line-height);
+  letter-spacing: var(--h4-letter-spacing);
+  text-transform: var(--h4-text-transform);
+  text-wrap: var(--h4-text-wrap);
+
+  --_margin-top: var(--h4-margin-top);
+  --_margin-bottom: var(--h4-margin-bottom);
+}
+
+h5,
+.text-style-h5 {
+  font-family: var(--h5-font-family);
+  font-size: var(--h5);
+  font-weight: var(--h5-font-weight);
+  line-height: var(--h5-line-height);
+  letter-spacing: var(--h5-letter-spacing);
+  text-transform: var(--h5-text-transform);
+  text-wrap: var(--h5-text-wrap);
+
+  --_margin-top: var(--h5-margin-top);
+  --_margin-bottom: var(--h5-margin-bottom);
+}
+
+h6,
+.text-style-h6 {
+  font-family: var(--h6-font-family);
+  font-size: var(--h6);
+  font-weight: var(--h6-font-weight);
+  line-height: var(--h6-line-height);
+  letter-spacing: var(--h6-letter-spacing);
+  text-transform: var(--h6-text-transform);
+  text-wrap: var(--h6-text-wrap);
+
+  --_margin-top: var(--h6-margin-top);
+  --_margin-bottom: var(--h6-margin-bottom);
+}
+
+/* Text trim strictly on headings & eyebrows so body prose retains natural 1.618 leading */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.eyebrow_text,
+.text-style-display,
+[class*="text-style-h"]:not(input, textarea, select) {
+  text-box: trim-both cap alphabetic;
+}
+
+.theme-dark p {
+  letter-spacing: 0.01em;
+}
+
+:lang(ar),
+:lang(ar) p {
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-duration: 0.01ms;
+    --duration-base: 0.01ms;
+    --reveal-duration: 0.01ms;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}

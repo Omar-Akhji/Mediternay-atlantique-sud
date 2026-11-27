@@ -1,0 +1,151 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Two-digit chapter index displayed in the editorial index column (e.g. `01`). */
+  chapterNumber?: string;
+  /** Heading for the highlights chapter. */
+  title: string;
+  /** Short geographic note shown below the heading in the left column. */
+  note?: string;
+  /** Ordered highlight statements rendered as an open hairline ledger. */
+  items: readonly string[];
+  /** Optional HTML ID prefix for accessible heading association. */
+  idPrefix?: string;
+}
+
+const {
+  render = true,
+  chapterNumber = "01",
+  title,
+  note,
+  items,
+  idPrefix = "trip",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && items.length > 0 && (
+  <section
+    aria-labelledby={`${idPrefix}-highlights-title`}
+    class:list={["highlights-spread_wrap", className]}
+    {...rest}
+  >
+    <div class="highlights-spread_index">
+      <span
+        aria-hidden="true"
+        class="highlights-spread_num"
+      >
+        {chapterNumber}
+      </span>
+      <h3
+        class="highlights-spread_title text-style-h4"
+        id={`${idPrefix}-highlights-title`}
+      >
+        {title}
+      </h3>
+      {note && <p class="highlights-spread_note">{note}</p>}
+    </div>
+
+    <ol
+      class="highlights-spread_list"
+      role="list"
+    >
+      {items.map((item, idx) => (
+        <li class="highlights-spread_row">
+          <span class="highlights-spread_row-num">{String(idx + 1).padStart(2, "0")}</span>
+          <span class="highlights-spread_row-text">{item}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .highlights-spread_wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--fib-md);
+      padding-top: var(--fib-lg);
+      border-top: var(--border-width) solid var(--border);
+
+      @container dossier (width >= 40rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+        gap: var(--fib-xl);
+        align-items: start;
+      }
+    }
+
+    .highlights-spread_index {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+    }
+
+    .highlights-spread_num {
+      font-family: var(--mono-family);
+      font-size: 2.618rem;
+      font-weight: var(--primary-light);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: color-mix(in oklch, var(--text) 24%, transparent);
+    }
+
+    .highlights-spread_title {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .highlights-spread_note {
+      margin: 0;
+      font-size: var(--text-small);
+      line-height: var(--line-height-huge);
+      color: var(--text-2);
+      max-inline-size: 32ch;
+    }
+
+    .highlights-spread_list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlights-spread_row {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--fib-sm);
+      align-items: baseline;
+      padding-block: var(--fib-sm);
+      border-bottom: var(--border-width) solid var(--border);
+
+      &:first-child {
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+    }
+
+    .highlights-spread_row-num {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    .highlights-spread_row-text {
+      color: var(--text);
+      font-size: 0.9375rem;
+      line-height: var(--line-height-huge);
+    }
+  }
+</style>

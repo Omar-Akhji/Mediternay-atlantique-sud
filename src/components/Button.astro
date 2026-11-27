@@ -1,0 +1,485 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import arrow from "@/assets/icons/arrow-full.svg";
+import close from "@/assets/icons/close.svg";
+import pause from "@/assets/icons/pause.svg";
+import play from "@/assets/icons/play.svg";
+import Icon from "@/components/media/Icon.astro";
+import { slotContent } from "@/utils/slots.ts";
+
+type Emphasis = "primary" | "secondary";
+
+type ElementTag =
+  | (Omit<HTMLAttributes<"a">, "type"> & {
+      /** Rendered element. */
+      element?: "link";
+      /** Link destination. */
+      href?: string;
+      type?: never;
+      disabled?: never;
+    })
+  | (HTMLAttributes<"button"> & {
+      element: "button";
+      /** Native button type. */
+      type?: "button" | "submit" | "reset";
+      /** Disable the button. */
+      disabled?: boolean;
+      href?: never;
+    });
+
+type Kind =
+  | {
+      /** Button type. */
+      variant?: "main";
+      /** Visual emphasis. */
+      emphasis?: Emphasis;
+      label?: never;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      variant: "link";
+      /** A link carries no weight of its own: it is already the quietest. */
+      emphasis?: never;
+      label?: never;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      variant: "play";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Play` or `Pause`. */
+      label?: string;
+      /** Show the pause icon and pressed state. */
+      pressed?: boolean;
+      direction?: never;
+    }
+  | {
+      variant: "close";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Close`. */
+      label?: string;
+      pressed?: never;
+      direction?: never;
+    }
+  | {
+      variant: "arrow";
+      emphasis?: Emphasis;
+      /** Accessible label. Defaults to `Next` or `Previous`. */
+      label?: string;
+      pressed?: never;
+      /** Arrow direction. */
+      direction?: "forward" | "back";
+    };
+
+type Props = {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+} & ElementTag
+  & Kind;
+
+type AllProps = HTMLAttributes<"button">
+  & Omit<HTMLAttributes<"a">, "type"> & {
+    render?: boolean;
+    variant?: "main" | "link" | "play" | "close" | "arrow";
+    emphasis?: Emphasis;
+    label?: string;
+    pressed?: boolean;
+    direction?: "forward" | "back";
+    element?: "link" | "button";
+    href?: string;
+    type?: "button" | "submit" | "reset";
+  };
+
+const {
+  render = true,
+  variant = "main",
+  emphasis = "primary",
+  label,
+  pressed = false,
+  direction = "forward",
+  element = "link",
+  href,
+  type = "button",
+  class: className,
+  ...rest
+} = Astro.props as AllProps;
+
+const isLink = element === "link";
+const Tag = isLink ? "a" : "button";
+const tagAttrs = isLink ? { href: href || "#" } : { type: type === "submit" ? undefined : type };
+
+const marks = { play, close, arrow };
+/* main and link are written, the rest are marks with a label. */
+const isWritten = variant === "main" || variant === "link";
+const content = isWritten ? await slotContent(Astro.slots) : "";
+
+const named = {
+  play: pressed ? "Pause" : "Play",
+  close: "Close",
+  arrow: direction === "back" ? "Previous" : "Next",
+};
+---
+
+{render && (isWritten ? content : true) && (
+  <Tag
+    aria-label={isWritten ? undefined : (label ?? named[variant])}
+    aria-pressed={variant === "play" ? pressed : undefined}
+    class:list={[
+      "button_wrap",
+      emphasis !== "primary" && emphasis,
+      variant !== "main" && variant,
+      variant === "arrow" && direction === "back" && "back",
+      className,
+    ]}
+    {...tagAttrs}
+    {...rest}
+  >
+    {isWritten && (
+      <span class="button_text text-style-trim">
+        <Fragment set:html={content} />
+      </span>
+    )}
+    {variant === "main" && (
+      <span
+        aria-hidden="true"
+        class="button_badge"
+      >
+        <span class="button_arrows">
+          <svg
+            class="button_arrow button_arrow-default"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
+          </svg>
+          <svg
+            class="button_arrow button_arrow-hover"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
+          </svg>
+        </span>
+      </span>
+    )}
+    {variant === "play" && (
+      <Fragment>
+        <Icon
+          class="button_mark button_play"
+          src={play}
+          variant="small"
+        />
+        <Icon
+          class="button_mark button_pause"
+          src={pause}
+          variant="small"
+        />
+      </Fragment>
+    )}
+    {variant === "close" && (
+      <Icon
+        class="button_mark"
+        src={marks.close}
+        variant="small"
+      />
+    )}
+    {variant === "arrow" && (
+      <Icon
+        class="button_mark"
+        src={marks.arrow}
+        variant="small"
+      />
+    )}
+  </Tag>
+)}
+
+<style is:global>
+  @layer components {
+    .button_wrap {
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 3rem;
+      padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+      background-color: var(--button-background);
+      color: var(--button-text);
+      border: var(--border-width) solid var(--button-border);
+      border-radius: var(--radius-round);
+      box-shadow: var(--button-shadow);
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      line-height: var(--line-height-medium);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--hover-ease),
+        color var(--hover-duration) var(--hover-ease),
+        border-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease),
+        transform var(--hover-duration) var(--ease-out-expo);
+
+      &.is-full {
+        width: 100%;
+      }
+
+      &.is-compact {
+        min-height: 2.375rem;
+        padding: 0.25rem 0.25rem 0.25rem 0.9375rem;
+        gap: 0.5rem;
+        font-size: 0.6875rem;
+
+        @media (pointer: coarse) {
+          min-height: 2.75rem;
+        }
+      }
+
+      &.secondary {
+        --button-background: var(--button-2-background);
+        --button-text: var(--button-2-text);
+        --button-border: var(--button-2-border);
+        --button-background-hover: var(--button-2-background-hover);
+        --button-text-hover: var(--button-2-text-hover);
+        --button-border-hover: var(--button-2-border-hover);
+
+        box-shadow: none;
+      }
+
+      &:is(.play, .close, .arrow) {
+        justify-content: center;
+        gap: 0;
+        min-height: 2.75rem;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border-radius: var(--radius-round);
+
+        @media (hover: hover) {
+          &:hover:not(:disabled) {
+            background-color: var(--brand-500);
+            border-color: var(--brand-500);
+            color: var(--light-100);
+          }
+        }
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      &:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          background-color: var(--button-background-hover);
+          color: var(--button-text-hover);
+          border-color: var(--button-border-hover);
+          box-shadow: var(--button-shadow-hover);
+        }
+      }
+
+      &.link {
+        --button-background: transparent;
+        --button-text: var(--link-text);
+        --button-border: var(--link-border);
+        --button-background-hover: transparent;
+        --button-text-hover: var(--link-text-hover);
+        --button-border-hover: var(--link-border);
+
+        min-height: auto;
+        justify-content: center;
+        padding: var(--space-1) 0;
+        border: 0;
+        border-bottom: var(--border-width) solid var(--button-border);
+        border-radius: 0;
+        box-shadow: none;
+        background-image: linear-gradient(var(--link-border-hover), var(--link-border-hover));
+        background-repeat: no-repeat;
+        background-origin: border-box;
+        background-position: 100% 100%;
+        background-size: 0 var(--border-width);
+        transition:
+          background-size calc(var(--hover-duration) * 2) var(--hover-ease),
+          color var(--hover-duration) var(--hover-ease),
+          border-color var(--hover-duration) var(--hover-ease);
+
+        &:active:not(:disabled) {
+          transform: none;
+        }
+
+        @media (hover: hover) {
+          &:hover:not(:disabled) {
+            background-position: 0 100%;
+            background-size: 100% var(--border-width);
+            box-shadow: none;
+          }
+        }
+      }
+
+      &.back .button_mark {
+        rotate: 180deg;
+      }
+
+      &.play .button_pause {
+        display: none;
+      }
+
+      &.play[aria-pressed="true"] {
+        & .button_play {
+          display: none;
+        }
+
+        & .button_pause {
+          display: block;
+        }
+      }
+    }
+
+    .button_text {
+      padding-inline: 0.125rem;
+
+      .button_wrap.is-full & {
+        flex: 1;
+        text-align: start;
+      }
+    }
+
+    /* Signature AmsirarTrip circular arrow badge + kinetic dual-arrow swap */
+    .button_badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      flex: none;
+      overflow: hidden;
+      border-radius: var(--radius-round);
+      background: var(--button-badge-bg);
+      color: var(--button-badge-text);
+      box-shadow: var(--button-badge-shadow);
+      transition:
+        transform 300ms var(--ease-out-expo),
+        background 300ms ease,
+        color 240ms ease,
+        box-shadow 300ms ease;
+
+      .button_wrap.is-compact & {
+        width: 1.625rem;
+        height: 1.625rem;
+      }
+
+      .button_wrap.secondary & {
+        background: var(--button-2-badge);
+        color: var(--button-2-badge-text);
+        box-shadow: none;
+      }
+    }
+
+    .button_arrows {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .button_arrow {
+      position: absolute;
+      width: 1rem;
+      height: 1rem;
+      transition:
+        transform 300ms var(--ease-out-expo),
+        opacity 300ms ease;
+
+      .button_wrap.is-compact & {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .button_arrow-default {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+
+    .button_arrow-hover {
+      transform: translate3d(-0.75rem, 0.5rem, 0);
+      opacity: 0;
+    }
+
+    @media (hover: hover) {
+      .button_wrap:hover:not(:disabled) .button_badge,
+      .card_wrap:hover .button_wrap .button_badge {
+        transform: scale(1.06);
+      }
+
+      .button_wrap.secondary:hover:not(:disabled) .button_badge,
+      .card_wrap:hover .button_wrap.secondary .button_badge {
+        background: var(--button-badge-bg);
+        color: var(--button-badge-text);
+        box-shadow: var(--button-badge-shadow);
+      }
+
+      .button_wrap:hover:not(:disabled) .button_arrow-default,
+      .card_wrap:hover .button_wrap .button_arrow-default {
+        transform: translate3d(0.75rem, -0.75rem, 0);
+        opacity: 0;
+      }
+
+      .button_wrap:hover:not(:disabled) .button_arrow-hover,
+      .card_wrap:hover .button_wrap .button_arrow-hover {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+    }
+
+    .button_wrap:active:not(:disabled) .button_badge {
+      transform: scale(0.95);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button_wrap:active:not(:disabled),
+      .button_wrap:hover:not(:disabled) .button_badge,
+      .card_wrap:hover .button_wrap .button_badge,
+      .button_wrap:active:not(:disabled) .button_badge {
+        transform: none;
+      }
+
+      .button_arrow-default,
+      .button_arrow-hover {
+        transition: opacity 150ms ease;
+      }
+
+      .button_arrow-hover {
+        transform: none;
+      }
+
+      .button_wrap:hover:not(:disabled) .button_arrow-default,
+      .card_wrap:hover .button_wrap .button_arrow-default {
+        transform: none;
+      }
+    }
+  }
+</style>

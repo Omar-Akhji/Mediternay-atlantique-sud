@@ -1,0 +1,304 @@
+---
+import { getCollection } from "astro:content";
+
+import destFes from "@/assets/images/dest-fes-imperial.webp";
+import fleetFront from "@/assets/images/fleet-ford-front.webp";
+import fleetInterior from "@/assets/images/fleet-ford-interior.webp";
+import fleetSide from "@/assets/images/fleet-ford-side.webp";
+import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
+import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import logoSvg from "@/assets/logo/logo.svg";
+import Button from "@/components/Button.astro";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import GatewayCard from "@/components/content/GatewayCard.astro";
+import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
+import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
+import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro";
+import TrustStrip from "@/components/content/TrustStrip.astro";
+import FleetTourneoShowcase from "@/components/islands/FleetTourneoShowcase.vue";
+import HeroStage from "@/components/islands/HeroStage.vue";
+import TourFilter from "@/components/islands/TourFilter.vue";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { SITE_NAME } from "@/consts.ts";
+import { DEPARTURE_GATEWAYS, TRUST_PILLARS } from "@/data/morocco.ts";
+import LandingLayout from "@/layouts/LandingLayout.astro";
+import { buildTravelAgencySchema, absoluteUrl } from "@/utils/schema.ts";
+import { serializeTour } from "@/utils/tours.ts";
+
+const gatewayImages = {
+  marrakech: {
+    image: heroMarrakech,
+    alt: "Marrakech riad rooftops facing the High Atlas mountains at sunset",
+  },
+  casablanca: {
+    image: heroAtlantic,
+    alt: "Morocco Atlantic coastline and sandstone sea arch at sunset",
+  },
+  tangier: {
+    image: heroMed,
+    alt: "Mediterranean turquoise cove along northern Morocco near Tangier",
+  },
+  fes: {
+    image: destFes,
+    alt: "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
+  },
+} as const;
+
+const allTours = await getCollection("tours");
+const sortedTours = allTours.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured));
+const serializedTours = sortedTours.map((tour) => serializeTour(tour));
+
+const rawDestinations = await getCollection("destinations");
+const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
+
+const homeSchema = [
+  { "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/", Astro.site) },
+  buildTravelAgencySchema(Astro.site),
+];
+---
+
+<LandingLayout
+  description="Private Morocco journeys from Tangier's Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla."
+  schema={homeSchema}
+  title="Private Morocco Tours: Mediterranean North, Sahara & Atlantic South"
+>
+  <!-- Hero -->
+  <HeroStage
+    client:load
+    images={{
+      sahara: heroSahara.src,
+      mediterranean: heroMed.src,
+      marrakech: heroMarrakech.src,
+      atlantic: heroAtlantic.src,
+    }}
+    logoSrc={logoSvg.src}
+  />
+
+  <!-- Book Direct Trust Strip -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TrustStrip items={TRUST_PILLARS} />
+  </Section>
+
+  <!-- Dual Coast to Desert Story -->
+  <Section
+    id="about"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper data-animate="fade-up">
+      <Eyebrow>Mediterany Atlantic Sud</Eyebrow>
+      <Heading
+        maxWidth={24}
+        tag="h2"
+        variant="h2"
+      >
+        Two seas, towering dunes &amp; twelve centuries of craft
+      </Heading>
+      <Paragraph
+        maxWidth={64}
+        variant="large"
+      >
+        Most operators recycle a single highway loop. We design private journeys spanning all of
+        Morocco, from the turquoise Mediterranean coves of Tangier and Al Hoceima to medieval Fes,
+        starlit Sahara camps, and the wild Atlantic South of Essaouira, Legzira, and Dakhla.
+      </Paragraph>
+      <Paragraph maxWidth={64}>
+        Every itinerary pairs Ministry-licensed 4x4 or Mercedes transport with state-certified
+        cultural historians and restored courtyard riads, booked directly with our Marrakech and
+        Tangier specialists for transparent EUR pricing and zero middleman markup.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/about">Meet Our Moroccan Team</Button>
+        <Button
+          emphasis="secondary"
+          href="/custom-trip"
+        >
+          Build a Custom Route
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+
+  <!-- Featured & Filterable Tours -->
+  <Section
+    id="tours"
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <ContentWrapper
+      data-animate="fade-up"
+      variant="auto-width"
+    >
+      <ContentWrapper>
+        <Eyebrow>Private Circuits</Eyebrow>
+        <Heading tag="h2">Signature Morocco itineraries</Heading>
+        <Paragraph maxWidth={56}>
+          Filter by region, departure city, or travel style, and preview transparent rates in EUR,
+          USD, or Moroccan Dirhams (MAD).
+        </Paragraph>
+      </ContentWrapper>
+      <ButtonWrapper slot="column2">
+        <Button
+          emphasis="secondary"
+          href="/tours"
+        >
+          View All Tours
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <TourFilter
+      client:visible
+      tours={serializedTours}
+    />
+  </Section>
+
+  <!-- Six Moroccan Regions -->
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper
+      data-animate="fade-up"
+      variant="auto-width"
+    >
+      <ContentWrapper>
+        <Eyebrow>Six Regions</Eyebrow>
+        <Heading tag="h2">Six contrasting worlds in one country</Heading>
+        <Paragraph maxWidth={56}>
+          Compare microclimates, best travel months, and private routes across Morocco's coasts,
+          mountains, imperial medinas, and Sahara sand seas.
+        </Paragraph>
+      </ContentWrapper>
+      <ButtonWrapper slot="column2">
+        <Button
+          emphasis="secondary"
+          href="/destinations"
+        >
+          All Destination Guides
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <GoldenSpiralShowcase {destinations} />
+  </Section>
+
+  <!-- Interactive Morocco Corridor & Transit Map -->
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper data-animate="fade-up">
+      <Eyebrow>Realistic Pacing</Eyebrow>
+      <Heading tag="h2">From the Mediterranean Strait to the Atlantic South</Heading>
+      <Paragraph maxWidth={60}>
+        Morocco's geography is vast. Use our corridor benchmarks to understand real driving
+        durations between Tangier, Chefchaouen, Fes, Merzouga, Marrakech, Essaouira, and Dakhla so
+        your trip stays unhurried.
+      </Paragraph>
+    </ContentWrapper>
+    <MoroccoRouteMap />
+  </Section>
+
+  <!-- Interactive 2025 Ford Tourneo Custom Sticky Stack Scroll Fleet Showcase -->
+  <Section
+    id="fleet"
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <FleetTourneoShowcase
+      client:load
+      frontSrc={fleetFront.src}
+      interiorSrc={fleetInterior.src}
+      sideSrc={fleetSide.src}
+    />
+  </Section>
+
+  <!-- Guest Testimonials Marquee -->
+  <Section
+    id="reviews"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <TestimonialsMarquee />
+  </Section>
+
+  <!-- Departure Gateways -->
+  <Section
+    id="gateways"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper
+      data-animate="fade-up"
+      variant="auto-width"
+    >
+      <ContentWrapper>
+        <Eyebrow>Start Where You Land</Eyebrow>
+        <Heading tag="h2">Four Moroccan arrival gateways</Heading>
+        <Paragraph maxWidth={56}>
+          Compare airport and ferry pickup logistics plus direct private routes leaving Marrakech,
+          Casablanca, Tangier, and Fes.
+        </Paragraph>
+      </ContentWrapper>
+      <ButtonWrapper slot="column2">
+        <Button
+          emphasis="secondary"
+          href="/transfers"
+        >
+          View Fleet &amp; Transfers
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <Grid
+      data-stagger="step-unfold"
+      medium={2}
+      xlarge={4}
+    >
+      {DEPARTURE_GATEWAYS.map((gw) => {
+        const asset = gatewayImages[gw.slug];
+        return (
+          <GatewayCard
+            buttonHref={`/tours/from/${gw.slug}`}
+            buttonLabel={`${gw.city} Routes`}
+            code={gw.airportCode}
+            heading={`From ${gw.city}`}
+            image={asset.image}
+            imageAlt={asset.alt}
+            tags={["Direct Pickup", `${gw.bestRoutes.length} Circuits`]}
+            text={gw.arrivalHub}
+          />
+        );
+      })}
+    </Grid>
+  </Section>
+
+  <!-- Custom Route CTA -->
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Ready to design your private Morocco route?"
+      text="Tell us your arrival city, preferred pace, and favorite coastal or desert stops. Our local route specialists reply within 12 hours with a clear day-by-day proposal."
+    />
+  </Section>
+</LandingLayout>

@@ -1,0 +1,331 @@
+---
+import destFes from "@/assets/images/dest-fes-imperial.webp";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import LegalDocument from "@/components/content/LegalDocument.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { BUSINESS_INFO } from "@/consts.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema } from "@/utils/schema.ts";
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Terms of Use & Booking Conditions (CGV)", path: "/terms-and-conditions" },
+];
+
+const sections = [
+  { id: "operator-identity", label: "Acceptance and operator identity" },
+  { id: "website-use", label: "Website terms of use and intellectual property" },
+  { id: "booking-deposits", label: "Booking confirmation, deposits, and balance" },
+  { id: "pricing-currency", label: "Currency, pricing, and local taxes" },
+  { id: "cancellation-refunds", label: "Cancellation, rescheduling, and refunds" },
+  { id: "modifications-force-majeure", label: "Itinerary changes and force majeure" },
+  { id: "traveler-responsibilities", label: "Passports, visas, and traveler conduct" },
+  { id: "insurance-liability", label: "Travel insurance and operator liability" },
+  { id: "governing-law", label: "Governing law and dispute resolution" },
+] as const;
+
+const cancellationHeaders = [
+  "Notice before arrival",
+  "Refund policy",
+  "Rescheduling option",
+] as const;
+const cancellationRows = [
+  [
+    "30 days or more",
+    "100% refund of amounts paid, minus non-recoverable bank transfer or payment processing fees and any issued domestic flight tickets.",
+    "Free date change subject to riad, camp, and vehicle availability.",
+  ],
+  [
+    "15 to 29 days",
+    "50% refund of the total trip value.",
+    "100% credit toward a rescheduled departure within 12 months, subject to seasonal rate differences.",
+  ],
+  [
+    "Under 15 days or no-show",
+    "No refund on forfeited accommodation, camp, guide, and transport commitments.",
+    "We provide official itemized cancellation invoices to support your travel insurance claim.",
+  ],
+] as const;
+
+const permittedItems = [
+  "Browse itineraries, route maps, and seasonal guides for personal trip planning.",
+  "Share links to our pages with travel companions or request custom written proposals.",
+  "Download or print copies of your personal written quote and legal terms.",
+] as const;
+
+const prohibitedItems = [
+  "Scrape, mirror, or harvest itineraries, pricing tables, or photography using automated bots.",
+  "Republish our original route copy, corridor maps, or visual assets for commercial resale.",
+  "Submit false contact information, spam inquiries, or attempt to disrupt site availability.",
+] as const;
+---
+
+<BaseLayout
+  description="Website Terms of Use, intellectual property rules, booking deposits, cancellation refund timelines, and Moroccan Law No. 11-16 travel agency disclosures for Mediterany Atlantic Sud."
+  schema={[buildBreadcrumbSchema(breadcrumbs, Astro.site)]}
+  title="Terms of Use & Booking Conditions (CGV)"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="#cancellation-refunds"
+    ctaLabel="Jump to cancellation schedule"
+    description={`${BUSINESS_INFO.legalName} · ${BUSINESS_INFO.regulatory.ministryLicense}`}
+    image={destFes}
+    imageAlt="Panoramic view of Fes El Bali medina architecture at golden hour"
+    pageNumber="14"
+    subtitle="WEBSITE RULES, BOOKINGS & LAW NO. 11-16 CONDITIONS"
+    titleLeft="TERMS OF"
+    titleRight="USE"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <LegalDocument
+      activePolicy="terms"
+      governingLaw="Moroccan Law No. 11-16 & Commercial Code"
+      lastUpdatedIso="2026-11-27"
+      lastUpdatedLabel="November 27, 2026"
+      {sections}
+    >
+      <section
+        aria-labelledby="heading-operator-identity"
+        class="legal-doc_section"
+        id="operator-identity"
+      >
+        <h2 id="heading-operator-identity">1. Acceptance and operator identity</h2>
+        <p>
+          These Terms of Use and Booking Conditions (Conditions Générales de Vente, CGV) govern both
+          your access to <strong>mediterany-atlanticsud.ma</strong> and any private tour, excursion,
+          or transfer contract concluded with <strong>{BUSINESS_INFO.legalName}</strong>.
+        </p>
+        <p>
+          By browsing this website or approving a written travel proposal, you confirm that you are
+          at least 18 years old and agree to these terms, together with our{" "}
+          <a href="/privacy-policy">Privacy Policy</a> and{" "}
+          <a href="/cookie-policy">Cookie Policy</a>.
+        </p>
+        <p>
+          Operator registration details: {BUSINESS_INFO.regulatory.category} ·{" "}
+          {BUSINESS_INFO.regulatory.ministryLicense} · {BUSINESS_INFO.regulatory.rcNumber} ·{" "}
+          {BUSINESS_INFO.regulatory.iceNumber}.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="heading-website-use"
+        class="legal-doc_section"
+        id="website-use"
+      >
+        <h2 id="heading-website-use">2. Website terms of use and intellectual property</h2>
+        <p>
+          All original text, itinerary structures, route maps, graphics, and brand marks published
+          on this website belong to {BUSINESS_INFO.legalName} or are used under license. Published
+          itineraries and indicative tariffs are presented for trip-planning guidance and do not
+          constitute a binding offer until confirmed in a dated written proposal.
+        </p>
+        <Grid
+          medium={2}
+          variant="columns"
+          xsmall={1}
+        >
+          <ChecklistCard
+            heading="Permitted site use"
+            items={permittedItems}
+            variant="check"
+          />
+          <ChecklistCard
+            heading="Prohibited site use"
+            items={prohibitedItems}
+            variant="minus"
+          />
+        </Grid>
+      </section>
+
+      <section
+        aria-labelledby="heading-booking-deposits"
+        class="legal-doc_section"
+        id="booking-deposits"
+      >
+        <h2 id="heading-booking-deposits">3. Booking confirmation, deposits, and balance</h2>
+        <p>
+          Every private journey, day excursion, or intercity transfer becomes legally confirmed once
+          you approve your final written day-by-day itinerary and pay a <strong>25% deposit</strong>
+          .
+        </p>
+        <ul>
+          <li>
+            The remaining <strong>75% balance</strong> is due no later than{" "}
+            <strong>30 days before your arrival date</strong> in Morocco.
+          </li>
+          <li>
+            Bookings confirmed within 30 days of arrival require <strong>100% payment</strong> upon
+            confirmation so accommodations and vehicles can be locked immediately.
+          </li>
+          <li>
+            Failure to remit the final balance by the due date, after written reminder, may result
+            in release of reserved accommodations under the cancellation schedule below.
+          </li>
+        </ul>
+      </section>
+
+      <section
+        aria-labelledby="heading-pricing-currency"
+        class="legal-doc_section"
+        id="pricing-currency"
+      >
+        <h2 id="heading-pricing-currency">4. Currency, pricing, and local taxes</h2>
+        <p>
+          Published base rates and binding written contracts are denominated in{" "}
+          <strong>Euros (EUR)</strong>. Indicative US Dollar (USD) and Moroccan Dirham (MAD) figures
+          displayed on the website are planning guides based on prevailing exchange rates.
+        </p>
+        <p>
+          Every written quote itemizes exact inclusions (private insured vehicle, fuel, licensed
+          driver, selected riads or camps, and specified meals) and exclusions (international
+          flights, personal travel insurance, lunches where unspecified, gratuities, and museum
+          entry fees unless listed). Mandatory Moroccan municipal tourist taxes (
+          <em>Taxe de Séjour</em>) are stated transparently in your proposal.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="heading-cancellation-refunds"
+        class="legal-doc_section"
+        id="cancellation-refunds"
+      >
+        <h2 id="heading-cancellation-refunds">5. Cancellation, rescheduling, and refunds</h2>
+        <p>
+          Cancellation notices must be submitted in writing by email to{" "}
+          <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>. The effective date is
+          the date our Marrakech desk receives your written message (GMT+1).
+        </p>
+        <InfoTable
+          caption="Client cancellation, refund, and rescheduling schedule by notice window"
+          headers={cancellationHeaders}
+          rows={cancellationRows}
+        />
+        <p>
+          Unused services voluntarily skipped after arrival in Morocco (such as missed meals,
+          shortened excursions, or early departure) are non-refundable once local suppliers have
+          been committed.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="heading-modifications-force-majeure"
+        class="legal-doc_section"
+        id="modifications-force-majeure"
+      >
+        <h2 id="heading-modifications-force-majeure">6. Itinerary changes and force majeure</h2>
+        <p>
+          We accommodate reasonable route, hotel, or pacing adjustments requested prior to departure
+          whenever supplier availability permits. Any net difference in accommodation or transport
+          cost is confirmed with you in writing before changes are finalized.
+        </p>
+        <p>
+          In rare events of High Atlas winter snow closures (such as Tizi n&apos;Tichka pass), flash
+          flooding, civil restrictions, or other force majeure events outside our control,{" "}
+          {BUSINESS_INFO.legalName} reserves the right to reroute or substitute accommodations of
+          equal or higher standard to prioritize passenger safety.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="heading-traveler-responsibilities"
+        class="legal-doc_section"
+        id="traveler-responsibilities"
+      >
+        <h2 id="heading-traveler-responsibilities">7. Passports, visas, and traveler conduct</h2>
+        <ul>
+          <li>
+            Travelers are responsible for holding a valid passport (at least 6 months validity
+            recommended from arrival) and securing any entry visa required for their nationality
+            prior to departure for Morocco.
+          </li>
+          <li>
+            Please inform our desk at booking of any medical conditions, severe allergies, or
+            mobility requirements so we can select suitable riads, vehicles, and desert access
+            options.
+          </li>
+          <li>
+            Guests agree to follow safety instructions from licensed drivers and mountain or desert
+            guides and to respect local Moroccan customs, hosts, and property.
+          </li>
+        </ul>
+      </section>
+
+      <section
+        aria-labelledby="heading-insurance-liability"
+        class="legal-doc_section"
+        id="insurance-liability"
+      >
+        <h2 id="heading-insurance-liability">8. Travel insurance and operator liability</h2>
+        <p>
+          Comprehensive personal travel and medical insurance covering trip cancellation, baggage
+          loss, personal accident, and emergency medical evacuation is required for all guests
+          joining our itineraries.
+        </p>
+        <p>
+          All passenger vehicles operated on our routes carry mandatory Moroccan commercial tourist
+          transport liability insurance and authorizations under <strong>Law No. 11-16</strong>.{" "}
+          {BUSINESS_INFO.legalName} is not liable for losses caused by international airline delays,
+          ferry schedule cancellations, denied border entry due to missing traveler documents, or
+          independent third-party activities booked outside our written contract.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="heading-governing-law"
+        class="legal-doc_section"
+        id="governing-law"
+      >
+        <h2 id="heading-governing-law">9. Governing law and dispute resolution</h2>
+        <p>
+          If an issue arises during your trip, notify your driver or our Marrakech desk immediately
+          so we can resolve it on the ground. Post-trip complaints submitted in writing within 15
+          days of tour completion receive a formal response within 15 business days.
+        </p>
+        <p>
+          These Terms of Use and Booking Conditions are governed by the laws of the{" "}
+          <strong>Kingdom of Morocco</strong>. Any dispute that cannot be settled amicably falls
+          under the jurisdiction of the competent courts of Marrakech, without affecting mandatory
+          consumer rights applicable in your country of residence.
+        </p>
+        <address class="legal-doc_address text-style-small">
+          <strong>{BUSINESS_INFO.legalName}</strong>
+          <span>
+            {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city},{" "}
+            {BUSINESS_INFO.countryName}
+          </span>
+          <span>
+            Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>
+          </span>
+          <span>
+            Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>
+          </span>
+        </address>
+      </section>
+    </LegalDocument>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="none"
+    theme="light"
+  >
+    <CtaBanner
+      eyebrow="Transparent Proposals"
+      heading="Ready for a written day-by-day Morocco proposal?"
+      primaryHref="/custom-trip"
+      primaryLabel="Build your custom itinerary"
+      text="Every proposal lists exact vehicles, handpicked riads, driving hours, and itemized EUR pricing before any deposit is requested."
+    />
+  </Section>
+</BaseLayout>

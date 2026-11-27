@@ -1,0 +1,136 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import arrow from "@/assets/icons/arrow.svg";
+import Icon from "@/components/media/Icon.astro";
+import Heading from "@/components/typography/Heading.astro";
+import { slotContent } from "@/utils/slots.ts";
+
+type Props = HTMLAttributes<"details"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Item heading. */
+  heading?: string;
+  /** Heading level. */
+  headingTag?: "h2" | "h3" | "h4" | "h5" | "h6";
+  /** Open on load. */
+  open?: boolean;
+};
+
+const {
+  render = true,
+  heading,
+  headingTag = "h3",
+  open = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && heading && content && (
+  <details
+    class:list={["accordion_item", className]}
+    data-accordion-group
+    {open}
+    {...rest}
+  >
+    <summary class="accordion_toggle">
+      <Heading
+        class="accordion_title"
+        tag={headingTag}
+        variant="h5"
+      >
+        {heading}
+      </Heading>
+      <Icon
+        class="accordion_icon"
+        src={arrow}
+        variant="small"
+      />
+    </summary>
+
+    <div class="accordion_body margin-trim">
+      <Fragment set:html={content} />
+    </div>
+  </details>
+)}
+
+<style is:global>
+  @layer components {
+    .accordion_item {
+      interpolate-size: allow-keywords;
+      border-bottom: var(--border-width) solid var(--border);
+      transition: border-color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          border-bottom-color: currentColor;
+        }
+      }
+    }
+
+    .accordion_toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 3rem;
+      padding-block: var(--space-4);
+      list-style: none;
+      cursor: pointer;
+
+      @media (width >= 48rem) {
+        padding-block: var(--space-5);
+      }
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    .accordion_title {
+      margin-block: 0;
+      min-width: 0;
+    }
+
+    .accordion_icon {
+      flex: none;
+      rotate: 90deg;
+      transition: rotate var(--open-duration) var(--open-ease);
+    }
+
+    .accordion_item:is([open], .stacki-opened) .accordion_icon,
+    .stacki-designer .accordion_wrap.preview .accordion_icon {
+      rotate: -90deg;
+    }
+
+    .accordion_item::details-content {
+      block-size: 0;
+      overflow: hidden;
+      content-visibility: hidden;
+    }
+
+    @supports (interpolate-size: allow-keywords) {
+      .accordion_item::details-content {
+        transition:
+          block-size var(--open-duration) var(--open-ease),
+          content-visibility var(--open-duration) var(--open-ease) allow-discrete;
+      }
+    }
+
+    .accordion_item:is([open], .stacki-opened)::details-content,
+    .stacki-designer .accordion_wrap.preview .accordion_item::details-content {
+      block-size: auto;
+      content-visibility: visible;
+    }
+
+    .accordion_body {
+      padding-bottom: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+</style>

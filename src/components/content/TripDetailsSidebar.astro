@@ -1,0 +1,107 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Compact heading for the direct operator assurance strip beneath the booking panel. */
+  deskHeading?: string;
+  /** Concise operator assurances displayed as a quiet hairline list (in body face, not mono prose). */
+  assurances?: readonly string[];
+}
+
+const {
+  render = true,
+  deskHeading = "Direct Marrakech operations desk",
+  assurances = [
+    "Licensed private tourist fleet and vetted Moroccan drivers",
+    "Zero shared minibuses or unannounced shopping detours",
+    "Written day-by-day proposal sent in under 12 hours",
+  ],
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && (
+  <div
+    class:list={["trip-sidebar_wrap", className]}
+    {...rest}
+  >
+    <slot />
+
+    {assurances.length > 0 && (
+      <section
+        aria-label={deskHeading}
+        class="trip-sidebar_desk"
+      >
+        <h3 class="trip-sidebar_desk-title">{deskHeading}</h3>
+        <ul
+          class="trip-sidebar_desk-list"
+          role="list"
+        >
+          {assurances.map((item, idx) => (
+            <li class="trip-sidebar_desk-item">
+              <span class="trip-sidebar_desk-num">{String(idx + 1).padStart(2, "0")}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .trip-sidebar_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-md);
+      width: 100%;
+    }
+
+    /* Quiet hairline assurance ledger — keeps sticky sidebar compact (< 720px) and avoids colliding with dark Contrast Folio */
+    .trip-sidebar_desk {
+      padding-top: var(--fib-md);
+      border-top: var(--border-width) solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+    }
+
+    .trip-sidebar_desk-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .trip-sidebar_desk-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-xs);
+    }
+
+    .trip-sidebar_desk-item {
+      display: grid;
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: var(--fib-xs);
+      align-items: baseline;
+      font-size: var(--text-small);
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    .trip-sidebar_desk-num {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+  }
+</style>

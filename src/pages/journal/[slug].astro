@@ -1,0 +1,183 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import RichText from "@/components/typography/RichText.astro";
+import FormattedDate from "@/components/utility/FormattedDate.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { formatPrice } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { absoluteUrl, buildBlogPostingSchema, buildBreadcrumbSchema } from "@/utils/schema.ts";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("journal");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<"journal">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const allTours = await getCollection("tours");
+const relatedTours = allTours
+  .filter(
+    (t) =>
+      t.data.region === post.data.relatedRegion
+      || t.data.regionsCovered.includes(post.data.relatedRegion),
+  )
+  .slice(0, 3);
+
+const mainTitle = post.data.title.split(":", 1)[0] ?? post.data.title;
+const words = mainTitle.split(" ");
+const splitIdx = Math.max(1, Math.ceil(words.length / 2));
+const titleLeft = words.slice(0, splitIdx).join(" ");
+const titleRight = words.slice(splitIdx).join(" ") || "GUIDE";
+
+const postPath = `/journal/${post.id}`;
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Journal", path: "/journal" },
+  { name: mainTitle, path: postPath },
+];
+
+const imageAbsoluteUrl = absoluteUrl(post.data.heroImage.src, Astro.site);
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildBlogPostingSchema(
+    {
+      title: post.data.title,
+      excerpt: post.data.excerpt,
+      path: postPath,
+      author: post.data.author,
+      authorRole: post.data.authorRole,
+      publishDate: post.data.publishDate,
+      ...(post.data.updatedDate && { updatedDate: post.data.updatedDate }),
+    },
+    imageAbsoluteUrl,
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description={post.data.excerpt}
+  image={post.data.heroImage.src}
+  {schema}
+  schemaType="BlogPosting"
+  title={post.data.title}
+  type="article"
+>
+  <PageHero
+    {breadcrumbs}
+    description={post.data.excerpt}
+    image={post.data.heroImage}
+    imageAlt={post.data.heroAlt}
+    pageNumber="07"
+    subtitle={post.data.title}
+    {titleLeft}
+    {titleRight}
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <ContentWrapper class="max-width-small margin-inline-auto">
+      <article class="journal-article">
+        <header class="journal-article_meta">
+          <address class="text-style-small journal-article_byline">
+            By <strong>{post.data.author}</strong> ({post.data.authorRole}) · Published{" "}
+            <FormattedDate date={post.data.publishDate} />
+            {post.data.updatedDate && (
+              <>
+                {" "}
+                · Updated <FormattedDate date={post.data.updatedDate} />
+              </>
+            )}
+          </address>
+        </header>
+        <Card
+          eyebrow="Quick Local Takeaway"
+          heading="At a Glance"
+          text={post.data.quickAnswer}
+        />
+        <RichText>
+          <Content />
+        </RichText>
+      </article>
+    </ContentWrapper>
+  </Section>
+
+  {relatedTours.length > 0 && (
+    <Section
+      paddingBottom="medium"
+      paddingTop="medium"
+      theme="dark"
+    >
+      <ContentWrapper>
+        <Eyebrow>Put This Guide Into Motion</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          Related private Morocco itineraries
+        </Heading>
+      </ContentWrapper>
+      <Grid
+        large={3}
+        medium={2}
+      >
+        {relatedTours.map((tour) => (
+          <Card
+            buttonHref={`/tours/${tour.id}`}
+            buttonLabel="View Itinerary"
+            eyebrow={`${tour.data.durationLabel} · From ${formatPrice(tour.data.priceEur, "EUR")}`}
+            heading={tour.data.shortTitle}
+            image={tour.data.heroImage}
+            imageAlt={tour.data.heroAlt}
+            text={tour.data.summary}
+            variant="stacked"
+          />
+        ))}
+      </Grid>
+    </Section>
+  )}
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Want personalized route advice for your dates?"
+      text="Share your travel window and priority regions. Our Moroccan specialists will prepare a realistic day-by-day plan."
+    />
+  </Section>
+</BaseLayout>
+
+<style is:global>
+  @layer components {
+    .journal-article {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      width: 100%;
+    }
+
+    .journal-article_byline {
+      font-style: normal;
+      color: var(--text-2);
+    }
+  }
+</style>

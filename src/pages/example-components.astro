@@ -1,0 +1,1354 @@
+---
+import lumos_background from "@/assets/graphics/lumos-background.svg";
+import arrow from "@/assets/icons/arrow.svg";
+import check from "@/assets/icons/check.svg";
+import close from "@/assets/icons/close.svg";
+import play from "@/assets/icons/play.svg";
+import logo_icon from "@/assets/logo/logo-icon.svg";
+import Button from "@/components/Button.astro";
+import Choice from "@/components/form/Choice.astro";
+import Fieldset from "@/components/form/Fieldset.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Range from "@/components/form/Range.astro";
+import Select from "@/components/form/Select.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import Dropdown from "@/components/interactive/Dropdown.astro";
+import Marquee from "@/components/interactive/Marquee.astro";
+import Modal from "@/components/interactive/Modal.astro";
+import Slider from "@/components/interactive/Slider.astro";
+import TabLink from "@/components/interactive/TabLink.astro";
+import Tabs from "@/components/interactive/Tabs.astro";
+import Card from "@/components/item/Card.astro";
+import Icon from "@/components/media/Icon.astro";
+import Img from "@/components/media/Img.astro";
+import Overlay from "@/components/media/Overlay.astro";
+import Video from "@/components/media/Video.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Layout from "@/layouts/BaseLayout.astro";
+
+const heading = "We build things that help people work smarter";
+const text = "We build things that help people work smarter, move faster, and grow further.";
+const lorem =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+---
+
+<Layout
+  description="Explore every component with each layout variant and prop combination."
+  schemaType="CollectionPage"
+  theme="dark"
+  title="Example Components"
+>
+  <!-- stack -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>stack</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h1"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+        <Dropdown label="Dropdown">
+          <Paragraph>Some text</Paragraph>
+        </Dropdown>
+      </ButtonWrapper>
+      <Img
+        slot="column2"
+        src={lumos_background}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- stack centered -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper centered={true}>
+      <Eyebrow>stack · centered</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+        <Button
+          element="button"
+          emphasis="secondary"
+        >
+          Get started
+        </Button>
+      </ButtonWrapper>
+      <Img
+        slot="column2"
+        src={lumos_background}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- auto-width -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="auto-width">
+      <Eyebrow>auto-width</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph
+        maxWidth={28}
+        slot="column2"
+      >
+        {text}
+      </Paragraph>
+      <ButtonWrapper
+        marginTop="4"
+        slot="column2"
+      >
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+  <!-- columns -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="columns">
+      <Eyebrow>columns</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- columns reverse -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper
+      reverse
+      variant="columns"
+    >
+      <Eyebrow>columns · reverse</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- breakout -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="breakout">
+      <Eyebrow>breakout</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- breakout reverse -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper
+      reverse
+      variant="breakout"
+    >
+      <Eyebrow>breakout · reverse</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- contain -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="contain">
+      <Eyebrow>contain</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- contain reverse -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper
+      reverse
+      variant="contain"
+    >
+      <Eyebrow>contain · reverse</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- sticky-content -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="sticky-content">
+      <Eyebrow>sticky-content</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- sticky-visual -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="sticky-visual">
+      <Eyebrow>sticky-visual</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph>
+        Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae
+        pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu
+        aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+        Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
+        aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos. Lorem
+        ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae
+        pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu
+        aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+        Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
+        aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos. Lorem
+        ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae
+        pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu
+        aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+        Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
+        aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos. Lorem
+        ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae
+        pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu
+        aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas.
+        Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class
+        aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.
+      </Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- card -->
+  <Section
+    paddingBottom="large"
+    paddingTop="small"
+  >
+    <ContentWrapper
+      mediaOpacity={50}
+      variant="card"
+    >
+      <Eyebrow variant="tag">card</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+      <Img
+        height={1080}
+        slot="column2"
+        src={lumos_background}
+        width={1920}
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- grid -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="auto-width">
+      <Eyebrow>auto-width</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph
+        maxWidth={28}
+        slot="column2"
+      >
+        {text}
+      </Paragraph>
+      <ButtonWrapper
+        marginTop="4"
+        slot="column2"
+      >
+        <Button href="/">Get started</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <Grid medium={3}>
+      <Card
+        buttonLabel="Get started"
+        heading="Our process"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Our process"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        variant="cover"
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Our process"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        variant="stacked"
+      />
+    </Grid>
+  </Section>
+  <!-- form -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>form</Eyebrow>
+    </ContentWrapper>
+    <Form name="contact">
+      <Fieldset
+        legend="Contact Details"
+        variant="columns"
+      >
+        <Input
+          required
+          variant="first-name"
+        />
+        <Input
+          required
+          variant="last-name"
+        />
+        <Input
+          label="Email Address"
+          placeholder="email@company.com"
+          required
+          variant="email"
+        />
+        <Grid medium={2}>
+          <Select variant="state" />
+          <Input
+            placeholder=""
+            variant="zip-code"
+          />
+        </Grid>
+        <Fieldset
+          legend="Date of Birth"
+          legendStyle="label"
+          variant="thirds"
+        >
+          <Select
+            labelHidden={true}
+            variant="month"
+          />
+          <Select
+            labelHidden={true}
+            variant="day"
+          />
+          <Select
+            from={1920}
+            labelHidden={true}
+            variant="year"
+          />
+        </Fieldset>
+        <Input
+          label="Phone Number"
+          placeholder="000-000-0000"
+          variant="phone"
+        />
+      </Fieldset>
+
+      <Fieldset
+        legend="Legend"
+        variant="columns"
+      >
+        <Fieldset
+          legend="Favorite Color"
+          legendStyle="label"
+          variant="inline"
+        >
+          <Choice
+            checked={true}
+            label="Red"
+            name="color"
+            type="radio"
+            value="red"
+          />
+          <Choice
+            label="Green"
+            name="color"
+            type="radio"
+            value="green"
+          />
+          <Choice
+            label="Blue"
+            name="color"
+            type="radio"
+            value="blue"
+          />
+        </Fieldset>
+        <Fieldset
+          legend="Terms & Conditions"
+          legendStyle="label"
+          variant="inline"
+        >
+          <Choice
+            checked={true}
+            label="I agree to the terms"
+            name="terms"
+          />
+          <Choice
+            label="I agree to the terms"
+            name="updates"
+          />
+        </Fieldset>
+        <Select
+          label="Job Title"
+          options={["Designer", "Developer", "Producer", "Something else"]}
+        />
+        <Input
+          label="Completion Date"
+          variant="date"
+        />
+        <Range
+          label="Label"
+          unit="%"
+        />
+        <Textarea
+          label="Message"
+          placeholder="Your message"
+          required
+          value=""
+        />
+      </Fieldset>
+
+      <ButtonWrapper marginTop="4">
+        <Button
+          element="button"
+          type="submit"
+        >
+          Submit
+        </Button>
+      </ButtonWrapper>
+    </Form>
+  </Section>
+  <!-- buttons -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>buttons</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+        <Button
+          element="button"
+          emphasis="secondary"
+        >
+          Get started
+        </Button>
+        <Button
+          element="button"
+          variant="link"
+        >
+          Get started
+        </Button>
+      </ButtonWrapper>
+      <ButtonWrapper>
+        <Button
+          direction="back"
+          element="button"
+          variant="arrow"
+        />
+        <Button
+          element="button"
+          variant="arrow"
+        />
+        <Button
+          element="button"
+          variant="play"
+        />
+        <Button
+          element="button"
+          pressed={true}
+          variant="play"
+        />
+        <Button
+          element="button"
+          variant="close"
+        />
+      </ButtonWrapper>
+      <ButtonWrapper>
+        <Button
+          direction="back"
+          element="button"
+          emphasis="secondary"
+          variant="arrow"
+        />
+        <Button
+          element="button"
+          emphasis="secondary"
+          variant="arrow"
+        />
+        <Button
+          element="button"
+          emphasis="secondary"
+          variant="play"
+        />
+        <Button
+          element="button"
+          emphasis="secondary"
+          pressed
+          variant="play"
+        />
+        <Button
+          element="button"
+          emphasis="secondary"
+          variant="close"
+        />
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+  <!-- tabs horizontal -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>tabs · horizontal</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Tabs>
+      <Fragment slot="links">
+        <TabLink>Strategy</TabLink>
+        <TabLink>Design</TabLink>
+        <TabLink>Development</TabLink>
+      </Fragment>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Strategy"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Design"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/about">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Development"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/about">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+    </Tabs>
+  </Section>
+  <!-- tabs side -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>tabs · side</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        Services
+      </Heading>
+    </ContentWrapper>
+    <Tabs
+      id="services"
+      variant="side"
+    >
+      <Fragment slot="links">
+        <TabLink>Strategy</TabLink>
+        <TabLink>Design</TabLink>
+        <TabLink>Development</TabLink>
+      </Fragment>
+      <Card
+        buttonHref="/"
+        buttonLabel="Get started"
+        heading="Strategy"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonHref="/"
+        buttonLabel="Get started"
+        heading="Design"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonHref="/"
+        buttonLabel="Get started"
+        heading="Development"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+    </Tabs>
+  </Section>
+  <!-- tabs auto -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>tabs · auto playback</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Tabs
+      id="showcase"
+      playback="auto"
+    >
+      <Fragment slot="links">
+        <TabLink>Tab Link 1</TabLink>
+        <TabLink>Tab Link 2</TabLink>
+        <TabLink>Tab Link 3</TabLink>
+      </Fragment>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Tab Content 1"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Tab Content 2"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+      <ContentWrapper variant="columns">
+        <Heading
+          maxWidth={17}
+          tag="h3"
+          variant="h4"
+        >
+          "Tab Content 3"
+        </Heading>
+        <Paragraph maxWidth={36}>{text}</Paragraph>
+        <ButtonWrapper>
+          <Button href="/">Get started</Button>
+        </ButtonWrapper>
+        <Img
+          height={1080}
+          slot="column2"
+          src={lumos_background}
+          width={1920}
+        />
+      </ContentWrapper>
+    </Tabs>
+  </Section>
+  <!-- slider -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>slider · bleed</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Slider
+      label="Services"
+      medium={3}
+      small={2}
+    >
+      <Card
+        buttonLabel="Get started"
+        heading="Strategy"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Design"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Development"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Research"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Support"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+    </Slider>
+  </Section>
+  <!-- slider bleed -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>slider · crop-start</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Slider
+      label="Case studies"
+      large={3.27}
+      medium={3}
+      small={2}
+      variant="crop-start"
+    >
+      <Card
+        buttonLabel="Get started"
+        heading="Strategy"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Design"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Development"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Research"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Support"
+        image={lumos_background}
+        text="We build things that help people work smarter, move faster, and grow further."
+        theme="dark"
+        variant="cover"
+      />
+    </Slider>
+  </Section>
+  <!-- slider contained -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>slider · contained</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Slider
+      label="Services"
+      medium={3}
+      small={2}
+      variant="contained"
+    >
+      <Card
+        buttonLabel="Get started"
+        heading="Strategy"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Design"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Development"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Research"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+      <Card
+        buttonLabel="Get started"
+        heading="Support"
+        text="We build things that help people work smarter, move faster, and grow further."
+      />
+    </Slider>
+  </Section>
+  <!-- marquee -->
+  <Section>
+    <ContentWrapper>
+      <Eyebrow>marquee</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+    </ContentWrapper>
+    <Marquee label="What we do">
+      <Paragraph variant="large">Strategy</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Design</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Development</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Research</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+    </Marquee>
+    <Marquee
+      direction="backwards"
+      label="What we do"
+    >
+      <Paragraph variant="large">Strategy</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Design</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Development</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+      <Paragraph variant="large">Research</Paragraph>
+      <Icon
+        src={logo_icon}
+        variant="large"
+      />
+    </Marquee>
+  </Section>
+  <!-- hero -->
+  <Section
+    fullHeight={true}
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <Img
+      slot="background"
+      src={lumos_background}
+    />
+    <Overlay slot="background" />
+    <ContentWrapper centered={true}>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/">Get started</Button>
+        <Dropdown label="Dropdown">
+          <Paragraph />
+        </Dropdown>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+  <!-- video -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>video</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <Video
+        autoplay={true}
+        loop={true}
+        muted={true}
+        slot="column2"
+        src="https://timothyricks.us.getafile.online/background-video"
+        variant="16-9"
+      />
+    </ContentWrapper>
+  </Section>
+  <!-- rich-text -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>rich-text</Eyebrow>
+      <RichText maxWidth={60}>
+        <h2>A heading the editor wrote</h2>
+        <p>
+          Rich text takes whatever a CMS hands it and gives every element the same rhythm the rest
+          of the page uses, without a class on any of them.
+        </p>
+        <h3>A second level</h3>
+        <ul>
+          <li>An item in a list</li>
+          <li>
+            Another item, longer, so it wraps onto a second line and the spacing between items can
+            be read
+          </li>
+        </ul>
+        <blockquote>A pull quote, styled from the parent.</blockquote>
+        <p>
+          A closing paragraph with <a href="/">a link</a> inside it.
+        </p>
+      </RichText>
+    </ContentWrapper>
+  </Section>
+  <!-- icon -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper>
+      <Eyebrow>icon</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <ButtonWrapper>
+        <Icon
+          src={arrow}
+          variant="small"
+        />
+        <Icon
+          src={play}
+          variant="medium"
+        />
+        <Icon
+          src={close}
+          variant="large"
+        />
+        <Icon
+          src={check}
+          variant="medium"
+        />
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+  <!-- accordion -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper variant="sticky-content">
+      <Eyebrow>accordion</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Accordion
+        openFirst={true}
+        slot="column2"
+      >
+        <AccordionItem heading="This is some text inside of a div block.">
+          <Paragraph>{lorem}</Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="This is some text inside of a div block.">
+          <Paragraph>{lorem}</Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="This is some text inside of a div block.">
+          <Paragraph>{lorem}</Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="This is some text inside of a div block.">
+          <Paragraph>{lorem}</Paragraph>
+        </AccordionItem>
+        <AccordionItem heading="This is some text inside of a div block.">
+          <Paragraph>{lorem}</Paragraph>
+        </AccordionItem>
+      </Accordion>
+    </ContentWrapper>
+  </Section>
+  <!-- modal -->
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+  >
+    <ContentWrapper centered={true}>
+      <Eyebrow>modal</Eyebrow>
+      <Heading
+        maxWidth={17}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={36}>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button
+          data-modal-open="modal-small"
+          element="button"
+        >
+          Open Modal
+        </Button>
+        <Button
+          data-modal-open="modal-side"
+          element="button"
+          emphasis="secondary"
+        >
+          Open Side Panel
+        </Button>
+        <Button
+          data-modal-open="modal-full"
+          element="button"
+          emphasis="secondary"
+        >
+          Open Full Screen
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+  <!-- small -->
+
+  <Modal
+    id="modal-small"
+    label="Small modal"
+  >
+    <ContentWrapper centered={true}>
+      <Heading
+        tag="h2"
+        variant="h4"
+      >
+        {heading}
+      </Heading>
+      <Paragraph>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/about">Get started</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Modal>
+  <!-- side panel -->
+
+  <Modal
+    id="modal-side"
+    label="Side panel"
+    variant="side-panel"
+  >
+    <ContentWrapper>
+      <Heading
+        tag="h2"
+        variant="h4"
+      >
+        {heading}
+      </Heading>
+      <Paragraph>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/about">Get started</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Modal>
+  <!-- full screen -->
+
+  <Modal
+    id="modal-full"
+    label="Full screen"
+    variant="full-screen"
+  >
+    <ContentWrapper centered={true}>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph>{text}</Paragraph>
+      <ButtonWrapper>
+        <Button href="/about">Get started</Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Modal>
+</Layout>

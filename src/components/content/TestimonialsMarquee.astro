@@ -1,0 +1,759 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+interface TestimonialItem {
+  readonly avatar: string;
+  readonly location: string;
+  readonly name: string;
+  readonly rating: number;
+  readonly text: string;
+}
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Short kicker shown above the section heading. */
+  eyebrow?: string;
+  /** Main heading for the testimonials section. */
+  heading?: string;
+  /** Short supporting subtitle below the heading. */
+  subtitle?: string;
+}
+
+const {
+  render = true,
+  eyebrow = "Guest Reviews",
+  heading = "Loved by Travelers",
+  subtitle = "Reflections from guests who traveled with us across Marrakech, the High Atlas, the Sahara, and both Moroccan coasts.",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const row1: readonly TestimonialItem[] = [
+  {
+    name: "Sophia Jenkins",
+    location: "London, UK",
+    text: "The sunset camel ride in the desert was calm and well paced. The overnight camp exceeded what we hoped for.",
+    rating: 5,
+    avatar: "SJ",
+  },
+  {
+    name: "Aleksei Ivanov",
+    location: "Moscow, Russia",
+    text: "Mediterany Atlantic Sud handled every transfer on schedule. Our private tour of Bahia Palace was detailed and unhurried.",
+    rating: 5,
+    avatar: "AI",
+  },
+  {
+    name: "Yuki Tanaka",
+    location: "Tokyo, Japan",
+    text: "Memorable days walking in the High Atlas Mountains. The Amazigh hospitality was warm and every meal along the valley was fresh.",
+    rating: 5,
+    avatar: "YT",
+  },
+  {
+    name: "Chloe Dupont",
+    location: "Paris, France",
+    text: "The sunrise balloon flight over the Marrakech palm groves was the quietest morning of our trip, with smooth pickup from our riad.",
+    rating: 5,
+    avatar: "CD",
+  },
+  {
+    name: "David Miller",
+    location: "New York, USA",
+    text: "Well-paced walk through the artisan souks. We found spices, rugs, and leather workshops with zero high-pressure sales.",
+    rating: 5,
+    avatar: "DM",
+  },
+];
+
+const row2: readonly TestimonialItem[] = [
+  {
+    name: "Fatima Zahra",
+    location: "Casablanca, Morocco",
+    text: "A grounded local experience. Our licensed medina historian gave clear architectural context at every stop.",
+    rating: 5,
+    avatar: "FZ",
+  },
+  {
+    name: "Liam O'Connor",
+    location: "Dublin, Ireland",
+    text: "Great photography pacing across the coast and medina. Our guide knew the quiet viewpoints and best morning light.",
+    rating: 5,
+    avatar: "LO",
+  },
+  {
+    name: "Amara Diop",
+    location: "Dakar, Senegal",
+    text: "Our family enjoyed the private day trip to Ouzoud Waterfalls. The children loved the valley trail and spotting Barbary macaques.",
+    rating: 5,
+    avatar: "AD",
+  },
+  {
+    name: "Marcus Weber",
+    location: "Berlin, Germany",
+    text: "Clear organization, comfortable Mercedes transport, and a professional driver-concierge from airport pickup to departure.",
+    rating: 5,
+    avatar: "MW",
+  },
+  {
+    name: "Elena Rossi",
+    location: "Milan, Italy",
+    text: "The riad cooking class in Marrakech was a highlight of our week. We spent the morning in the market and cooked traditional tagines.",
+    rating: 5,
+    avatar: "ER",
+  },
+];
+---
+
+{render && (
+  <div
+    class:list={["testimonials-marquee_wrap", className]}
+    data-testimonials-marquee
+    {...rest}
+  >
+    <div
+      class="testimonials-marquee_header"
+      data-animate="fade-up"
+    >
+      <div class="testimonials-marquee_title-group">
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Heading
+          class="testimonials-marquee_heading"
+          tag="h2"
+          variant="h2"
+        >
+          {heading}
+        </Heading>
+        <Paragraph
+          class="testimonials-marquee_subtitle"
+          maxWidth={62}
+        >
+          {subtitle}
+        </Paragraph>
+      </div>
+      <div class="testimonials-marquee_controls">
+        <span
+          aria-hidden="true"
+          class="testimonials-marquee_rule"
+        />
+        <button
+          aria-label="Pause guest reviews marquee"
+          aria-pressed="false"
+          class="testimonials-marquee_toggle"
+          data-marquee-toggle
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="testimonials-marquee_icon-pause"
+            viewBox="0 0 24 24"
+          >
+            <rect
+              fill="currentColor"
+              height="14"
+              rx="1"
+              width="4"
+              x="6"
+              y="5"
+            />
+            <rect
+              fill="currentColor"
+              height="14"
+              rx="1"
+              width="4"
+              x="14"
+              y="5"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            class="testimonials-marquee_icon-play"
+            viewBox="0 0 24 24"
+          >
+            <polygon
+              fill="currentColor"
+              points="8,5 19,12 8,19"
+            />
+          </svg>
+          <span data-marquee-toggle-label>Pause</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Boxed Dual-Row Testimonials Container -->
+    <div
+      class="testimonials-marquee_shell"
+      data-animate="fade-up"
+    >
+      <div
+        aria-hidden="true"
+        class="testimonials-marquee_fade is-left"
+      />
+      <div
+        aria-hidden="true"
+        class="testimonials-marquee_fade is-right"
+      />
+
+      <!-- Row 1: Left-scrolling track -->
+      <div class="testimonials-marquee_row">
+        <div class="testimonials-marquee_track is-forward">
+          <div class="testimonials-marquee_group">
+            {row1.map((review) => (
+              <article class="testimonials-marquee_card">
+                <div class="testimonials-marquee_card-top">
+                  <div
+                    aria-label={`${review.rating} out of 5 stars`}
+                    class="testimonials-marquee_stars"
+                  >
+                    {Array.from({ length: review.rating }, () => (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.11 6.47L12 17.32l-5.81 3.06 1.11-6.47-4.7-4.58 6.5-.95L12 2.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="testimonials-marquee_badge">Guest Review</span>
+                </div>
+
+                <p class="testimonials-marquee_quote text-style-small">“{review.text}”</p>
+
+                <footer class="testimonials-marquee_author">
+                  <span
+                    aria-hidden="true"
+                    class="testimonials-marquee_avatar"
+                  >
+                    {review.avatar}
+                  </span>
+                  <div class="testimonials-marquee_meta">
+                    <h3 class="testimonials-marquee_name">{review.name}</h3>
+                    <p class="testimonials-marquee_location">{review.location}</p>
+                  </div>
+                </footer>
+              </article>
+            ))}
+          </div>
+          <div
+            aria-hidden="true"
+            class="testimonials-marquee_group"
+          >
+            {row1.map((review) => (
+              <div class="testimonials-marquee_card">
+                <div class="testimonials-marquee_card-top">
+                  <div class="testimonials-marquee_stars">
+                    {Array.from({ length: review.rating }, () => (
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.11 6.47L12 17.32l-5.81 3.06 1.11-6.47-4.7-4.58 6.5-.95L12 2.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="testimonials-marquee_badge">Guest Review</span>
+                </div>
+
+                <p class="testimonials-marquee_quote text-style-small">“{review.text}”</p>
+
+                <div class="testimonials-marquee_author">
+                  <span class="testimonials-marquee_avatar">{review.avatar}</span>
+                  <div class="testimonials-marquee_meta">
+                    <p class="testimonials-marquee_name">{review.name}</p>
+                    <p class="testimonials-marquee_location">{review.location}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Right-scrolling reverse track -->
+      <div class="testimonials-marquee_row">
+        <div class="testimonials-marquee_track is-reverse">
+          <div class="testimonials-marquee_group">
+            {row2.map((review) => (
+              <article class="testimonials-marquee_card">
+                <div class="testimonials-marquee_card-top">
+                  <div
+                    aria-label={`${review.rating} out of 5 stars`}
+                    class="testimonials-marquee_stars"
+                  >
+                    {Array.from({ length: review.rating }, () => (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.11 6.47L12 17.32l-5.81 3.06 1.11-6.47-4.7-4.58 6.5-.95L12 2.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="testimonials-marquee_badge">Guest Review</span>
+                </div>
+
+                <p class="testimonials-marquee_quote text-style-small">“{review.text}”</p>
+
+                <footer class="testimonials-marquee_author">
+                  <span
+                    aria-hidden="true"
+                    class="testimonials-marquee_avatar"
+                  >
+                    {review.avatar}
+                  </span>
+                  <div class="testimonials-marquee_meta">
+                    <h3 class="testimonials-marquee_name">{review.name}</h3>
+                    <p class="testimonials-marquee_location">{review.location}</p>
+                  </div>
+                </footer>
+              </article>
+            ))}
+          </div>
+          <div
+            aria-hidden="true"
+            class="testimonials-marquee_group"
+          >
+            {row2.map((review) => (
+              <div class="testimonials-marquee_card">
+                <div class="testimonials-marquee_card-top">
+                  <div class="testimonials-marquee_stars">
+                    {Array.from({ length: review.rating }, () => (
+                      <svg viewBox="0 0 24 24">
+                        <path
+                          d="M12 2.5l2.9 5.88 6.5.95-4.7 4.58 1.11 6.47L12 17.32l-5.81 3.06 1.11-6.47-4.7-4.58 6.5-.95L12 2.5z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="testimonials-marquee_badge">Guest Review</span>
+                </div>
+
+                <p class="testimonials-marquee_quote text-style-small">“{review.text}”</p>
+
+                <div class="testimonials-marquee_author">
+                  <span class="testimonials-marquee_avatar">{review.avatar}</span>
+                  <div class="testimonials-marquee_meta">
+                    <p class="testimonials-marquee_name">{review.name}</p>
+                    <p class="testimonials-marquee_location">{review.location}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-testimonials-marquee]")) {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
+    const label = root.querySelector<HTMLElement>("[data-marquee-toggle-label]");
+    if (!toggle || !label) {
+      continue;
+    }
+
+    toggle.addEventListener("click", () => {
+      const nextPaused = root.dataset["paused"] !== "true";
+      root.dataset["paused"] = String(nextPaused);
+      toggle.setAttribute("aria-pressed", String(nextPaused));
+      toggle.setAttribute(
+        "aria-label",
+        nextPaused ? "Resume guest reviews marquee" : "Pause guest reviews marquee",
+      );
+      label.textContent = nextPaused ? "Resume" : "Pause";
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .testimonials-marquee_wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+
+      @media (width >= 64rem) {
+        gap: var(--space-8);
+      }
+    }
+
+    .testimonials-marquee_header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: start;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding-bottom: 2rem;
+      }
+    }
+
+    .testimonials-marquee_title-group {
+      max-width: 42rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .testimonials-marquee_heading {
+      margin: 0.75rem 0 0;
+    }
+
+    .testimonials-marquee_subtitle {
+      color: var(--text-2);
+      margin: 1rem 0 0;
+    }
+
+    .testimonials-marquee_controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex: none;
+    }
+
+    .testimonials-marquee_rule {
+      display: block;
+      width: 5rem;
+      height: 0.25rem;
+      border-radius: var(--radius-round);
+      background-color: var(--gold);
+    }
+
+    .testimonials-marquee_toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border);
+      background-color: var(--background-2);
+      color: var(--text);
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      transition:
+        border-color var(--hover-duration) var(--ease-snappy),
+        background-color var(--hover-duration) var(--ease-snappy);
+
+      & svg {
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+
+      & .testimonials-marquee_icon-play {
+        display: none;
+      }
+
+      &[aria-pressed="true"] .testimonials-marquee_icon-pause {
+        display: none;
+      }
+
+      &[aria-pressed="true"] .testimonials-marquee_icon-play {
+        display: block;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--gold);
+          background-color: var(--background-3);
+        }
+      }
+    }
+
+    /* Boxed Marquee Shell (inner card radius = outer shell radius - shell padding) */
+    .testimonials-marquee_shell {
+      --_shell-padding: 0.75rem;
+      --_shell-radius: var(--card-radius);
+
+      position: relative;
+      overflow: hidden;
+      padding-block: var(--_shell-padding);
+      border-radius: var(--_shell-radius);
+      border: var(--card-border);
+      background-color: var(--background-2);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      @media (width >= 48rem) {
+        --_shell-padding: 1rem;
+
+        gap: 1.25rem;
+      }
+
+      @media (width >= 64rem) {
+        --_shell-padding: 1.25rem;
+      }
+    }
+
+    .testimonials-marquee_fade {
+      pointer-events: none;
+      position: absolute;
+      inset-block: 0;
+      z-index: 5;
+      width: 2rem;
+
+      @media (width >= 48rem) {
+        width: 4rem;
+      }
+
+      @media (width >= 64rem) {
+        width: 5rem;
+      }
+
+      @media (width >= 80rem) {
+        width: 6rem;
+      }
+
+      &.is-left {
+        inset-inline-start: 0;
+        background: linear-gradient(
+          to right,
+          var(--background-2) 0%,
+          color-mix(in sRGB, var(--background-2) 78%, transparent) 45%,
+          transparent 100%
+        );
+      }
+
+      &.is-right {
+        inset-inline-end: 0;
+        background: linear-gradient(
+          to left,
+          var(--background-2) 0%,
+          color-mix(in sRGB, var(--background-2) 78%, transparent) 45%,
+          transparent 100%
+        );
+      }
+    }
+
+    .testimonials-marquee_row {
+      display: flex;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .testimonials-marquee_track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+
+      &.is-forward {
+        animation: testimonials-scroll-left 48s linear infinite;
+      }
+
+      &.is-reverse {
+        animation: testimonials-scroll-right 48s linear infinite;
+      }
+    }
+
+    .testimonials-marquee_row:hover .testimonials-marquee_track,
+    .testimonials-marquee_row:focus-within .testimonials-marquee_track,
+    .testimonials-marquee_wrap[data-paused="true"] .testimonials-marquee_track {
+      animation-play-state: paused;
+    }
+
+    .testimonials-marquee_group {
+      display: flex;
+      gap: 1rem;
+      padding-inline-end: 1rem;
+      flex-shrink: 0;
+
+      @media (width >= 48rem) {
+        gap: 1.25rem;
+        padding-inline-end: 1.25rem;
+      }
+
+      @media (width >= 64rem) {
+        gap: 1.5rem;
+        padding-inline-end: 1.5rem;
+      }
+    }
+
+    /* Testimonial Card */
+    .testimonials-marquee_card {
+      width: clamp(16.5rem, 80vw, 19.5rem);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: var(--card-padding);
+      border-radius: var(--card-inner-radius);
+      border: var(--card-border);
+      background-color: var(--background);
+      color: var(--text);
+      transition:
+        border-color var(--hover-duration) var(--ease-snappy),
+        background-color var(--hover-duration) var(--ease-snappy);
+
+      @media (width >= 48rem) {
+        width: 21rem;
+        gap: 1.5rem;
+      }
+
+      @media (width >= 64rem) {
+        width: 23rem;
+      }
+
+      @media (width >= 80rem) {
+        width: 25rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--card-border-hover);
+          background-color: var(--background-2);
+        }
+      }
+    }
+
+    .testimonials-marquee_card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .testimonials-marquee_stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--gold);
+
+      & svg {
+        width: 0.875rem;
+        height: 0.875rem;
+      }
+    }
+
+    .testimonials-marquee_badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--radius-small);
+      background-color: var(--background);
+      border: var(--border-width) solid color-mix(in sRGB, var(--gold) 32%, transparent);
+      color: var(--gold);
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+    }
+
+    .testimonials-marquee_quote {
+      color: var(--text-2);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .testimonials-marquee_author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .testimonials-marquee_avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-round);
+      background: var(--sahara-gradient);
+      color: var(--dark-900);
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+    }
+
+    .testimonials-marquee_meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .testimonials-marquee_name {
+      font-size: 0.875rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .testimonials-marquee_location {
+      font-size: 0.75rem;
+      color: var(--text-2);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    @keyframes testimonials-scroll-left {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes testimonials-scroll-right {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .testimonials-marquee_toggle {
+        display: none;
+      }
+
+      .testimonials-marquee_fade {
+        display: none;
+      }
+
+      .testimonials-marquee_row {
+        overflow-x: auto;
+        padding-inline: 1rem;
+      }
+
+      .testimonials-marquee_track {
+        animation: none;
+      }
+
+      .testimonials-marquee_group[aria-hidden="true"] {
+        display: none;
+      }
+    }
+  }
+</style>

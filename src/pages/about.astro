@@ -1,0 +1,91 @@
+---
+import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TrustStrip from "@/components/content/TrustStrip.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
+import { TRUST_PILLARS } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "About Us", path: "/about" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTravelAgencySchema(Astro.site),
+];
+---
+
+<BaseLayout
+  description="Meet Mediterany Atlantic Sud: a licensed Moroccan destination specialist connecting the Mediterranean North, Imperial Cities, Sahara Desert, and Atlantic South through private journeys."
+  {schema}
+  schemaType="AboutPage"
+  title="About Us: Local Moroccan Travel Specialists & Licensed DMC"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/contact"
+    ctaLabel="Contact Our Desk"
+    description={`${SITE_NAME} was founded to show travelers the full geography of Morocco, pairing warm Mediterranean hospitality in the north with Amazigh valleys, starlit desert camps, and the wild Atlantic South.`}
+    image={heroMed}
+    imageAlt="Turquoise northern Morocco Mediterranean cove and limestone cliffs"
+    pageNumber="08"
+    subtitle="BORN BETWEEN TWO SEAS & THE SAHARA HORIZON"
+    titleLeft="ABOUT"
+    titleRight="MOROCCO"
+  />
+
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TrustStrip items={TRUST_PILLARS} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid variant="golden-root">
+      <ChecklistCard
+        heading="Our Responsible Travel Standards"
+        items={[
+          "100% direct local partnerships supporting family-owned riads, Amazigh mountain lodges, and women's argan & weaving cooperatives.",
+          "Zero commission-trap souvenir detours: every stop is chosen for cultural authenticity and your genuine curiosity.",
+          "Ethical camel care and low-impact solar-powered luxury desert camps in Erg Chebbi and Erg Chigaga.",
+          "Fair compensation and full social coverage for our drivers, state-certified guides, and desert hosts.",
+        ]}
+      />
+      <ChecklistCard
+        heading="Licensing & Regulatory Transparency (Morocco)"
+        items={[
+          `Legal Entity: ${BUSINESS_INFO.legalName}`,
+          `Ministry of Tourism: ${BUSINESS_INFO.regulatory.ministryLicense}`,
+          `Activity Class: ${BUSINESS_INFO.regulatory.category}`,
+          `Commercial Registry: ${BUSINESS_INFO.regulatory.rcNumber} · ${BUSINESS_INFO.regulatory.iceNumber}`,
+          `Data Protection: ${BUSINESS_INFO.regulatory.cndpReceipt}`,
+        ]}
+        variant="dot"
+      />
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Speak directly with the people guiding your trip"
+      text="No overseas call centers. Work directly with Moroccan route designers based on the ground."
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"article"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Card title displayed above the list. */
+  heading: string;
+  /** List items rendered inside the card. */
+  items: readonly string[];
+  /** Visual marker style. Defaults to `check`. */
+  variant?: "check" | "minus" | "dot";
+}
+
+const { render = true, heading, items, variant = "check", class: className, ...rest } = Astro.props;
+---
+
+{render && heading && items.length > 0 && (
+  <article
+    class:list={["checklist-card_wrap", variant, className]}
+    data-animate="fade-up"
+    {...rest}
+  >
+    <h3 class="text-style-h5 checklist-card_title">{heading}</h3>
+    <ul
+      class="checklist-card_list"
+      role="list"
+    >
+      {items.map((item) => (
+        <li class="checklist-card_item text-style-small">
+          <span
+            aria-hidden="true"
+            class="checklist-card_mark"
+          >
+            {variant === "check" && (
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                viewBox="0 0 16 16"
+              >
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+              </svg>
+            )}
+            {variant === "minus" && (
+              <svg
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.5"
+                viewBox="0 0 16 16"
+              >
+                <path d="M3.5 8h9" />
+              </svg>
+            )}
+            {variant === "dot" && (
+              <svg
+                fill="currentColor"
+                viewBox="0 0 16 16"
+              >
+                <circle
+                  cx="8"
+                  cy="8"
+                  r="2.25"
+                />
+              </svg>
+            )}
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .checklist-card_wrap {
+      min-width: 0;
+      padding: var(--card-padding);
+      border-radius: var(--card-radius);
+      border: var(--card-border);
+      background-color: var(--background-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--card-gap);
+      height: 100%;
+      transition: border-color var(--hover-duration) var(--ease-snappy);
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--card-border-hover);
+        }
+      }
+    }
+
+    .checklist-card_list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .checklist-card_item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--card-detail-gap);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .checklist-card_mark {
+      display: grid;
+      place-items: center;
+      width: 1rem;
+      height: 1.5rem;
+      color: var(--gold);
+      flex: none;
+    }
+
+    .checklist-card_mark svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .checklist-card_wrap.minus .checklist-card_mark {
+      color: var(--text-2);
+    }
+  }
+</style>

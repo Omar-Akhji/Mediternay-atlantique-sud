@@ -1,0 +1,155 @@
+---
+import { Font } from "astro:assets";
+
+import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/consts.ts";
+import type { SeoProps } from "@/types.ts";
+import { absoluteUrl } from "@/utils/schema.ts";
+import { isNoindexRoute } from "@/utils/seo.ts";
+
+type Props = SeoProps;
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image = "/og-image.jpg",
+  type = "website",
+  noindex,
+  alternates,
+  schemaType = "WebPage",
+  schema,
+} = Astro.props;
+
+const isNoindex = noindex ?? isNoindexRoute(Astro.url.pathname);
+
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site ?? SITE_URL).href;
+
+const isArticle = schemaType === "Article" || schemaType === "BlogPosting";
+
+const defaultSchema = {
+  "@context": "https://schema.org",
+  "@type": schemaType,
+  name: title ?? SITE_NAME,
+  description,
+  url: canonical,
+  isPartOf: { "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/", Astro.site) },
+  ...(isArticle && { headline: title ?? SITE_NAME, image: socialImage }),
+};
+const schemaItems =
+  schema === false || isNoindex ? []
+  : Array.isArray(schema) ? schema.map((item) => ({ "@context": "https://schema.org", ...item }))
+  : [{ ...defaultSchema, ...schema }];
+const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", String.raw`\u003c`));
+---
+
+<meta charset="utf-8" />
+<meta
+  content="width=device-width, initial-scale=1, interactive-widget=resizes-visual"
+  name="viewport"
+/>
+<meta
+  content="light dark"
+  name="color-scheme"
+/>
+<meta
+  content="#0d5b71"
+  name="theme-color"
+/>
+<meta
+  content="scale"
+  name="text-scale"
+/>
+<style is:inline>
+  @layer base, patterns, components, utilities;
+</style>
+<Font
+  cssVariable="--font-montserrat"
+  preload
+/>
+<Font cssVariable="--font-jetbrains-mono" />
+<title>{pageTitle}</title>
+<meta
+  content={description}
+  name="description"
+/>
+<link
+  href={canonical}
+  rel="canonical"
+/>
+{isNoindex && (
+  <meta
+    content="noindex, nofollow"
+    name="robots"
+  />
+)}
+{!isNoindex
+  && alternates?.map((alt) => (
+    <link
+      href={alt.href}
+      hreflang={alt.hreflang}
+      rel="alternate"
+    />
+  ))}
+
+<meta
+  content={type}
+  property="og:type"
+/>
+<meta
+  content={SITE_NAME}
+  property="og:site_name"
+/>
+<meta
+  content={pageTitle}
+  property="og:title"
+/>
+<meta
+  content={description}
+  property="og:description"
+/>
+<meta
+  content={canonical}
+  property="og:url"
+/>
+<meta
+  content={socialImage}
+  property="og:image"
+/>
+
+<meta
+  content="summary_large_image"
+  name="twitter:card"
+/>
+<meta
+  content={pageTitle}
+  name="twitter:title"
+/>
+<meta
+  content={description}
+  name="twitter:description"
+/>
+<meta
+  content={socialImage}
+  name="twitter:image"
+/>
+
+<link
+  href="/favicon.svg"
+  rel="icon"
+  type="image/svg+xml"
+/>
+<link
+  href="/favicon.ico"
+  rel="icon"
+/>
+{jsonLd.map((json) => (
+  <script
+    set:html={json}
+    type="application/ld+json"
+  />
+))}
+<meta
+  content={Astro.generator}
+  name="generator"
+/>

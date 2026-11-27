@@ -1,0 +1,76 @@
+---
+import destChefchaouen from "@/assets/images/dest-chefchaouen-rif.webp";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro";
+import Card from "@/components/item/Card.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { REVIEW_STANDARDS } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema } from "@/utils/schema.ts";
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Traveler Reviews", path: "/reviews" },
+];
+
+const schema = [buildBreadcrumbSchema(breadcrumbs, Astro.site)];
+---
+
+<BaseLayout
+  description="Read guest testimonials from private journeys across Morocco with Mediterany Atlantic Sud, plus how we collect and verify traveler feedback."
+  {schema}
+  title="Traveler Reviews & Standards | Private Morocco Journeys"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/contact"
+    ctaLabel="Request References"
+    description="Read what travelers say about private routes across Morocco's Mediterranean North, Imperial Cities, Sahara, and Atlantic South, alongside our transparent feedback standards."
+    image={destChefchaouen}
+    imageAlt="Blue-washed stepped cobblestone alleyway in Chefchaouen, Morocco"
+    pageNumber="09"
+    subtitle="STORIES FROM RECENT MOROCCO JOURNEYS"
+    titleLeft="TRAVELER"
+    titleRight="REVIEWS"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <TestimonialsMarquee />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid
+      large={3}
+      medium={2}
+    >
+      {REVIEW_STANDARDS.map((item) => (
+        <Card
+          eyebrow={item.label}
+          heading={item.title}
+          text={item.detail}
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Plan your private Morocco route with clear written terms"
+      text="Start from one of our published circuits or build a custom route across both coasts and the Sahara."
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# non-bun lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# local agent settings
+.claude/settings.local.json
+
+# lint and type caches
+.eslintcache
+.stylelintcache
+tsconfig.tsbuildinfo

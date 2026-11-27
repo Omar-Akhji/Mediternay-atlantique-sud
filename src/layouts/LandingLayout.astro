@@ -1,0 +1,47 @@
+---
+import "@/styles/global.css";
+import ScrollProgressBar from "@/components/content/ScrollProgressBar.astro";
+import WhatsAppFloat from "@/components/content/WhatsAppFloat.astro";
+import CookieConsent from "@/components/global/CookieConsent.astro";
+import Footer from "@/components/global/Footer.astro";
+import MobileBottomNav from "@/components/global/MobileBottomNav.astro";
+import SkipLink from "@/components/global/SkipLink.astro";
+import BaseHead from "@/components/utility/BaseHead.astro";
+import type { SeoProps } from "@/types.ts";
+
+type Props = SeoProps & {
+  /** Theme for the whole page. `inherit` leaves the root defaults in place. */
+  theme?: "inherit" | "light" | "dark" | "brand";
+};
+
+const { theme = "light", schemaType = "WebPage", ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html
+  class:list={[theme !== "inherit" && `theme-${theme}`]}
+  lang="en"
+>
+  <head>
+    <BaseHead
+      {...seo}
+      {schemaType}
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <script src="../scripts/scroll-animate.ts"></script>
+    <SkipLink />
+    <main
+      id="main"
+      tabindex="-1"
+    >
+      <slot />
+    </main>
+    <Footer />
+    <MobileBottomNav />
+    <ScrollProgressBar />
+    <CookieConsent />
+    <WhatsAppFloat />
+  </body>
+</html>

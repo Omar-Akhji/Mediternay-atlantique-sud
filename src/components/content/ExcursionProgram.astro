@@ -1,0 +1,193 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Two-digit chapter index displayed beside the heading. */
+  chapterNumber?: string;
+  /** Main heading for the day-trip schedule. Defaults to `Day trip schedule`. */
+  programTitle?: string;
+  /** Short lead description below the heading. */
+  lead?: string;
+  /** Ordered day-trip stages rendered in a two-column Swiss editorial ledger. */
+  stages: readonly {
+    /** Narrative description for this stage of the day trip. */
+    description: string;
+    /** Stage context or hub label shown beneath the stage stamp. */
+    location: string;
+    /** Concise stage stamp such as `Departure`, `Stop 01`, or `Return`. */
+    time: string;
+    /** Concise stage heading. */
+    title: string;
+  }[];
+}
+
+const {
+  render = true,
+  chapterNumber = "02",
+  programTitle = "Day trip schedule",
+  lead,
+  stages,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && stages.length > 0 && (
+  <section
+    aria-labelledby="excursion-program-heading"
+    class:list={["excursion-ledger_wrap", className]}
+    {...rest}
+  >
+    <div class="excursion-ledger_head">
+      <div class="excursion-ledger_head-row">
+        <span class="excursion-ledger_chapter-num">{chapterNumber}</span>
+        <h3
+          class="excursion-ledger_title text-style-h3"
+          id="excursion-program-heading"
+        >
+          {programTitle}
+        </h3>
+      </div>
+      {lead && <p class="excursion-ledger_lead">{lead}</p>}
+    </div>
+
+    <ol
+      class="excursion-ledger_list"
+      role="list"
+    >
+      {stages.map((stage, idx) => (
+        <li class="excursion-ledger_row">
+          <div class="excursion-ledger_stamp">
+            <span class="excursion-ledger_code">{String(idx + 1).padStart(2, "0")}</span>
+            <span class="excursion-ledger_phase">{stage.time}</span>
+            <span class="excursion-ledger_loc">{stage.location}</span>
+          </div>
+
+          <div class="excursion-ledger_body">
+            <h4 class="excursion-ledger_stage-title text-style-h5">{stage.title}</h4>
+            <p class="excursion-ledger_stage-desc">{stage.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .excursion-ledger_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-lg);
+    }
+
+    .excursion-ledger_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+    }
+
+    .excursion-ledger_head-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--fib-sm);
+    }
+
+    .excursion-ledger_chapter-num {
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      flex: none;
+    }
+
+    .excursion-ledger_title {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .excursion-ledger_lead {
+      margin: 0;
+      border-inline-start: 0.125rem solid var(--gold);
+      padding-inline-start: var(--fib-md);
+      padding-block: 0.25rem;
+      max-inline-size: 54ch;
+      color: var(--text-2);
+      line-height: var(--line-height-huge);
+    }
+
+    .excursion-ledger_list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .excursion-ledger_row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--fib-sm);
+      padding-block: var(--fib-md);
+      border-bottom: var(--border-width) solid var(--border);
+
+      @container dossier (width >= 34rem) {
+        grid-template-columns: minmax(9rem, 0.34fr) minmax(0, 1fr);
+        gap: var(--fib-lg);
+        align-items: start;
+      }
+    }
+
+    .excursion-ledger_stamp {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-inline-start: var(--fib-sm);
+      border-inline-start: 0.125rem solid var(--gold);
+    }
+
+    .excursion-ledger_code {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    .excursion-ledger_phase {
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .excursion-ledger_loc {
+      font-size: 0.8125rem;
+      color: var(--text-2);
+    }
+
+    .excursion-ledger_body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-xs);
+    }
+
+    .excursion-ledger_stage-title {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .excursion-ledger_stage-desc {
+      margin: 0;
+      max-inline-size: 58ch;
+      color: var(--text-2);
+      line-height: var(--line-height-huge);
+    }
+  }
+</style>

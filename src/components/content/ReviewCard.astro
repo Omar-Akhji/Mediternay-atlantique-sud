@@ -1,0 +1,108 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"figure"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Traveler quote text. */
+  quote: string;
+  /** Traveler name. */
+  author: string;
+  /** Traveler home city or country. */
+  origin: string;
+  /** Journey completed by the traveler. */
+  trip: string;
+  /** Travel season label. */
+  season?: string;
+}
+
+const {
+  render = true,
+  quote,
+  author,
+  origin,
+  trip,
+  season,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && quote && author && (
+  <figure
+    class:list={["review-card_wrap", className]}
+    data-animate="fade-up"
+    {...rest}
+  >
+    <blockquote class="review-card_blockquote">
+      <p class="review-card_quote text-style-main">“{quote}”</p>
+    </blockquote>
+    <figcaption class="review-card_footer">
+      <strong class="review-card_author">{author}</strong>
+      <span class="review-card_meta text-style-small">
+        {origin}
+        {season ? ` · ${season}` : ""}
+      </span>
+      <span class="review-card_trip text-style-small">{trip}</span>
+    </figcaption>
+  </figure>
+)}
+
+<style is:global>
+  @layer components {
+    .review-card_wrap {
+      min-width: 0;
+      margin: 0;
+      background-color: var(--background-2);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      padding: var(--card-padding);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      height: 100%;
+      transition: border-color var(--hover-duration) var(--ease-snappy);
+
+      @media (width >= 48rem) {
+        gap: 1.5rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--card-border-hover);
+        }
+      }
+    }
+
+    .review-card_blockquote {
+      margin: 0;
+    }
+
+    .review-card_quote {
+      color: var(--text);
+    }
+
+    .review-card_footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--card-detail-gap);
+      padding-top: 1rem;
+      border-top: var(--border-width) solid var(--border);
+    }
+
+    .review-card_author {
+      color: var(--text);
+      font-weight: var(--primary-semibold);
+    }
+
+    .review-card_meta {
+      color: var(--text-2);
+    }
+
+    .review-card_trip {
+      color: var(--heading-accent);
+      font-weight: var(--primary-medium);
+    }
+  }
+</style>

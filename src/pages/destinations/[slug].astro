@@ -1,0 +1,192 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TourSnapshot from "@/components/content/TourSnapshot.astro";
+import TourFilter from "@/components/islands/TourFilter.vue";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  buildTouristDestinationSchema,
+} from "@/utils/schema.ts";
+import { serializeTour } from "@/utils/tours.ts";
+
+export async function getStaticPaths() {
+  const destinations = await getCollection("destinations");
+  return destinations.map((destination) => ({
+    params: { slug: destination.id },
+    props: { destination },
+  }));
+}
+
+interface Props {
+  destination: CollectionEntry<"destinations">;
+}
+
+const { destination } = Astro.props;
+const { Content } = await render(destination);
+const allTours = await getCollection("tours");
+const serializedTours = allTours.map((tour) => serializeTour(tour));
+
+const keyWords = destination.data.regionKey.split(" ");
+const splitIdx = Math.max(1, Math.ceil(keyWords.length / 2));
+const titleLeft = keyWords.slice(0, splitIdx).join(" ");
+const titleRight = keyWords.slice(splitIdx).join(" ") || "MOROCCO";
+
+const destPath = `/destinations/${destination.id}`;
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Destinations", path: "/destinations" },
+  { name: destination.data.name, path: destPath },
+];
+
+const imageAbsoluteUrl = absoluteUrl(destination.data.heroImage.src, Astro.site);
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTouristDestinationSchema(
+    {
+      name: destination.data.name,
+      summary: destination.data.summary,
+      path: destPath,
+      highlights: destination.data.highlights,
+      touristTypes: destination.data.touristTypes,
+    },
+    imageAbsoluteUrl,
+    Astro.site,
+  ),
+];
+
+const quickFacts = [
+  { label: "Best Season", value: destination.data.bestSeason },
+  { label: "Ideal Stay", value: destination.data.idealDuration },
+  { label: "Nearest Hubs", value: destination.data.nearestAirports },
+  { label: "Ideal For", value: destination.data.touristTypes[0] ?? "Private Travelers" },
+];
+---
+
+<BaseLayout
+  description={destination.data.summary}
+  image={destination.data.heroImage.src}
+  {schema}
+  title={`${destination.data.name} Travel Guide: Private Morocco Tours`}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/custom-trip"
+    ctaLabel="Plan This Region"
+    description={destination.data.summary}
+    image={destination.data.heroImage}
+    imageAlt={destination.data.heroAlt}
+    pageNumber="03"
+    subtitle={destination.data.tagline}
+    {titleLeft}
+    {titleRight}
+  />
+
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TourSnapshot metrics={quickFacts} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid variant="golden">
+      <ContentWrapper>
+        <Eyebrow>Regional Overview</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          {destination.data.name}
+        </Heading>
+        <RichText>
+          <Content />
+        </RichText>
+      </ContentWrapper>
+      <ChecklistCard
+        heading={`Unmissable Highlights in ${destination.data.name}`}
+        items={destination.data.highlights}
+      />
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <Grid variant="golden">
+      <ContentWrapper>
+        <Eyebrow>Climate &amp; Timing</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          When to visit {destination.data.name}
+        </Heading>
+        <InfoTable
+          caption={`Seasonal travel guide for ${destination.data.name}`}
+          headers={["Season", "Typical Conditions", "Best Experiences"]}
+          rows={destination.data.seasonalGuide.map((s) => [s.season, s.weather, s.bestFor])}
+        />
+      </ContentWrapper>
+      <ChecklistCard
+        heading="Local Insider Tips"
+        items={destination.data.localTips}
+        variant="dot"
+      />
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="small"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Eyebrow>Private Circuits</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        Tours featuring {destination.data.name}
+      </Heading>
+    </ContentWrapper>
+    <TourFilter
+      client:visible
+      initialRegion={destination.data.regionKey}
+      showExtendedFilters={false}
+      tours={serializedTours}
+    />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading={`Include ${destination.data.name} in your custom Morocco route`}
+      text="Our specialists link every region directly with private drivers, restored riads, and licensed local guides."
+      whatsappText={`Hello Mediterany Atlantic Sud, I would like to include ${destination.data.name} in a custom Morocco itinerary.`}
+    />
+  </Section>
+</BaseLayout>

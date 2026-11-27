@@ -1,0 +1,276 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Two-digit chapter index displayed beside the section heading. */
+  chapterNumber?: string;
+  /** Section heading displayed above the day-by-day route logbook. */
+  heading?: string;
+  /** Optional short lead text shown below the heading. */
+  lead?: string;
+  /** Ordered day stages rendered along the numbered circular stage rail. */
+  days: readonly {
+    /**
+     * Sequential day number starting from 1.
+     *
+     * @min 1
+     * @max 30
+     * @int
+     */
+    day: number;
+    /** Narrative description for this day's journey. */
+    description: string;
+    /** Driving duration label for the day. */
+    driveTime: string;
+    /** Overnight city or camp location. */
+    overnight: string;
+    /** Stage title or route stops. */
+    title: string;
+  }[];
+}
+
+const {
+  render = true,
+  chapterNumber = "02",
+  heading = "Stage-by-stage road log",
+  lead = "Realistic driving times and overnight locations for every leg, with zero rushing between regions.",
+  days,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && days.length > 0 && (
+  <div
+    class:list={["tour-log_wrap", className]}
+    {...rest}
+  >
+    <div class="tour-log_head">
+      <div class="tour-log_head-row">
+        <span class="tour-log_chapter-num">{chapterNumber}</span>
+        <h3
+          class="tour-log_title text-style-h3"
+          id="tour-itinerary-heading"
+        >
+          {heading}
+        </h3>
+      </div>
+      {lead && <p class="tour-log_lead">{lead}</p>}
+    </div>
+
+    <ol
+      class="tour-log_list"
+      role="list"
+    >
+      {days.map((day) => {
+        const dayNum = String(day.day).padStart(2, "0");
+        return (
+          <li class="tour-log_row">
+            <span
+              aria-hidden="true"
+              class="tour-log_node"
+            >
+              {dayNum}
+            </span>
+
+            <div class="tour-log_entry">
+              <div class="tour-log_entry-top">
+                <h4 class="tour-log_stage-title text-style-h5">{day.title}</h4>
+              </div>
+
+              <p class="tour-log_desc">{day.description}</p>
+
+              <dl class="tour-log_telemetry">
+                <div class="tour-log_metric">
+                  <dt class="tour-log_metric-key">Drive time</dt>
+                  <dd class="tour-log_metric-val">{day.driveTime}</dd>
+                </div>
+                <div class="tour-log_metric">
+                  <dt class="tour-log_metric-key">Overnight</dt>
+                  <dd class="tour-log_metric-val">{day.overnight}</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .tour-log_wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-lg);
+    }
+
+    .tour-log_head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+    }
+
+    .tour-log_head-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--fib-sm);
+    }
+
+    .tour-log_chapter-num {
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      flex: none;
+    }
+
+    .tour-log_title {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .tour-log_lead {
+      margin: 0;
+      border-inline-start: 0.125rem solid var(--gold);
+      padding-inline-start: var(--fib-md);
+      padding-block: 0.25rem;
+      max-inline-size: 54ch;
+      color: var(--text-2);
+      line-height: var(--line-height-huge);
+    }
+
+    .tour-log_list {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-lg);
+    }
+
+    .tour-log_row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--fib-md);
+      align-items: start;
+
+      /* RTL-safe vertical coordinate line connecting numbered circular stage dots */
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: 2.75rem calc(var(--fib-lg) * -1);
+        inset-inline-start: calc(1.25rem - 0.0625rem);
+        width: 0.125rem;
+        background-color: color-mix(in oklch, var(--gold) 38%, transparent);
+      }
+
+      &:last-child::before {
+        display: none;
+      }
+
+      @container dossier (width >= 38rem) {
+        grid-template-columns: 3rem minmax(0, 1fr);
+        gap: var(--fib-lg);
+
+        &::before {
+          inset-inline-start: calc(1.5rem - 0.0625rem);
+        }
+      }
+    }
+
+    /* Preserved numbered deep petrol-teal circular stage dots */
+    .tour-log_node {
+      position: relative;
+      z-index: 1;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-round);
+      background-color: var(--dark-900);
+      color: var(--light-100);
+      border: var(--border-width) solid color-mix(in oklch, var(--gold) 48%, transparent);
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+
+      @container dossier (width >= 38rem) {
+        width: 3rem;
+        height: 3rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Unboxed open logbook entry separated by crisp hairlines */
+    .tour-log_entry {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+      padding-bottom: var(--fib-lg);
+      border-bottom: var(--border-width) solid var(--border);
+
+      .tour-log_row:last-child & {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+    }
+
+    .tour-log_entry-top {
+      padding-top: 0.25rem;
+    }
+
+    .tour-log_stage-title {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .tour-log_desc {
+      margin: 0;
+      max-inline-size: 62ch;
+      color: var(--text-2);
+      line-height: var(--line-height-huge);
+    }
+
+    .tour-log_telemetry {
+      margin: var(--fib-xs) 0 0;
+      padding: var(--fib-sm) 0 0;
+      border-top: var(--border-width) dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--fib-sm) var(--fib-lg);
+    }
+
+    .tour-log_metric {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--fib-xs);
+    }
+
+    .tour-log_metric-key {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
+      color: var(--gold);
+    }
+
+    .tour-log_metric-val {
+      margin: 0;
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+  }
+</style>

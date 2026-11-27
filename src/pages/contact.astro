@@ -1,0 +1,138 @@
+---
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import Button from "@/components/Button.astro";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTravelAgencySchema(Astro.site),
+];
+
+const whatsappHref = buildWhatsAppUrl(
+  "Hello Mediterany Atlantic Sud, I would like to speak with a Morocco travel specialist.",
+);
+---
+
+<BaseLayout
+  description="Reach Mediterany Atlantic Sud directly by email, phone, or 24/7 WhatsApp concierge for private Morocco tours, transfers, and coastal or Sahara itineraries."
+  {schema}
+  schemaType="ContactPage"
+  title="Contact Our Morocco Travel Desk: Marrakech & Tangier"
+>
+  <PageHero
+    {breadcrumbs}
+    description="Every inquiry is answered personally by a route designer in Morocco, never an automated script. Typical response time: under 12 hours (instant via WhatsApp during operating hours)."
+    image={heroMarrakech}
+    imageAlt="Marrakech skyline and High Atlas mountain range at golden hour"
+    pageNumber="11"
+    subtitle="MARRAKECH & TANGIER ROUTE SPECIALISTS"
+    titleLeft="CONTACT"
+    titleRight="CONCIERGE"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper
+      reverse
+      variant="golden"
+    >
+      <ContentWrapper>
+        <Eyebrow>Direct Channels</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          Speak with us directly
+        </Heading>
+        <ChecklistCard
+          heading="Office & Contact Details"
+          items={[
+            `Address: ${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.postalCode} ${BUSINESS_INFO.city}, ${BUSINESS_INFO.countryName}`,
+            `Phone: ${BUSINESS_INFO.phoneDisplay}`,
+            `WhatsApp: ${BUSINESS_INFO.whatsappDisplay}`,
+            `Email: ${BUSINESS_INFO.email}`,
+            `Desk Hours: ${BUSINESS_INFO.hoursDisplay}`,
+          ]}
+          variant="dot"
+        />
+        <ButtonWrapper>
+          <Button href={BUSINESS_INFO.phoneHref}>Call Our Desk</Button>
+          <Button
+            emphasis="secondary"
+            href={whatsappHref}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Open WhatsApp Chat
+          </Button>
+        </ButtonWrapper>
+      </ContentWrapper>
+
+      <div slot="column2">
+        <Form
+          name="contact-concierge"
+          successMessage="Your inquiry draft is ready. Click below to open it in your email client, or use WhatsApp for an immediate reply."
+        >
+          <Input
+            label="Full Name"
+            required
+            variant="first-name"
+          />
+          <Input
+            label="Email Address"
+            required
+            variant="email"
+          />
+          <Input
+            label="Phone / WhatsApp (Optional)"
+            variant="phone"
+          />
+          <Select
+            label="Topic"
+            options={[
+              "Custom Multi-Day Morocco Tour",
+              "Sahara Desert Expedition",
+              "Mediterranean North or Atlantic South Route",
+              "Day Trips & Excursions",
+              "Private Airport / Inter-City Transfer",
+              "Group / Retreat / Partnership Inquiry",
+            ]}
+            required
+          />
+          <Textarea
+            label="Tell Us About Your Trip"
+            placeholder="Share your approximate travel dates, group size, arrival city, and any must-see regions…"
+            required
+          />
+          <Button
+            element="button"
+            type="submit"
+          >
+            Send Inquiry
+          </Button>
+        </Form>
+      </div>
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

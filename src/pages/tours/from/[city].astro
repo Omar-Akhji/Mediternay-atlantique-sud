@@ -1,0 +1,170 @@
+---
+import { getCollection } from "astro:content";
+
+import destFes from "@/assets/images/dest-fes-imperial.webp";
+import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import TourFilter from "@/components/islands/TourFilter.vue";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
+import type { DepartureGateway } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+import { serializeTour } from "@/utils/tours.ts";
+
+export function getStaticPaths() {
+  return DEPARTURE_GATEWAYS.map((gateway) => ({
+    params: { city: gateway.slug },
+    props: { gateway },
+  }));
+}
+
+interface Props {
+  gateway: DepartureGateway;
+}
+
+const { gateway } = Astro.props;
+const gatewayImages = {
+  marrakech: {
+    image: heroMarrakech,
+    alt: "Marrakech luxury riad rooftops facing High Atlas mountains at golden hour",
+  },
+  casablanca: { image: heroAtlantic, alt: "Atlantic coastline of Morocco in sunset light" },
+  tangier: {
+    image: heroMed,
+    alt: "Northern Morocco Mediterranean turquoise cove near Tangier and Al Hoceima",
+  },
+  fes: {
+    image: destFes,
+    alt: "Panoramic golden-hour view of historic Fes El Bali medina rooftops",
+  },
+} as const;
+
+const heroAsset = gatewayImages[gateway.slug];
+
+const allTours = await getCollection("tours");
+const matchingTours = allTours.filter((t) => t.data.departureCity === gateway.slug);
+const otherTours = allTours.filter((t) => t.data.departureCity !== gateway.slug);
+const orderedTours = [...matchingTours, ...otherTours].map((tour) => serializeTour(tour));
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Tours", path: "/tours" },
+  { name: `From ${gateway.city}`, path: `/tours/from/${gateway.slug}` },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildItemListSchema(
+    gateway.headline,
+    matchingTours.map((t) => ({ name: t.data.title, path: `/tours/${t.id}` })),
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description={gateway.intro}
+  {schema}
+  schemaType="CollectionPage"
+  title={`${gateway.headline} (${gateway.airportCode}): Private Circuits`}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/custom-trip"
+    ctaLabel="Plan Custom Departure"
+    description={gateway.intro}
+    image={heroAsset.image}
+    imageAlt={heroAsset.alt}
+    pageNumber="02"
+    subtitle={gateway.arrivalHub}
+    titleLeft="TOURS"
+    titleRight={gateway.city}
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <Grid large={2}>
+      <ChecklistCard
+        heading={`Top Private Routes Leaving ${gateway.city}`}
+        items={gateway.bestRoutes}
+      />
+      <ContentWrapper>
+        <Eyebrow>Arrival &amp; Pickup Logistics</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h4"
+        >
+          Direct pickup from {gateway.city} ({gateway.airportCode})
+        </Heading>
+        <Paragraph>{gateway.logisticsNote}</Paragraph>
+        <InfoTable
+          caption={`Realistic private driving times from ${gateway.city}`}
+          headers={[`From ${gateway.city} to…`, "Private Drive Time"]}
+          rows={gateway.drivingBenchmarks.map((b) => [b.destination, b.duration])}
+        />
+      </ContentWrapper>
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="none"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Eyebrow>Custom Departures</Eyebrow>
+      <Heading tag="h2">Private itineraries departing {gateway.city}</Heading>
+    </ContentWrapper>
+    <TourFilter
+      client:visible
+      initialDeparture={gateway.slug}
+      tours={orderedTours}
+    />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>{gateway.city} Planning FAQ</Eyebrow>
+      <Heading tag="h2">Common questions about starting in {gateway.city}</Heading>
+    </ContentWrapper>
+    <Accordion openFirst={true}>
+      {gateway.faqs.map((faq) => (
+        <AccordionItem heading={faq.question}>
+          <Paragraph>{faq.answer}</Paragraph>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <CtaBanner
+      heading={`Landing in ${gateway.city}? Let us meet you at arrivals.`}
+      text={`Share your flight or ferry arrival window in ${gateway.city} and we will design a private door-to-door itinerary.`}
+      whatsappText={`Hello Mediterany Atlantic Sud, I am arriving in ${gateway.city} and would like to plan a private Morocco tour.`}
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "dbaeumer.vscode-eslint",
+    "stylelint.vscode-stylelint",
+    "esbenp.prettier-vscode",
+    "astro-build.astro-vscode",
+    "Vue.volar",
+  ],
+  "unwantedRecommendations": [],
+}

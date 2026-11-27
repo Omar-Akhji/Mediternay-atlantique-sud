@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { slotContent } from "@/utils/slots.ts";
+
+type Props = HTMLAttributes<"a"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Link destination. The current URL or parent section is marked automatically. */
+  href: string;
+};
+
+const { render = true, href, class: className, ...rest } = Astro.props;
+
+const cleanPath = Astro.url.pathname.replace(/\/+$/u, "") || "/";
+const cleanHref = href.replace(/\/+$/u, "") || "/";
+
+/** Exact match sets `aria-current="page"`; nested descendants mark the parent section. */
+const isExact = cleanPath === cleanHref;
+const isSection = !isExact && cleanHref !== "/" && cleanPath.startsWith(`${cleanHref}/`);
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <li>
+    <a
+      aria-current={isExact ? "page" : undefined}
+      class:list={["nav_link", className]}
+      data-active={isSection ? "section" : undefined}
+      {href}
+      {...rest}
+    >
+      <Fragment set:html={content} />
+    </a>
+  </li>
+)}

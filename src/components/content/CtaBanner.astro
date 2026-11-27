@@ -1,0 +1,131 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import Button from "@/components/Button.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import { buildWhatsAppUrl } from "@/consts.ts";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Short kicker above the headline. */
+  eyebrow?: string;
+  /** Main call-to-action heading. */
+  heading: string;
+  /** Supporting copy. */
+  text: string;
+  /** Primary button label. Defaults to `Plan Your Custom Trip`. */
+  primaryLabel?: string;
+  /** Primary button destination. Defaults to `/custom-trip`. */
+  primaryHref?: string;
+  /** Prefilled WhatsApp concierge inquiry text. */
+  whatsappText?: string;
+}
+
+const {
+  render = true,
+  eyebrow = "Direct Route Desk",
+  heading,
+  text,
+  primaryLabel = "Plan Your Custom Trip",
+  primaryHref = "/custom-trip",
+  whatsappText = "Hello Mediterany Atlantic Sud, I would like help designing a custom Morocco journey.",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const whatsappHref = buildWhatsAppUrl(whatsappText);
+---
+
+{render && heading && (
+  <div
+    class:list={["cta-banner_wrap theme-dark", className]}
+    data-animate="fade-up"
+    {...rest}
+  >
+    <div class="cta-banner_body">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <Heading
+        maxWidth={26}
+        tag="h2"
+        variant="h3"
+      >
+        {heading}
+      </Heading>
+      <Paragraph maxWidth={56}>{text}</Paragraph>
+    </div>
+    <ButtonWrapper>
+      <Button href={primaryHref}>{primaryLabel}</Button>
+      <Button
+        emphasis="secondary"
+        href={whatsappHref}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Chat on WhatsApp
+      </Button>
+    </ButtonWrapper>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .cta-banner_wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      padding: var(--space-5);
+      border-radius: var(--card-radius);
+      background-color: var(--dark-900);
+      border: var(--card-border);
+      color: var(--light-100);
+
+      @media (width >= 48rem) {
+        gap: var(--space-6);
+        padding: var(--space-7);
+      }
+
+      @media (width >= 64rem) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      @media (width >= 80rem) {
+        padding: var(--space-8);
+      }
+
+      & .button-wrapper {
+        margin-top: 0;
+        flex: none;
+
+        @media (width < 30rem) {
+          width: 100%;
+
+          & > .button_wrap {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .cta-banner_body {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 42rem;
+
+      & .heading {
+        margin-top: 0.75rem;
+      }
+
+      & .text {
+        margin-top: 1rem;
+      }
+    }
+  }
+</style>

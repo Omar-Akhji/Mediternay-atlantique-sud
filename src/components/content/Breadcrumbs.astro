@@ -1,0 +1,94 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import type { BreadcrumbItem } from "@/utils/schema.ts";
+
+interface Props extends HTMLAttributes<"nav"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Ordered breadcrumb items leading to the current page. */
+  items: BreadcrumbItem[];
+}
+
+const { render = true, items, class: className, ...rest } = Astro.props;
+---
+
+{render && items.length > 0 && (
+  <nav
+    aria-label="Breadcrumb"
+    class:list={["breadcrumbs_wrap", className]}
+    {...rest}
+  >
+    <ol
+      class="breadcrumbs_list text-style-small"
+      role="list"
+    >
+      {items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="breadcrumbs_item">
+            {isLast ?
+              <span
+                aria-current="page"
+                class="breadcrumbs_current"
+              >
+                {item.name}
+              </span>
+            : <a
+                class="breadcrumbs_link"
+                href={item.path}
+              >
+                {item.name}
+              </a>
+            }
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
+
+<style is:global>
+  @layer components {
+    .breadcrumbs_wrap {
+      width: 100%;
+    }
+
+    .breadcrumbs_list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--text-2);
+    }
+
+    .breadcrumbs_item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+
+      &:not(:last-child)::after {
+        content: "/";
+        opacity: 0.5;
+      }
+    }
+
+    .breadcrumbs_link {
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text);
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .breadcrumbs_current {
+      color: var(--text);
+      font-weight: var(--primary-medium);
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "astro/tsconfigs/strictest",
+
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "public",
+    "scratch",
+    ".vscode",
+    ".agent",
+    ".agents",
+    ".gemini",
+    ".kiro",
+    ".claude",
+    ".github",
+    ".stacki"
+  ],
+
+  "compilerOptions": {
+    /* ─── Target & Environment ───────────────────────────────────────────── */
+    "target": "ES2025",
+    "lib": ["ES2025", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+
+    /* ─── Vue & Astro JSX Support ────────────────────────────────────────── */
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "plugins": [{ "name": "@astrojs/ts-plugin" }],
+
+    /* ─── Emit & Bundler Interop ─────────────────────────────────────────── */
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+
+    /* ─── Maximal Type Safety (Strictest + Modern Soundness) ─────────────── */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "useUnknownInCatchVariables": true,
+    "noUncheckedSideEffectImports": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    /* ─── Linter Delegation (Handled by Oxlint/ESLint with _ pattern) ────── */
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    /* ─── Paths & Global Types ───────────────────────────────────────────── */
+    "types": ["node"],
+    "paths": { "@/*": ["./src/*"] }
+  }
+}

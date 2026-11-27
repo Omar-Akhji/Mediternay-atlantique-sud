@@ -1,0 +1,318 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import HighlightsBox from "@/components/content/HighlightsBox.astro";
+import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import PricingTable from "@/components/content/PricingTable.astro";
+import TourItineraryTracker from "@/components/content/TourItineraryTracker.astro";
+import TripDetailsSidebar from "@/components/content/TripDetailsSidebar.astro";
+import TripDossier from "@/components/content/TripDossier.astro";
+import TripInfoCards from "@/components/content/TripInfoCards.astro";
+import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
+import TripBookingCard from "@/components/islands/TripBookingCard.vue";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { formatPrice } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/utils/schema.ts";
+
+export async function getStaticPaths() {
+  const tours = await getCollection("tours");
+  return tours.map((tour) => ({ params: { slug: tour.id }, props: { tour } }));
+}
+
+interface Props {
+  tour: CollectionEntry<"tours">;
+}
+
+const { tour } = Astro.props;
+const { Content } = await render(tour);
+const allTours = await getCollection("tours");
+const relatedTours = allTours.filter((t) => t.id !== tour.id).slice(0, 3);
+
+const words = tour.data.shortTitle.split(" ");
+const splitIdx = Math.max(1, Math.ceil(words.length / 2));
+const titleLeft = words.slice(0, splitIdx).join(" ");
+const titleRight = words.slice(splitIdx).join(" ") || "MOROCCO";
+
+const tourPath = `/tours/${tour.id}`;
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Tours", path: "/tours" },
+  { name: tour.data.shortTitle, path: tourPath },
+];
+
+const imageAbsoluteUrl = absoluteUrl(tour.data.heroImage.src, Astro.site);
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTouristTripSchema(
+    {
+      title: tour.data.title,
+      summary: tour.data.summary,
+      path: tourPath,
+      priceEur: tour.data.priceEur,
+      touristTypes: tour.data.touristTypes,
+      stops: tour.data.routeStops,
+    },
+    imageAbsoluteUrl,
+    Astro.site,
+  ),
+];
+
+const tourMetrics = [
+  { label: "Duration", value: tour.data.durationLabel },
+  { label: "Start", value: tour.data.startCityLabel },
+  { label: "End", value: tour.data.endCityLabel },
+  { label: "Style", value: `Private · ${tour.data.style}` },
+];
+
+const dossierAnchors = [
+  { id: "overview", label: "Overview" },
+  { id: "highlights", label: "Highlights" },
+  { id: "itinerary", label: "Road Log" },
+  { id: "coverage", label: "Coverage" },
+  { id: "pricing", label: "Tariffs" },
+  { id: "corridor", label: "Route Map" },
+];
+
+const goodToKnowItems = [
+  `Operates privately between ${tour.data.startCityLabel} and ${tour.data.endCityLabel} with door-to-door riad or airport pickup.`,
+  "Listed road hours include realistic scenic stops rather than non-stop highway driving.",
+  "Vegetarian, vegan, halal, and gluten-free preferences are coordinated ahead of arrival.",
+];
+---
+
+<BaseLayout
+  description={tour.data.summary}
+  image={tour.data.heroImage.src}
+  {schema}
+  title={tour.data.title}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="#itinerary"
+    ctaLabel="Inspect Road Log"
+    description={tour.data.summary}
+    image={tour.data.heroImage}
+    imageAlt={tour.data.heroAlt}
+    pageNumber="02"
+    subtitle={tour.data.title}
+    {titleLeft}
+    {titleRight}
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <TripDossier
+      anchors={dossierAnchors}
+      dossierCode={`ROUTE DOSSIER · ${tour.data.durationLabel.toUpperCase()}`}
+      dossierTitle={tour.data.title}
+      headingId="tour-title"
+    >
+      <TripMetricsGrid metrics={tourMetrics} />
+
+      <section
+        aria-labelledby="overview-heading"
+        class="trip-dossier_chapter-first"
+        id="overview"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">00</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="overview-heading"
+          >
+            Route brief
+          </h3>
+        </div>
+
+        <RichText maxWidth={62}>
+          <Content />
+        </RichText>
+
+        {tour.data.touristTypes.length > 0 && (
+          <ul
+            aria-label="Ideal traveler profiles"
+            class="trip-dossier_tags"
+            role="list"
+          >
+            {tour.data.touristTypes.map((profile) => (
+              <li class="trip-dossier_tag">{profile}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <HighlightsBox
+        chapterNumber="01"
+        id="highlights"
+        idPrefix="tour"
+        items={tour.data.highlights}
+        note={`${tour.data.startCityLabel} to ${tour.data.endCityLabel} across ${tour.data.routeStops.length} mapped corridor waypoints.`}
+        title="Signature route highlights"
+      />
+
+      <section
+        aria-labelledby="tour-itinerary-heading"
+        class="trip-dossier_chapter"
+        id="itinerary"
+      >
+        <TourItineraryTracker
+          chapterNumber="02"
+          days={tour.data.itinerary}
+          heading="Stage-by-stage road log"
+        />
+      </section>
+
+      <section
+        aria-labelledby="tour-coverage-heading"
+        class="trip-dossier_chapter"
+        id="coverage"
+      >
+        <TripInfoCards
+          chapterNumber="03"
+          excluded={tour.data.excluded}
+          goodToKnow={goodToKnowItems}
+          idPrefix="tour"
+          included={tour.data.included}
+        />
+      </section>
+
+      <section
+        aria-labelledby="pricing-heading"
+        class="trip-dossier_chapter"
+        id="pricing"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">04</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h3"
+            id="pricing-heading"
+          >
+            Private tariffs and accommodation tiers
+          </h3>
+        </div>
+        <p class="trip-dossier_chapter-lead">
+          Rates are quoted per traveler on a 100% private basis. Switch currencies or party size in
+          the calculator panel to compute your live group estimate.
+        </p>
+
+        <PricingTable rows={tour.data.groupPricing} />
+
+        <div class="trip-dossier_tier-grid">
+          {tour.data.accommodationTiers.map((acc, idx) => (
+            <article class:list={["trip-dossier_tier-entry", idx === 0 && "is-featured"]}>
+              <div>
+                <div class="trip-dossier_tier-head">
+                  <h4 class="trip-dossier_tier-name">{acc.tier}</h4>
+                  <span class="trip-dossier_tier-note">
+                    {idx === 0 ? "Most selected" : "5-star tier"}
+                  </span>
+                </div>
+                <p class="trip-dossier_tier-copy">{acc.notes}</p>
+              </div>
+              <div class="trip-dossier_tier-foot">
+                <span>Representative stays</span>
+                <span class="trip-dossier_tier-examples">{acc.examples}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <TripDetailsSidebar slot="aside">
+        <TripBookingCard
+          client:load
+          departureCity={tour.data.startCityLabel}
+          driveLabel={tour.data.style}
+          durationLabel={tour.data.durationLabel}
+          groupPricing={tour.data.groupPricing}
+          kind="tour"
+          priceEur={tour.data.priceEur}
+          title={tour.data.shortTitle}
+        />
+      </TripDetailsSidebar>
+    </TripDossier>
+  </Section>
+
+  <Section
+    id="corridor"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>Geographic Corridor</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        Key stops along this itinerary
+      </Heading>
+      <Paragraph>Route sequence: {tour.data.routeStops.join(" → ")}</Paragraph>
+    </ContentWrapper>
+    <MoroccoRouteMap
+      activeStops={tour.data.routeStops}
+      caption={`Route corridor for ${tour.data.shortTitle}: ${tour.data.routeStops.join(", ")}`}
+    />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Eyebrow>Continue Exploring</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        Other signature Morocco journeys
+      </Heading>
+    </ContentWrapper>
+    <Grid
+      large={3}
+      medium={2}
+    >
+      {relatedTours.map((rel) => (
+        <Card
+          buttonHref={`/tours/${rel.id}`}
+          buttonLabel="View Itinerary"
+          eyebrow={`${rel.data.durationLabel} · ${rel.data.startCityLabel}`}
+          heading={rel.data.shortTitle}
+          image={rel.data.heroImage}
+          imageAlt={rel.data.heroAlt}
+          meta={`From ${formatPrice(rel.data.priceEur, "EUR")}`}
+          text={rel.data.summary}
+          variant="stacked"
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading={`Adapt "${tour.data.shortTitle}" to your exact dates`}
+      text="Swap starting cities, add extra coastal or riad nights, or upgrade to 5-star desert camps. Our Marrakech specialists handle every logistics change."
+      whatsappText={`Hello Mediterany Atlantic Sud, I would like to adapt "${tour.data.title}" for my upcoming Morocco trip.`}
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import { getCollection } from "astro:content";
+
+import destEssaouira from "@/assets/images/dest-essaouira-medina.webp";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { formatPrice } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+
+const rawExcursions = await getCollection("excursions");
+const excursions = rawExcursions.toSorted((a, b) => a.data.order - b.data.order);
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Day Trips & Excursions", path: "/excursions" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildItemListSchema(
+    "Private Morocco Day Trips & Excursions",
+    excursions.map((e) => ({ name: e.data.title, path: `/excursions/${e.id}` })),
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description="Private single-day Moroccan excursions: Ourika High Atlas, Essaouira ramparts, UNESCO Ait Benhaddou, Chefchaouen from Tangier, Rabat from Casablanca, and Legzira sea arches."
+  {schema}
+  schemaType="CollectionPage"
+  title="Private Morocco Day Trips & Excursions: Marrakech, Tangier & Coast"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/custom-trip"
+    ctaLabel="Custom Itinerary"
+    description="Short on time or anchored in one city? Every excursion operates with a private vehicle and flexible departure time, returning comfortably to your riad by evening."
+    image={destEssaouira}
+    imageAlt="Whitewashed coastal ramparts and fishing harbor of Essaouira, Morocco"
+    pageNumber="04"
+    subtitle="SINGLE-DAY EXCURSIONS FROM MARRAKECH, TANGIER & COAST"
+    titleLeft="DAY"
+    titleRight="TRIPS"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Eyebrow>Private Single-Day Routes</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h2"
+      >
+        Six curated Moroccan day escapes
+      </Heading>
+      <Paragraph maxWidth={62}>
+        Select any route below to inspect full driving pacing, stop highlights, inclusions, and live
+        group pricing in EUR, USD, or MAD.
+      </Paragraph>
+    </ContentWrapper>
+
+    <Grid
+      data-stagger="card-fan-rise"
+      large={3}
+      medium={2}
+    >
+      {excursions.map((exc) => (
+        <Card
+          buttonHref={`/excursions/${exc.id}`}
+          buttonLabel="View Day Trip Details"
+          eyebrow={`From ${exc.data.departureCity} · ${exc.data.durationLabel}`}
+          heading={exc.data.title}
+          image={exc.data.heroImage}
+          imageAlt={exc.data.heroAlt}
+          meta={`From ${formatPrice(exc.data.priceEur, "EUR")}`}
+          text={`${exc.data.summary} (${exc.data.driveTime}.)`}
+          variant="stacked"
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Combine multiple day trips into one private itinerary"
+      text="Planning 3 or more days in Morocco? We can bundle excursions, airport transfers, and vetted riads into one transparent rate."
+    />
+  </Section>
+</BaseLayout>

@@ -1,0 +1,107 @@
+---
+import { getCollection } from "astro:content";
+
+import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+
+const rawDestinations = await getCollection("destinations");
+const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Destinations", path: "/destinations" },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildItemListSchema(
+    "Morocco Regional Travel Guides",
+    destinations.map((d) => ({ name: d.data.name, path: `/destinations/${d.id}` })),
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description="Compare Morocco's six travel regions with seasonal climate guides, realistic transit times, and private tours."
+  {schema}
+  schemaType="CollectionPage"
+  title="Morocco Destinations: Mediterranean North, Imperial Cities, Sahara & Atlantic South"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="/tours"
+    ctaLabel="Browse All Tours"
+    description="From calm turquoise coves and cobalt Rif mountain alleys to medieval imperial medinas, golden Sahara sand seas, and wild southern ocean cliffs."
+    image={heroAtlantic}
+    imageAlt="Red sandstone sea arch along Morocco southern Atlantic coast at sunset"
+    pageNumber="03"
+    subtitle="MEDITERRANEAN NORTH TO ATLANTIC SOUTH"
+    titleLeft="SIX"
+    titleRight="REGIONS"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid
+      data-stagger="pillar-rise"
+      large={3}
+      medium={2}
+    >
+      {destinations.map((dest) => (
+        <Card
+          buttonHref={`/destinations/${dest.id}`}
+          buttonLabel="Read Regional Guide"
+          eyebrow={`${dest.data.bestSeason} · ${dest.data.idealDuration}`}
+          heading={dest.data.name}
+          image={dest.data.heroImage}
+          imageAlt={dest.data.heroAlt}
+          text={dest.data.tagline}
+          theme="dark"
+          variant="cover"
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>Orientation &amp; Distances</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        How Morocco's regions connect
+      </Heading>
+    </ContentWrapper>
+    <MoroccoRouteMap />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <CtaBanner
+      heading="Not sure which regions fit your travel month?"
+      text="Tell us your season and trip length. Our local designers will match the ideal coastal, mountain, and desert combination."
+    />
+  </Section>
+</BaseLayout>

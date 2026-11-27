@@ -1,0 +1,134 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Archival voyage manifest entries rendered as a hairline ledger strip. */
+  metrics: readonly {
+    /** Concise manifest row label. */
+    label: string;
+    /** Tabular or geographical value displayed on the ledger. */
+    value: string;
+  }[];
+}
+
+const { render = true, metrics, class: className, ...rest } = Astro.props;
+---
+
+{render && metrics.length > 0 && (
+  <div
+    class:list={["trip-manifest_wrap", className]}
+    {...rest}
+  >
+    <dl class="trip-manifest_grid">
+      {metrics.map((metric, idx) => (
+        <div class="trip-manifest_cell">
+          <dt class="trip-manifest_label">
+            <span class="trip-manifest_idx">{String(idx + 1).padStart(2, "0")}</span>
+            <span>{metric.label}</span>
+          </dt>
+          <dd class="trip-manifest_value">{metric.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .trip-manifest_wrap {
+      width: 100%;
+      border-block: var(--border-width) solid var(--border);
+    }
+
+    .trip-manifest_grid {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      @container dossier (width >= 32rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @container dossier (width >= 48rem) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .trip-manifest_cell {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-xs);
+      padding-block: var(--fib-sm);
+      padding-inline: 0;
+      border-bottom: var(--border-width) solid var(--border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      @container dossier (width >= 32rem) {
+        padding-block: var(--fib-md);
+        padding-inline-end: var(--fib-md);
+
+        &:nth-child(2n) {
+          padding-inline: var(--fib-md) 0;
+          border-inline-start: var(--border-width) solid var(--border);
+        }
+
+        &:nth-last-child(-n + 2) {
+          border-bottom: 0;
+        }
+      }
+
+      @container dossier (width >= 48rem) {
+        padding-block: var(--fib-md);
+        padding-inline: var(--fib-md);
+        border-bottom: 0;
+        border-inline-start: var(--border-width) solid var(--border);
+
+        &:first-child {
+          padding-inline-start: 0;
+          border-inline-start: 0;
+        }
+
+        &:nth-child(2n) {
+          padding-inline-end: var(--fib-md);
+        }
+
+        &:last-child {
+          padding-inline-end: 0;
+        }
+      }
+    }
+
+    .trip-manifest_label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
+      color: var(--text-2);
+    }
+
+    .trip-manifest_idx {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--primary-semibold);
+    }
+
+    .trip-manifest_value {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+  }
+</style>

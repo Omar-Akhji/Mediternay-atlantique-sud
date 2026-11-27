@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 44" fill="none">
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 34V18C8 10.5 14 5 21 5C28 5 34 10.5 34 18V34" />
+    <path d="M13 34V20C13 15.2 16.5 11.5 21 11.5C25.5 11.5 29 15.2 29 20V34" opacity="0.6" />
+    <path d="M5 34C9 31.5 13 31.5 17 34C21 36.5 25 36.5 29 34C32 32.2 35 32.2 37 34" />
+    <circle cx="21" cy="20" r="2.2" fill="currentColor" stroke="none" />
+  </g>
+  <text x="48" y="21" fill="currentColor" font-family="Montserrat, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8">MEDITERANY</text>
+  <text x="48" y="34" fill="currentColor" opacity="0.78" font-family="Montserrat, system-ui, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2.4">ATLANTIC SUD · MOROCCO</text>
+</svg>

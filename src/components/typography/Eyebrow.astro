@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { slotContent } from "@/utils/slots.ts";
+
+type Props = HTMLAttributes<"div"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** HTML element. */
+  tag?: "span" | "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  /** Eyebrow style. */
+  variant?: "default" | "tag";
+};
+
+const {
+  render = true,
+  tag: Tag = "p",
+  variant = "default",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <div
+    class:list={["eyebrow_wrap", variant !== "default" && variant, className]}
+    {...rest}
+  >
+    <Tag class="eyebrow_text text-style-small">
+      <Fragment set:html={content} />
+    </Tag>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .eyebrow_wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: var(--_alignment, start);
+      color: var(--gold);
+
+      &.tag {
+        background-color: var(--gold-soft);
+        color: var(--gold);
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-round);
+        border: var(--border-width) solid color-mix(in sRGB, var(--gold) 28%, transparent);
+      }
+
+      .eyebrow_text {
+        font-family: var(--mono-family);
+        font-size: 0.8125rem;
+        font-weight: var(--primary-medium);
+        letter-spacing: 0.01em;
+      }
+    }
+  }
+</style>

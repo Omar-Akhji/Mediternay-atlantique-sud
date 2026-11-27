@@ -1,0 +1,133 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { buildWhatsAppUrl } from "@/consts.ts";
+
+interface Props extends HTMLAttributes<"a"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Prefilled message opened in WhatsApp concierge chat. */
+  message?: string;
+}
+
+const {
+  render = true,
+  message = "Hello Mediterany Atlantic Sud, I would like assistance planning my Morocco trip.",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const href = buildWhatsAppUrl(message);
+---
+
+{render && (
+  <a
+    aria-label="Chat with our Morocco concierge on WhatsApp"
+    class:list={["whatsapp-float_wrap", className]}
+    {href}
+    rel="noopener noreferrer"
+    target="_blank"
+    {...rest}
+  >
+    <span class="whatsapp-float_label">WhatsApp Concierge</span>
+    <span
+      aria-hidden="true"
+      class="whatsapp-float_badge"
+    >
+      <svg
+        class="whatsapp-float_icon"
+        focusable="false"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 19.05 4.9 9.82 9.82 0 0 0 12.04 2Zm5.8 14.07c-.24.69-1.42 1.32-1.97 1.4-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.72-.17 1.41Z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  </a>
+)}
+
+<style is:global>
+  @layer components {
+    .whatsapp-float_wrap {
+      position: fixed;
+      inset-block-end: calc(5.5rem + env(safe-area-inset-bottom, 0rem));
+      inset-inline-end: max(1rem, var(--space-4));
+      z-index: 90;
+
+      @media (width >= 48rem) {
+        inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
+        inset-inline-end: max(1.25rem, var(--space-4));
+      }
+
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-height: 3rem;
+      padding: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--dark-900);
+      color: var(--light-100);
+      border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 18%, transparent);
+      box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.28);
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      user-select: none;
+      transition:
+        transform var(--hover-duration) var(--ease-out-expo),
+        background-color var(--hover-duration) var(--hover-ease),
+        box-shadow var(--hover-duration) var(--hover-ease);
+
+      @media (width >= 30rem) {
+        padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: #042c36;
+          box-shadow: 0 1rem 2.25rem rgb(0 0 0 / 0.36);
+        }
+
+        &:hover .whatsapp-float_badge {
+          transform: scale(1.06);
+        }
+      }
+    }
+
+    .whatsapp-float_badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.125rem;
+      height: 2.125rem;
+      flex: none;
+      border-radius: var(--radius-round);
+      background: var(--button-badge-bg);
+      color: var(--button-badge-text);
+      box-shadow: var(--button-badge-shadow);
+      transition: transform 300ms var(--ease-out-expo);
+    }
+
+    .whatsapp-float_icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex: none;
+    }
+
+    .whatsapp-float_label {
+      display: none;
+
+      @media (width >= 30rem) {
+        display: inline;
+      }
+    }
+  }
+</style>

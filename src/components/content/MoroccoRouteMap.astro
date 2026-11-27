@@ -1,0 +1,949 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import Button from "@/components/Button.astro";
+import { ROUTE_MAP_NODES } from "@/data/morocco.ts";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Optional list of stop names to highlight on the route map. */
+  activeStops?: readonly string[];
+  /** Accessible caption describing the displayed route corridor. */
+  caption?: string;
+}
+
+const {
+  render = true,
+  activeStops = [],
+  caption = "Interactive Morocco corridor map from Tangier and the Mediterranean Strait through Chefchaouen, Fes, Marrakech, and Merzouga to Essaouira, Legzira, and Dakhla.",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const activeSet = new Set(activeStops.map((stop) => stop.toLowerCase()));
+
+function isNodeHighlighted(label: string, region: string): boolean {
+  if (activeSet.size === 0) {
+    return true;
+  }
+  const lowerLabel = label.toLowerCase();
+  const lowerRegion = region.toLowerCase();
+  for (const stop of activeSet) {
+    if (stop.includes(lowerLabel) || lowerLabel.includes(stop) || stop.includes(lowerRegion)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+type MapZone = "sahara" | "imperial" | "coastal";
+
+interface CorridorCard {
+  readonly badge: string;
+  readonly id: string;
+  readonly nodeIds: readonly string[];
+  readonly progress: number;
+  readonly subtitle: string;
+  readonly title: string;
+  readonly zone: MapZone;
+}
+
+const CORRIDORS: readonly CorridorCard[] = [
+  {
+    id: "sahara-crossing",
+    title: "Marrakech → Merzouga",
+    subtitle: "High Atlas · Dades · Erg Chebbi",
+    badge: "8h",
+    progress: 76,
+    zone: "sahara",
+    nodeIds: ["marrakech", "merzouga", "fes"],
+  },
+  {
+    id: "north-imperial",
+    title: "Tangier → Chefchaouen → Fes",
+    subtitle: "Mediterranean Strait · Rif · Imperial",
+    badge: "4h",
+    progress: 48,
+    zone: "imperial",
+    nodeIds: ["tangier", "alhoceima", "chefchaouen", "casablanca", "fes"],
+  },
+  {
+    id: "atlantic-south",
+    title: "Essaouira → Legzira → Dakhla",
+    subtitle: "Surf Cliffs · Sea Arches · Lagoon",
+    badge: "6h",
+    progress: 64,
+    zone: "coastal",
+    nodeIds: ["marrakech", "essaouira", "taghazout", "dakhla"],
+  },
+];
+
+function nodeZone(region: string): MapZone {
+  if (region.includes("Sahara")) {
+    return "sahara";
+  }
+  if (region.includes("Imperial") || region.includes("Chefchaouen")) {
+    return "imperial";
+  }
+  return "coastal";
+}
+
+/* Circular ring math (r = 22, C ≈ 138.23) */
+const RING_CIRCUMFERENCE = 138.23;
+const defaultCorridorId =
+  activeSet.size > 0 ?
+    (CORRIDORS.find((c) =>
+      c.nodeIds.some((id) => {
+        const node = ROUTE_MAP_NODES.find((n) => n.id === id);
+        return node ? isNodeHighlighted(node.label, node.region) : false;
+      }),
+    )?.id ?? CORRIDORS[0]!.id)
+  : CORRIDORS[0]!.id;
+---
+
+{render && (
+  <div
+    class:list={["route-map_wrap theme-light", className]}
+    data-animate="fade-up"
+    data-default-corridor={defaultCorridorId}
+    data-route-map
+    {...rest}
+  >
+    <!-- Left Aside Column: Header + Interactive Corridor Cards + Actions -->
+    <div class="route-map_aside">
+      <div class="route-map_header">
+        <h3 class="route-map_title text-style-h4">Morocco Corridors</h3>
+        <p class="route-map_subtitle text-style-small">
+          Select a route corridor to inspect realistic driving durations
+        </p>
+      </div>
+
+      <div
+        aria-label="Morocco route corridors"
+        class="route-map_cards"
+        role="listbox"
+      >
+        {CORRIDORS.map((corridor) => {
+          const isSelected = corridor.id === defaultCorridorId;
+          const dashOffset = RING_CIRCUMFERENCE * (1 - corridor.progress / 100);
+          return (
+            <button
+              aria-selected={isSelected}
+              class:list={[
+                "route-map_card",
+                `is-zone-${corridor.zone}`,
+                isSelected && "is-selected",
+              ]}
+              data-corridor-btn={corridor.id}
+              data-corridor-nodes={corridor.nodeIds.join(",")}
+              role="option"
+              type="button"
+            >
+              <span class="route-map_card-copy">
+                <strong class="route-map_card-title">{corridor.title}</strong>
+                <span class="route-map_card-sub">{corridor.subtitle}</span>
+              </span>
+              <span
+                aria-label={`Drive benchmark ${corridor.badge}`}
+                class="route-map_ring"
+              >
+                <svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 52 52"
+                >
+                  <circle
+                    class="route-map_ring-track"
+                    cx="26"
+                    cy="26"
+                    r="22"
+                  />
+                  <circle
+                    class="route-map_ring-fill"
+                    cx="26"
+                    cy="26"
+                    r="22"
+                    stroke-dasharray={RING_CIRCUMFERENCE}
+                    stroke-dashoffset={dashOffset.toFixed(2)}
+                  />
+                </svg>
+                <span class="route-map_ring-value">{corridor.badge}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="route-map_actions">
+        <Button href="/custom-trip">Plan Route</Button>
+        <a
+          class="route-map_see-all"
+          href="/tours"
+        >
+          See All
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Map Column: Minimalist Interactive Map + Legend Bar -->
+    <figure class="route-map_stage-col">
+      <div
+        aria-label={caption}
+        class="route-map_viewport"
+        role="img"
+      >
+        <div
+          class="route-map_canvas"
+          data-map-canvas
+        >
+          <svg
+            aria-hidden="true"
+            class="route-map_svg"
+            focusable="false"
+            preserveAspectRatio="xMidYMid meet"
+            viewBox="0 0 100 100"
+          >
+            {/* Subtle Strait of Gibraltar / Iberian coast context */}
+            <path
+              class="route-map_context-land"
+              d="M 28 -2 C 42 1, 56 3, 74 2 L 88 -2 Z"
+            />
+            {/* Minimalist Morocco Landmass Silhouette */}
+            <path
+              class="route-map_land"
+              d="M 48 8 C 60 8, 76 11, 82 18 C 80 28, 79 42, 76 56 C 64 60, 50 68, 36 78 C 28 84, 21 92, 14 93 C 12 85, 19 72, 24 62 C 26 52, 26 42, 34 32 C 40 23, 44 15, 48 8 Z"
+            />
+            {/* Highlighted Regional Zones */}
+            <path
+              class="route-map_zone is-zone-imperial"
+              d="M 48 8 C 58 8, 70 11, 77 16 C 75 24, 71 32, 66 36 C 54 38, 44 37, 36 33 C 40 23, 44 15, 48 8 Z"
+              data-map-zone="imperial"
+            />
+            <path
+              class="route-map_zone is-zone-sahara"
+              d="M 46 43 C 58 40, 70 42, 78 46 C 77 51, 76 54, 75 56 C 64 60, 52 65, 42 66 C 40 58, 41 49, 46 43 Z"
+              data-map-zone="sahara"
+            />
+            <path
+              class="route-map_zone is-zone-coastal"
+              d="M 34 44 C 38 48, 39 58, 35 72 C 28 81, 21 91, 14 93 C 12 85, 19 72, 24 62 C 26 54, 27 48, 34 44 Z"
+              data-map-zone="coastal"
+            />
+
+            {/* Corridor Paths */}
+            <path
+              class="route-map_path is-zone-imperial"
+              d="M 52 11 L 70 14 M 52 11 L 58 19 L 61 31 L 40 31"
+              data-corridor-path="north-imperial"
+            />
+            <path
+              class="route-map_path is-zone-sahara"
+              d="M 61 31 Q 69 42 72 53 Q 56 54 41 50"
+              data-corridor-path="sahara-crossing"
+            />
+            <path
+              class="route-map_path is-zone-coastal"
+              d="M 41 50 L 28 51 Q 26 59 27 66 Q 23 77 18 88"
+              data-corridor-path="atlantic-south"
+            />
+          </svg>
+
+          {ROUTE_MAP_NODES.map((node) => {
+            const highlighted = isNodeHighlighted(node.label, node.region);
+            const zone = nodeZone(node.region);
+            return (
+              <span
+                class:list={["route-map_pin", `is-zone-${zone}`, highlighted && "is-highlighted"]}
+                data-node-id={node.id}
+                style={`left: ${node.x}%; top: ${node.y}%;`}
+                title={`${node.label}: ${node.driveNote}`}
+              >
+                <span class="route-map_dot" />
+                <span class="route-map_tag">{node.label}</span>
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Floating Top-Right Recenter Target Button (Matches Screenshot) */}
+        <button
+          aria-label="Reset map view"
+          class="route-map_target-btn"
+          data-map-reset
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="6.5"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              fill="currentColor"
+              r="1.75"
+              stroke="none"
+            />
+            <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
+          </svg>
+        </button>
+
+        {/* Floating Bottom-Right Vertical Zoom Pill (+ / -) (Matches Screenshot) */}
+        <menu
+          aria-label="Map zoom controls"
+          class="route-map_zoom"
+        >
+          <li class="route-map_zoom-item">
+            <button
+              aria-label="Zoom in"
+              class="route-map_zoom-btn"
+              data-map-zoom="in"
+              type="button"
+            >
+              +
+            </button>
+          </li>
+          <li
+            aria-hidden="true"
+            class="route-map_zoom-divider"
+          />
+          <li class="route-map_zoom-item">
+            <button
+              aria-label="Zoom out"
+              class="route-map_zoom-btn"
+              data-map-zoom="out"
+              type="button"
+            >
+              &minus;
+            </button>
+          </li>
+        </menu>
+      </div>
+
+      {/* Bottom Legend Bar (Matches Screenshot) */}
+      <figcaption class="route-map_legend-bar">
+        <span class="route-map_legend-item">
+          <span
+            aria-hidden="true"
+            class="route-map_legend-dot is-zone-sahara"
+          />
+          <span>Sahara &amp; Atlas</span>
+        </span>
+        <span class="route-map_legend-item">
+          <span
+            aria-hidden="true"
+            class="route-map_legend-dot is-zone-imperial"
+          />
+          <span>Imperial &amp; North</span>
+        </span>
+        <span class="route-map_legend-item">
+          <span
+            aria-hidden="true"
+            class="route-map_legend-dot is-zone-coastal"
+          />
+          <span>Mediterranean &amp; Atlantic</span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+)}
+
+<script>
+  for (const mapRoot of document.querySelectorAll<HTMLElement>("[data-route-map]")) {
+    const buttons = [...mapRoot.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")];
+    const pins = [...mapRoot.querySelectorAll<HTMLElement>("[data-node-id]")];
+    const paths = [...mapRoot.querySelectorAll<SVGPathElement>("[data-corridor-path]")];
+    const canvas = mapRoot.querySelector<HTMLElement>("[data-map-canvas]");
+    const resetBtn = mapRoot.querySelector<HTMLButtonElement>("[data-map-reset]");
+    const zoomInBtn = mapRoot.querySelector<HTMLButtonElement>('[data-map-zoom="in"]');
+    const zoomOutBtn = mapRoot.querySelector<HTMLButtonElement>('[data-map-zoom="out"]');
+    const defaultCorridor = mapRoot.dataset["defaultCorridor"] ?? "";
+
+    let zoomLevel = 1;
+
+    const applyZoom = () => {
+      if (!canvas) {
+        return;
+      }
+      canvas.style.transform = `scale(${zoomLevel})`;
+    };
+
+    const selectCorridor = (corridorId: string) => {
+      let activeNodes = new Set<string>();
+
+      for (const btn of buttons) {
+        const isCurrent = btn.dataset["corridorBtn"] === corridorId;
+        btn.classList.toggle("is-selected", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+        if (isCurrent) {
+          activeNodes = new Set((btn.dataset["corridorNodes"] ?? "").split(",").filter(Boolean));
+        }
+      }
+
+      for (const pin of pins) {
+        const id = pin.dataset["nodeId"] ?? "";
+        pin.classList.toggle("is-active", activeNodes.has(id));
+      }
+
+      for (const path of paths) {
+        path.classList.toggle("is-active", path.dataset["corridorPath"] === corridorId);
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset["corridorBtn"];
+        if (id) {
+          selectCorridor(id);
+        }
+      });
+    }
+
+    zoomInBtn?.addEventListener("click", () => {
+      zoomLevel = Math.min(1.65, Number((zoomLevel + 0.25).toFixed(2)));
+      applyZoom();
+    });
+
+    zoomOutBtn?.addEventListener("click", () => {
+      zoomLevel = Math.max(1, Number((zoomLevel - 0.25).toFixed(2)));
+      applyZoom();
+    });
+
+    resetBtn?.addEventListener("click", () => {
+      zoomLevel = 1;
+      applyZoom();
+      if (defaultCorridor) {
+        selectCorridor(defaultCorridor);
+      }
+    });
+
+    if (defaultCorridor) {
+      selectCorridor(defaultCorridor);
+    }
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    /* Unified Card Shell matching testimonial card border & concentric inner = outer - padding */
+    .route-map_wrap {
+      --_padding: var(--card-padding);
+      --_radius: var(--card-radius);
+      --_inner-radius: max(0rem, calc(var(--_radius) - var(--_padding)));
+
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding: var(--_padding);
+      border-radius: var(--_radius);
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      border: var(--card-border);
+
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: var(--space-6);
+
+        --_padding: var(--space-6);
+
+        padding: var(--_padding);
+        align-items: stretch;
+      }
+
+      @media (width >= 80rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.272fr);
+        gap: var(--space-7);
+
+        --_padding: var(--space-7);
+
+        padding: var(--_padding);
+      }
+    }
+
+    .route-map_aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .route-map_header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .route-map_title {
+      color: var(--dark-900);
+      font-weight: var(--primary-semibold);
+      margin: 0;
+    }
+
+    .route-map_subtitle {
+      color: color-mix(in sRGB, var(--dark-900) 78%, transparent);
+      margin: 0;
+    }
+
+    .route-map_cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+
+      @media (48rem <= width < 64rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .route-map_card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--_inner-radius);
+      background-color: var(--light-200);
+      color: var(--dark-900);
+      border: var(--card-border);
+      text-align: start;
+      transition:
+        background-color 220ms var(--ease-snappy),
+        color 220ms var(--ease-snappy),
+        border-color 220ms var(--ease-snappy),
+        transform 160ms var(--ease-snappy),
+        box-shadow 220ms var(--ease-snappy);
+
+      @media (width >= 48rem) {
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+      }
+
+      &:active {
+        transform: scale(0.99);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(.is-selected) {
+          background-color: var(--light-300);
+          border-color: color-mix(in sRGB, var(--dark-900) 14%, transparent);
+        }
+      }
+
+      &.is-selected {
+        background-color: var(--dark-900);
+        color: var(--light-100);
+        box-shadow: 0 0.5rem 1.5rem -0.25rem rgb(0 0 0 / 0.22);
+      }
+    }
+
+    .route-map_card-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .route-map_card-title {
+      font-size: 1.0625rem;
+      font-weight: var(--primary-semibold);
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .route-map_card-sub {
+      font-size: 0.8125rem;
+      color: color-mix(in sRGB, var(--dark-900) 56%, transparent);
+
+      .route-map_card.is-selected & {
+        color: color-mix(in sRGB, var(--light-100) 70%, transparent);
+      }
+    }
+
+    /* Circular Duration Progress Ring (Matches Screenshot) */
+    .route-map_ring {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      flex: none;
+    }
+
+    .route-map_ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .route-map_ring-track {
+      fill: none;
+      stroke: color-mix(in sRGB, var(--light-100) 88%, transparent);
+      stroke-width: 3.5;
+
+      .route-map_card.is-selected & {
+        stroke: color-mix(in sRGB, var(--light-100) 20%, transparent);
+      }
+    }
+
+    .route-map_ring-fill {
+      fill: none;
+      stroke: var(--brand-500);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      transition: stroke 260ms ease;
+
+      .route-map_card.is-selected & {
+        stroke: var(--sahara-400);
+      }
+    }
+
+    .route-map_ring-value {
+      position: absolute;
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: inherit;
+    }
+
+    /* Bottom Action Row */
+    .route-map_actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4);
+      padding-top: var(--space-2);
+    }
+
+    .route-map_see-all {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.375rem;
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      color: var(--dark-900);
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-round);
+      transition:
+        color var(--hover-duration) var(--ease-snappy),
+        background-color var(--hover-duration) var(--ease-snappy);
+
+      @media (pointer: coarse) {
+        min-height: 2.75rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--brand-500);
+          background-color: var(--light-200);
+        }
+      }
+    }
+
+    /* Right Minimalist Map Column */
+    .route-map_stage-col {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .route-map_viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 17.5rem;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--_inner-radius);
+      background-color: var(--light-200);
+      border: var(--card-border);
+      overflow: hidden;
+      container-type: inline-size;
+
+      @media (width >= 30rem) {
+        min-height: 21rem;
+      }
+
+      @media (48rem <= width < 64rem) {
+        aspect-ratio: 16 / 10;
+      }
+
+      @media (width >= 64rem) {
+        aspect-ratio: auto;
+        min-height: 24rem;
+      }
+
+      @media (width >= 80rem) {
+        min-height: 28rem;
+      }
+    }
+
+    .route-map_canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 350ms var(--ease-out-expo);
+    }
+
+    .route-map_svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .route-map_context-land {
+      fill: #e2e9ec;
+    }
+
+    .route-map_land {
+      fill: #d4dfe3;
+      stroke: var(--light-100);
+      stroke-width: 0.5;
+    }
+
+    .route-map_zone {
+      opacity: 0.24;
+      transition: opacity 320ms ease;
+
+      &.is-zone-sahara {
+        fill: var(--sahara-500);
+      }
+
+      &.is-zone-imperial {
+        fill: var(--dark-900);
+      }
+
+      &.is-zone-coastal {
+        fill: var(--brand-500);
+      }
+    }
+
+    .route-map_path {
+      fill: none;
+      stroke-width: 0.9;
+      stroke-dasharray: 2 1.5;
+      stroke-linecap: round;
+      opacity: 0.35;
+      transition:
+        opacity 280ms ease,
+        stroke-width 280ms ease;
+
+      &.is-zone-sahara {
+        stroke: var(--sahara-500);
+      }
+
+      &.is-zone-imperial {
+        stroke: var(--dark-900);
+      }
+
+      &.is-zone-coastal {
+        stroke: var(--brand-500);
+      }
+
+      &.is-active {
+        opacity: 1;
+        stroke-width: 1.45;
+      }
+    }
+
+    .route-map_pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      opacity: 0.45;
+      transition:
+        opacity 260ms ease,
+        transform 260ms var(--ease-out-expo);
+      pointer-events: auto;
+
+      &.is-active {
+        opacity: 1;
+        z-index: 2;
+      }
+    }
+
+    .route-map_dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--radius-round);
+      border: 0.125rem solid var(--light-100);
+      box-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.16);
+      flex: none;
+
+      .route-map_pin.is-zone-sahara & {
+        background-color: var(--sahara-500);
+      }
+
+      .route-map_pin.is-zone-imperial & {
+        background-color: var(--dark-900);
+      }
+
+      .route-map_pin.is-zone-coastal & {
+        background-color: var(--brand-500);
+      }
+    }
+
+    .route-map_tag {
+      padding: 0.125rem 0.4375rem;
+      border-radius: var(--radius-round);
+      background-color: color-mix(in sRGB, var(--light-100) 92%, transparent);
+      color: var(--dark-900);
+      font-family: var(--mono-family);
+      font-size: max(0.625rem, 1.8cqw);
+      font-weight: var(--primary-medium);
+      white-space: nowrap;
+      box-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.08);
+    }
+
+    .route-map_target-btn {
+      position: absolute;
+      top: 0.875rem;
+      inset-inline-end: 0.875rem;
+      z-index: 5;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius-round);
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      display: grid;
+      place-items: center;
+      border: var(--border-width) solid var(--border);
+      box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.08);
+      transition:
+        transform var(--hover-duration) var(--ease-snappy),
+        color var(--hover-duration) var(--ease-snappy);
+
+      & svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--brand-500);
+        }
+      }
+    }
+
+    .route-map_zoom {
+      position: absolute;
+      bottom: 0.875rem;
+      inset-inline-end: 0.875rem;
+      z-index: 5;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: var(--radius-round);
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      border: var(--border-width) solid var(--border);
+      box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.08);
+      overflow: hidden;
+    }
+
+    .route-map_zoom-item {
+      display: contents;
+    }
+
+    .route-map_zoom-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono-family);
+      font-size: 1.125rem;
+      font-weight: var(--primary-medium);
+      color: var(--dark-900);
+      transition:
+        background-color var(--hover-duration) var(--ease-snappy),
+        color var(--hover-duration) var(--ease-snappy);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--light-200);
+          color: var(--brand-500);
+        }
+      }
+    }
+
+    .route-map_zoom-divider {
+      width: 1.25rem;
+      height: var(--border-width);
+      background-color: var(--light-300);
+    }
+
+    /* Bottom Legend Bar (Matches Screenshot) */
+    .route-map_legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--space-3) var(--space-5);
+      padding: 0.9375rem var(--space-5);
+      border-radius: var(--radius-main);
+      background-color: var(--light-200);
+      color: var(--dark-900);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+    }
+
+    .route-map_legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .route-map_legend-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--radius-round);
+      flex: none;
+
+      &.is-zone-sahara {
+        background-color: var(--sahara-500);
+      }
+
+      &.is-zone-imperial {
+        background-color: var(--dark-900);
+      }
+
+      &.is-zone-coastal {
+        background-color: var(--brand-500);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .route-map_canvas,
+      .route-map_card {
+        transition: none;
+      }
+    }
+  }
+</style>

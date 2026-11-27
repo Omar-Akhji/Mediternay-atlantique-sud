@@ -1,0 +1,178 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { BUSINESS_INFO } from "@/consts.ts";
+import { slotContent } from "@/utils/slots.ts";
+
+interface Props extends HTMLAttributes<"form"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Form name. */
+  name?: string;
+  /** Form endpoint. Omit to compose a direct email draft. */
+  action?: string;
+  /** Message shown after submission. */
+  successMessage?: string;
+  /** Message shown after an error. */
+  errorMessage?: string;
+}
+
+const {
+  render = true,
+  name,
+  action,
+  successMessage = "Your inquiry draft is ready. Open it in your email client below or reach us on WhatsApp.",
+  errorMessage = "That did not send. Please try again.",
+  method = "post",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && name && content && (
+  <div
+    class:list={["form_wrap", className]}
+    data-endpoint={action}
+    data-fallback-email={BUSINESS_INFO.email}
+    data-state="idle"
+  >
+    <form
+      {action}
+      aria-label={rest["aria-label"] ?? (rest["aria-labelledby"] ? undefined : name)}
+      class="form_fields"
+      {method}
+      {name}
+      {...rest}
+    >
+      <Fragment set:html={content} />
+    </form>
+
+    <div
+      class="form_note form_note-sent text-style-main"
+      role="status"
+    >
+      <p>{successMessage}</p>
+      <a
+        class="form_mailto-link"
+        hidden
+        href={`mailto:${BUSINESS_INFO.email}`}
+      >
+        Open Inquiry in Email Client
+      </a>
+    </div>
+    <p
+      class="form_note form_note-failed text-style-main"
+      role="alert"
+    >
+      {errorMessage}
+    </p>
+  </div>
+)}
+
+<script>
+  for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
+    const fields = form.querySelector<HTMLFormElement>(".form_fields");
+    if (!fields) {
+      continue;
+    }
+
+    const submit = fields.querySelector<HTMLButtonElement | HTMLInputElement>(
+      'button:not([type]), button[type="submit"], input[type="submit"]',
+    );
+    const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
+
+    fields.addEventListener("submit", async (event) => {
+      const endpoint = form.dataset["endpoint"];
+
+      if (!fields.checkValidity()) {
+        return;
+      }
+
+      event.preventDefault();
+      form.dataset["state"] = "sending";
+      if (submit) {
+        submit.disabled = true;
+      }
+
+      try {
+        if (endpoint) {
+          const answer = await fetch(endpoint, {
+            method: fields.method || "post",
+            body: new FormData(fields),
+            headers: { Accept: "application/json" },
+          });
+          if (!answer.ok) {
+            throw new Error(String(answer.status));
+          }
+        } else if (mailtoLink) {
+          const entries = [...new FormData(fields)]
+            .filter(([, val]) => String(val).trim().length > 0)
+            .map(([key, val]) => `${key}: ${String(val)}`);
+          const recipient = form.dataset["fallbackEmail"] || "";
+          const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
+          const body = encodeURIComponent(entries.join("\n"));
+          mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+          mailtoLink.hidden = false;
+        }
+        form.dataset["state"] = "sent";
+        fields.reset();
+      } catch {
+        form.dataset["state"] = "failed";
+        if (submit) {
+          submit.disabled = false;
+        }
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .form_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      width: 100%;
+    }
+
+    .form_fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      gap: var(--space-8) var(--space-8);
+    }
+
+    .form_note {
+      display: none;
+      padding: var(--space-4) var(--space-5);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+    }
+
+    .form_mailto-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: var(--space-3);
+      font-weight: var(--primary-semibold);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    .form_wrap[data-state="sent"] {
+      & .form_fields {
+        display: none;
+      }
+
+      & .form_note-sent {
+        display: block;
+      }
+    }
+
+    .form_wrap[data-state="failed"] .form_note-failed {
+      display: block;
+      color: var(--text);
+    }
+  }
+</style>

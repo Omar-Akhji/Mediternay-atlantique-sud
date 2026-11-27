@@ -1,0 +1,284 @@
+---
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+import CtaBanner from "@/components/content/CtaBanner.astro";
+import ExcursionProgram from "@/components/content/ExcursionProgram.astro";
+import HighlightsBox from "@/components/content/HighlightsBox.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TripDetailsSidebar from "@/components/content/TripDetailsSidebar.astro";
+import TripDossier from "@/components/content/TripDossier.astro";
+import TripInfoCards from "@/components/content/TripInfoCards.astro";
+import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
+import TripBookingCard from "@/components/islands/TripBookingCard.vue";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { formatPrice } from "@/data/morocco.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/utils/schema.ts";
+
+export async function getStaticPaths() {
+  const excursions = await getCollection("excursions");
+  return excursions.map((excursion) => ({ params: { slug: excursion.id }, props: { excursion } }));
+}
+
+interface Props {
+  excursion: CollectionEntry<"excursions">;
+}
+
+const { excursion } = Astro.props;
+const { Content } = await render(excursion);
+const allExcursions = await getCollection("excursions");
+const relatedExcursions = allExcursions
+  .filter((item) => item.id !== excursion.id)
+  .toSorted((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const words = excursion.data.title.split(" ");
+const splitIdx = Math.max(1, Math.ceil(words.length / 2));
+const titleLeft = words.slice(0, splitIdx).join(" ");
+const titleRight = words.slice(splitIdx).join(" ") || "DAY TRIP";
+
+const excursionPath = `/excursions/${excursion.id}`;
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Day Trips & Excursions", path: "/excursions" },
+  { name: excursion.data.title, path: excursionPath },
+];
+
+const imageAbsoluteUrl = absoluteUrl(excursion.data.heroImage.src, Astro.site);
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTouristTripSchema(
+    {
+      title: excursion.data.title,
+      summary: excursion.data.summary,
+      path: excursionPath,
+      priceEur: excursion.data.priceEur,
+      touristTypes: ["Day Trippers", "Couples & Families", "Private Travelers"],
+      stops: [excursion.data.departureCity, ...excursion.data.highlights],
+    },
+    imageAbsoluteUrl,
+    Astro.site,
+  ),
+];
+
+const excursionMetrics = [
+  { label: "Duration", value: excursion.data.durationLabel },
+  { label: "Departure", value: excursion.data.departureCity },
+  { label: "Road Pace", value: excursion.data.driveTime },
+  { label: "Base Rate", value: `${formatPrice(excursion.data.priceEur, "EUR")} / guest` },
+];
+
+const dossierAnchors = [
+  { id: "overview", label: "Overview" },
+  { id: "highlights", label: "Highlights" },
+  { id: "day-plan", label: "Schedule" },
+  { id: "coverage", label: "Coverage" },
+  { id: "more-trips", label: "More Day Trips" },
+];
+
+const stagePhaseLabels = ["First visit", "Core stop", "Final stop"] as const;
+
+const programStages = [
+  {
+    description: `Door-to-door morning collection directly from your riad, hotel, or port in ${excursion.data.departureCity} in a private air-conditioned tourist vehicle.`,
+    location: `${excursion.data.departureCity} pickup`,
+    time: "Departure",
+    title: `Private collection from ${excursion.data.departureCity}`,
+  },
+  ...excursion.data.highlights.map((highlight, idx) => ({
+    description: `Unrushed private visit dedicated to ${highlight.toLowerCase()}, with scenic viewpoints and timing adjusted to your group.`,
+    location: stagePhaseLabels[idx] ?? "Route stop",
+    time: `Stop ${String(idx + 1).padStart(2, "0")}`,
+    title: highlight,
+  })),
+  {
+    description: `Direct late-afternoon return drive back to your accommodation in ${excursion.data.departureCity}, arriving comfortably before dinner.`,
+    location: `${excursion.data.departureCity} drop-off`,
+    time: "Return",
+    title: `Evening return to ${excursion.data.departureCity}`,
+  },
+];
+
+const includedItems = [
+  "Private air-conditioned tourist vehicle and all fuel costs",
+  "Licensed English- and French-speaking Moroccan driver",
+  `Door-to-door pickup and return at your ${excursion.data.departureCity} accommodation`,
+  "Flexible departure time with panoramic photo stops along the route",
+];
+
+const excludedItems = [
+  "Lunch and beverages (your driver recommends vetted local terraces)",
+  "Optional local monument tickets or certified site guides if requested",
+  "Personal expenses and discretionary gratuities",
+];
+
+const goodToKnowItems = [
+  `Operates strictly privately (${excursion.data.durationLabel}, ${excursion.data.driveTime.toLowerCase()}) with zero shared minibus delays.`,
+  "Morning departure adjusts around breakfast, port docking hours, or airport arrivals.",
+  "Bring comfortable walking footwear and a light layer for coastal wind or Atlas altitude.",
+];
+---
+
+<BaseLayout
+  description={excursion.data.summary}
+  image={excursion.data.heroImage.src}
+  {schema}
+  title={`${excursion.data.title}: Private Day Trip from ${excursion.data.departureCity}`}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref="#day-plan"
+    ctaLabel="Inspect Schedule"
+    description={excursion.data.summary}
+    image={excursion.data.heroImage}
+    imageAlt={excursion.data.heroAlt}
+    pageNumber="04"
+    subtitle={`PRIVATE DAY EXCURSION FROM ${excursion.data.departureCity.toUpperCase()}`}
+    {titleLeft}
+    {titleRight}
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <TripDossier
+      anchors={dossierAnchors}
+      dossierCode={`EXCURSION LOG · NO. ${String(excursion.data.order).padStart(2, "0")}`}
+      dossierTitle={excursion.data.title}
+      headingId="excursion-title"
+    >
+      <TripMetricsGrid metrics={excursionMetrics} />
+
+      <section
+        aria-labelledby="overview-heading"
+        class="trip-dossier_chapter-first"
+        id="overview"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">00</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="overview-heading"
+          >
+            Excursion brief
+          </h3>
+        </div>
+
+        <RichText maxWidth={62}>
+          <Content />
+        </RichText>
+      </section>
+
+      <HighlightsBox
+        chapterNumber="01"
+        id="highlights"
+        idPrefix="excursion"
+        items={excursion.data.highlights}
+        note={`Private round-trip escape from ${excursion.data.departureCity} (${excursion.data.driveTime.toLowerCase()}).`}
+        title="What defines this day trip"
+      />
+
+      <div
+        class="trip-dossier_chapter"
+        id="day-plan"
+      >
+        <ExcursionProgram
+          chapterNumber="02"
+          lead={`${excursion.data.durationLabel} door to door with ${excursion.data.driveTime.toLowerCase()}. Every departure adjusts around your schedule.`}
+          programTitle="Day trip schedule"
+          stages={programStages}
+        />
+      </div>
+
+      <section
+        aria-labelledby="excursion-coverage-heading"
+        class="trip-dossier_chapter"
+        id="coverage"
+      >
+        <TripInfoCards
+          chapterNumber="03"
+          excluded={excludedItems}
+          goodToKnow={goodToKnowItems}
+          idPrefix="excursion"
+          included={includedItems}
+        />
+      </section>
+
+      <TripDetailsSidebar
+        assurances={[
+          `Direct door-to-door pickup from any riad, hotel, or port in ${excursion.data.departureCity}`,
+          "100% private vehicle with flexible departure and photo-stop pacing",
+          "Zero deposit required to confirm availability and pricing",
+        ]}
+        slot="aside"
+      >
+        <TripBookingCard
+          client:load
+          departureCity={excursion.data.departureCity}
+          driveLabel={excursion.data.driveTime}
+          durationLabel={excursion.data.durationLabel}
+          kind="excursion"
+          priceEur={excursion.data.priceEur}
+          title={excursion.data.title}
+        />
+      </TripDetailsSidebar>
+    </TripDossier>
+  </Section>
+
+  <Section
+    id="more-trips"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>More Single-Day Escapes</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        Other private excursions across Morocco
+      </Heading>
+    </ContentWrapper>
+    <Grid
+      large={3}
+      medium={2}
+    >
+      {relatedExcursions.map((rel) => (
+        <Card
+          buttonHref={`/excursions/${rel.id}`}
+          buttonLabel="View Day Trip Details"
+          eyebrow={`From ${rel.data.departureCity} · ${rel.data.durationLabel}`}
+          heading={rel.data.title}
+          image={rel.data.heroImage}
+          imageAlt={rel.data.heroAlt}
+          meta={`From ${formatPrice(rel.data.priceEur, "EUR")}`}
+          text={rel.data.summary}
+          variant="stacked"
+        />
+      ))}
+    </Grid>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <CtaBanner
+      heading={`Pair "${excursion.data.title}" with an airport transfer or multi-day tour`}
+      text="Our Marrakech desk can link single-day excursions with private inter-city transfers and handpicked riads under one unified itinerary."
+      whatsappText={`Hello Mediterany Atlantic Sud, I would like to book the private day excursion "${excursion.data.title}" from ${excursion.data.departureCity}.`}
+    />
+  </Section>
+</BaseLayout>
