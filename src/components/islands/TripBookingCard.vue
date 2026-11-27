@@ -279,8 +279,8 @@ function incrementTravelers() {
   .trip-booking_card {
     display: flex;
     flex-direction: column;
-    gap: var(--fib-md);
-    padding: var(--fib-md);
+    gap: var(--fib-sm);
+    padding: var(--fib-sm) var(--fib-md);
     border-radius: var(--card-inner-radius);
     border: var(--border-width) solid var(--border);
     background-color: var(--background-3);
@@ -368,12 +368,14 @@ function incrementTravelers() {
 
   .trip-booking_row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--fib-sm);
+    gap: var(--fib-xs) var(--fib-sm);
   }
 
   .trip-booking_field-copy {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.1875rem;
@@ -548,7 +550,18 @@ function incrementTravelers() {
 
   .trip-booking_wa-arrow {
     color: var(--gold);
+    display: inline-block;
     transition: transform var(--hover-duration) var(--ease-snappy);
+  }
+
+  :dir(rtl) .trip-booking_wa-arrow {
+    transform: scaleX(-1);
+  }
+
+  @media (hover: hover) {
+    :dir(rtl) .trip-booking_wa-link:hover .trip-booking_wa-arrow {
+      transform: scaleX(-1) translateX(0.25rem);
+    }
   }
 
   .trip-booking_footnote {

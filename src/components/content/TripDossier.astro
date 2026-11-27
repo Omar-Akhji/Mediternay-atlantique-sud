@@ -323,9 +323,9 @@ const asideContent = await slotContent(Astro.slots, "aside");
     .trip-dossier_aside {
       min-width: 0;
 
-      @media (width >= 64rem) {
+      @media (width >= 64rem) and (height >= 44rem) {
         position: sticky;
-        top: calc(var(--nav-height) + var(--fib-md));
+        top: calc(var(--nav-height) + var(--fib-xs));
       }
     }
 

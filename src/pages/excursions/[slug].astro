@@ -165,7 +165,7 @@ const goodToKnowItems = [
         id="overview"
       >
         <div class="trip-dossier_chapter-bar">
-          <span class="trip-dossier_chapter-num">00</span>
+          <span class="trip-dossier_chapter-num">01</span>
           <h3
             class="trip-dossier_chapter-title text-style-h4"
             id="overview-heading"
@@ -180,7 +180,7 @@ const goodToKnowItems = [
       </section>
 
       <HighlightsBox
-        chapterNumber="01"
+        chapterNumber="02"
         id="highlights"
         idPrefix="excursion"
         items={excursion.data.highlights}
@@ -193,7 +193,7 @@ const goodToKnowItems = [
         id="day-plan"
       >
         <ExcursionProgram
-          chapterNumber="02"
+          chapterNumber="03"
           lead={`${excursion.data.durationLabel} door to door with ${excursion.data.driveTime.toLowerCase()}. Every departure adjusts around your schedule.`}
           programTitle="Day trip schedule"
           stages={programStages}
@@ -206,7 +206,7 @@ const goodToKnowItems = [
         id="coverage"
       >
         <TripInfoCards
-          chapterNumber="03"
+          chapterNumber="04"
           excluded={excludedItems}
           goodToKnow={goodToKnowItems}
           idPrefix="excursion"

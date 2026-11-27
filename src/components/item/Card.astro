@@ -249,7 +249,6 @@ if (render && import.meta.env.DEV) {
     }
 
     .card_panel {
-      position: relative;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -259,6 +258,7 @@ if (render && import.meta.env.DEV) {
       overflow: clip;
 
       .cover > & {
+        position: relative;
         justify-content: flex-end;
         min-height: calc(var(--_min-height) - var(--_shell-pad) * 2);
       }
@@ -290,13 +290,17 @@ if (render && import.meta.env.DEV) {
         &::before {
           inset-block-start: 0.75rem;
           inset-inline-start: 0.75rem;
-          border-width: 0.0938rem 0 0 0.0938rem;
+          border-width: 0;
+          border-block-start-width: 0.0938rem;
+          border-inline-start-width: 0.0938rem;
         }
 
         &::after {
           inset-block-end: 0.75rem;
           inset-inline-end: 0.75rem;
-          border-width: 0 0.0938rem 0.0938rem 0;
+          border-width: 0;
+          border-block-end-width: 0.0938rem;
+          border-inline-end-width: 0.0938rem;
         }
       }
 
@@ -344,15 +348,12 @@ if (render && import.meta.env.DEV) {
       width: 100%;
 
       .cover & {
-        position: relative;
         z-index: 1;
         flex-grow: 0;
       }
     }
 
     .card_body {
-      position: relative;
-      z-index: 2;
       display: flex;
       flex-direction: column;
       gap: var(--fib-sm);
@@ -402,6 +403,7 @@ if (render && import.meta.env.DEV) {
         content: "";
         position: absolute;
         inset: 0;
+        z-index: 4;
         border-radius: var(--_radius);
       }
 
