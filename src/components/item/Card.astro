@@ -76,6 +76,7 @@ const hasImage = variant !== "default" && Boolean(image);
 const hasHeader = variant !== "cover" && Boolean(eyebrow || meta);
 const hasContent = Boolean(eyebrow || meta || heading || text || buttonLabel);
 const hasTheme = variant !== "stacked" && theme !== "inherit";
+const BodyTag = heading && (text || (variant === "cover" && eyebrow)) ? "hgroup" : "div";
 
 if (render && import.meta.env.DEV) {
   if (variant === "stacked" && theme !== "inherit") {
@@ -129,11 +130,11 @@ if (render && import.meta.env.DEV) {
       )}
       {hasContent && (
         <div class="card_content">
-          <div class="card_body">
+          <BodyTag class="card_body">
             {variant === "cover" && eyebrow && (
-              <span class="card_shell-eyebrow is-cover">
+              <p class="card_shell-eyebrow is-cover">
                 <Fragment set:html={eyebrow} />
-              </span>
+              </p>
             )}
             <Heading
               class="card_title"
@@ -147,7 +148,7 @@ if (render && import.meta.env.DEV) {
                 <Fragment set:html={text} />
               </Paragraph>
             )}
-          </div>
+          </BodyTag>
           {buttonLabel && (
             <div class="card_actions">
               {buttonHref ?
@@ -234,6 +235,7 @@ if (render && import.meta.env.DEV) {
       line-height: 1.3;
 
       &.is-cover {
+        margin: 0;
         color: var(--gold);
       }
     }

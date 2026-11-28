@@ -24,20 +24,23 @@ import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/ut
 
 export async function getStaticPaths() {
   const excursions = await getCollection("excursions");
-  return excursions.map((excursion) => ({ params: { slug: excursion.id }, props: { excursion } }));
+  const sortedExcursions = excursions.toSorted((a, b) => a.data.order - b.data.order);
+  return sortedExcursions.map((excursion) => ({
+    params: { slug: excursion.id },
+    props: {
+      excursion,
+      relatedExcursions: sortedExcursions.filter((item) => item.id !== excursion.id).slice(0, 3),
+    },
+  }));
 }
 
 interface Props {
   excursion: CollectionEntry<"excursions">;
+  relatedExcursions: CollectionEntry<"excursions">[];
 }
 
-const { excursion } = Astro.props;
+const { excursion, relatedExcursions } = Astro.props;
 const { Content } = await render(excursion);
-const allExcursions = await getCollection("excursions");
-const relatedExcursions = allExcursions
-  .filter((item) => item.id !== excursion.id)
-  .toSorted((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
 
 const words = excursion.data.title.split(" ");
 const splitIdx = Math.max(1, Math.ceil(words.length / 2));
@@ -223,7 +226,7 @@ const goodToKnowItems = [
         slot="aside"
       >
         <TripBookingCard
-          client:load
+          client:visible={{ rootMargin: "200px" }}
           departureCity={excursion.data.departureCity}
           driveLabel={excursion.data.driveTime}
           durationLabel={excursion.data.durationLabel}

@@ -65,7 +65,7 @@ const asideContent = await slotContent(Astro.slots, "aside");
         class="trip-dossier_article"
       >
         {dossierTitle && (
-          <header class="trip-dossier_article-head">
+          <hgroup class="trip-dossier_article-head">
             {dossierCode && <p class="trip-dossier_code">{dossierCode}</p>}
             <h2
               class="trip-dossier_article-title text-style-h2"
@@ -73,7 +73,7 @@ const asideContent = await slotContent(Astro.slots, "aside");
             >
               {dossierTitle}
             </h2>
-          </header>
+          </hgroup>
         )}
 
         <div class="trip-dossier_main">

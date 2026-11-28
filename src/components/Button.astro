@@ -108,7 +108,7 @@ const {
 
 const isLink = element === "link";
 const Tag = isLink ? "a" : "button";
-const tagAttrs = isLink ? { href: href || "#" } : { type: type === "submit" ? undefined : type };
+const tagAttrs = isLink ? { href: href || "#" } : { type };
 
 const marks = { play, close, arrow };
 /* main and link are written, the rest are marks with a label. */
@@ -148,6 +148,7 @@ const named = {
       >
         <span class="button_arrows">
           <svg
+            aria-hidden="true"
             class="button_arrow button_arrow-default"
             fill="none"
             focusable="false"
@@ -160,6 +161,7 @@ const named = {
             <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
           </svg>
           <svg
+            aria-hidden="true"
             class="button_arrow button_arrow-hover"
             fill="none"
             focusable="false"

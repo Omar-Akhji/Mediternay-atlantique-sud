@@ -79,7 +79,7 @@ const schema = [
   description={gateway.intro}
   {schema}
   schemaType="CollectionPage"
-  title={`${gateway.headline} (${gateway.airportCode}): Private Circuits`}
+  title={`${gateway.headline} (${gateway.airportCode})`}
 >
   <PageHero
     {breadcrumbs}
@@ -102,6 +102,7 @@ const schema = [
     <Grid large={2}>
       <ChecklistCard
         heading={`Top Private Routes Leaving ${gateway.city}`}
+        headingTag="h2"
         items={gateway.bestRoutes}
       />
       <ContentWrapper>
@@ -132,7 +133,7 @@ const schema = [
       <Heading tag="h2">Private itineraries departing {gateway.city}</Heading>
     </ContentWrapper>
     <TourFilter
-      client:visible
+      client:visible={{ rootMargin: "200px" }}
       initialDeparture={gateway.slug}
       tours={orderedTours}
     />

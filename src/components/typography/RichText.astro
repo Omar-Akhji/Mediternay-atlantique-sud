@@ -112,6 +112,15 @@ const content = await slotContent(Astro.slots);
         overflow-x: auto;
       }
 
+      & table caption {
+        caption-side: top;
+        text-align: start;
+        font-size: 0.875rem;
+        font-weight: var(--primary-semibold);
+        color: var(--text-2);
+        margin-block-end: var(--space-2);
+      }
+
       & :is(img, video, iframe) {
         max-width: 100%;
         height: auto;

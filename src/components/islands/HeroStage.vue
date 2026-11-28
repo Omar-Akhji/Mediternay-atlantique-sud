@@ -283,7 +283,7 @@ const topNavLinks = [
         :key="activeSlide.id"
         class="travel-hero_content"
       >
-        <div class="travel-hero_headline-group">
+        <hgroup class="travel-hero_headline-group">
           <h1 class="travel-hero_title">
             <span class="travel-hero_title-left hero-anim_title-left">
               <svg
@@ -328,50 +328,50 @@ const topNavLinks = [
               </span>
             </span>
           </h1>
-        </div>
-
-        <div class="travel-hero_copy">
           <p class="travel-hero_subtitle hero-anim_subtitle">{{ activeSlide.subtitle }}</p>
           <p class="travel-hero_desc hero-anim_desc">{{ activeSlide.description }}</p>
-          <button
-            type="button"
-            class="button_wrap travel-hero_cta hero-anim_cta"
-            @click="openBooking"
+        </hgroup>
+
+        <button
+          type="button"
+          class="button_wrap travel-hero_cta hero-anim_cta"
+          @click="openBooking"
+        >
+          <span class="button_text text-style-trim">{{ activeSlide.ctaLabel }}</span>
+          <span
+            class="button_badge"
+            aria-hidden="true"
           >
-            <span class="button_text text-style-trim">{{ activeSlide.ctaLabel }}</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  focusable="false"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  focusable="false"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
+            <span class="button_arrows">
+              <svg
+                aria-hidden="true"
+                class="button_arrow button_arrow-default"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="button_arrow button_arrow-hover"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
+              </svg>
             </span>
-          </button>
-        </div>
+          </span>
+        </button>
       </div>
 
       <div
@@ -727,14 +727,14 @@ const topNavLinks = [
     margin-inline: auto;
     padding-inline: clamp(1.5rem, 6vw, 5.5rem);
     padding-block: clamp(2rem, 5vh, 3.75rem);
-    gap: clamp(1.75rem, 4.5vh, 3.5rem);
+    gap: 1.375rem;
     text-shadow: 0 0.125rem 1rem rgb(5 46 56 / 0.28);
   }
 
   .travel-hero_headline-group {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.875rem;
   }
 
   .travel-hero_title {
@@ -782,14 +782,9 @@ const topNavLinks = [
     filter: url("#world-chalk-texture");
   }
 
-  .travel-hero_copy {
-    max-width: 34rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-  }
-
   .travel-hero_subtitle {
+    margin-block-start: calc(clamp(1.75rem, 4.5vh, 3.5rem) - 0.875rem);
+    max-width: 34rem;
     font-size: clamp(1.0625rem, 1.75vw, 1.75rem);
     font-weight: var(--primary-medium);
     letter-spacing: 0.04em;
@@ -806,7 +801,7 @@ const topNavLinks = [
   }
 
   .travel-hero_cta {
-    margin-top: 0.5rem;
+    margin-block-start: 0;
     align-self: flex-start;
     text-shadow: none;
   }

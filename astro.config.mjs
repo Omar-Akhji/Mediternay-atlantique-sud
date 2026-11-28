@@ -10,8 +10,31 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ],
+      scriptDirective: { resources: ["'self'", "'inline-speculation-rules'"] },
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }] },
+    },
+  },
   integrations: [
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          // Vue 3.5's @vue/shared HTML tag list omits the standard HTML <search> landmark element.
+          isCustomElement: (tag) => tag === "search",
+        },
+      },
+    }),
     htmlValidate(),
     sitemap({ filter: (page) => !isNoindexRoute(new URL(page).pathname) }),
   ],
@@ -22,6 +45,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       weights: [300, 400, 500, 600, 700, 800],
       styles: ["normal"],
+      subsets: ["latin"],
     },
     {
       name: "JetBrains Mono",

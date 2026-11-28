@@ -4,7 +4,7 @@ import { Font } from "astro:assets";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/consts.ts";
 import type { SeoProps } from "@/types.ts";
 import { absoluteUrl } from "@/utils/schema.ts";
-import { isNoindexRoute } from "@/utils/seo.ts";
+import { formatMetaDescription, formatPageTitle, isNoindexRoute } from "@/utils/seo.ts";
 
 type Props = SeoProps;
 
@@ -21,7 +21,8 @@ const {
 
 const isNoindex = noindex ?? isNoindexRoute(Astro.url.pathname);
 
-const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const pageTitle = formatPageTitle(title, SITE_NAME);
+const metaDescription = formatMetaDescription(description);
 const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site ?? SITE_URL).href;
 
@@ -41,6 +42,32 @@ const schemaItems =
   : Array.isArray(schema) ? schema.map((item) => ({ "@context": "https://schema.org", ...item }))
   : [{ ...defaultSchema, ...schema }];
 const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", String.raw`\u003c`));
+const speculationRules = JSON.stringify({
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/example-components" } },
+          { not: { selector_matches: "[data-no-prerender]" } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: "/example-components" } },
+          { not: { selector_matches: "[data-no-prerender]" } },
+        ],
+      },
+      eagerness: "conservative",
+    },
+  ],
+}).replaceAll("<", String.raw`\u003c`);
 ---
 
 <meta charset="utf-8" />
@@ -54,6 +81,12 @@ const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", St
 />
 <meta
   content="#0d5b71"
+  media="(prefers-color-scheme: light)"
+  name="theme-color"
+/>
+<meta
+  content="#062026"
+  media="(prefers-color-scheme: dark)"
   name="theme-color"
 />
 <meta
@@ -70,7 +103,7 @@ const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", St
 <Font cssVariable="--font-jetbrains-mono" />
 <title>{pageTitle}</title>
 <meta
-  content={description}
+  content={metaDescription}
   name="description"
 />
 <link
@@ -105,7 +138,7 @@ const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", St
   property="og:title"
 />
 <meta
-  content={description}
+  content={metaDescription}
   property="og:description"
 />
 <meta
@@ -126,7 +159,7 @@ const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", St
   name="twitter:title"
 />
 <meta
-  content={description}
+  content={metaDescription}
   name="twitter:description"
 />
 <meta
@@ -149,6 +182,13 @@ const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", St
     type="application/ld+json"
   />
 ))}
+{!isNoindex && (
+  /* eslint-disable-next-line astro/no-unsafe-inline-scripts -- Inert JSON Speculation Rules block */
+  <script
+    set:html={speculationRules}
+    type="speculationrules"
+  />
+)}
 <meta
   content={Astro.generator}
   name="generator"

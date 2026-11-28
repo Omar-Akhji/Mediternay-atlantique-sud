@@ -6,13 +6,25 @@ interface Props extends HTMLAttributes<"article"> {
   render?: boolean;
   /** Card title displayed above the list. */
   heading: string;
+  /** Semantic heading level. Defaults to `h3`. */
+  headingTag?: "h2" | "h3" | "h4";
   /** List items rendered inside the card. */
   items: readonly string[];
   /** Visual marker style. Defaults to `check`. */
   variant?: "check" | "minus" | "dot";
 }
 
-const { render = true, heading, items, variant = "check", class: className, ...rest } = Astro.props;
+const {
+  render = true,
+  heading,
+  headingTag = "h3",
+  items,
+  variant = "check",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const HeadingTag = headingTag;
 ---
 
 {render && heading && items.length > 0 && (
@@ -21,7 +33,7 @@ const { render = true, heading, items, variant = "check", class: className, ...r
     data-animate="fade-up"
     {...rest}
   >
-    <h3 class="text-style-h5 checklist-card_title">{heading}</h3>
+    <HeadingTag class="text-style-h5 checklist-card_title">{heading}</HeadingTag>
     <ul
       class="checklist-card_list"
       role="list"
@@ -34,6 +46,7 @@ const { render = true, heading, items, variant = "check", class: className, ...r
           >
             {variant === "check" && (
               <svg
+                aria-hidden="true"
                 fill="none"
                 stroke="currentColor"
                 stroke-linecap="round"
@@ -46,6 +59,7 @@ const { render = true, heading, items, variant = "check", class: className, ...r
             )}
             {variant === "minus" && (
               <svg
+                aria-hidden="true"
                 fill="none"
                 stroke="currentColor"
                 stroke-linecap="round"
@@ -57,6 +71,7 @@ const { render = true, heading, items, variant = "check", class: className, ...r
             )}
             {variant === "dot" && (
               <svg
+                aria-hidden="true"
                 fill="currentColor"
                 viewBox="0 0 16 16"
               >

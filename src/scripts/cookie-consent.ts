@@ -1,4 +1,4 @@
-export interface ConsentRecord {
+interface ConsentRecord {
   analytics: boolean;
   essential: true;
   expiresAt: number;
@@ -57,7 +57,7 @@ function applyConsentState(record: ConsentRecord): void {
   globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: record }));
 }
 
-export function readConsent(): ConsentRecord | null {
+function readConsent(): ConsentRecord | null {
   try {
     const raw = globalThis.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -77,7 +77,7 @@ export function readConsent(): ConsentRecord | null {
   }
 }
 
-export function writeConsent(preferences: boolean, analytics: boolean): ConsentRecord {
+function writeConsent(preferences: boolean, analytics: boolean): ConsentRecord {
   const now = Date.now();
   const record: ConsentRecord = {
     analytics,
@@ -98,7 +98,7 @@ export function writeConsent(preferences: boolean, analytics: boolean): ConsentR
   return record;
 }
 
-export function clearConsent(): void {
+function clearConsent(): void {
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
   } catch {
@@ -109,7 +109,7 @@ export function clearConsent(): void {
   globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: null }));
 }
 
-export function initCookieConsent(): void {
+function initCookieConsent(): void {
   const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
   const dialog = document.querySelector<HTMLDialogElement>("[data-cookie-dialog]");
   if (!banner || !dialog || banner.dataset["cookieInit"] === "true") {
@@ -255,3 +255,5 @@ if (document.readyState === "loading") {
 } else {
   initCookieConsent();
 }
+
+export { initCookieConsent };

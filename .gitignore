@@ -25,6 +25,17 @@ pnpm-lock.yaml
 # local agent settings
 .claude/settings.local.json
 
+# locally installed agent skills
+.agents/skills/
+.claude/skills/
+.codex/skills/
+.cursor/skills/
+.gemini/skills/
+.agent/skills/
+.kiro/skills/
+.adal/skills/
+skills-lock.json
+
 # lint and type caches
 .eslintcache
 .stylelintcache

@@ -27,17 +27,19 @@ import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/ut
 
 export async function getStaticPaths() {
   const tours = await getCollection("tours");
-  return tours.map((tour) => ({ params: { slug: tour.id }, props: { tour } }));
+  return tours.map((tour) => ({
+    params: { slug: tour.id },
+    props: { tour, relatedTours: tours.filter((t) => t.id !== tour.id).slice(0, 3) },
+  }));
 }
 
 interface Props {
+  relatedTours: CollectionEntry<"tours">[];
   tour: CollectionEntry<"tours">;
 }
 
-const { tour } = Astro.props;
+const { tour, relatedTours } = Astro.props;
 const { Content } = await render(tour);
-const allTours = await getCollection("tours");
-const relatedTours = allTours.filter((t) => t.id !== tour.id).slice(0, 3);
 
 const words = tour.data.shortTitle.split(" ");
 const splitIdx = Math.max(1, Math.ceil(words.length / 2));
@@ -96,7 +98,7 @@ const goodToKnowItems = [
   description={tour.data.summary}
   image={tour.data.heroImage.src}
   {schema}
-  title={tour.data.title}
+  title={`${tour.data.durationDays}-Day ${tour.data.shortTitle}`}
 >
   <PageHero
     {breadcrumbs}
@@ -235,7 +237,7 @@ const goodToKnowItems = [
 
       <TripDetailsSidebar slot="aside">
         <TripBookingCard
-          client:load
+          client:visible={{ rootMargin: "200px" }}
           departureCity={tour.data.startCityLabel}
           driveLabel={tour.data.style}
           durationLabel={tour.data.durationLabel}

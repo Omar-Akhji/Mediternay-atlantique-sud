@@ -52,11 +52,12 @@ const gatewayImages = {
   },
 } as const;
 
-const allTours = await getCollection("tours");
+const [allTours, rawDestinations] = await Promise.all([
+  getCollection("tours"),
+  getCollection("destinations"),
+]);
 const sortedTours = allTours.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured));
 const serializedTours = sortedTours.map((tour) => serializeTour(tour));
-
-const rawDestinations = await getCollection("destinations");
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
 
 const homeSchema = [
@@ -68,7 +69,7 @@ const homeSchema = [
 <LandingLayout
   description="Private Morocco journeys from Tangier's Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla."
   schema={homeSchema}
-  title="Private Morocco Tours: Mediterranean North, Sahara & Atlantic South"
+  title="Private Morocco Tours: North to Sahara & South"
 >
   <!-- Hero -->
   <HeroStage
@@ -161,7 +162,7 @@ const homeSchema = [
       </ButtonWrapper>
     </ContentWrapper>
     <TourFilter
-      client:visible
+      client:visible={{ rootMargin: "200px" }}
       tours={serializedTours}
     />
   </Section>
@@ -222,7 +223,7 @@ const homeSchema = [
     theme="light"
   >
     <FleetTourneoShowcase
-      client:load
+      client:visible={{ rootMargin: "300px" }}
       frontSrc={fleetFront.src}
       interiorSrc={fleetInterior.src}
       sideSrc={fleetSide.src}

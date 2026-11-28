@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
 
 interface Props {
@@ -105,6 +105,20 @@ async function copySummary() {
     copied.value = false;
   }
 }
+
+function handleBackdropClick(event: MouseEvent) {
+  if (event.target === dialogRef.value) {
+    emit("close");
+  }
+}
+
+onMounted(() => {
+  dialogRef.value?.addEventListener("click", handleBackdropClick);
+});
+
+onBeforeUnmount(() => {
+  dialogRef.value?.removeEventListener("click", handleBackdropClick);
+});
 </script>
 
 <template>
@@ -116,16 +130,9 @@ async function copySummary() {
     @cancel.prevent="emit('close')"
     @close="if (open) emit('close');"
   >
-    <button
-      type="button"
-      class="booking-modal_backdrop"
-      tabindex="-1"
-      aria-label="Close inquiry dialog"
-      @click="emit('close')"
-    />
     <div class="booking-modal_card theme-light">
       <div class="booking-modal_header">
-        <div>
+        <hgroup>
           <p class="booking-modal_eyebrow">Mediterany Atlantic Sud Concierge</p>
           <h2
             id="booking-modal-title"
@@ -133,7 +140,7 @@ async function copySummary() {
           >
             Request Private Itinerary
           </h2>
-        </div>
+        </hgroup>
         <button
           ref="closeBtnRef"
           type="button"
@@ -181,6 +188,7 @@ async function copySummary() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -192,6 +200,7 @@ async function copySummary() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -216,6 +225,7 @@ async function copySummary() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -227,6 +237,7 @@ async function copySummary() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -254,6 +265,7 @@ async function copySummary() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -265,6 +277,7 @@ async function copySummary() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -380,6 +393,7 @@ async function copySummary() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -391,6 +405,7 @@ async function copySummary() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -417,6 +432,7 @@ async function copySummary() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -428,6 +444,7 @@ async function copySummary() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -474,15 +491,6 @@ async function copySummary() {
       background-color: color-mix(in sRGB, var(--dark-900) 76%, transparent);
       backdrop-filter: blur(0.5rem);
     }
-  }
-
-  .booking-modal_backdrop {
-    position: absolute;
-    inset: 0;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    cursor: default;
   }
 
   .booking-modal_card {

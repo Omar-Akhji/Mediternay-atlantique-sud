@@ -84,7 +84,8 @@ const schema = [
     theme="light"
   >
     <TourFilter
-      client:load
+      client:visible={{ rootMargin: "200px" }}
+      headingTag="h2"
       tours={serializedTours}
     />
   </Section>

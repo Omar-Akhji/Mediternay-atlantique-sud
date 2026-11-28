@@ -49,13 +49,15 @@ const {
           aria-labelledby={`${idPrefix}-included-heading`}
           class="trip-folio_dark theme-dark"
         >
-          <p class="trip-folio_kicker">Included in your private rate</p>
-          <h4
-            class="trip-folio_col-title text-style-h4"
-            id={`${idPrefix}-included-heading`}
-          >
-            Covered door to door
-          </h4>
+          <hgroup class="trip-folio_col-head">
+            <p class="trip-folio_kicker">Included in your private rate</p>
+            <h4
+              class="trip-folio_col-title text-style-h4"
+              id={`${idPrefix}-included-heading`}
+            >
+              Covered door to door
+            </h4>
+          </hgroup>
           <ul
             class="trip-folio_list"
             role="list"
@@ -180,6 +182,12 @@ const {
       padding: var(--fib-lg);
       border-radius: var(--radius-main);
       border: var(--border-width) solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+    }
+
+    .trip-folio_col-head {
       display: flex;
       flex-direction: column;
       gap: var(--fib-sm);

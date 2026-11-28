@@ -207,6 +207,7 @@ function incrementTravelers() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -218,6 +219,7 @@ function incrementTravelers() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"

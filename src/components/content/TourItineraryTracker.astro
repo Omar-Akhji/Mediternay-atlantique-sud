@@ -76,11 +76,10 @@ const {
             </span>
 
             <div class="tour-log_entry">
-              <div class="tour-log_entry-top">
+              <hgroup class="tour-log_entry-top">
                 <h4 class="tour-log_stage-title text-style-h5">{day.title}</h4>
-              </div>
-
-              <p class="tour-log_desc">{day.description}</p>
+                <p class="tour-log_desc">{day.description}</p>
+              </hgroup>
 
               <dl class="tour-log_telemetry">
                 <div class="tour-log_metric">
@@ -226,7 +225,10 @@ const {
     }
 
     .tour-log_entry-top {
-      padding-top: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+      padding-block-start: 0.25rem;
     }
 
     .tour-log_stage-title {

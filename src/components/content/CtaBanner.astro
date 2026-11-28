@@ -48,14 +48,16 @@ const whatsappHref = buildWhatsAppUrl(whatsappText);
   >
     <div class="cta-banner_body">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <Heading
-        maxWidth={26}
-        tag="h2"
-        variant="h3"
-      >
-        {heading}
-      </Heading>
-      <Paragraph maxWidth={56}>{text}</Paragraph>
+      <hgroup class="cta-banner_heading-group">
+        <Heading
+          maxWidth={26}
+          tag="h2"
+          variant="h3"
+        >
+          {heading}
+        </Heading>
+        <Paragraph maxWidth={56}>{text}</Paragraph>
+      </hgroup>
     </div>
     <ButtonWrapper>
       <Button href={primaryHref}>{primaryLabel}</Button>
@@ -126,6 +128,11 @@ const whatsappHref = buildWhatsAppUrl(whatsappText);
       & .text {
         margin-top: 1rem;
       }
+    }
+
+    .cta-banner_heading-group {
+      display: flex;
+      flex-direction: column;
     }
   }
 </style>

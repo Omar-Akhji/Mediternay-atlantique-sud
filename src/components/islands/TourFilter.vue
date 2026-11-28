@@ -4,6 +4,7 @@ import { CURRENCIES, formatPrice, type CurrencyCode } from "@/data/morocco.ts";
 import type { SerializedTour } from "@/types.ts";
 
 interface Props {
+  headingTag?: "h2" | "h3";
   initialDeparture?: string;
   initialRegion?: string;
   showExtendedFilters?: boolean;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  headingTag: "h3",
   initialRegion: "All",
   initialDeparture: "All",
   showExtendedFilters: true,
@@ -181,6 +183,7 @@ function resetFilters() {
           >
             <span class="button_arrows">
               <svg
+                aria-hidden="true"
                 class="button_arrow button_arrow-default"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -192,6 +195,7 @@ function resetFilters() {
                 <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
               </svg>
               <svg
+                aria-hidden="true"
                 class="button_arrow button_arrow-hover"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -216,6 +220,7 @@ function resetFilters() {
           >
             <span class="button_arrows">
               <svg
+                aria-hidden="true"
                 class="button_arrow button_arrow-default"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -227,6 +232,7 @@ function resetFilters() {
                 <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
               </svg>
               <svg
+                aria-hidden="true"
                 class="button_arrow button_arrow-hover"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -292,12 +298,15 @@ function resetFilters() {
           </figure>
 
           <!-- 2. Title & Description Band -->
-          <div class="tour-filter_body">
-            <h3 class="tour-filter_heading text-style-h5">
+          <hgroup class="tour-filter_body">
+            <component
+              :is="props.headingTag"
+              class="tour-filter_heading text-style-h5"
+            >
               {{ tour.shortTitle }}
-            </h3>
+            </component>
             <p class="tour-filter_summary text-style-small">{{ tour.summary }}</p>
-          </div>
+          </hgroup>
 
           <!-- 3. 3-Column Hairline Metrics Strip -->
           <dl class="tour-filter_metrics">
@@ -336,6 +345,7 @@ function resetFilters() {
               >
                 <span class="button_arrows">
                   <svg
+                    aria-hidden="true"
                     class="button_arrow button_arrow-default"
                     viewBox="0 0 24 24"
                     fill="none"
@@ -347,6 +357,7 @@ function resetFilters() {
                     <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                   </svg>
                   <svg
+                    aria-hidden="true"
                     class="button_arrow button_arrow-hover"
                     viewBox="0 0 24 24"
                     fill="none"

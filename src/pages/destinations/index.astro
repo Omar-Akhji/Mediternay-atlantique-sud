@@ -33,10 +33,10 @@ const schema = [
 ---
 
 <BaseLayout
-  description="Compare Morocco's six travel regions with seasonal climate guides, realistic transit times, and private tours."
+  description="Compare Morocco's six travel regions with seasonal climate guides, realistic transit times, and private tours across both coasts and the Sahara."
   {schema}
   schemaType="CollectionPage"
-  title="Morocco Destinations: Mediterranean North, Imperial Cities, Sahara & Atlantic South"
+  title="Morocco Destinations: Six Travel Regions"
 >
   <PageHero
     {breadcrumbs}
@@ -67,6 +67,7 @@ const schema = [
           buttonLabel="Read Regional Guide"
           eyebrow={`${dest.data.bestSeason} · ${dest.data.idealDuration}`}
           heading={dest.data.name}
+          headingTag="h2"
           image={dest.data.heroImage}
           imageAlt={dest.data.heroAlt}
           text={dest.data.tagline}

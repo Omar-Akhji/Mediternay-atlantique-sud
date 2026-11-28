@@ -17,7 +17,7 @@ const { render = true } = Astro.props;
       data-cookie-banner
       hidden
     >
-      <div class="cookie-consent_copy">
+      <hgroup class="cookie-consent_copy">
         <h2
           class="cookie-consent_title"
           id="cookie-consent-title"
@@ -42,7 +42,7 @@ const { render = true } = Astro.props;
           </a>
           .
         </p>
-      </div>
+      </hgroup>
 
       <div class="cookie-consent_actions">
         <button
@@ -77,7 +77,7 @@ const { render = true } = Astro.props;
     >
       <div class="cookie-consent_card theme-light">
         <div class="cookie-consent_header">
-          <div>
+          <hgroup>
             <p class="cookie-consent_eyebrow">Privacy Controls</p>
             <h2
               class="text-style-h4"
@@ -85,7 +85,7 @@ const { render = true } = Astro.props;
             >
               Manage cookie preferences
             </h2>
-          </div>
+          </hgroup>
           <button
             aria-label="Close cookie preferences"
             class="cookie-consent_close"

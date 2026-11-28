@@ -4,16 +4,18 @@
     navigation: auto;
   }
 
-  .nav-rail_wrap {
-    view-transition-name: site-nav-rail;
-  }
-
   .nav_wrap {
     view-transition-name: site-nav-pill;
   }
 
   .whatsapp-float_wrap {
     view-transition-name: site-whatsapp-cta;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
   }
 }
 
@@ -92,7 +94,6 @@
       animation-name: page-transition-in;
     }
 
-    ::view-transition-group(site-nav-rail),
     ::view-transition-group(site-nav-pill),
     ::view-transition-group(site-whatsapp-cta) {
       animation-duration: 200ms;
@@ -179,7 +180,6 @@
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .review-card_wrap,
     .trust-strip_item,
     .checklist-card_wrap {
       transition:
@@ -187,7 +187,6 @@
         background-color var(--hover-duration) var(--ease-snappy);
     }
 
-    .review-card_wrap:hover,
     .trust-strip_item:hover,
     .checklist-card_wrap:hover {
       border-color: color-mix(in sRGB, var(--text) 24%, transparent);

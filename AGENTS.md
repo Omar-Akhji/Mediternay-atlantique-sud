@@ -118,6 +118,23 @@ Task-specific procedures live in `.agents/skills/<name>/SKILL.md`, alongside any
 - `antislop-code` — comment hygiene without altering runtime logic.
 - `unslop` — visual, typographic, surface, motion, and anti-generic UI craft filter
   (`heydamir/unslop`).
+- `uizze/uizze` — `anti-ui-slop`, `image-to-ui`, `ui-design`, `ui-radar`, `uizze-ui`.
+- `pbakaus/impeccable` — `impeccable` (frontend design, critique, audit, polish, and DESIGN.md).
+- `Leonxlnx/taste-skill` — `design-taste-frontend` (anti-slop frontend website craft and checks).
+- `emilkowalski/skills` — `animate`, `animate-expo`, `animation-performance`,
+  `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`,
+  `emil-design-eng`, `find-animation-opportunities`, `gestures`, `improve-animations`,
+  `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`,
+  `review-animations`, `write-swift`.
+- `vercel-labs/agent-skills` — `web-design-guidelines` (Vercel Web Interface Guidelines review).
+- `anthropics/skills` — `frontend-design` (distinctive, intentional frontend UI design).
+- `nutlope/hallmark` — `hallmark` (designed-not-generated website and page design skill).
+- `nextlevelbuilder/ui-ux-pro-max-skill` — `banner-design`, `brand`, `design`, `design-system`,
+  `slides`, `ui-styling`, `ui-ux-pro-max`.
+- `benjitaylor/skills` — `stageshow` (faux product UI illustrations and animated cursor demos).
+- `jakubkrehel/skills` — `afk`, `better-accessibility`, `better-colors`, `better-interface`,
+  `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`,
+  `build-design`, `explain-interface`, `interface-review`, `state-machine`, `upskill`, `variant`.
 
 `.agents/skills/` is the source of truth. Claude Code loads the same skills from relative symlinks
 in `.claude/skills/`. For each new skill, add `.claude/skills/<name>` pointing to

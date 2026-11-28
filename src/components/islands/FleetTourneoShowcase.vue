@@ -333,7 +333,7 @@ onBeforeUnmount(() => {
           :style="stageStyle"
         >
           <!-- Stacked Studio Image Frame -->
-          <figure class="tourneo-stack_shell">
+          <div class="tourneo-stack_shell">
             <header class="tourneo-stack_bar-head">
               <div class="tourneo-stack_bar-title">
                 <span class="tourneo-stack_bar-name">Tourneo Custom LWB</span>
@@ -347,13 +347,16 @@ onBeforeUnmount(() => {
               <span class="tourneo-stack_bar-badge">2025 Edition</span>
             </header>
 
-            <div class="tourneo-stack_viewport">
+            <figure class="tourneo-stack_viewport">
               <!-- Layer 1: Front 3/4 Studio -->
               <img
                 :src="props.frontSrc"
                 alt="2025 Ford Tourneo Custom Magnetic Grey front three-quarter studio view"
                 class="tourneo-stack_img is-front"
                 :style="frontLayerStyle"
+                width="1376"
+                height="768"
+                loading="lazy"
                 decoding="async"
               />
 
@@ -363,6 +366,9 @@ onBeforeUnmount(() => {
                 alt="2025 Ford Tourneo Custom turned rear side profile with vertical LED tail lamps"
                 class="tourneo-stack_img is-side"
                 :style="sideLayerStyle"
+                width="1376"
+                height="768"
+                loading="lazy"
                 decoding="async"
               />
 
@@ -379,6 +385,9 @@ onBeforeUnmount(() => {
                 alt="2025 Ford Tourneo Custom 6-seat perforated leather lounge interior and SYNC 4 cockpit"
                 class="tourneo-stack_img is-interior"
                 :style="interiorLayerStyle"
+                width="1376"
+                height="768"
+                loading="lazy"
                 decoding="async"
               />
 
@@ -391,8 +400,8 @@ onBeforeUnmount(() => {
                 <span class="tourneo-stack_chip">Magnetic Grey Metallic</span>
                 <span class="tourneo-stack_hint">Scroll to turn &amp; step inside</span>
               </figcaption>
-            </div>
-          </figure>
+            </figure>
+          </div>
 
           <!-- Stacked Right-Side Details (always keeps final width on desktop -> zero height jump or text reflow) -->
           <aside
@@ -406,7 +415,7 @@ onBeforeUnmount(() => {
               <article
                 class="tourneo-stack_card"
                 :style="specsCardStyle"
-                :aria-hidden="activeStage === 2"
+                :inert="activeStage === 2"
               >
                 <header class="tourneo-stack_card-head">
                   <span class="tourneo-stack_card-step">02 / Exterior &amp; Specs</span>
@@ -414,7 +423,7 @@ onBeforeUnmount(() => {
                 </header>
 
                 <div class="tourneo-stack_card-panel">
-                  <div class="tourneo-stack_card-body">
+                  <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
                       Built for long Moroccan corridors
                     </h3>
@@ -423,7 +432,7 @@ onBeforeUnmount(() => {
                       cruising from Tangier to Marrakech, and dual sliding side doors at medina
                       gates.
                     </p>
-                  </div>
+                  </hgroup>
 
                   <dl class="tourneo-stack_metrics">
                     <div class="tourneo-stack_metric">
@@ -456,7 +465,7 @@ onBeforeUnmount(() => {
               <article
                 class="tourneo-stack_card"
                 :style="cabinCardStyle"
-                :aria-hidden="activeStage !== 2"
+                :inert="activeStage !== 2"
               >
                 <header class="tourneo-stack_card-head">
                   <span class="tourneo-stack_card-step">03 / Cabin Lounge</span>
@@ -464,7 +473,7 @@ onBeforeUnmount(() => {
                 </header>
 
                 <div class="tourneo-stack_card-panel">
-                  <div class="tourneo-stack_card-body">
+                  <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
                       Step inside the passenger lounge
                     </h3>
@@ -473,7 +482,7 @@ onBeforeUnmount(() => {
                       conference-style, paired with a panoramic glass roof and tri-zone cabin
                       climate control.
                     </p>
-                  </div>
+                  </hgroup>
 
                   <dl class="tourneo-stack_metrics">
                     <div class="tourneo-stack_metric">
@@ -503,7 +512,6 @@ onBeforeUnmount(() => {
                     <a
                       href="/transfers#transfer-form"
                       class="button_wrap is-compact"
-                      :tabindex="activeStage === 2 ? 0 : -1"
                     >
                       <span class="button_text text-style-trim">Reserve This Vehicle</span>
                       <span
@@ -512,6 +520,7 @@ onBeforeUnmount(() => {
                       >
                         <span class="button_arrows">
                           <svg
+                            aria-hidden="true"
                             class="button_arrow button_arrow-default"
                             viewBox="0 0 24 24"
                             fill="none"
@@ -523,6 +532,7 @@ onBeforeUnmount(() => {
                             <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                           </svg>
                           <svg
+                            aria-hidden="true"
                             class="button_arrow button_arrow-hover"
                             viewBox="0 0 24 24"
                             fill="none"
@@ -758,6 +768,7 @@ onBeforeUnmount(() => {
 
   .tourneo-stack_viewport {
     position: relative;
+    margin: 0;
     width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: var(--card-inner-radius);

@@ -1,9 +1,6 @@
 /** Site name. Appended to every page title and used as `og:site_name`. */
 export const SITE_NAME = "Mediterany Atlantic Sud";
 
-/** Short display name for compact headers and breadcrumbs. */
-export const SITE_SHORT_NAME = "Mediterany Atlantic Sud";
-
 /** Fallback meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
   "Private Morocco tours from the Mediterranean North to the Sahara Desert and Atlantic South, planned directly with licensed local Moroccan specialists.";
@@ -70,16 +67,6 @@ export const BUSINESS_INFO = {
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
-
-/** Primary header navigation links. */
-export const PRIMARY_NAV = [
-  { label: "Tours", href: "/tours" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Excursions", href: "/excursions" },
-  { label: "Transfers", href: "/transfers" },
-  { label: "Journal", href: "/journal" },
-  { label: "About", href: "/about" },
-] as const;
 
 /** Footer navigation columns. */
 export const FOOTER_COLUMNS = [

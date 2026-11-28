@@ -23,21 +23,24 @@ import {
 import { serializeTour } from "@/utils/tours.ts";
 
 export async function getStaticPaths() {
-  const destinations = await getCollection("destinations");
+  const [destinations, allTours] = await Promise.all([
+    getCollection("destinations"),
+    getCollection("tours"),
+  ]);
+  const serializedTours = allTours.map((tour) => serializeTour(tour));
   return destinations.map((destination) => ({
     params: { slug: destination.id },
-    props: { destination },
+    props: { destination, serializedTours },
   }));
 }
 
 interface Props {
   destination: CollectionEntry<"destinations">;
+  serializedTours: ReturnType<typeof serializeTour>[];
 }
 
-const { destination } = Astro.props;
+const { destination, serializedTours } = Astro.props;
 const { Content } = await render(destination);
-const allTours = await getCollection("tours");
-const serializedTours = allTours.map((tour) => serializeTour(tour));
 
 const keyWords = destination.data.regionKey.split(" ");
 const splitIdx = Math.max(1, Math.ceil(keyWords.length / 2));
@@ -80,7 +83,7 @@ const quickFacts = [
   description={destination.data.summary}
   image={destination.data.heroImage.src}
   {schema}
-  title={`${destination.data.name} Travel Guide: Private Morocco Tours`}
+  title={`${destination.data.regionKey} Travel Guide`}
 >
   <PageHero
     {breadcrumbs}
@@ -171,7 +174,7 @@ const quickFacts = [
       </Heading>
     </ContentWrapper>
     <TourFilter
-      client:visible
+      client:visible={{ rootMargin: "200px" }}
       initialRegion={destination.data.regionKey}
       showExtendedFilters={false}
       tours={serializedTours}

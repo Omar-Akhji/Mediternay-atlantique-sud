@@ -17,24 +17,29 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { absoluteUrl, buildBlogPostingSchema, buildBreadcrumbSchema } from "@/utils/schema.ts";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("journal");
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const [posts, allTours] = await Promise.all([getCollection("journal"), getCollection("tours")]);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      relatedTours: allTours
+        .filter(
+          (t) =>
+            t.data.region === post.data.relatedRegion
+            || t.data.regionsCovered.includes(post.data.relatedRegion),
+        )
+        .slice(0, 3),
+    },
+  }));
 }
 
 interface Props {
   post: CollectionEntry<"journal">;
+  relatedTours: CollectionEntry<"tours">[];
 }
 
-const { post } = Astro.props;
+const { post, relatedTours } = Astro.props;
 const { Content } = await render(post);
-const allTours = await getCollection("tours");
-const relatedTours = allTours
-  .filter(
-    (t) =>
-      t.data.region === post.data.relatedRegion
-      || t.data.regionsCovered.includes(post.data.relatedRegion),
-  )
-  .slice(0, 3);
 
 const mainTitle = post.data.title.split(":", 1)[0] ?? post.data.title;
 const words = mainTitle.split(" ");
@@ -110,6 +115,7 @@ const schema = [
         <Card
           eyebrow="Quick Local Takeaway"
           heading="At a Glance"
+          headingTag="h2"
           text={post.data.quickAnswer}
         />
         <RichText>

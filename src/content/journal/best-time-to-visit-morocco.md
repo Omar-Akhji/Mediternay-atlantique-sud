@@ -27,12 +27,48 @@ meaning the right season depends entirely on which regions anchor your itinerary
 
 ## Regional Climate Comparison
 
-| Season                 | Imperial Cities (Fes / Marrakech) | Sahara Desert (Merzouga / Chigaga) | Mediterranean North (Tangier / Al Hoceima) | Atlantic South (Essaouira / Dakhla) |
-| :--------------------- | :-------------------------------- | :--------------------------------- | :----------------------------------------- | :---------------------------------- |
-| **Spring (Mar – May)** | 22–28°C · Ideal                   | 23–30°C · Ideal                    | 19–24°C · Lush & mild                      | 21–25°C · Sunny & calm              |
-| **Summer (Jun – Aug)** | 34–41°C · Hot midday              | 39–45°C · Too hot for camping      | **26–31°C · Prime swimming**               | **22–27°C · Cool ocean breeze**     |
-| **Autumn (Sep – Nov)** | 21–29°C · Ideal                   | 22–30°C · Ideal                    | 20–26°C · Warm sea till Oct                | 22–26°C · Prime road trips          |
-| **Winter (Dec – Feb)** | 16–21°C · Sunny days, cool nights | 17–21°C · Crisp skies, cold nights | 14–18°C · Occasional showers               | **19–23°C · Prime surf & sun**      |
+<table>
+  <caption>Seasonal temperatures and travel conditions across Morocco's four main regions</caption>
+  <thead>
+    <tr>
+      <th scope="col">Season</th>
+      <th scope="col">Imperial Cities (Fes / Marrakech)</th>
+      <th scope="col">Sahara Desert (Merzouga / Chigaga)</th>
+      <th scope="col">Mediterranean North (Tangier / Al Hoceima)</th>
+      <th scope="col">Atlantic South (Essaouira / Dakhla)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Spring (Mar – May)</th>
+      <td>22–28°C · Ideal</td>
+      <td>23–30°C · Ideal</td>
+      <td>19–24°C · Lush &amp; mild</td>
+      <td>21–25°C · Sunny &amp; calm</td>
+    </tr>
+    <tr>
+      <th scope="row">Summer (Jun – Aug)</th>
+      <td>34–41°C · Hot midday</td>
+      <td>39–45°C · Too hot for camping</td>
+      <td><strong>26–31°C · Prime swimming</strong></td>
+      <td><strong>22–27°C · Cool ocean breeze</strong></td>
+    </tr>
+    <tr>
+      <th scope="row">Autumn (Sep – Nov)</th>
+      <td>21–29°C · Ideal</td>
+      <td>22–30°C · Ideal</td>
+      <td>20–26°C · Warm sea till Oct</td>
+      <td>22–26°C · Prime road trips</td>
+    </tr>
+    <tr>
+      <th scope="row">Winter (Dec – Feb)</th>
+      <td>16–21°C · Sunny days, cool nights</td>
+      <td>17–21°C · Crisp skies, cold nights</td>
+      <td>14–18°C · Occasional showers</td>
+      <td><strong>19–23°C · Prime surf &amp; sun</strong></td>
+    </tr>
+  </tbody>
+</table>
 
 ## Spring & Autumn: The All-Morocco Sweet Spot
 

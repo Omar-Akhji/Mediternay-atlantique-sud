@@ -170,14 +170,16 @@ async function copyBlueprint() {
         class="trip-wizard_success"
         role="status"
       >
-        <h2 class="text-style-h4">Your Morocco Route Blueprint Is Ready</h2>
-        <p class="text-style-main">
-          Thank you, <strong>{{ fullName }}</strong>. Your brief for
-          <strong>{{ days }} days</strong> ({{ travelers }}
-          {{ travelers === 1 ? "traveler" : "travelers" }}) covering
-          {{ selectedRegions.join(", ") }} is formatted and ready. Send it directly to our Marrakech
-          and Tangier desk via WhatsApp or Email below:
-        </p>
+        <hgroup class="trip-wizard_success-head">
+          <h2 class="text-style-h4">Your Morocco Route Blueprint Is Ready</h2>
+          <p class="text-style-main">
+            Thank you, <strong>{{ fullName }}</strong>. Your brief for
+            <strong>{{ days }} days</strong> ({{ travelers }}
+            {{ travelers === 1 ? "traveler" : "travelers" }}) covering
+            {{ selectedRegions.join(", ") }} is formatted and ready. Send it directly to our
+            Marrakech and Tangier desk via WhatsApp or Email below:
+          </p>
+        </hgroup>
         <div class="trip-wizard_nav">
           <a
             :href="whatsappHref"
@@ -192,6 +194,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -203,6 +206,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -227,6 +231,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -238,6 +243,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -265,6 +271,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -276,6 +283,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -304,6 +312,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -315,6 +324,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -537,6 +547,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -548,6 +559,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -574,6 +586,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -585,6 +598,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -610,6 +624,7 @@ async function copyBlueprint() {
             >
               <span class="button_arrows">
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-default"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -621,6 +636,7 @@ async function copyBlueprint() {
                   <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                 </svg>
                 <svg
+                  aria-hidden="true"
                   class="button_arrow button_arrow-hover"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -712,6 +728,7 @@ async function copyBlueprint() {
         >
           <span class="button_arrows">
             <svg
+              aria-hidden="true"
               class="button_arrow button_arrow-default"
               viewBox="0 0 24 24"
               fill="none"
@@ -723,6 +740,7 @@ async function copyBlueprint() {
               <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
             </svg>
             <svg
+              aria-hidden="true"
               class="button_arrow button_arrow-hover"
               viewBox="0 0 24 24"
               fill="none"
@@ -824,7 +842,8 @@ async function copyBlueprint() {
 
   .trip-wizard_panel,
   .trip-wizard_stage,
-  .trip-wizard_success {
+  .trip-wizard_success,
+  .trip-wizard_success-head {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);

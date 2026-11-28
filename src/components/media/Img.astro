@@ -178,10 +178,10 @@ const srcset =
     {
       layout: variant,
       ...(widthLimit !== undefined && { widths: withinLimit(BREAKPOINTS) }),
-      ...(loading === "lazy" && { sizes: "auto" }),
+      ...(loading === "lazy" && { sizes: "auto, 100vw" }),
     }
   : {
-      sizes: sizes ?? defaultSizes,
+      sizes: sizes ?? (loading === "lazy" && width === undefined ? "auto, 100vw" : defaultSizes),
       layout: variant,
       ...(cropsToRatio && { widths: withinLimit([width, width * 2]) }),
     };

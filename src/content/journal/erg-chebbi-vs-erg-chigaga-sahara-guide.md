@@ -25,13 +25,43 @@ atmosphere.
 
 ## Side-by-Side Comparison
 
-| Feature                 | Erg Chebbi (Merzouga)                                                    | Erg Chigaga (M'Hamid)                                               |
-| :---------------------- | :----------------------------------------------------------------------- | :------------------------------------------------------------------ |
-| **Max Dune Height**     | ~150 meters (steep, sculpted peaks)                                      | ~300 meters (sweeping, vast ridges)                                 |
-| **Road Access**         | Paved road reaches dune edge; 15 min 4x4/camel into camp                 | 2 hours (60 km) pure off-road 4x4 track from M'Hamid                |
-| **Best Route Fit**      | Marrakech ↔ Fes one-way or 3–4 day loop                                  | 5+ day round-trip from Marrakech via Draa Valley & Taroudant        |
-| **Atmosphere**          | Lively oasis culture, Khamlia Gnawa music, wide camp choice              | Deep silence, zero paved roads, ultra-remote wilderness             |
-| **Recommended Circuit** | [3-Day Erg Chebbi Expedition](/tours/sahara-erg-chebbi-3-days-marrakech) | [5-Day Wild Erg Chigaga 4x4](/tours/erg-chigaga-wild-sahara-5-days) |
+<table>
+  <caption>Direct comparison of Erg Chebbi (Merzouga) and Erg Chigaga (M'Hamid) Sahara dunes</caption>
+  <thead>
+    <tr>
+      <th scope="col">Feature</th>
+      <th scope="col">Erg Chebbi (Merzouga)</th>
+      <th scope="col">Erg Chigaga (M'Hamid)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Max Dune Height</th>
+      <td>~150 meters (steep, sculpted peaks)</td>
+      <td>~300 meters (sweeping, vast ridges)</td>
+    </tr>
+    <tr>
+      <th scope="row">Road Access</th>
+      <td>Paved road reaches dune edge; 15 min 4x4/camel into camp</td>
+      <td>2 hours (60 km) pure off-road 4x4 track from M'Hamid</td>
+    </tr>
+    <tr>
+      <th scope="row">Best Route Fit</th>
+      <td>Marrakech ↔ Fes one-way or 3–4 day loop</td>
+      <td>5+ day round-trip from Marrakech via Draa Valley &amp; Taroudant</td>
+    </tr>
+    <tr>
+      <th scope="row">Atmosphere</th>
+      <td>Lively oasis culture, Khamlia Gnawa music, wide camp choice</td>
+      <td>Deep silence, zero paved roads, ultra-remote wilderness</td>
+    </tr>
+    <tr>
+      <th scope="row">Recommended Circuit</th>
+      <td><a href="/tours/sahara-erg-chebbi-3-days-marrakech">3-Day Erg Chebbi Expedition</a></td>
+      <td><a href="/tours/erg-chigaga-wild-sahara-5-days">5-Day Wild Erg Chigaga 4x4</a></td>
+    </tr>
+  </tbody>
+</table>
 
 ## What to Pack for Any Sahara Night
 

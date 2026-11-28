@@ -48,11 +48,11 @@ const rows = [
                 class="golden-spiral_scrim"
               />
               <div class="golden-spiral_content">
-                <div class="golden-spiral_details">
-                  <span class="golden-spiral_season">{dest.data.bestSeason}</span>
+                <hgroup class="golden-spiral_details">
+                  <p class="golden-spiral_season">{dest.data.bestSeason}</p>
                   <h3 class="golden-spiral_title text-style-h4">{dest.data.name}</h3>
                   <p class="golden-spiral_tagline text-style-small">{dest.data.tagline}</p>
-                </div>
+                </hgroup>
                 <span class="golden-spiral_cta">
                   <span>View {dest.data.name}</span>
                   <span
@@ -61,6 +61,7 @@ const rows = [
                   >
                     <span class="button_arrows">
                       <svg
+                        aria-hidden="true"
                         class="button_arrow button_arrow-default"
                         fill="none"
                         focusable="false"
@@ -73,6 +74,7 @@ const rows = [
                         <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
                       </svg>
                       <svg
+                        aria-hidden="true"
                         class="button_arrow button_arrow-hover"
                         fill="none"
                         focusable="false"
@@ -247,6 +249,7 @@ const rows = [
     }
 
     .golden-spiral_season {
+      margin: 0;
       font-family: var(--mono-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
