@@ -4,13 +4,30 @@ import PageHero from "@/components/content/PageHero.astro";
 import TrustStrip from "@/components/content/TrustStrip.astro";
 import CustomTripWizard from "@/components/islands/CustomTripWizard.vue";
 import Section from "@/components/wrapper/Section.astro";
-import { TRUST_PILLARS } from "@/data/morocco.ts";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
 
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Plan a Custom Trip", path: "/custom-trip" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.customTrip, path: localizePath("/custom-trip", locale) },
 ];
 
 const schema = [
@@ -20,18 +37,21 @@ const schema = [
 ---
 
 <BaseLayout
-  description="Design your private Morocco itinerary step by step. Choose Mediterranean, Imperial, Sahara, or Atlantic South regions, preview live EUR estimates, and connect with a local specialist."
+  description={t.pages.customTrip.metaDescription}
+  {locale}
   {schema}
-  title="Plan a Custom Morocco Trip: Interactive Route Builder"
+  title={t.pages.customTrip.metaTitle}
 >
   <PageHero
     {breadcrumbs}
-    description="Select your regions, travel window, and comfort tier to preview an instant planning estimate, then send your route directly to our Marrakech and Tangier specialists."
+    ctaHref={localizePath("/tours", locale)}
+    ctaLabel={t.pages.customTrip.heroCta}
+    description={t.pages.customTrip.heroDescription}
     image={heroMarrakech}
     imageAlt="Marrakech skyline and High Atlas peaks at sunrise"
-    kicker="Interactive route estimator"
+    kicker={t.pages.customTrip.heroKicker}
     pageNumber="06"
-    title="Plan a custom Morocco trip"
+    title={t.pages.customTrip.heroTitle}
     variant="editorial"
   />
 
@@ -48,6 +68,6 @@ const schema = [
     paddingTop="small"
     theme="dark"
   >
-    <TrustStrip items={TRUST_PILLARS} />
+    <TrustStrip items={t.home.trustPillars} />
   </Section>
 </BaseLayout>

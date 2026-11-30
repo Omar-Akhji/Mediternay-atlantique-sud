@@ -5,15 +5,19 @@ import type { CollectionEntry } from "astro:content";
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import Img from "@/components/media/Img.astro";
+import { localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Destination entries arranged in alternating Golden Ratio (61.8% / 38.2%) editorial rows. */
   destinations: CollectionEntry<"destinations">[];
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true, destinations, class: className, ...rest } = Astro.props;
+const { render = true, destinations, locale: localeProp, class: className, ...rest } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 
 /* Pair destinations into 3 alternating Golden Ratio & Root-Phi visual-flow rows */
 const rows = [
@@ -38,7 +42,7 @@ const rows = [
           <li class="golden-spiral_item">
             <a
               class="golden-spiral_card"
-              href={`/destinations/${dest.id}`}
+              href={localizePath(`/destinations/${dest.id}`, locale)}
             >
               <Img
                 alt={dest.data.heroAlt}
@@ -51,8 +55,8 @@ const rows = [
               />
               <div class="golden-spiral_content">
                 <hgroup class="golden-spiral_details">
-                  <p class="golden-spiral_season">{dest.data.bestSeason}</p>
                   <h3 class="golden-spiral_title text-style-h4">{dest.data.name}</h3>
+                  <p class="golden-spiral_season">{dest.data.bestSeason}</p>
                   <p class="golden-spiral_tagline text-style-small">{dest.data.tagline}</p>
                 </hgroup>
                 <span class="golden-spiral_cta">
@@ -203,9 +207,9 @@ const rows = [
       z-index: -1;
       background: linear-gradient(
         180deg,
-        rgb(6 63 77 / 0.08) 0%,
-        rgb(6 63 77 / 0.45) 52%,
-        rgb(3 24 30 / 0.9) 100%
+        color-mix(in oklch, var(--dark-900) 8%, transparent) 0%,
+        color-mix(in oklch, var(--dark-900) 45%, transparent) 52%,
+        color-mix(in oklch, var(--dark-950) 90%, transparent) 100%
       );
       transition: opacity 350ms ease;
     }
@@ -228,10 +232,10 @@ const rows = [
 
     .golden-spiral_season {
       margin: 0;
-      font-family: var(--mono-family);
+      font-family: var(--primary-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       color: var(--sahara-400);
     }
 
@@ -260,7 +264,7 @@ const rows = [
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
       letter-spacing: 0.01em;
-      box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.16);
+      box-shadow: var(--shadow-button-light);
     }
 
     @media (prefers-reduced-motion: reduce) {

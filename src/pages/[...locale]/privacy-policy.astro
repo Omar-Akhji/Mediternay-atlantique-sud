@@ -1,17 +1,36 @@
 ---
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import DossierComparisonCards from "@/components/content/DossierComparisonCards.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import LegalDocument from "@/components/content/LegalDocument.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
+import {
+  formatLocaleDate,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
 
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const lastUpdatedLabel = formatLocaleDate(new Date("2026-11-27T00:00:00Z"), locale);
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Privacy Policy (CNDP)", path: "/privacy-policy" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.footer.privacyPolicy, path: localizePath("/privacy-policy", locale) },
 ];
 
 const sections = [
@@ -122,8 +141,9 @@ const rightsCards = [
 
 <BaseLayout
   description="How Mediterany Atlantic Sud collects, safeguards, retains, and processes traveler personal data under Moroccan Law No. 09-08 (CNDP) and GDPR principles."
+  {locale}
   schema={[buildBreadcrumbSchema(breadcrumbs, Astro.site)]}
-  title="Privacy Policy & CNDP Data Protection (Law No. 09-08)"
+  title={t.footer.privacyPolicy}
 >
   <PageHero
     {breadcrumbs}
@@ -132,7 +152,7 @@ const rightsCards = [
     description={`Data controller: ${BUSINESS_INFO.legalName} (${BUSINESS_INFO.regulatory.cndpReceipt}).`}
     kicker="CNDP data protection and traveler rights"
     pageNumber="12"
-    title="Privacy Policy"
+    title={t.footer.privacyPolicy}
     variant="compact"
   />
 
@@ -147,7 +167,8 @@ const rightsCards = [
       dossierTitle="CNDP Law No. 09-08 & traveler privacy notice"
       governingLaw="Moroccan Law No. 09-08 (CNDP) & GDPR safeguards"
       lastUpdatedIso="2026-11-27"
-      lastUpdatedLabel="November 27, 2026"
+      {lastUpdatedLabel}
+      {locale}
       {sections}
     >
       <section
@@ -329,7 +350,8 @@ const rightsCards = [
         </p>
         <p>
           For browser storage specifics, including our zero-ad-tracker setup and how to manage local
-          preferences, see our <a href="/cookie-policy">Cookie Policy</a>.
+          preferences, see our{" "}
+          <a href={localizePath("/cookie-policy", locale)}>{t.footer.cookiePolicy}</a>.
         </p>
       </section>
 
@@ -412,19 +434,5 @@ const rightsCards = [
         </address>
       </section>
     </LegalDocument>
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
-    <CtaBanner
-      eyebrow="Direct Local Desk"
-      heading="Need a copy of your records or a private route quote?"
-      primaryHref="/contact"
-      primaryLabel="Message our Marrakech desk"
-      text="Reach our specialists directly by email or WhatsApp for data access requests or custom Morocco itineraries."
-    />
   </Section>
 </BaseLayout>

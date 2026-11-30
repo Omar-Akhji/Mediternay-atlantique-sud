@@ -210,32 +210,32 @@ const hasKickerRow = Boolean(kicker || pageNumber);
       background:
         linear-gradient(
           95deg,
-          rgb(6 63 77 / 0.94) 0%,
-          rgb(6 63 77 / 0.86) 44%,
-          rgb(6 63 77 / 0.44) 68%,
-          rgb(3 24 30 / 0.22) 100%
+          color-mix(in oklch, var(--dark-900) 94%, transparent) 0%,
+          color-mix(in oklch, var(--dark-900) 86%, transparent) 44%,
+          color-mix(in oklch, var(--dark-900) 44%, transparent) 68%,
+          color-mix(in oklch, var(--dark-950) 22%, transparent) 100%
         ),
         linear-gradient(
           180deg,
-          rgb(3 24 30 / 0.5) 0%,
-          rgb(3 24 30 / 0.08) 38%,
-          rgb(3 24 30 / 0.56) 100%
+          color-mix(in oklch, var(--dark-950) 50%, transparent) 0%,
+          color-mix(in oklch, var(--dark-950) 8%, transparent) 38%,
+          color-mix(in oklch, var(--dark-950) 56%, transparent) 100%
         );
 
       [dir="rtl"] & {
         background:
           linear-gradient(
             265deg,
-            rgb(6 63 77 / 0.94) 0%,
-            rgb(6 63 77 / 0.86) 44%,
-            rgb(6 63 77 / 0.44) 68%,
-            rgb(3 24 30 / 0.22) 100%
+            color-mix(in oklch, var(--dark-900) 94%, transparent) 0%,
+            color-mix(in oklch, var(--dark-900) 86%, transparent) 44%,
+            color-mix(in oklch, var(--dark-900) 44%, transparent) 68%,
+            color-mix(in oklch, var(--dark-950) 22%, transparent) 100%
           ),
           linear-gradient(
             180deg,
-            rgb(3 24 30 / 0.5) 0%,
-            rgb(3 24 30 / 0.08) 38%,
-            rgb(3 24 30 / 0.56) 100%
+            color-mix(in oklch, var(--dark-950) 50%, transparent) 0%,
+            color-mix(in oklch, var(--dark-950) 8%, transparent) 38%,
+            color-mix(in oklch, var(--dark-950) 56%, transparent) 100%
           );
       }
 
@@ -243,25 +243,25 @@ const hasKickerRow = Boolean(kicker || pageNumber);
         background:
           linear-gradient(
             90deg,
-            rgb(3 24 30 / 0.84) 0%,
-            rgb(6 63 77 / 0.58) 54%,
-            rgb(3 24 30 / 0.16) 100%
+            color-mix(in oklch, var(--dark-950) 84%, transparent) 0%,
+            color-mix(in oklch, var(--dark-900) 58%, transparent) 54%,
+            color-mix(in oklch, var(--dark-950) 16%, transparent) 100%
           ),
           linear-gradient(
             180deg,
-            rgb(3 24 30 / 0.52) 0%,
-            rgb(6 63 77 / 0.12) 34%,
-            rgb(3 24 30 / 0.72) 70%,
-            rgb(3 24 30 / 0.92) 100%
+            color-mix(in oklch, var(--dark-950) 52%, transparent) 0%,
+            color-mix(in oklch, var(--dark-900) 12%, transparent) 34%,
+            color-mix(in oklch, var(--dark-950) 72%, transparent) 70%,
+            color-mix(in oklch, var(--dark-950) 92%, transparent) 100%
           );
       }
 
       @media (width < 48rem) {
         background: linear-gradient(
           180deg,
-          rgb(6 63 77 / 0.72) 0%,
-          rgb(6 63 77 / 0.84) 55%,
-          rgb(3 24 30 / 0.94) 100%
+          color-mix(in oklch, var(--dark-900) 72%, transparent) 0%,
+          color-mix(in oklch, var(--dark-900) 84%, transparent) 55%,
+          color-mix(in oklch, var(--dark-950) 94%, transparent) 100%
         );
       }
     }
@@ -314,10 +314,10 @@ const hasKickerRow = Boolean(kicker || pageNumber);
       flex-wrap: wrap;
       align-items: baseline;
       gap: var(--space-2);
-      font-family: var(--mono-family);
+      font-family: var(--primary-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       line-height: 1.35;
       color: var(--sahara-400);
     }

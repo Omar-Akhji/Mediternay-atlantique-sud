@@ -6,7 +6,6 @@ import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
@@ -17,9 +16,29 @@ import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
+import {
+  formatMessage,
+  formatPlural,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
 import { serializeTour } from "@/utils/tours.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const gatewayImages = {
   marrakech: {
@@ -45,36 +64,40 @@ const sortedTours = allTours.toSorted((a, b) => a.data.durationDays - b.data.dur
 const serializedTours = sortedTours.map((tour) => serializeTour(tour));
 
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Morocco Tours", path: "/tours" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.tours, path: localizePath("/tours", locale) },
 ];
 
 const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildItemListSchema(
-    "Private Morocco Tours",
-    sortedTours.map((t) => ({ name: t.data.title, path: `/tours/${t.id}` })),
+    t.pages.tours.heroTitle,
+    sortedTours.map((tour) => ({
+      name: tour.data.title,
+      path: localizePath(`/tours/${tour.id}`, locale),
+    })),
     Astro.site,
   ),
 ];
 ---
 
 <BaseLayout
-  description="Browse private Morocco itineraries from 3 to 12 days: Sahara Erg Chebbi & Chigaga expeditions, Mediterranean North coves, Imperial Cities, and Atlantic South road trips."
+  description={t.pages.tours.metaDescription}
+  {locale}
   {schema}
   schemaType="CollectionPage"
-  title="Private Morocco Tours & Custom Itineraries"
+  title={t.pages.tours.metaTitle}
 >
   <PageHero
     {breadcrumbs}
-    ctaHref="/custom-trip"
-    ctaLabel="Build Custom Route"
-    description="Every itinerary below is 100% private and adaptable to your dates, departure airport, and riad tier. Compare transparent private route rates in EUR."
+    ctaHref={localizePath("/custom-trip", locale)}
+    ctaLabel={t.pages.tours.heroCta}
+    description={t.pages.tours.heroDescription}
     image={heroSahara}
     imageAlt="Golden Erg Chebbi Sahara desert dunes at sunset with camel caravan and luxury Berber camp"
-    kicker="Private circuits from coast to Sahara"
+    kicker={t.pages.tours.heroKicker}
     pageNumber="02"
-    title="Private Morocco tours"
+    title={t.pages.tours.heroTitle}
     variant="editorial"
   />
 
@@ -84,8 +107,10 @@ const schema = [
     theme="light"
   >
     <TourFilter
+      basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
       headingTag="h2"
+      {locale}
       tours={serializedTours}
     />
   </Section>
@@ -95,16 +120,13 @@ const schema = [
     paddingTop="medium"
     theme="dark"
   >
-    <ContentWrapper data-animate="fade-up">
-      <Eyebrow>Start Where You Land</Eyebrow>
-      <Heading tag="h2">Browse tours by Moroccan departure gateway</Heading>
-      <Paragraph maxWidth={58}>
-        Already booked flights or a Spain-to-Tangier ferry? Start directly from your arrival airport
-        or port with routes timed to your landing.
-      </Paragraph>
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{t.pages.tours.gatewaysEyebrow}</Eyebrow>
+      <Heading tag="h2">{t.pages.tours.gatewaysHeading}</Heading>
+      <Paragraph maxWidth={58}>{t.pages.tours.gatewaysLead}</Paragraph>
     </ContentWrapper>
     <Grid
-      data-stagger="step-unfold"
+      data-stagger="card-fan-rise"
       medium={2}
       xlarge={4}
     >
@@ -112,28 +134,20 @@ const schema = [
         const asset = gatewayImages[gw.slug];
         return (
           <GatewayCard
-            buttonHref={`/tours/from/${gw.slug}`}
-            buttonLabel={`From ${gw.city}`}
+            buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
+            buttonLabel={formatMessage(t.pages.tours.fromCityTemplate, { city: gw.city })}
             code={gw.airportCode}
-            heading={`Tours from ${gw.city}`}
+            heading={formatMessage(t.pages.tours.toursFromCityTemplate, { city: gw.city })}
             image={asset.image}
             imageAlt={asset.alt}
-            tags={["Direct Pickup", `${gw.bestRoutes.length} Circuits`]}
+            tags={[
+              t.home.directPickupTag,
+              formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
+            ]}
             text={gw.arrivalHub}
           />
         );
       })}
     </Grid>
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
-    <CtaBanner
-      heading="Need a custom route from scratch?"
-      text="Combine Mediterranean beaches, Fes, Merzouga, and Dakhla in a custom-paced itinerary built around your flight schedule."
-    />
   </Section>
 </BaseLayout>

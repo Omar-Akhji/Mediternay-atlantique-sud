@@ -1192,10 +1192,10 @@ defineExpose({
   }
 
   .date-picker_weekday {
-    font-family: var(--mono-family);
-    font-size: 0.6875rem;
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
     font-weight: var(--primary-medium);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--letter-spacing-normal);
     color: var(--text-2);
     padding-block: 0.1875rem;
   }

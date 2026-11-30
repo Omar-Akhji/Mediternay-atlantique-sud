@@ -3,7 +3,6 @@ import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourSnapshot from "@/components/content/TourSnapshot.astro";
@@ -14,6 +13,14 @@ import RichText from "@/components/typography/RichText.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   absoluteUrl,
@@ -28,24 +35,29 @@ export async function getStaticPaths() {
     getCollection("tours"),
   ]);
   const serializedTours = allTours.map((tour) => serializeTour(tour));
-  return destinations.map((destination) => ({
-    params: { slug: destination.id },
-    props: { destination, serializedTours },
-  }));
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    destinations.map((destination) => ({
+      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, slug: destination.id },
+      props: { locale, destination, serializedTours },
+    })),
+  );
 }
 
 interface Props {
+  locale?: Locale;
   destination: CollectionEntry<"destinations">;
   serializedTours: ReturnType<typeof serializeTour>[];
 }
 
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 const { destination, serializedTours } = Astro.props;
 const { Content } = await render(destination);
 
-const destPath = `/destinations/${destination.id}`;
+const destPath = localizePath(`/destinations/${destination.id}`, locale);
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Destinations", path: "/destinations" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.destinations, path: localizePath("/destinations", locale) },
   { name: destination.data.name, path: destPath },
 ];
 
@@ -77,13 +89,14 @@ const quickFacts = [
 <BaseLayout
   description={destination.data.summary}
   image={destination.data.heroImage.src}
+  {locale}
   {schema}
-  title={`${destination.data.regionKey} Travel Guide`}
+  title={`${destination.data.regionKey} — ${t.nav.destinations}`}
 >
   <PageHero
     {breadcrumbs}
-    ctaHref="/custom-trip"
-    ctaLabel="Plan This Region"
+    ctaHref={localizePath("/custom-trip", locale)}
+    ctaLabel={t.footer.planCustomTrip}
     description={destination.data.summary}
     image={destination.data.heroImage}
     imageAlt={destination.data.heroAlt}
@@ -169,21 +182,11 @@ const quickFacts = [
       </Heading>
     </ContentWrapper>
     <TourFilter
+      basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
       initialFilter={{ region: destination.data.regionKey }}
+      {locale}
       tours={serializedTours}
-    />
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <CtaBanner
-      heading={`Include ${destination.data.name} in your custom Morocco route`}
-      text="Our specialists link every region directly with private drivers, restored riads, and licensed local guides."
-      whatsappText={`Hello Mediterany Atlantic Sud, I would like to include ${destination.data.name} in a custom Morocco itinerary.`}
     />
   </Section>
 </BaseLayout>

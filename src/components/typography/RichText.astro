@@ -57,6 +57,7 @@ const content = await slotContent(Astro.slots);
       /* Asymmetrical heading proximity: >= 2.5x larger above than below */
       & :is(h2, h3, h4, h5, h6) {
         margin-block: var(--space-6) var(--space-3);
+        text-wrap: balance;
       }
 
       & :is(h2, h3, h4, h5, h6) + * {

@@ -227,7 +227,7 @@ if (render && import.meta.env.DEV) {
     }
 
     .card_shell-eyebrow {
-      font-family: var(--mono-family);
+      font-family: var(--primary-family);
       font-size: 0.75rem;
       font-weight: var(--primary-medium);
       font-variant-numeric: tabular-nums;
@@ -284,7 +284,7 @@ if (render && import.meta.env.DEV) {
           width: 0.875rem;
           height: 0.875rem;
           pointer-events: none;
-          border-color: rgb(250 250 250 / 0.62);
+          border-color: color-mix(in oklch, var(--light-100) 62%, transparent);
           border-style: solid;
           transition: border-color var(--hover-duration) var(--ease-snappy);
         }

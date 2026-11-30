@@ -13,15 +13,13 @@ import logoSvg from "@/assets/logo/logo.svg";
 import Button from "@/components/Button.astro";
 import Icon from "@/components/media/Icon.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
-import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro";
 import TrustStrip from "@/components/content/TrustStrip.astro";
+import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import FleetTourneoShowcase from "@/components/islands/FleetTourneoShowcase.vue";
 import HeroStage from "@/components/islands/HeroStage.vue";
-import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
@@ -29,9 +27,29 @@ import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
-import { DEPARTURE_GATEWAYS, TRUST_PILLARS } from "@/data/morocco.ts";
+import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
+import {
+  formatMessage,
+  formatPlural,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import LandingLayout from "@/layouts/LandingLayout.astro";
 import { buildTravelAgencySchema, absoluteUrl } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const gatewayImages = {
   marrakech: {
@@ -56,15 +74,21 @@ const rawDestinations = await getCollection("destinations");
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
 
 const homeSchema = [
-  { "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/", Astro.site) },
+  {
+    "@type": "WebSite",
+    inLanguage: locale,
+    name: SITE_NAME,
+    url: absoluteUrl(localizePath("/", locale), Astro.site),
+  },
   buildTravelAgencySchema(Astro.site),
 ];
 ---
 
 <LandingLayout
-  description="Private Morocco tours from Tangier's Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla."
+  description={t.home.metaDescription}
+  {locale}
   schema={homeSchema}
-  title="Private Morocco Tours: North to Sahara & South"
+  title={t.home.metaTitle}
 >
   <!-- Hero -->
   <HeroStage
@@ -75,11 +99,18 @@ const homeSchema = [
       marrakech: heroMarrakech.src,
       atlantic: heroAtlantic.src,
     }}
+    {locale}
   >
     <Icon
       slot="logo"
       src={logoSvg}
       variant="full-width"
+    />
+    <LanguageSwitcher
+      ariaLabel={t.nav.ariaLanguageHero}
+      {locale}
+      slot="lang-switcher"
+      variant="dropdown"
     />
   </HeroStage>
 
@@ -89,7 +120,7 @@ const homeSchema = [
     paddingTop="small"
     theme="dark"
   >
-    <TrustStrip items={TRUST_PILLARS} />
+    <TrustStrip items={t.home.trustPillars} />
   </Section>
 
   <!-- About Mediterany Atlantic Sud -->
@@ -99,58 +130,49 @@ const homeSchema = [
     paddingTop="medium"
     theme="light"
   >
-    <ContentWrapper data-animate="fade-up">
-      <Eyebrow>About Mediterany Atlantic Sud</Eyebrow>
+    <ContentWrapper data-stagger="creative-slide-right">
       <Heading
         maxWidth={24}
         tag="h2"
         variant="h2"
       >
-        Two seas, towering dunes &amp; twelve centuries of craft
+        {t.home.aboutHeading}
       </Heading>
       <Paragraph
         maxWidth={64}
         variant="large"
       >
-        Most operators recycle a single highway loop. We design private routes spanning all of
-        Morocco, from the turquoise Mediterranean coves of Tangier and Al Hoceima to medieval Fes,
-        starlit Sahara camps, and the wild Atlantic South of Essaouira, Legzira, and Dakhla.
+        {t.home.aboutLead}
       </Paragraph>
-      <Paragraph maxWidth={64}>
-        Every itinerary pairs Ministry-licensed 4x4 or Mercedes transport with state-certified
-        cultural historians and restored courtyard riads, booked directly with our Marrakech and
-        Tangier specialists for transparent EUR pricing and zero middleman markup.
-      </Paragraph>
+      <Paragraph maxWidth={64}>{t.home.aboutBody}</Paragraph>
       <ButtonWrapper>
-        <Button href="/tours">Explore Private Tours</Button>
+        <Button href={localizePath("/tours", locale)}>{t.home.explorePrivateTours}</Button>
         <Button
           emphasis="secondary"
-          href="/contact"
+          href={localizePath("/contact", locale)}
         >
-          Contact Our Desk
+          {t.home.contactOurDesk}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <Grid variant="golden-root">
+    <Grid
+      data-stagger="step-unfold"
+      variant="golden-root"
+    >
       <ChecklistCard
-        heading="Our Responsible Travel Standards"
+        heading={t.home.responsibleHeading}
         headingTag="h3"
-        items={[
-          "100% direct local partnerships supporting family-owned riads, Amazigh mountain lodges, and women's argan & weaving cooperatives.",
-          "Zero commission-trap souvenir detours: every stop is chosen for local history, architecture, and workshops you want to visit.",
-          "Ethical camel care and low-impact solar-powered desert camps in Erg Chebbi and Erg Chigaga.",
-          "Fair compensation and full social coverage for our drivers, state-certified guides, and desert hosts.",
-        ]}
+        items={t.home.responsibleItems}
       />
       <ChecklistCard
-        heading="Licensing & Regulatory Transparency (Morocco)"
+        heading={t.home.licensingHeading}
         headingTag="h3"
         items={[
-          `Legal Entity: ${BUSINESS_INFO.legalName}`,
-          `Ministry of Tourism: ${BUSINESS_INFO.regulatory.ministryLicense}`,
-          `Activity Class: ${BUSINESS_INFO.regulatory.category}`,
-          `Commercial Registry: ${BUSINESS_INFO.regulatory.rcNumber}, ${BUSINESS_INFO.regulatory.iceNumber}`,
-          `Data Protection: ${BUSINESS_INFO.regulatory.cndpReceipt}`,
+          `${t.home.licensingLabels.legalEntity}: ${BUSINESS_INFO.legalName}`,
+          `${t.home.licensingLabels.ministry}: ${BUSINESS_INFO.regulatory.ministryLicense}`,
+          `${t.home.licensingLabels.activityClass}: ${BUSINESS_INFO.regulatory.category}`,
+          `${t.home.licensingLabels.registry}: ${BUSINESS_INFO.regulatory.rcNumber}, ${BUSINESS_INFO.regulatory.iceNumber}`,
+          `${t.home.licensingLabels.dataProtection}: ${BUSINESS_INFO.regulatory.cndpReceipt}`,
         ]}
         variant="dot"
       />
@@ -163,28 +185,24 @@ const homeSchema = [
     paddingTop="medium"
     theme="dark"
   >
-    <ContentWrapper
-      data-animate="fade-up"
-      variant="auto-width"
-    >
-      <ContentWrapper>
-        <Eyebrow>Six Regions</Eyebrow>
-        <Heading tag="h2">Six contrasting worlds in one country</Heading>
-        <Paragraph maxWidth={56}>
-          Compare microclimates, best travel months, and private routes across Morocco's coasts,
-          mountains, imperial medinas, and Sahara sand seas.
-        </Paragraph>
+    <ContentWrapper variant="auto-width">
+      <ContentWrapper data-stagger="curtain-up">
+        <Heading tag="h2">{t.home.regionsHeading}</Heading>
+        <Paragraph maxWidth={56}>{t.home.regionsLead}</Paragraph>
       </ContentWrapper>
       <ButtonWrapper slot="column2">
         <Button
           emphasis="secondary"
-          href="/destinations"
+          href={localizePath("/destinations", locale)}
         >
-          All Destination Guides
+          {t.home.allDestinationGuides}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <GoldenSpiralShowcase {destinations} />
+    <GoldenSpiralShowcase
+      {destinations}
+      {locale}
+    />
   </Section>
 
   <!-- Interactive Morocco Corridor & Transit Map -->
@@ -193,16 +211,11 @@ const homeSchema = [
     paddingTop="medium"
     theme="light"
   >
-    <ContentWrapper data-animate="fade-up">
-      <Eyebrow>Realistic Pacing</Eyebrow>
-      <Heading tag="h2">From the Mediterranean Strait to the Atlantic South</Heading>
-      <Paragraph maxWidth={60}>
-        Morocco's geography is vast. Use our corridor benchmarks to understand real driving
-        durations between Tangier, Chefchaouen, Fes, Merzouga, Marrakech, Essaouira, and Dakhla so
-        your trip stays unhurried.
-      </Paragraph>
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Heading tag="h2">{t.home.corridorHeading}</Heading>
+      <Paragraph maxWidth={60}>{t.home.corridorLead}</Paragraph>
     </ContentWrapper>
-    <MoroccoRouteMap />
+    <MoroccoRouteMap {locale} />
   </Section>
 
   <!-- Interactive 2025 Ford Tourneo Custom Sticky Stack Scroll Fleet Showcase -->
@@ -220,46 +233,29 @@ const homeSchema = [
     />
   </Section>
 
-  <!-- Guest Testimonials Marquee -->
-  <Section
-    id="reviews"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
-    <TestimonialsMarquee />
-  </Section>
-
   <!-- Departure Gateways -->
   <Section
     id="gateways"
     paddingBottom="medium"
     paddingTop="medium"
-    theme="light"
+    theme="dark"
   >
-    <ContentWrapper
-      data-animate="fade-up"
-      variant="auto-width"
-    >
-      <ContentWrapper>
-        <Eyebrow>Start Where You Land</Eyebrow>
-        <Heading tag="h2">Four Moroccan arrival gateways</Heading>
-        <Paragraph maxWidth={56}>
-          Compare airport and ferry pickup logistics plus direct private routes leaving Marrakech,
-          Casablanca, Tangier, and Fes.
-        </Paragraph>
+    <ContentWrapper variant="auto-width">
+      <ContentWrapper data-stagger="curtain-up">
+        <Heading tag="h2">{t.home.gatewaysHeading}</Heading>
+        <Paragraph maxWidth={56}>{t.home.gatewaysLead}</Paragraph>
       </ContentWrapper>
       <ButtonWrapper slot="column2">
         <Button
           emphasis="secondary"
-          href="/transfers"
+          href={localizePath("/transfers", locale)}
         >
-          View Fleet &amp; Transfers
+          {t.home.viewFleetTransfers}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
     <Grid
-      data-stagger="step-unfold"
+      data-stagger="card-fan-rise"
       medium={2}
       xlarge={4}
     >
@@ -267,29 +263,20 @@ const homeSchema = [
         const asset = gatewayImages[gw.slug];
         return (
           <GatewayCard
-            buttonHref={`/tours/from/${gw.slug}`}
-            buttonLabel={`${gw.city} Routes`}
+            buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
+            buttonLabel={formatMessage(t.home.cityRoutesTemplate, { city: gw.city })}
             code={gw.airportCode}
-            heading={`From ${gw.city}`}
+            heading={formatMessage(t.home.fromCityTemplate, { city: gw.city })}
             image={asset.image}
             imageAlt={asset.alt}
-            tags={["Direct Pickup", `${gw.bestRoutes.length} Circuits`]}
+            tags={[
+              t.home.directPickupTag,
+              formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
+            ]}
             text={gw.arrivalHub}
           />
         );
       })}
     </Grid>
-  </Section>
-
-  <!-- Custom Route CTA -->
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <CtaBanner
-      heading="Ready to design your private Morocco route?"
-      text="Tell us your arrival city, preferred pace, and favorite coastal or desert stops. Our local route specialists reply within 12 hours with a clear day-by-day proposal."
-    />
   </Section>
 </LandingLayout>

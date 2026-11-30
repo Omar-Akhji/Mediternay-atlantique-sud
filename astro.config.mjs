@@ -10,6 +10,11 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "fr", "es", "de"],
+    routing: { prefixDefaultLocale: false },
+  },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   security: {
     csp: {
@@ -37,7 +42,13 @@ export default defineConfig({
       },
     }),
     htmlValidate(),
-    sitemap({ filter: (page) => !isNoindexRoute(new URL(page).pathname) }),
+    sitemap({
+      filter: (page) => !isNoindexRoute(new URL(page).pathname),
+      i18n: {
+        defaultLocale: "en",
+        locales: { en: "en-US", fr: "fr-FR", es: "es-ES", de: "de-DE" },
+      },
+    }),
   ],
   fonts: [
     {

@@ -5,11 +5,14 @@ import LineSidebar from "@/components/content/LineSidebar.astro";
 import TripDossier from "@/components/content/TripDossier.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Active locale for legal sibling links and labels. */
+  locale?: Locale;
   /** Active policy identifier for the sibling legal document switcher. */
   activePolicy: "privacy" | "cookies" | "terms";
   /** ISO date string for the last policy update (`YYYY-MM-DD`). */
@@ -37,6 +40,7 @@ const defaultMeta: Record<Props["activePolicy"], { code: string; title: string }
 
 const {
   render = true,
+  locale: localeProp,
   activePolicy,
   lastUpdatedIso,
   lastUpdatedLabel,
@@ -48,13 +52,16 @@ const {
   ...rest
 } = Astro.props;
 
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
 const renderedSlot = await slotContent(Astro.slots);
 const hasContent = renderedSlot.length > 0;
 
 const policyLinks = [
-  { id: "privacy", label: "Privacy Policy (CNDP)", href: "/privacy-policy" },
-  { id: "cookies", label: "Cookie Policy", href: "/cookie-policy" },
-  { id: "terms", label: "Terms of Use & CGV", href: "/terms-and-conditions" },
+  { id: "privacy", label: t.footer.privacyPolicy, href: localizePath("/privacy-policy", locale) },
+  { id: "cookies", label: t.footer.cookiePolicy, href: localizePath("/cookie-policy", locale) },
+  { id: "terms", label: t.footer.termsOfUse, href: localizePath("/terms-and-conditions", locale) },
 ] as const;
 
 const legalMetrics = [

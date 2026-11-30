@@ -2,14 +2,35 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
 import { HERO_SLIDES } from "@/data/morocco.ts";
+import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
 import BookingModal from "./BookingModal.vue";
 
 interface Props {
   images: { sahara: string; mediterranean: string; marrakech: string; atlantic: string };
+  locale?: Locale;
   logoSrc?: string;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { locale: "en", logoSrc: "" });
+
+const t = computed(() => getTranslations(props.locale));
+const localizedSlides = computed(() =>
+  HERO_SLIDES.map((slide, idx) => {
+    const tr = t.value.hero.slides[idx];
+    return {
+      ...slide,
+      alt: tr?.alt ?? slide.alt,
+      ctaLabel: tr?.ctaLabel ?? slide.ctaLabel,
+      description: tr?.description ?? slide.description,
+      destination: tr?.destination ?? slide.destination,
+      eyebrow: tr?.eyebrow ?? slide.eyebrow,
+      href: localizePath(slide.href, props.locale),
+      subtitle: tr?.subtitle ?? slide.subtitle,
+      titleLeft: tr?.titleLeft ?? slide.titleLeft,
+      titleRight: tr?.titleRight ?? slide.titleRight,
+    };
+  }),
+);
 
 const AUTOPLAY_INTERVAL_MS = 4000;
 
@@ -22,13 +43,11 @@ const documentHidden = ref(false);
 let autoplayTimer: ReturnType<typeof setInterval> | null = null;
 let motionQuery: MediaQueryList | null = null;
 
-const activeSlide = computed(() => HERO_SLIDES[activeIndex.value] ?? HERO_SLIDES[0]!);
-
-const whatsappHref = computed(() =>
-  buildWhatsAppUrl(
-    `Hello Mediterany Atlantic Sud, I would like to plan a route in ${activeSlide.value.destination}.`,
-  ),
+const activeSlide = computed(
+  () => localizedSlides.value[activeIndex.value] ?? localizedSlides.value[0]!,
 );
+
+const whatsappHref = computed(() => buildWhatsAppUrl(t.value.whatsapp.defaultMessage));
 
 const shouldAutoplay = computed(
   () => !userPaused.value && !reducedMotion.value && !documentHidden.value && !bookingOpen.value,
@@ -100,38 +119,40 @@ onBeforeUnmount(() => {
   document.removeEventListener("visibilitychange", handleVisibilityChange);
 });
 
-const topNavLinks = [
-  { label: "Tours", href: "/tours" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Excursions", href: "/excursions" },
-  { label: "Custom Trip", href: "/custom-trip" },
-  { label: "Contact", href: "/contact" },
-] as const;
+const homeHref = computed(() => localizePath("/", props.locale));
+
+const topNavLinks = computed(() => [
+  { label: t.value.nav.tours, href: localizePath("/tours", props.locale) },
+  { label: t.value.nav.destinations, href: localizePath("/destinations", props.locale) },
+  { label: t.value.nav.excursions, href: localizePath("/excursions", props.locale) },
+  { label: t.value.nav.customTrip, href: localizePath("/custom-trip", props.locale) },
+  { label: t.value.nav.contact, href: localizePath("/contact", props.locale) },
+]);
 </script>
 
 <template>
   <section
     id="home"
     class="travel-hero_wrap theme-dark"
-    aria-label="Featured Morocco destinations"
+    :aria-label="t.hero.ariaSection"
   >
     <!-- Left dark teal rail -->
     <aside
       class="travel-hero_rail"
-      aria-label="Slide controls"
+      :aria-label="t.hero.ariaControls"
     >
       <div class="travel-hero_pager">
         <div
           class="travel-hero_dots"
           role="group"
-          aria-label="Hero slides"
+          :aria-label="t.hero.ariaSlides"
         >
           <button
-            v-for="(slide, idx) in HERO_SLIDES"
+            v-for="(slide, idx) in localizedSlides"
             :key="slide.id"
             type="button"
             :aria-pressed="idx === activeIndex"
-            :aria-label="`Slide ${slide.number}: ${slide.destination}`"
+            :aria-label="`${slide.number}: ${slide.destination}`"
             class="travel-hero_dot"
             :class="{ 'is-active': idx === activeIndex }"
             @click="selectSlide(idx)"
@@ -216,9 +237,9 @@ const topNavLinks = [
     <!-- Top floating white header pill -->
     <header class="nav_pill travel-hero_header hero-anim_pill">
       <a
-        href="/"
+        :href="homeHref"
         class="nav_logo"
-        :aria-label="`${SITE_NAME} Home`"
+        :aria-label="SITE_NAME"
       >
         <slot name="logo">
           <img
@@ -237,7 +258,7 @@ const topNavLinks = [
       />
       <nav
         class="nav_menu"
-        aria-label="Main"
+        :aria-label="t.nav.ariaMain"
         data-nav-menu
       >
         <span
@@ -262,12 +283,13 @@ const topNavLinks = [
           </li>
         </ul>
       </nav>
+      <slot name="lang-switcher" />
     </header>
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
       <img
-        v-for="(slide, idx) in HERO_SLIDES"
+        v-for="(slide, idx) in localizedSlides"
         :key="slide.id"
         :src="props.images[slide.imageKey]"
         :alt="slide.alt"
@@ -464,8 +486,8 @@ const topNavLinks = [
           </svg>
         </a>
         <a
-          href="/custom-trip"
-          aria-label="Build a custom route"
+          :href="localizePath('/custom-trip', props.locale)"
+          :aria-label="t.nav.customTrip"
           class="travel-hero_social-link"
         >
           <svg
@@ -513,7 +535,7 @@ const topNavLinks = [
     overflow: clip;
 
     @media (width < 48rem) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       min-height: auto;
     }
@@ -766,9 +788,9 @@ const topNavLinks = [
     backdrop-filter: blur(2.25rem) saturate(1.08);
     background: linear-gradient(
       180deg,
-      rgb(6 63 77 / 0.16) 0%,
-      rgb(6 63 77 / 0.56) 54%,
-      rgb(3 24 30 / 0.86) 100%
+      color-mix(in oklch, var(--dark-900) 16%, transparent) 0%,
+      color-mix(in oklch, var(--dark-900) 56%, transparent) 54%,
+      color-mix(in oklch, var(--dark-950) 86%, transparent) 100%
     );
     pointer-events: none;
 
@@ -779,7 +801,11 @@ const topNavLinks = [
     @media (width < 48rem) {
       inset: 0;
       backdrop-filter: blur(1.25rem);
-      background: linear-gradient(180deg, rgb(6 63 77 / 0.36) 0%, rgb(3 24 30 / 0.78) 100%);
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--dark-900) 36%, transparent) 0%,
+        color-mix(in oklch, var(--dark-950) 78%, transparent) 100%
+      );
     }
   }
 
@@ -819,7 +845,7 @@ const topNavLinks = [
     padding-inline: var(--site-margin);
     padding-block: clamp(2rem, calc(1.25rem + 2.8svh), 3.75rem);
     gap: 1.375rem;
-    text-shadow: 0 0.125rem 1rem rgb(5 46 56 / 0.28);
+    text-shadow: 0 0.125rem 1rem color-mix(in oklch, var(--dark-950) 28%, transparent);
 
     @media (width >= 48rem) {
       padding-inline: clamp(1.5rem, calc(0.75rem + 4.5vw), 5.5rem);
@@ -891,8 +917,7 @@ const topNavLinks = [
     max-width: 34rem;
     font-size: clamp(1.0625rem, calc(0.85rem + 0.9vw), 1.75rem);
     font-weight: var(--primary-medium);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-normal);
     color: var(--light-100);
     line-height: 1.2;
   }

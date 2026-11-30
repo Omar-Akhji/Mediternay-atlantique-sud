@@ -6,7 +6,6 @@ import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import Accordion from "@/components/interactive/Accordion.astro";
@@ -20,21 +19,35 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
 import type { DepartureGateway } from "@/data/morocco.ts";
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  formatMessage,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
 import { serializeTour } from "@/utils/tours.ts";
 
 export function getStaticPaths() {
-  return DEPARTURE_GATEWAYS.map((gateway) => ({
-    params: { city: gateway.slug },
-    props: { gateway },
-  }));
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    DEPARTURE_GATEWAYS.map((gateway) => ({
+      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, city: gateway.slug },
+      props: { locale, gateway },
+    })),
+  );
 }
 
 interface Props {
+  locale?: Locale;
   gateway: DepartureGateway;
 }
 
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 const { gateway } = Astro.props;
 const gatewayImages = {
   marrakech: {
@@ -55,21 +68,29 @@ const gatewayImages = {
 const heroAsset = gatewayImages[gateway.slug];
 
 const allTours = await getCollection("tours");
-const matchingTours = allTours.filter((t) => t.data.departureCity === gateway.slug);
-const otherTours = allTours.filter((t) => t.data.departureCity !== gateway.slug);
+const matchingTours = allTours.filter((item) => item.data.departureCity === gateway.slug);
+const otherTours = allTours.filter((item) => item.data.departureCity !== gateway.slug);
 const orderedTours = [...matchingTours, ...otherTours].map((tour) => serializeTour(tour));
 
+const cityPageTitle = formatMessage(t.pages.tours.toursFromCityTemplate, { city: gateway.city });
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Tours", path: "/tours" },
-  { name: `From ${gateway.city}`, path: `/tours/from/${gateway.slug}` },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.tours, path: localizePath("/tours", locale) },
+  {
+    name: formatMessage(t.pages.tours.fromCityTemplate, { city: gateway.city }),
+    path: localizePath(`/tours/from/${gateway.slug}`, locale),
+  },
 ];
 
 const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildItemListSchema(
-    gateway.headline,
-    matchingTours.map((t) => ({ name: t.data.title, path: `/tours/${t.id}` })),
+    cityPageTitle,
+    matchingTours.map((item) => ({
+      name: item.data.title,
+      path: localizePath(`/tours/${item.id}`, locale),
+    })),
     Astro.site,
   ),
 ];
@@ -77,20 +98,21 @@ const schema = [
 
 <BaseLayout
   description={gateway.intro}
+  {locale}
   {schema}
   schemaType="CollectionPage"
-  title={`${gateway.headline} (${gateway.airportCode})`}
+  title={`${cityPageTitle} (${gateway.airportCode})`}
 >
   <PageHero
     {breadcrumbs}
-    ctaHref="/custom-trip"
-    ctaLabel="Plan Custom Departure"
+    ctaHref={localizePath("/custom-trip", locale)}
+    ctaLabel={t.pages.tours.heroCta}
     description={gateway.intro}
     image={heroAsset.image}
     imageAlt={heroAsset.alt}
     kicker={gateway.arrivalHub}
     pageNumber="02"
-    title={`Private tours from ${gateway.city}`}
+    title={cityPageTitle}
     variant="editorial"
   />
 
@@ -133,8 +155,10 @@ const schema = [
       <Heading tag="h2">Private itineraries departing {gateway.city}</Heading>
     </ContentWrapper>
     <TourFilter
+      basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
       initialFilter={{ departure: gateway.slug }}
+      {locale}
       tours={orderedTours}
     />
   </Section>
@@ -155,17 +179,5 @@ const schema = [
         </AccordionItem>
       ))}
     </Accordion>
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
-    <CtaBanner
-      heading={`Landing in ${gateway.city}? Let us meet you at arrivals.`}
-      text={`Share your flight or ferry arrival window in ${gateway.city} and we will design a private door-to-door itinerary.`}
-      whatsappText={`Hello Mediterany Atlantic Sud, I am arriving in ${gateway.city} and would like to plan a private Morocco tour.`}
-    />
   </Section>
 </BaseLayout>

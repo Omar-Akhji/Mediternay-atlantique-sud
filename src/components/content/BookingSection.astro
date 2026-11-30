@@ -3,15 +3,20 @@ import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import TripAdvisorSealIcon from "@/components/icons/TripAdvisorSealIcon.astro";
 import BookingModal from "@/components/islands/BookingModal.vue";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Destination or route name preselected in the booking inquiry form. */
   destination: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true, destination } = Astro.props;
+const { render = true, destination, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const perks = [
   "Licensed drivers & certified city guides",
@@ -32,17 +37,17 @@ const perks = [
       <aside
         aria-labelledby="booking-aside-title"
         class="booking-section_aside"
+        data-scroll-split="booking-aside"
       >
         <div class="booking-section_top">
-          <hgroup class="booking-section_head">
-            <p class="booking-section_eyebrow">Guest Reviews</p>
+          <div class="booking-section_head">
             <h3
               class="text-style-h4"
               id="booking-aside-title"
             >
               Find Us on TripAdvisor
             </h3>
-          </hgroup>
+          </div>
 
           <div class="booking-section_seal">
             <TripAdvisorSealIcon />
@@ -81,9 +86,9 @@ const perks = [
 
         <a
           class="button_wrap is-full booking-section_cta"
-          href="/#reviews"
+          href={localizePath("/contact", locale)}
         >
-          <span class="button_text text-style-trim">Check reviews &amp; book</span>
+          <span class="button_text text-style-trim">{t.home.contactOurDesk}</span>
           <span
             aria-hidden="true"
             class="button_badge"
@@ -235,14 +240,6 @@ const perks = [
           box-shadow: 0 0.1875rem 0 0 var(--_shell-bg);
         }
       }
-    }
-
-    .booking-section_eyebrow {
-      margin: 0 0 clamp(0.375rem, calc(0.25rem + 0.4vw), 0.75rem);
-      font-family: var(--mono-family);
-      font-size: clamp(0.6875rem, calc(0.64rem + 0.25vw), 0.8125rem);
-      font-weight: var(--primary-medium);
-      color: var(--gold);
     }
 
     .booking-section_copy {

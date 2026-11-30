@@ -24,17 +24,35 @@ import Layout from "@/layouts/BaseLayout.astro";
         tag="h1"
         variant="h3"
       >
-        This page doesn't exist
+        This page doesn’t exist
       </Heading>
       <Paragraph
         maxWidth={36}
         variant="large"
       >
-        The page you're looking for may have moved, or the link that brought you here might be out
+        The page you’re looking for may have moved, or the link that brought you here might be out
         of date.
       </Paragraph>
       <ButtonWrapper>
-        <Button href="/">Back to home</Button>
+        <Button href="/">English</Button>
+        <Button
+          emphasis="secondary"
+          href="/fr"
+        >
+          Français
+        </Button>
+        <Button
+          emphasis="secondary"
+          href="/es"
+        >
+          Español
+        </Button>
+        <Button
+          emphasis="secondary"
+          href="/de"
+        >
+          Deutsch
+        </Button>
       </ButtonWrapper>
     </ContentWrapper>
   </Section>

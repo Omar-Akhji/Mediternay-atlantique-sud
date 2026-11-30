@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 
 import Button from "@/components/Button.astro";
 import { ROUTE_MAP_NODES } from "@/data/morocco.ts";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -11,15 +12,21 @@ interface Props extends HTMLAttributes<"div"> {
   activeStops?: readonly string[];
   /** Accessible caption describing the displayed route corridor. */
   caption?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
 const {
   render = true,
   activeStops = [],
   caption = "Interactive Google Map with real driving routes across Morocco from Tangier and the Mediterranean Strait through Chefchaouen, Fes, Marrakech, and Merzouga to Essaouira, Legzira, and Dakhla.",
+  locale: localeProp,
   class: className,
   ...rest
 } = Astro.props;
+
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 interface MapWaypoint {
   readonly driveNote: string;
@@ -295,7 +302,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 {render && (
   <morocco-route-map
     class:list={["route-map_card", className]}
-    data-animate="fade-up"
+    data-animate="curtain-up"
     data-default-corridor={defaultCorridor.id}
     {...rest}
   >
@@ -478,9 +485,9 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
             </a>
             <Button
               class="is-compact"
-              href="/custom-trip"
+              href={localizePath("/custom-trip", locale)}
             >
-              Plan Custom Route
+              {t.footer.planCustomTrip}
             </Button>
           </div>
         </footer>

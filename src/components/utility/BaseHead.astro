@@ -1,25 +1,46 @@
 ---
 import { Font } from "astro:assets";
 
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/consts.ts";
+import { SITE_NAME, SITE_URL } from "@/consts.ts";
+import {
+  buildAlternates,
+  getTranslations,
+  LOCALE_META,
+  localizePath,
+  resolveLocale,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@/i18n/index.ts";
 import type { SeoProps } from "@/types.ts";
 import { absoluteUrl } from "@/utils/schema.ts";
 import { formatMetaDescription, formatPageTitle, isNoindexRoute } from "@/utils/seo.ts";
 
-type Props = SeoProps;
+type Props = SeoProps & {
+  /** Active BCP 47 locale for `og:locale`, `hreflang`, and JSON-LD `inLanguage`. */
+  locale?: Locale;
+};
 
 const {
   title,
-  description = SITE_DESCRIPTION,
+  description: descriptionProp,
   image = "/og-image.jpg",
   type = "website",
   noindex,
-  alternates,
+  alternates: alternatesProp,
   schemaType = "WebPage",
   schema,
+  locale: localeProp,
 } = Astro.props;
 
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const description = descriptionProp ?? t.site.defaultDescription;
 const isNoindex = noindex ?? isNoindexRoute(Astro.url.pathname);
+const alternates = alternatesProp ?? buildAlternates(Astro.url.pathname, Astro.site);
+const ogLocale = LOCALE_META[locale].ogLocale;
+const ogAlternateLocales = SUPPORTED_LOCALES.filter((loc) => loc !== locale).map(
+  (loc) => LOCALE_META[loc].ogLocale,
+);
 
 const pageTitle = formatPageTitle(title, SITE_NAME);
 const metaDescription = formatMetaDescription(description);
@@ -33,8 +54,14 @@ const defaultSchema = {
   "@type": schemaType,
   name: title ?? SITE_NAME,
   description,
+  inLanguage: locale,
   url: canonical,
-  isPartOf: { "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/", Astro.site) },
+  isPartOf: {
+    "@type": "WebSite",
+    name: SITE_NAME,
+    inLanguage: locale,
+    url: absoluteUrl(localizePath("/", locale), Astro.site),
+  },
   ...(isArticle && { headline: title ?? SITE_NAME, image: socialImage }),
 };
 const schemaItems =
@@ -125,6 +152,16 @@ const speculationRules = JSON.stringify({
     />
   ))}
 
+<meta
+  content={ogLocale}
+  property="og:locale"
+/>
+{ogAlternateLocales.map((altLocale) => (
+  <meta
+    content={altLocale}
+    property="og:locale:alternate"
+  />
+))}
 <meta
   content={type}
   property="og:type"

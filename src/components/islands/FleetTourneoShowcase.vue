@@ -417,11 +417,6 @@ onBeforeUnmount(() => {
                 :style="specsCardStyle"
                 :inert="activeStage === 2"
               >
-                <header class="tourneo-stack_card-head">
-                  <span class="tourneo-stack_card-step">02 / Exterior &amp; Specs</span>
-                  <span class="tourneo-stack_card-tag">Ministry Licensed</span>
-                </header>
-
                 <div class="tourneo-stack_card-panel">
                   <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
@@ -433,6 +428,11 @@ onBeforeUnmount(() => {
                       gates.
                     </p>
                   </hgroup>
+
+                  <footer class="tourneo-stack_card-head">
+                    <span class="tourneo-stack_card-step">02 / Exterior &amp; Specs</span>
+                    <span class="tourneo-stack_card-tag">Ministry Licensed</span>
+                  </footer>
 
                   <dl class="tourneo-stack_metrics">
                     <div class="tourneo-stack_metric">
@@ -467,22 +467,22 @@ onBeforeUnmount(() => {
                 :style="cabinCardStyle"
                 :inert="activeStage !== 2"
               >
-                <header class="tourneo-stack_card-head">
-                  <span class="tourneo-stack_card-step">03 / Cabin Lounge</span>
-                  <span class="tourneo-stack_card-tag">Executive Interior</span>
-                </header>
-
                 <div class="tourneo-stack_card-panel">
                   <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
                       Step inside the passenger lounge
                     </h3>
                     <p class="text-style-small tourneo-stack_card-desc">
-                      Track-mounted perforated leather captain's chairs that can face forward or
+                      Track-mounted perforated leather captain’s chairs that can face forward or
                       conference-style, paired with a panoramic glass roof and tri-zone cabin
                       climate control.
                     </p>
                   </hgroup>
+
+                  <footer class="tourneo-stack_card-head">
+                    <span class="tourneo-stack_card-step">03 / Cabin Lounge</span>
+                    <span class="tourneo-stack_card-tag">Executive Interior</span>
+                  </footer>
 
                   <dl class="tourneo-stack_metrics">
                     <div class="tourneo-stack_metric">
@@ -510,7 +510,7 @@ onBeforeUnmount(() => {
 
                   <footer class="tourneo-stack_card-footer">
                     <a
-                      href="/transfers#transfer-form"
+                      href="#transfer-form"
                       class="button_wrap is-compact"
                     >
                       <span class="button_text text-style-trim">Reserve This Vehicle</span>
@@ -663,7 +663,7 @@ onBeforeUnmount(() => {
     }
 
     &.is-active {
-      background: linear-gradient(135deg, #f0be7d 0%, var(--sahara-400) 100%);
+      background: linear-gradient(135deg, var(--sahara-350) 0%, var(--sahara-400) 100%);
       color: var(--dark-900);
     }
 
@@ -759,7 +759,7 @@ onBeforeUnmount(() => {
   }
 
   .tourneo-stack_bar-badge {
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: 0.75rem;
     font-weight: var(--primary-semibold);
     color: var(--gold);
@@ -773,7 +773,7 @@ onBeforeUnmount(() => {
     aspect-ratio: 16 / 9;
     border-radius: var(--card-inner-radius);
     border: var(--card-border);
-    background-color: #062026;
+    background-color: var(--dark-950);
     overflow: clip;
     user-select: none;
 
@@ -810,12 +810,7 @@ onBeforeUnmount(() => {
     inset: -15%;
     z-index: 3;
     pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 28%,
-      rgb(255 250 240 / 0.75) 50%,
-      transparent 72%
-    );
+    background: linear-gradient(105deg, transparent 28%, var(--sahara-sheen) 50%, transparent 72%);
     will-change: transform, opacity;
   }
 
@@ -848,10 +843,10 @@ onBeforeUnmount(() => {
     align-items: center;
     padding: 0.375rem 0.75rem;
     border-radius: var(--radius-round);
-    background-color: rgb(4 34 42 / 0.84);
+    background-color: color-mix(in oklch, var(--dark-950) 84%, transparent);
     border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 20%, transparent);
     color: var(--light-100);
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: 0.75rem;
     font-weight: var(--primary-medium);
   }
@@ -860,9 +855,9 @@ onBeforeUnmount(() => {
     margin-inline-start: auto;
     padding: 0.375rem 0.75rem;
     border-radius: var(--radius-round);
-    background-color: rgb(4 34 42 / 0.84);
+    background-color: color-mix(in oklch, var(--dark-950) 84%, transparent);
     color: var(--sahara-400);
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: 0.75rem;
     font-weight: var(--primary-semibold);
   }
@@ -1067,7 +1062,7 @@ onBeforeUnmount(() => {
     width: 100%;
     height: 100%;
     transform-origin: left center;
-    background: linear-gradient(90deg, #f0be7d 0%, var(--sahara-400) 100%);
+    background: linear-gradient(90deg, var(--sahara-350) 0%, var(--sahara-400) 100%);
   }
 
   @media (prefers-reduced-motion: reduce) {

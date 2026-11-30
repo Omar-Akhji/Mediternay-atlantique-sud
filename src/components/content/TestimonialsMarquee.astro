@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import PauseIcon from "@/components/icons/PauseIcon.astro";
@@ -19,101 +18,29 @@ interface TestimonialItem {
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Short kicker shown above the section heading. */
-  eyebrow?: string;
   /** Main heading for the testimonials section. */
   heading?: string;
   /** Short supporting subtitle below the heading. */
   subtitle?: string;
+  /** Verified guest reviews supplied by the operator. Renders nothing when empty. */
+  reviews?: readonly TestimonialItem[];
 }
 
 const {
   render = true,
-  eyebrow = "Guest Reviews",
-  heading = "Loved by Travelers",
-  subtitle = "Reflections from guests who traveled with us across Marrakech, the High Atlas, the Sahara, and both Moroccan coasts.",
+  heading = "Verified Guest Reflections",
+  subtitle = "Notes from guests who traveled with us across Marrakech, the High Atlas, the Sahara, and both Moroccan coasts.",
+  reviews = [],
   class: className,
   ...rest
 } = Astro.props;
 
-const row1: readonly TestimonialItem[] = [
-  {
-    name: "Sophia Jenkins",
-    location: "London, UK",
-    text: "The sunset camel ride in the desert was calm and well paced. The overnight camp exceeded what we hoped for.",
-    rating: 5,
-    avatar: "SJ",
-  },
-  {
-    name: "Aleksei Ivanov",
-    location: "Moscow, Russia",
-    text: "Mediterany Atlantic Sud handled every transfer on schedule. Our private tour of Bahia Palace was detailed and unhurried.",
-    rating: 5,
-    avatar: "AI",
-  },
-  {
-    name: "Yuki Tanaka",
-    location: "Tokyo, Japan",
-    text: "Memorable days walking in the High Atlas Mountains. The Amazigh hospitality was warm and every meal along the valley was fresh.",
-    rating: 5,
-    avatar: "YT",
-  },
-  {
-    name: "Chloe Dupont",
-    location: "Paris, France",
-    text: "The sunrise balloon flight over the Marrakech palm groves was the quietest morning of our trip, with smooth pickup from our riad.",
-    rating: 5,
-    avatar: "CD",
-  },
-  {
-    name: "David Miller",
-    location: "New York, USA",
-    text: "Well-paced walk through the artisan souks. We found spices, rugs, and leather workshops with zero high-pressure sales.",
-    rating: 5,
-    avatar: "DM",
-  },
-];
-
-const row2: readonly TestimonialItem[] = [
-  {
-    name: "Fatima Zahra",
-    location: "Casablanca, Morocco",
-    text: "A grounded local experience. Our licensed medina historian gave clear architectural context at every stop.",
-    rating: 5,
-    avatar: "FZ",
-  },
-  {
-    name: "Liam O'Connor",
-    location: "Dublin, Ireland",
-    text: "Great photography pacing across the coast and medina. Our guide knew the quiet viewpoints and best morning light.",
-    rating: 5,
-    avatar: "LO",
-  },
-  {
-    name: "Amara Diop",
-    location: "Dakar, Senegal",
-    text: "Our family enjoyed the private day trip to Ouzoud Waterfalls. The children loved the valley trail and spotting Barbary macaques.",
-    rating: 5,
-    avatar: "AD",
-  },
-  {
-    name: "Marcus Weber",
-    location: "Berlin, Germany",
-    text: "Clear organization, comfortable Mercedes transport, and a professional driver-concierge from airport pickup to departure.",
-    rating: 5,
-    avatar: "MW",
-  },
-  {
-    name: "Elena Rossi",
-    location: "Milan, Italy",
-    text: "The riad cooking class in Marrakech was a highlight of our week. We spent the morning in the market and cooked traditional tagines.",
-    rating: 5,
-    avatar: "ER",
-  },
-];
+const midpoint = Math.ceil(reviews.length / 2);
+const row1 = reviews.slice(0, midpoint);
+const row2 = reviews.slice(midpoint);
 ---
 
-{render && (
+{render && reviews.length > 0 && (
   <div
     class:list={["testimonials-marquee_wrap", className]}
     data-testimonials-marquee
@@ -124,7 +51,6 @@ const row2: readonly TestimonialItem[] = [
       data-animate="fade-up"
     >
       <div class="testimonials-marquee_title-group">
-        <Eyebrow>{eyebrow}</Eyebrow>
         <Heading
           class="testimonials-marquee_heading"
           tag="h2"
@@ -442,7 +368,13 @@ const row2: readonly TestimonialItem[] = [
       border-radius: var(--_shell-radius);
       border: 0;
       background-color: transparent;
-      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--mask-opaque) 5%,
+        var(--mask-opaque) 95%,
+        transparent 100%
+      );
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -611,10 +543,10 @@ const row2: readonly TestimonialItem[] = [
       background-color: var(--background);
       border: var(--border-width) solid color-mix(in sRGB, var(--gold) 32%, transparent);
       color: var(--gold);
-      font-family: var(--mono-family);
+      font-family: var(--primary-family);
       font-size: 0.75rem;
       font-weight: var(--primary-medium);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
     }
 
     .testimonials-marquee_quote {

@@ -1062,10 +1062,7 @@ async function copyBlueprint() {
         aria-label="Live trip estimate summary"
       >
         <div class="trip-wizard_summary-head">
-          <div>
-            <p class="trip-wizard_kicker">Route brief</p>
-            <h2 class="trip-wizard_summary-title">Private estimate</h2>
-          </div>
+          <h2 class="trip-wizard_summary-title">Private route estimate</h2>
           <span class="trip-wizard_draft-tag">0{{ step }} / 04</span>
         </div>
 
@@ -1649,7 +1646,7 @@ async function copyBlueprint() {
       background-color: var(--background-3);
       border: var(--border-width) solid var(--border);
       border-radius: var(--radius-small);
-      box-shadow: 0 0.75rem 2rem -0.5rem oklch(25% 0.04 214deg / 0.16);
+      box-shadow: var(--shadow-picker);
       opacity: 0;
       scale: 0.98;
       transition:
@@ -2176,14 +2173,6 @@ async function copyBlueprint() {
     gap: 0.75rem;
   }
 
-  .trip-wizard_kicker {
-    margin: 0 0 0.25rem;
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    color: var(--sahara-400);
-  }
-
   .trip-wizard_summary-title {
     margin: 0;
     font-size: 1.125rem;
@@ -2196,7 +2185,7 @@ async function copyBlueprint() {
     padding: 0.25rem 0.5rem;
     border: var(--border-width) solid color-mix(in oklch, var(--light-100) 20%, transparent);
     border-radius: 0.375rem;
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: 0.75rem;
     font-weight: var(--primary-semibold);
     font-variant-numeric: tabular-nums;
@@ -2268,8 +2257,8 @@ async function copyBlueprint() {
   }
 
   .trip-wizard_telemetry-label {
-    font-family: var(--mono-family);
-    font-size: 0.6875rem;
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
     font-weight: var(--primary-medium);
     color: var(--sahara-400);
   }

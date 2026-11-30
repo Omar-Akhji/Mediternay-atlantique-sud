@@ -3,7 +3,6 @@ import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
@@ -21,31 +20,44 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import RichText from "@/components/typography/RichText.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { formatPrice } from "@/data/morocco.ts";
+import {
+  DEFAULT_LOCALE,
+  formatLocalePrice,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/utils/schema.ts";
 import { serializeTour } from "@/utils/tours.ts";
 
 export async function getStaticPaths() {
   const tours = await getCollection("tours");
-  return tours.map((tour) => ({
-    params: { slug: tour.id },
-    props: { tour, relatedTours: tours.filter((t) => t.id !== tour.id).slice(0, 3) },
-  }));
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    tours.map((tour) => ({
+      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, slug: tour.id },
+      props: { locale, tour, relatedTours: tours.filter((t) => t.id !== tour.id).slice(0, 3) },
+    })),
+  );
 }
 
 interface Props {
+  locale?: Locale;
   relatedTours: CollectionEntry<"tours">[];
   tour: CollectionEntry<"tours">;
 }
 
 const { tour, relatedTours } = Astro.props;
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 const { Content } = await render(tour);
 
-const tourPath = `/tours/${tour.id}`;
+const tourPath = localizePath(`/tours/${tour.id}`, locale);
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Tours", path: "/tours" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.tours, path: localizePath("/tours", locale) },
   { name: tour.data.shortTitle, path: tourPath },
 ];
 
@@ -75,13 +87,13 @@ const tourMetrics = [
 ];
 
 const dossierAnchors = [
-  { id: "overview", label: "Overview" },
-  { id: "highlights", label: "Highlights" },
-  { id: "itinerary", label: "Road Log" },
-  { id: "coverage", label: "Coverage" },
-  { id: "pricing", label: "Tariffs" },
-  { id: "booking", label: "Book Route" },
-  { id: "corridor", label: "Route Map" },
+  { id: "overview", label: t.pages.detail.overview },
+  { id: "highlights", label: t.pages.detail.highlights },
+  { id: "itinerary", label: t.pages.detail.roadLog },
+  { id: "coverage", label: t.pages.detail.coverage },
+  { id: "pricing", label: t.pages.detail.tariffs },
+  { id: "booking", label: t.pages.detail.bookRoute },
+  { id: "corridor", label: t.pages.detail.routeMap },
 ];
 
 const goodToKnowItems = [
@@ -94,13 +106,14 @@ const goodToKnowItems = [
 <BaseLayout
   description={tour.data.summary}
   image={tour.data.heroImage.src}
+  {locale}
   {schema}
   title={`${tour.data.durationDays}-Day ${tour.data.shortTitle}`}
 >
   <PageHero
     {breadcrumbs}
     ctaHref="#itinerary"
-    ctaLabel="Inspect Road Log"
+    ctaLabel={t.pages.detail.inspectRoadLog}
     description={tour.data.summary}
     image={tour.data.heroImage}
     imageAlt={tour.data.heroAlt}
@@ -194,7 +207,9 @@ const goodToKnowItems = [
         class="trip-dossier_chapter"
         id="pricing"
       >
-        <TourPricingFormats priceLabel={`From ${formatPrice(tour.data.priceEur)} per person`} />
+        <TourPricingFormats
+          priceLabel={`${t.pages.detail.tariffs}: ${formatLocalePrice(tour.data.priceEur, locale)}`}
+        />
 
         <div class="trip-dossier_tier-grid">
           {tour.data.accommodationTiers.map((acc, idx) => (
@@ -219,7 +234,7 @@ const goodToKnowItems = [
 
       <LineSidebar
         align="end"
-        heading="Route index"
+        heading={t.pages.detail.routeIndex}
         items={dossierAnchors}
         slot="aside"
       />
@@ -232,7 +247,10 @@ const goodToKnowItems = [
     paddingTop="medium"
     theme="dark"
   >
-    <BookingSection destination={tour.data.shortTitle} />
+    <BookingSection
+      destination={tour.data.shortTitle}
+      {locale}
+    />
   </Section>
 
   <Section
@@ -262,6 +280,7 @@ const goodToKnowItems = [
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}
       caption={`Route corridor for ${tour.data.shortTitle}: ${tour.data.routeStops.join(", ")}`}
+      {locale}
     />
   </Section>
 
@@ -271,31 +290,21 @@ const goodToKnowItems = [
     theme="light"
   >
     <ContentWrapper>
-      <Eyebrow>Related Routes</Eyebrow>
+      <Eyebrow>{t.pages.detail.relatedRoutesEyebrow}</Eyebrow>
       <Heading
         tag="h2"
         variant="h3"
       >
-        Other private Morocco routes
+        {t.pages.detail.relatedRoutesHeading}
       </Heading>
     </ContentWrapper>
     <TourFilter
+      basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
       headingTag="h3"
+      {locale}
       showControls={false}
       tours={relatedTours.map((rel) => serializeTour(rel))}
-    />
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <CtaBanner
-      heading={`Adapt "${tour.data.shortTitle}" to your exact dates`}
-      text="Swap starting cities, add extra coastal or riad nights, or upgrade to 5-star desert camps. Our Marrakech specialists handle every logistics change."
-      whatsappText={`Hello Mediterany Atlantic Sud, I would like to adapt "${tour.data.title}" for my upcoming Morocco trip.`}
     />
   </Section>
 </BaseLayout>

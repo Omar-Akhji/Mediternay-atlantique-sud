@@ -1,5 +1,6 @@
 ---
 import logo from "@/assets/logo/logo.svg";
+import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
 import LetterIcon from "@/components/icons/LetterIcon.astro";
@@ -7,92 +8,68 @@ import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
 import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
 import Icon from "@/components/media/Icon.astro";
-import { BUSINESS_INFO, FOOTER_COLUMNS, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
+import { BUSINESS_INFO, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true } = Astro.props;
+const { render = true, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const currentYear = new Date().getFullYear();
-const whatsappHref = buildWhatsAppUrl(
-  "Hello Mediterany Atlantic Sud, I would like to plan a private journey in Morocco.",
-);
+const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
 
-const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
+const primaryFooterGroups = [
+  {
+    heading: t.footer.columnJourneys,
+    links: [
+      { label: t.footer.allTours, href: localizePath("/tours", locale) },
+      { label: t.footer.fromMarrakech, href: localizePath("/tours/from/marrakech", locale) },
+      { label: t.footer.fromCasablanca, href: localizePath("/tours/from/casablanca", locale) },
+      { label: t.footer.fromTangier, href: localizePath("/tours/from/tangier", locale) },
+      { label: t.footer.fromFes, href: localizePath("/tours/from/fes", locale) },
+      { label: t.footer.dayTrips, href: localizePath("/excursions", locale) },
+      { label: t.footer.transfersFleet, href: localizePath("/transfers", locale) },
+    ],
+  },
+  {
+    heading: t.footer.columnRegions,
+    links: [
+      { label: t.footer.allDestinations, href: localizePath("/destinations", locale) },
+      {
+        label: t.footer.regionMedNorth,
+        href: localizePath("/destinations/mediterranean-north", locale),
+      },
+      {
+        label: t.footer.regionChefchaouen,
+        href: localizePath("/destinations/chefchaouen-rif", locale),
+      },
+      {
+        label: t.footer.regionImperial,
+        href: localizePath("/destinations/imperial-cities", locale),
+      },
+      {
+        label: t.footer.regionMarrakechAtlas,
+        href: localizePath("/destinations/marrakech-high-atlas", locale),
+      },
+      { label: t.footer.regionSahara, href: localizePath("/destinations/sahara-desert", locale) },
+      {
+        label: t.footer.regionAtlanticSouth,
+        href: localizePath("/destinations/atlantic-south", locale),
+      },
+    ],
+  },
+] as const;
 ---
 
 {render && (
   <div class="footer_shell">
-    <!-- Overlapping Newsletter Banner (tourism-main layout, project styles) -->
-    <section
-      aria-labelledby="footer-newsletter-heading"
-      class="footer_newsletter-section"
-    >
-      <div class="footer_newsletter-container">
-        <div
-          class="footer_newsletter-card theme-brand"
-          data-animate="fade-up"
-        >
-          <hgroup class="footer_newsletter-copy">
-            <h2
-              class="footer_newsletter-title text-style-h4"
-              id="footer-newsletter-heading"
-            >
-              Subscribe to seasonal route notes
-            </h2>
-            <p class="footer_newsletter-desc text-style-small">
-              Best travel months, coastal openings, and private Morocco itinerary releases from our
-              Marrakech and Tangier desk.
-            </p>
-          </hgroup>
-
-          <form
-            aria-labelledby="footer-newsletter-heading"
-            class="footer_newsletter-form"
-            data-desk-email={BUSINESS_INFO.email}
-            data-footer-newsletter
-            novalidate
-          >
-            <label
-              class="sr-only"
-              for="footer-newsletter-email"
-            >
-              Email address
-            </label>
-            <div class="footer_newsletter-field">
-              <input
-                autocomplete="email"
-                class="footer_newsletter-input"
-                enterkeyhint="send"
-                id="footer-newsletter-email"
-                inputmode="email"
-                name="email"
-                placeholder="name@domain.com"
-                required
-                type="email"
-              />
-              <button
-                class="footer_newsletter-submit"
-                type="submit"
-              >
-                Send
-              </button>
-            </div>
-            <p
-              aria-live="polite"
-              class="footer_newsletter-status text-style-small"
-              data-newsletter-status
-              hidden
-              role="status"
-            />
-          </form>
-        </div>
-      </div>
-    </section>
-
     <!-- Main Petrol-Teal Footer -->
     <footer class="footer_wrap theme-dark">
       <div class="footer_inner">
@@ -102,7 +79,7 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
             <a
               aria-label={SITE_NAME}
               class="footer_logo"
-              href="/"
+              href={localizePath("/", locale)}
             >
               <Icon
                 src={logo}
@@ -111,15 +88,14 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
             </a>
             <div class="footer_brand-card">
               <p class="footer_tagline text-style-small">
-                {BUSINESS_INFO.tagline}. Private Morocco routes designed directly on the ground with
-                licensed transport and local historians.
+                {t.site.tagline}. {t.footer.taglinePrefix}
               </p>
               <nav
-                aria-label="Direct contact channels"
+                aria-label={t.footer.ariaChannels}
                 class="footer_channels"
               >
                 <a
-                  aria-label="Chat on WhatsApp"
+                  aria-label={t.whatsapp.floatAria}
                   class="footer_channel-btn"
                   href={whatsappHref}
                   rel="noopener noreferrer"
@@ -128,23 +104,23 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
                   <WhatsAppIcon />
                 </a>
                 <a
-                  aria-label="Email Marrakech desk"
+                  aria-label={`${t.nav.contact}: ${BUSINESS_INFO.email}`}
                   class="footer_channel-btn"
                   href={`mailto:${BUSINESS_INFO.email}`}
                 >
                   <LetterIcon />
                 </a>
                 <a
-                  aria-label="Call Marrakech desk"
+                  aria-label={`${t.nav.contact}: ${BUSINESS_INFO.phoneDisplay}`}
                   class="footer_channel-btn"
                   href={BUSINESS_INFO.phoneHref}
                 >
                   <SmartphoneIcon />
                 </a>
                 <a
-                  aria-label="Open custom route builder"
+                  aria-label={t.footer.planCustomTrip}
                   class="footer_channel-btn"
-                  href="/custom-trip"
+                  href={localizePath("/custom-trip", locale)}
                 >
                   <CompassIcon />
                 </a>
@@ -181,7 +157,7 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
 
           <!-- Column 3: Contact Us with Circular Icon Badges -->
           <address class="footer_contact">
-            <h3 class="footer_col-title">Contact Us</h3>
+            <h3 class="footer_col-title">{t.footer.columnContact}</h3>
             <ul
               class="footer_contact-list"
               role="list"
@@ -212,7 +188,7 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
                     <SmartphoneIcon />
                   </span>
                   <span class="footer_contact-text text-style-small">
-                    {BUSINESS_INFO.phoneDisplay}
+                    <bdi>{BUSINESS_INFO.phoneDisplay}</bdi>
                   </span>
                 </a>
               </li>
@@ -228,7 +204,9 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
                   >
                     <LetterIcon />
                   </span>
-                  <span class="footer_contact-text text-style-small">{BUSINESS_INFO.email}</span>
+                  <span class="footer_contact-text text-style-small">
+                    <bdi>{BUSINESS_INFO.email}</bdi>
+                  </span>
                 </a>
               </li>
 
@@ -246,7 +224,7 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
                     <ClockCircleIcon />
                   </span>
                   <span class="footer_contact-text text-style-small">
-                    WhatsApp ({BUSINESS_INFO.hoursDisplay})
+                    {t.footer.whatsappLabel} ({t.site.hoursDisplay})
                   </span>
                 </a>
               </li>
@@ -265,42 +243,47 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
               {currentYear}
             </time>
             &#160;
-            {SITE_NAME}. All rights reserved.
+            {SITE_NAME}
           </small>
+          <LanguageSwitcher
+            ariaLabel={t.nav.ariaLanguageFooter}
+            {locale}
+            variant="inline"
+          />
           <nav
-            aria-label="Legal and site"
+            aria-label={t.footer.ariaLegal}
             class="footer_bottom-links text-style-small"
           >
             <a
               class="footer_bottom-link"
-              href="/contact"
+              href={localizePath("/contact", locale)}
             >
-              Contact
+              {t.nav.contact}
             </a>
             <a
               class="footer_bottom-link"
-              href="/privacy-policy"
+              href={localizePath("/privacy-policy", locale)}
             >
-              Privacy Policy
+              {t.footer.privacyPolicy}
             </a>
             <a
               class="footer_bottom-link"
-              href="/cookie-policy"
+              href={localizePath("/cookie-policy", locale)}
             >
-              Cookie Policy
+              {t.footer.cookiePolicy}
             </a>
             <a
               class="footer_bottom-link"
-              href="/terms-and-conditions"
+              href={localizePath("/terms-and-conditions", locale)}
             >
-              Terms of Use
+              {t.footer.termsOfUse}
             </a>
             <button
               class="footer_bottom-link footer_cookie-btn"
               data-open-cookie-settings
               type="button"
             >
-              Cookie Preferences
+              {t.footer.cookiePreferences}
             </button>
           </nav>
         </div>
@@ -316,41 +299,6 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
     yearEl.textContent = current;
     yearEl.setAttribute("datetime", current);
   }
-
-  // TODO: POST email to a real newsletter API endpoint when backend dispatch is connected.
-  for (const form of document.querySelectorAll<HTMLFormElement>("[data-footer-newsletter]")) {
-    const input = form.querySelector<HTMLInputElement>('input[type="email"]');
-    const status = form.querySelector<HTMLElement>("[data-newsletter-status]");
-    if (!input || !status) {
-      continue;
-    }
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const value = input.value.trim();
-      if (!value || !input.checkValidity()) {
-        status.hidden = false;
-        status.textContent = "Enter a valid email address to prepare your subscription note.";
-        input.focus();
-        return;
-      }
-
-      const deskEmail = form.dataset["deskEmail"] || "";
-      const subject = encodeURIComponent("Seasonal Route Notes Subscription");
-      const body = encodeURIComponent(
-        `Please add ${value} to the Mediterany Atlantic Sud seasonal route notes.`,
-      );
-      const emailStrong = document.createElement("strong");
-      emailStrong.textContent = value;
-      const confirmLink = document.createElement("a");
-      confirmLink.className = "footer_newsletter-mailto";
-      confirmLink.href = `mailto:${deskEmail}?subject=${subject}&body=${body}`;
-      confirmLink.textContent = "Confirm via email";
-      status.hidden = false;
-      status.replaceChildren("Subscription draft ready for ", emailStrong, ". ", confirmLink, ".");
-      form.reset();
-    });
-  }
 </script>
 
 <style is:global>
@@ -360,169 +308,12 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
       width: 100%;
     }
 
-    /* Overlapping Newsletter Card (tourism-main layout in project tokens) */
-    .footer_newsletter-section {
-      position: relative;
-      z-index: 20;
-      padding-inline: var(--site-margin);
-      padding-top: var(--space-6);
-    }
-
-    .footer_newsletter-container {
-      width: 100%;
-      max-width: var(--max-width-main);
-      margin-inline: auto;
-    }
-
-    .footer_newsletter-card {
-      position: relative;
-      margin-bottom: -4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      border-radius: var(--card-radius);
-      background-color: var(--brand-500);
-      color: var(--light-100);
-      border: var(--card-border);
-      box-shadow:
-        inset 0 0.0625rem 0 color-mix(in sRGB, var(--light-100) 16%, transparent),
-        0 1rem 2.5rem -0.5rem rgb(0 0 0 / 0.24);
-
-      @media (width >= 48rem) {
-        margin-bottom: -4.5rem;
-        flex-direction: row;
-        align-items: center;
-        gap: 1.75rem;
-        padding: 2rem 2.25rem;
-      }
-
-      @media (width >= 80rem) {
-        margin-bottom: -5rem;
-        gap: 2rem;
-        padding: 2.5rem 3rem;
-      }
-    }
-
-    .footer_newsletter-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      max-width: 34rem;
-    }
-
-    .footer_newsletter-title {
-      color: var(--light-100);
-      margin: 0;
-    }
-
-    .footer_newsletter-desc {
-      color: color-mix(in sRGB, var(--light-100) 88%, transparent);
-      margin: 0;
-    }
-
-    .footer_newsletter-form {
-      width: 100%;
-      max-width: 28rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .footer_newsletter-field {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.5rem;
-      width: 100%;
-
-      @media (width >= 26rem) {
-        flex-direction: row;
-        align-items: center;
-        gap: 0;
-      }
-    }
-
-    .footer_newsletter-input {
-      width: 100%;
-      min-height: 3.25rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 24%, transparent);
-      background-color: var(--dark-900);
-      color: var(--light-100);
-      font-size: var(--text-small);
-      transition:
-        border-color var(--hover-duration) var(--ease-snappy),
-        background-color var(--hover-duration) var(--ease-snappy);
-
-      @media (width >= 26rem) {
-        min-height: 3.5rem;
-        padding: 0.75rem 7.5rem 0.75rem 1.5rem;
-      }
-
-      &::placeholder {
-        color: color-mix(in sRGB, var(--light-100) 76%, transparent);
-      }
-    }
-
-    .footer_newsletter-submit {
-      min-height: 2.75rem;
-      padding: 0.5rem 1.5rem;
-      border-radius: var(--radius-round);
-      background-color: var(--light-100);
-      color: var(--dark-900);
-      font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
-      letter-spacing: 0.01em;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        transform var(--hover-duration) var(--ease-snappy);
-
-      &:active:not(:disabled) {
-        transform: scale(0.97);
-      }
-
-      @media (width >= 26rem) {
-        position: absolute;
-        inset-inline-end: 0.375rem;
-        top: 50%;
-        transform: translateY(-50%);
-
-        &:active:not(:disabled) {
-          transform: translateY(-50%) scale(0.97);
-        }
-      }
-
-      @media (hover: hover) {
-        &:hover:not(:disabled) {
-          background-color: var(--sahara-300);
-        }
-      }
-    }
-
-    .footer_newsletter-status {
-      color: var(--light-100);
-      margin: 0;
-    }
-
-    .footer_newsletter-mailto {
-      color: var(--sahara-300);
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
-      font-weight: var(--primary-semibold);
-    }
-
     /* Main Dark Petrol Footer */
     .footer_wrap {
       position: relative;
       display: flex;
       justify-content: center;
-      padding-top: 6.5rem;
+      padding-top: var(--space-7);
       padding-bottom: calc(2rem + 3.75rem);
       padding-inline: var(--site-margin);
       background-color: var(--dark-900);
@@ -530,7 +321,7 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
       border-block-start: 0.25rem solid var(--gold);
 
       @media (width >= 48rem) {
-        padding-top: 8.5rem;
+        padding-top: var(--space-8);
       }
     }
 
@@ -621,10 +412,10 @@ const primaryFooterGroups = FOOTER_COLUMNS.slice(0, 2);
     }
 
     .footer_brand-kicker {
-      font-family: var(--mono-family);
+      font-family: var(--primary-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       color: var(--gold);
       margin: 0;
     }

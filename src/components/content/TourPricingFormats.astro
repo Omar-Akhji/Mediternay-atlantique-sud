@@ -18,7 +18,7 @@ interface Props extends HTMLAttributes<"section"> {
 
 const {
   render = true,
-  kicker = "Rates and reservations",
+  kicker: _kicker,
   pricingTitle = "Tour pricing and booking",
   priceNote = "Includes private A/C transport, licensed driver-guide, vetted riad and hotel stays, desert camp nights where applicable, dinners, and daily breakfasts from Day 2. En-suite desert camp upgrades are available on request.",
   formatComparisonTitle = "Available tour formats",
@@ -36,7 +36,6 @@ const {
   >
     <div class="pricing-formats_inner">
       <hgroup class="pricing-formats_head">
-        <p class="pricing-formats_kicker">{kicker}</p>
         <h3
           class="pricing-formats_title text-style-h4"
           id="tour-pricing-formats-title"
@@ -47,7 +46,7 @@ const {
       </hgroup>
 
       <div class="pricing-formats_section">
-        <p class="pricing-formats_label">{formatComparisonTitle}</p>
+        <h4 class="pricing-formats_subheading">{formatComparisonTitle}</h4>
         <div class="pricing-formats_grid">
           <article class="pricing-formats_card is-featured">
             <div>
@@ -73,7 +72,7 @@ const {
                 <span class="pricing-formats_badge">Budget-Friendly</span>
               </div>
               <p class="pricing-formats_card-desc">
-                Join a small scheduled group of 8–14 travelers with guaranteed departures.
+                Join a small scheduled group of 8 to 14 travelers with guaranteed departures.
               </p>
             </div>
             <div class="pricing-formats_card-foot">
@@ -105,15 +104,6 @@ const {
       gap: 0.375rem;
     }
 
-    .pricing-formats_kicker {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      letter-spacing: 0.01em;
-      color: var(--gold);
-      margin: 0;
-    }
-
     .pricing-formats_title {
       color: var(--text);
       margin: 0;
@@ -134,11 +124,11 @@ const {
       gap: 0.75rem;
     }
 
-    .pricing-formats_label {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
+    .pricing-formats_subheading {
+      font-family: var(--primary-family);
+      font-size: 0.875rem;
       font-weight: var(--primary-semibold);
-      letter-spacing: 0.01em;
+      letter-spacing: var(--letter-spacing-normal);
       color: var(--text-2);
       margin: 0;
     }
@@ -191,8 +181,8 @@ const {
       border-radius: var(--radius-round);
       border: var(--border-width) solid var(--border);
       background-color: var(--background-2);
-      font-family: var(--mono-family);
-      font-size: 0.6875rem;
+      font-family: var(--primary-family);
+      font-size: 0.75rem;
       font-weight: var(--primary-semibold);
       color: var(--text-2);
 

@@ -167,8 +167,8 @@ const {
     .form-choice.toggle {
       & .form-choice_mark {
         --_mark: #ddd;
-        --_mark-hover: #ddd;
-        --_mark-chosen: #ddd;
+        --_mark-hover: var(--switch-track-bg);
+        --_mark-chosen: var(--switch-track-bg);
 
         position: relative;
         font-size: 0.5rem;
@@ -177,10 +177,13 @@ const {
         border: 0;
         border-radius: 1.5em;
         background-color: var(--_mark);
-        background-image: linear-gradient(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0));
+        background-image: linear-gradient(
+          color-mix(in oklch, var(--shadow-color) 7%, transparent),
+          color-mix(in oklch, var(--highlight-color) 0%, transparent)
+        );
         box-shadow:
-          inset 0 0.07em 0.1em -0.1em rgb(0 0 0 / 0.4),
-          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7);
+          inset 0 0.07em 0.1em -0.1em color-mix(in oklch, var(--shadow-color) 40%, transparent),
+          0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent);
         transition:
           box-shadow 300ms ease,
           opacity 300ms ease;
@@ -197,12 +200,15 @@ const {
         width: 4em;
         height: 1.5em;
         border-radius: 0.75em;
-        background-color: #d0d0d0;
-        background-image: linear-gradient(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
+        background-color: var(--switch-channel-bg);
+        background-image: linear-gradient(
+          color-mix(in oklch, var(--shadow-color) 7%, transparent),
+          color-mix(in oklch, var(--highlight-color) 10%, transparent)
+        );
         box-shadow:
-          inset 0 0.08em 0.15em -0.1em rgb(0 0 0 / 0.5),
-          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7),
-          inset 0 0 0 0 rgb(68 204 102 / 0.75);
+          inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
+          0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
+          inset 0 0 0 0 color-mix(in oklch, var(--switch-active-glow) 75%, transparent);
         transition: box-shadow 250ms ease-in-out;
       }
 
@@ -214,18 +220,18 @@ const {
         width: 2em;
         height: 2em;
         border-radius: var(--radius-round);
-        background-image: linear-gradient(#f5f5f5 10%, #eee);
+        background-image: linear-gradient(var(--switch-thumb-top) 10%, var(--switch-thumb-bottom));
         box-shadow:
-          inset 0 0.1em 0.15em -0.05em rgb(255 255 255 / 0.9),
-          0 0.2em 0.25em -0.12em rgb(0 0 0 / 0.45);
+          inset 0 0.1em 0.15em -0.05em color-mix(in oklch, var(--highlight-color) 90%, transparent),
+          0 0.2em 0.25em -0.12em color-mix(in oklch, var(--shadow-color) 45%, transparent);
         transition: transform 250ms ease-in-out;
       }
 
       &:has(:checked) .form-choice_mark::before {
         box-shadow:
-          inset 0 0.08em 0.15em -0.1em rgb(0 0 0 / 0.5),
-          0 0.05em 0.08em -0.01em rgb(255 255 255 / 0.7),
-          inset 3em 0 0 0 rgb(68 204 102 / 0.85);
+          inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
+          0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
+          inset 3em 0 0 0 color-mix(in oklch, var(--switch-active-glow) 85%, transparent);
       }
 
       &:has(:checked) .form-choice_mark::after {

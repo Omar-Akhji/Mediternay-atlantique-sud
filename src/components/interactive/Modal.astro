@@ -128,14 +128,14 @@ if (render && content && !id && import.meta.env.DEV) {
 <style is:global>
   @layer components {
     html:has(.modal_wrap[open]) {
-      overflow: hidden;
+      overflow: clip;
     }
 
     .modal_wrap {
       --_leaving: calc(var(--open-duration) * 0.7);
       --_from: 0 2rem;
       --_body: 0 0;
-      --_backdrop: color-mix(in lab, #000 60%, transparent);
+      --_backdrop: color-mix(in oklch, var(--shadow-color) 60%, transparent);
       --_close: calc(2.75em + var(--space-4) * 2);
 
       width: 100%;

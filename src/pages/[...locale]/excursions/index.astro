@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 
 import destEssaouira from "@/assets/images/dest-essaouira-medina.webp";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
@@ -10,8 +9,26 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const rawExcursions = await getCollection("excursions");
 const excursions = rawExcursions.toSorted((a, b) => a.data.order - b.data.order);
@@ -20,7 +37,7 @@ const serializedExcursions = excursions.map((exc) => ({
   slug: exc.id,
   title: exc.data.title,
   shortTitle: exc.data.title,
-  region: "Day Trip",
+  region: t.pages.excursions.footnote,
   regionsCovered: [],
   style: exc.data.driveTime,
   departureCity: exc.data.departureCity,
@@ -34,36 +51,40 @@ const serializedExcursions = excursions.map((exc) => ({
 }));
 
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Day Trips & Excursions", path: "/excursions" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.excursions, path: localizePath("/excursions", locale) },
 ];
 
 const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildItemListSchema(
-    "Private Morocco Day Trips & Excursions",
-    excursions.map((e) => ({ name: e.data.title, path: `/excursions/${e.id}` })),
+    t.pages.excursions.heroTitle,
+    excursions.map((e) => ({
+      name: e.data.title,
+      path: localizePath(`/excursions/${e.id}`, locale),
+    })),
     Astro.site,
   ),
 ];
 ---
 
 <BaseLayout
-  description="Private single-day Moroccan excursions: Ourika High Atlas, Essaouira ramparts, UNESCO Ait Benhaddou, Chefchaouen from Tangier, Rabat from Casablanca, and Legzira sea arches."
+  description={t.pages.excursions.metaDescription}
+  {locale}
   {schema}
   schemaType="CollectionPage"
-  title="Private Morocco Day Trips & Excursions: Marrakech, Tangier & Coast"
+  title={t.pages.excursions.metaTitle}
 >
   <PageHero
     {breadcrumbs}
-    ctaHref="/custom-trip"
-    ctaLabel="Custom Itinerary"
-    description="Short on time or anchored in one city? Every excursion operates with a private vehicle and flexible departure time, returning comfortably to your riad by evening."
+    ctaHref={localizePath("/custom-trip", locale)}
+    ctaLabel={t.pages.excursions.heroCta}
+    description={t.pages.excursions.heroDescription}
     image={destEssaouira}
     imageAlt="Whitewashed coastal ramparts and fishing harbor of Essaouira, Morocco"
-    kicker="Single-day departures from Marrakech, Tangier, and the coast"
+    kicker={t.pages.excursions.heroKicker}
     pageNumber="04"
-    title="Private Morocco day trips"
+    title={t.pages.excursions.heroTitle}
     variant="editorial"
   />
 
@@ -72,40 +93,26 @@ const schema = [
     paddingTop="medium"
     theme="light"
   >
-    <ContentWrapper>
-      <Eyebrow>Private Single-Day Routes</Eyebrow>
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{t.pages.excursions.listEyebrow}</Eyebrow>
       <Heading
         tag="h2"
         variant="h2"
       >
-        Six private Moroccan day trips
+        {t.pages.excursions.listHeading}
       </Heading>
-      <Paragraph maxWidth={62}>
-        Select any route below to inspect full driving pacing, stop highlights, inclusions, and live
-        group pricing in EUR.
-      </Paragraph>
+      <Paragraph maxWidth={62}>{t.pages.excursions.listLead}</Paragraph>
     </ContentWrapper>
 
     <TourFilter
-      basePath="/excursions"
+      basePath={localizePath("/excursions", locale)}
       client:visible={{ rootMargin: "200px" }}
-      ctaLabel="View Day Trip Details"
-      footnote="Private day trip"
+      ctaLabel={t.pages.excursions.ctaLabel}
+      footnote={t.pages.excursions.footnote}
       headingTag="h3"
+      {locale}
       showControls={false}
-      showDuration={false}
       tours={serializedExcursions}
-    />
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <CtaBanner
-      heading="Combine multiple day trips into one private itinerary"
-      text="Planning 3 or more days in Morocco? We can bundle excursions, airport transfers, and vetted riads into one transparent rate."
     />
   </Section>
 </BaseLayout>

@@ -221,12 +221,6 @@ function incrementTravelers() {
             class="trip-booking_wa-link"
           >
             <span>Prefer direct chat? Message our WhatsApp desk</span>
-            <span
-              aria-hidden="true"
-              class="trip-booking_wa-arrow"
-            >
-              →
-            </span>
           </a>
         </div>
 
@@ -284,7 +278,7 @@ function incrementTravelers() {
   }
 
   .trip-booking_eyebrow {
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: 0.75rem;
     font-weight: var(--primary-semibold);
     color: var(--gold);

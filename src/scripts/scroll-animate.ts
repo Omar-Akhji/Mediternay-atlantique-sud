@@ -1,6 +1,5 @@
-const REVEAL_CLEANUP_TIMEOUT_MS = 1600;
-const DEFAULT_STAGGER_STEP_MS = 50;
-const MAX_STAGGER_DELAY_MS = 300;
+const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
+const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
 let counterObserver: IntersectionObserver | undefined;
@@ -12,9 +11,12 @@ function getReducedMotionPreference(): boolean {
   );
 }
 
-function markVisible(el: HTMLElement): void {
+function markVisible(el: HTMLElement, batchIdx?: number): void {
   if (el.classList.contains("is-visible")) {
     return;
+  }
+  if (batchIdx !== undefined && batchIdx > 0) {
+    el.dataset["staggerIdx"] = String(Math.min(batchIdx, MAX_STAGGER_IDX));
   }
   el.classList.add("is-visible");
 
@@ -35,15 +37,26 @@ function markVisible(el: HTMLElement): void {
 function createRevealObserver(): IntersectionObserver {
   return new IntersectionObserver(
     (entries) => {
+      // Group simultaneously entering stagger siblings by parent so each scrolled row starts at 0ms
+      const parentCounts = new Map<Element, number>();
+
       for (const entry of entries) {
         if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) {
           continue;
         }
-        markVisible(entry.target);
-        revealObserver?.unobserve(entry.target);
+        const el = entry.target;
+        const parent = el.parentElement;
+        if (parent !== null && "stagger" in parent.dataset) {
+          const idx = parentCounts.get(parent) ?? 0;
+          parentCounts.set(parent, idx + 1);
+          markVisible(el, idx);
+        } else {
+          markVisible(el);
+        }
+        revealObserver?.unobserve(el);
       }
     },
-    { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+    { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
   );
 }
 
@@ -93,33 +106,28 @@ function startObserving(): void {
 
   revealObserver = createRevealObserver();
 
-  // Assign stagger delays to children of [data-stagger] containers
+  // Observe children of [data-stagger] containers (outside hydrated islands)
   const staggerGroups = document.querySelectorAll<HTMLElement>("[data-stagger]");
   for (const group of staggerGroups) {
-    const stepMs = Number(group.dataset["staggerStep"] ?? DEFAULT_STAGGER_STEP_MS);
     const children = [...group.children].filter(
       (child): child is HTMLElement => child instanceof HTMLElement,
     );
-    for (const [idx, child] of children.entries()) {
-      if (!child.style.getPropertyValue("--animate-delay")) {
-        const delay = Math.min(idx * stepMs, MAX_STAGGER_DELAY_MS);
-        child.style.setProperty("--animate-delay", `${delay}ms`);
-      }
+    for (const child of children) {
       if (!child.closest("astro-island")) {
         revealObserver.observe(child);
       }
     }
   }
 
-  // Observe standalone [data-animate] elements (outside hydrated islands)
+  // Observe standalone [data-animate] elements (outside hydrated islands and stagger parents)
   const revealElements = document.querySelectorAll<HTMLElement>("[data-animate]");
   for (const el of revealElements) {
     if (el.closest("astro-island")) {
       continue;
     }
-    const explicitDelay = el.dataset["delay"];
-    if (explicitDelay) {
-      el.style.setProperty("--animate-delay", `${Number(explicitDelay)}ms`);
+    const parent = el.parentElement;
+    if (parent !== null && "stagger" in parent.dataset) {
+      continue;
     }
     revealObserver.observe(el);
   }

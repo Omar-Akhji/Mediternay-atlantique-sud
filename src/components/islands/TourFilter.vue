@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { formatPrice } from "@/data/morocco.ts";
+import {
+  formatLocalePrice,
+  formatMessage,
+  formatPlural,
+  localizePath,
+  type Locale,
+} from "@/i18n/config.ts";
 import type { SerializedTour } from "@/types.ts";
 
 interface InitialFilter {
@@ -14,20 +20,164 @@ interface Props {
   footnote?: string;
   headingTag?: "h2" | "h3";
   initialFilter?: InitialFilter;
+  locale?: Locale;
   showControls?: boolean;
-  showDuration?: boolean;
   tours: SerializedTour[];
 }
 
 const props = withDefaults(defineProps<Props>(), {
   basePath: "/tours",
-  ctaLabel: "View Itinerary",
-  footnote: "100% private route",
+  ctaLabel: "",
+  footnote: "",
   headingTag: "h3",
   initialFilter: () => ({}),
+  locale: "en",
   showControls: true,
-  showDuration: true,
 });
+
+const FILTER_UI: Record<
+  Locale,
+  {
+    readonly all: string;
+    readonly ariaFilter: string;
+    readonly ariaGroup: string;
+    readonly ariaStatus: string;
+    readonly buildCustom: string;
+    readonly days: { readonly one: string; readonly other: string };
+    readonly defaultCta: string;
+    readonly defaultFootnote: string;
+    readonly departureLabel: string;
+    readonly durationLabel: string;
+    readonly emptyText: string;
+    readonly fromGuest: string;
+    readonly nights: { readonly one: string; readonly other: string };
+    readonly regions: Record<string, string>;
+    readonly resetFilters: string;
+    readonly showingRoutes: { readonly one: string; readonly other: string };
+  }
+> = {
+  en: {
+    all: "All",
+    ariaFilter: "Filter private Morocco tours",
+    ariaGroup: "Filter Morocco tours by region",
+    ariaStatus: "Matching private tours count",
+    buildCustom: "Build a Custom Route",
+    days: { one: "{count} day", other: "{count} days" },
+    defaultCta: "View Itinerary",
+    defaultFootnote: "100% private route",
+    departureLabel: "departure",
+    durationLabel: "Duration",
+    emptyText: "No preset circuit matches that exact combination. Every route can be built custom.",
+    fromGuest: "from / guest",
+    nights: { one: "{count} night", other: "{count} nights" },
+    regions: {
+      "Mediterranean North": "Mediterranean North",
+      "Chefchaouen & Rif": "Chefchaouen & Rif",
+      "Imperial Cities": "Imperial Cities",
+      "Marrakech & High Atlas": "Marrakech & High Atlas",
+      "Sahara Desert": "Sahara Desert",
+      "Atlantic South": "Atlantic South",
+    },
+    resetFilters: "Reset Filters",
+    showingRoutes: {
+      one: "Showing {count} private route",
+      other: "Showing {count} private routes",
+    },
+  },
+  fr: {
+    all: "Tous",
+    ariaFilter: "Filtrer les circuits privés au Maroc",
+    ariaGroup: "Filtrer les circuits par région",
+    ariaStatus: "Nombre de circuits correspondants",
+    buildCustom: "Créer un itinéraire sur-mesure",
+    days: { one: "{count} jour", other: "{count} jours" },
+    defaultCta: "Voir l’itinéraire",
+    defaultFootnote: "Circuit 100 % privé",
+    departureLabel: "départ",
+    durationLabel: "Durée",
+    emptyText:
+      "Aucun circuit prédéfini ne correspond à cette combinaison. Chaque itinéraire peut être conçu sur-mesure.",
+    fromGuest: "dès / pers.",
+    nights: { one: "{count} nuit", other: "{count} nuits" },
+    regions: {
+      "Mediterranean North": "Nord Méditerranéen",
+      "Chefchaouen & Rif": "Chefchaouen & Rif",
+      "Imperial Cities": "Villes Impériales",
+      "Marrakech & High Atlas": "Marrakech & Haut Atlas",
+      "Sahara Desert": "Désert du Sahara",
+      "Atlantic South": "Sud Atlantique",
+    },
+    resetFilters: "Réinitialiser les filtres",
+    showingRoutes: {
+      one: "{count} circuit privé affiché",
+      other: "{count} circuits privés affichés",
+    },
+  },
+  es: {
+    all: "Todos",
+    ariaFilter: "Filtrar circuitos privados en Marruecos",
+    ariaGroup: "Filtrar circuitos por región",
+    ariaStatus: "Número de circuitos coincidentes",
+    buildCustom: "Diseñar ruta a medida",
+    days: { one: "{count} día", other: "{count} días" },
+    defaultCta: "Ver itinerario",
+    defaultFootnote: "Ruta 100 % privada",
+    departureLabel: "salida",
+    durationLabel: "Duración",
+    emptyText:
+      "Ningún circuito predefinido coincide con esa combinación. Cada ruta puede diseñarse a medida.",
+    fromGuest: "desde / pers.",
+    nights: { one: "{count} noche", other: "{count} noches" },
+    regions: {
+      "Mediterranean North": "Norte Mediterráneo",
+      "Chefchaouen & Rif": "Chefchaouen y Rif",
+      "Imperial Cities": "Ciudades Imperiales",
+      "Marrakech & High Atlas": "Marrakech y Alto Atlas",
+      "Sahara Desert": "Desierto del Sáhara",
+      "Atlantic South": "Sur Atlántico",
+    },
+    resetFilters: "Restablecer filtros",
+    showingRoutes: {
+      one: "Mostrando {count} ruta privada",
+      other: "Mostrando {count} rutas privadas",
+    },
+  },
+  de: {
+    all: "Alle",
+    ariaFilter: "Private Marokko-Rundreisen filtern",
+    ariaGroup: "Rundreisen nach Region filtern",
+    ariaStatus: "Anzahl passender Privatrundreisen",
+    buildCustom: "Wunschroute gestalten",
+    days: { one: "{count} Tag", other: "{count} Tage" },
+    defaultCta: "Route ansehen",
+    defaultFootnote: "100 % private Route",
+    departureLabel: "Start",
+    durationLabel: "Dauer",
+    emptyText:
+      "Keine Standardroute entspricht genau dieser Auswahl. Jede Reise kann individuell geplant werden.",
+    fromGuest: "ab / Gast",
+    nights: { one: "{count} Nacht", other: "{count} Nächte" },
+    regions: {
+      "Mediterranean North": "Mittelmeer-Norden",
+      "Chefchaouen & Rif": "Chefchaouen & Rif",
+      "Imperial Cities": "Königsstädte",
+      "Marrakech & High Atlas": "Marrakesch & Hoher Atlas",
+      "Sahara Desert": "Sahara-Wüste",
+      "Atlantic South": "Atlantik-Süden",
+    },
+    resetFilters: "Filter zurücksetzen",
+    showingRoutes: {
+      one: "{count} private Route angezeigt",
+      other: "{count} private Routen angezeigt",
+    },
+  },
+};
+
+const ui = computed(() => FILTER_UI[props.locale]);
+const resolvedCtaLabel = computed(() => props.ctaLabel || ui.value.defaultCta);
+const resolvedFootnote = computed(() => props.footnote || ui.value.defaultFootnote);
+const customTripHref = computed(() => localizePath("/custom-trip", props.locale));
+const showDuration = computed(() => !props.basePath.endsWith("/excursions"));
 
 const regions = [
   "All",
@@ -38,6 +188,22 @@ const regions = [
   "Sahara Desert",
   "Atlantic South",
 ] as const;
+
+function getRegionLabel(region: (typeof regions)[number]): string {
+  if (region === "All") {
+    return ui.value.all;
+  }
+  return ui.value.regions[region] ?? region;
+}
+
+function formatDuration(daysCount: number): string {
+  const daysText = formatPlural(daysCount, ui.value.days, props.locale);
+  if (daysCount <= 1) {
+    return daysText;
+  }
+  const nightsText = formatPlural(daysCount - 1, ui.value.nights, props.locale);
+  return formatMessage("{days} / {nights}", { days: daysText, nights: nightsText });
+}
 
 const selectedRegion = ref<string>(props.initialFilter.region ?? "All");
 const selectedDeparture = ref<string>(props.initialFilter.departure ?? "All");
@@ -54,6 +220,10 @@ const filteredTours = computed<SerializedTour[]>(() =>
   }),
 );
 
+const statusText = computed(() =>
+  formatPlural(filteredTours.value.length, ui.value.showingRoutes, props.locale),
+);
+
 function resetFilters() {
   selectedRegion.value = "All";
   selectedDeparture.value = "All";
@@ -65,12 +235,12 @@ function resetFilters() {
     <search
       v-if="showControls"
       class="tour-filter_controls"
-      aria-label="Filter private Morocco tours"
+      :aria-label="ui.ariaFilter"
     >
       <div
         class="tour-filter_tabs"
         role="group"
-        aria-label="Filter Morocco tours by region"
+        :aria-label="ui.ariaGroup"
       >
         <button
           v-for="region in regions"
@@ -81,16 +251,15 @@ function resetFilters() {
           :class="{ 'is-active': selectedRegion === region }"
           @click="selectedRegion = region"
         >
-          {{ region }}
+          {{ getRegionLabel(region) }}
         </button>
       </div>
 
       <output
         class="tour-filter_status text-style-small"
-        aria-label="Matching private tours count"
+        :aria-label="ui.ariaStatus"
       >
-        Showing <strong>{{ filteredTours.length }}</strong> private
-        {{ filteredTours.length === 1 ? "route" : "routes" }}
+        {{ statusText }}
       </output>
     </search>
 
@@ -99,7 +268,7 @@ function resetFilters() {
       class="tour-filter_empty"
     >
       <p class="text-style-main">
-        No preset circuit matches that exact combination. Every route can be built custom.
+        {{ ui.emptyText }}
       </p>
       <div class="tour-filter_empty-actions">
         <button
@@ -107,7 +276,7 @@ function resetFilters() {
           class="button_wrap"
           @click="resetFilters"
         >
-          <span class="button_text text-style-trim">Reset Filters</span>
+          <span class="button_text text-style-trim">{{ ui.resetFilters }}</span>
           <span
             class="button_badge"
             aria-hidden="true"
@@ -141,10 +310,10 @@ function resetFilters() {
           </span>
         </button>
         <a
-          href="/custom-trip"
+          :href="customTripHref"
           class="button_wrap secondary"
         >
-          <span class="button_text text-style-trim">Build a Custom Route</span>
+          <span class="button_text text-style-trim">{{ ui.buildCustom }}</span>
           <span
             class="button_badge"
             aria-hidden="true"
@@ -196,13 +365,9 @@ function resetFilters() {
             class="tour-filter_bar-title"
           >
             <span class="tour-filter_region">
-              Duration :
+              {{ ui.durationLabel }}:
               <data :value="tour.durationDays">
-                {{ tour.durationDays }} {{ tour.durationDays === 1 ? "day" : "days" }}
-                <template v-if="tour.durationDays > 1">
-                  / {{ tour.durationDays - 1 }}
-                  {{ tour.durationDays - 1 === 1 ? "night" : "nights" }}
-                </template>
+                {{ formatDuration(tour.durationDays) }}
               </data>
             </span>
           </div>
@@ -247,25 +412,27 @@ function resetFilters() {
           <!-- 3. 2-Column Hairline Metrics Strip -->
           <dl class="tour-filter_metrics has-two">
             <div class="tour-filter_metric is-accent">
-              <dt class="tour-filter_metric-label">from / guest</dt>
+              <dt class="tour-filter_metric-label">{{ ui.fromGuest }}</dt>
               <dd class="tour-filter_metric-val">
-                <data :value="tour.priceEur">{{ formatPrice(tour.priceEur) }}</data>
+                <data :value="tour.priceEur">{{
+                  formatLocalePrice(tour.priceEur, props.locale)
+                }}</data>
               </dd>
             </div>
             <div class="tour-filter_metric">
-              <dt class="tour-filter_metric-label">departure</dt>
+              <dt class="tour-filter_metric-label">{{ ui.departureLabel }}</dt>
               <dd class="tour-filter_metric-val">{{ tour.startCityLabel }}</dd>
             </div>
           </dl>
 
           <!-- 4. Footer Action Band -->
           <footer class="tour-filter_actions">
-            <span class="tour-filter_footnote">{{ footnote }}</span>
+            <span class="tour-filter_footnote">{{ resolvedFootnote }}</span>
             <a
               :href="`${basePath}/${tour.slug}`"
               class="button_wrap is-compact tour-filter_cta"
             >
-              <span class="button_text text-style-trim">{{ ctaLabel }}</span>
+              <span class="button_text text-style-trim">{{ resolvedCtaLabel }}</span>
               <span
                 class="button_badge"
                 aria-hidden="true"

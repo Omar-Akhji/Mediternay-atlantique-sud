@@ -2,13 +2,18 @@
 import TactileSwitch from "@/components/form/TactileSwitch.astro";
 import CloseIcon from "@/components/icons/CloseIcon.astro";
 import CookieIcon from "@/components/icons/CookieIcon.astro";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true } = Astro.props;
+const { render = true, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 ---
 
 {render && (
@@ -30,25 +35,23 @@ const { render = true } = Astro.props;
           >
             <CookieIcon class="cookie-consent_icon" />
           </span>
-          <span>Cookie and storage preferences</span>
+          <span>{t.cookie.bannerTitle}</span>
         </h2>
         <p class="cookie-consent_desc text-style-small">
-          This site uses essential storage to save your privacy choice. Optional preference and
-          analytics storage stay off unless you allow them. Read our{" "}
+          {t.cookie.bannerText}{" "}
           <a
             class="cookie-consent_link"
-            href="/cookie-policy"
+            href={localizePath("/cookie-policy", locale)}
           >
-            Cookie Policy
+            {t.footer.cookiePolicy}
           </a>{" "}
-          and{" "}
+          ·{" "}
           <a
             class="cookie-consent_link"
-            href="/privacy-policy"
+            href={localizePath("/privacy-policy", locale)}
           >
-            Privacy Policy
+            {t.footer.privacyPolicy}
           </a>
-          .
         </p>
       </hgroup>
 
@@ -58,21 +61,21 @@ const { render = true } = Astro.props;
           data-cookie-accept
           type="button"
         >
-          Accept all
+          {t.cookie.acceptAll}
         </button>
         <button
           class="cookie-consent_btn is-secondary"
           data-cookie-essential
           type="button"
         >
-          Essential only
+          {t.cookie.necessaryOnly}
         </button>
         <button
           class="cookie-consent_btn is-quiet"
           data-open-cookie-settings
           type="button"
         >
-          Customize
+          {t.cookie.customize}
         </button>
       </div>
     </aside>
@@ -85,17 +88,14 @@ const { render = true } = Astro.props;
     >
       <div class="cookie-consent_card theme-light">
         <div class="cookie-consent_header">
-          <hgroup>
-            <p class="cookie-consent_eyebrow">Privacy Controls</p>
-            <h2
-              class="text-style-h4"
-              id="cookie-dialog-title"
-            >
-              Manage cookie preferences
-            </h2>
-          </hgroup>
+          <h2
+            class="text-style-h4"
+            id="cookie-dialog-title"
+          >
+            {t.cookie.dialogTitle}
+          </h2>
           <button
-            aria-label="Close cookie preferences"
+            aria-label={t.cookie.closeAria}
             class="cookie-consent_close"
             data-cookie-close
             type="button"
@@ -112,38 +112,36 @@ const { render = true } = Astro.props;
                 class="cookie-consent_dialog-desc text-style-small"
                 id="cookie-dialog-desc"
               >
-                Select which optional browser storage categories Mediterany Atlantic Sud may use.
-                Essential storage stays active so your choice is remembered across visits.
+                {t.cookie.dialogIntro}
               </p>
 
               <fieldset class="cookie-consent_fieldset">
-                <legend class="sr-only">Cookie and browser storage categories</legend>
+                <legend class="sr-only">{t.cookie.dialogTitle}</legend>
 
                 <div class="cookie-consent_category">
                   <div class="cookie-consent_category-head">
                     <div class="cookie-consent_category-meta">
-                      <h3 class="cookie-consent_category-label">Strictly necessary</h3>
-                      <span class="cookie-consent_state-tag is-locked">Always active</span>
+                      <h3 class="cookie-consent_category-label">{t.cookie.strictlyNecessary}</h3>
+                      <span class="cookie-consent_state-tag is-locked">
+                        {t.cookie.alwaysActive}
+                      </span>
                     </div>
                     <TactileSwitch
-                      ariaLabel="Strictly necessary storage"
+                      ariaLabel={t.cookie.strictlyNecessary}
                       checked={true}
                       disabled={true}
                       id="cookie-toggle-essential"
                     />
                   </div>
                   <p class="cookie-consent_category-text text-style-small">
-                    Saves your consent record (<code>mas_cookie_consent</code>) in first-party
-                    storage for 180 days so this notice does not reappear on every page.
+                    {t.cookie.strictlyNecessaryDesc}
                   </p>
                 </div>
 
                 <div class="cookie-consent_category">
                   <div class="cookie-consent_category-head">
                     <div class="cookie-consent_category-meta">
-                      <h3 class="cookie-consent_category-label">
-                        Experience and route preferences
-                      </h3>
+                      <h3 class="cookie-consent_category-label">{t.cookie.preferences}</h3>
                       <span
                         class="cookie-consent_state-tag"
                         data-cookie-label="preferences"
@@ -152,20 +150,19 @@ const { render = true } = Astro.props;
                       </span>
                     </div>
                     <TactileSwitch
-                      ariaLabel="Experience and route preferences"
+                      ariaLabel={t.cookie.preferences}
                       id="cookie-toggle-preferences"
                     />
                   </div>
                   <p class="cookie-consent_category-text text-style-small">
-                    Allows this browser to remember optional interface choices such as itinerary
-                    filter selections on future visits.
+                    {t.cookie.preferencesDesc}
                   </p>
                 </div>
 
                 <div class="cookie-consent_category">
                   <div class="cookie-consent_category-head">
                     <div class="cookie-consent_category-meta">
-                      <h3 class="cookie-consent_category-label">Privacy-first analytics</h3>
+                      <h3 class="cookie-consent_category-label">{t.cookie.analytics}</h3>
                       <span
                         class="cookie-consent_state-tag"
                         data-cookie-label="analytics"
@@ -174,14 +171,12 @@ const { render = true } = Astro.props;
                       </span>
                     </div>
                     <TactileSwitch
-                      ariaLabel="Privacy-first analytics"
+                      ariaLabel={t.cookie.analytics}
                       id="cookie-toggle-analytics"
                     />
                   </div>
                   <p class="cookie-consent_category-text text-style-small">
-                    No third-party advertising pixels or analytics trackers are loaded on this
-                    website. Leaving this off keeps any future aggregate traffic measurement
-                    disabled.
+                    {t.cookie.analyticsDesc}
                   </p>
                 </div>
               </fieldset>
@@ -203,28 +198,28 @@ const { render = true } = Astro.props;
               data-cookie-save
               type="button"
             >
-              Save preferences
+              {t.cookie.savePreferences}
             </button>
             <button
               class="cookie-consent_btn is-light-secondary"
               data-cookie-essential
               type="button"
             >
-              Essential only
+              {t.cookie.necessaryOnly}
             </button>
             <button
               class="cookie-consent_btn is-light-secondary"
               data-cookie-accept
               type="button"
             >
-              Accept all
+              {t.cookie.acceptAll}
             </button>
           </div>
 
           <p class="cookie-consent_footer-note text-style-small">
-            Review full storage details in our <a href="/cookie-policy">Cookie Policy</a>,{" "}
-            <a href="/privacy-policy">Privacy Policy</a>, and{" "}
-            <a href="/terms-and-conditions">Terms of Use</a>.
+            <a href={localizePath("/cookie-policy", locale)}>{t.footer.cookiePolicy}</a> ·{" "}
+            <a href={localizePath("/privacy-policy", locale)}>{t.footer.privacyPolicy}</a> ·{" "}
+            <a href={localizePath("/terms-and-conditions", locale)}>{t.footer.termsOfUse}</a>
           </p>
         </div>
       </div>
@@ -248,7 +243,7 @@ const { render = true } = Astro.props;
       background-color: var(--dark-900);
       color: var(--light-100);
       border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 20%, transparent);
-      box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.32);
+      box-shadow: var(--shadow-elevated);
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
@@ -448,7 +443,7 @@ const { render = true } = Astro.props;
       background-color: var(--light-100);
       color: var(--dark-900);
       border: var(--border-width) solid var(--light-300);
-      box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.32);
+      box-shadow: var(--shadow-elevated);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -472,14 +467,6 @@ const { render = true } = Astro.props;
       @media (width >= 48rem) {
         padding: 1.5rem 1.5rem 1.375rem;
       }
-    }
-
-    .cookie-consent_eyebrow {
-      font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      color: var(--sahara-600);
-      margin-bottom: 0.75rem;
     }
 
     .cookie-consent_close {

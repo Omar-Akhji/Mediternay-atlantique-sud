@@ -20,11 +20,14 @@
 }
 
 @layer components {
-  /* Single calm entrance: short 10px rise and fade on one unified curve */
+  /* ------------------------------------------------------------------------
+     1. Scroll reveal (AmsirarTrip hybrid CSS + IntersectionObserver)
+     ------------------------------------------------------------------------ */
+
   @keyframes reveal-enter {
     from {
       opacity: 0.001;
-      transform: translate3d(0, 0.625rem, 0);
+      transform: translate3d(0, 1.25rem, 0);
     }
 
     to {
@@ -33,24 +36,373 @@
     }
   }
 
-  /* Gated behind html.scroll-init so SSR and no-JS stay visible */
+  @keyframes reveal-zoom-in {
+    from {
+      opacity: 0.001;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-creative-slide-right {
+    from {
+      opacity: 0.001;
+      transform: translate3d(-1.75rem, 0, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-creative-slide-left {
+    from {
+      opacity: 0.001;
+      transform: translate3d(1.75rem, 0, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-curtain-up {
+    from {
+      opacity: 0.001;
+      clip-path: inset(16% 0 0 0 round 1rem);
+      transform: translate3d(0, 1.375rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0 round 0);
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-card-fan-rise {
+    from {
+      opacity: 0.001;
+      transform: translate3d(0, 2rem, 0) scale(0.95) rotate(-1deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-focus-unblur {
+    from {
+      opacity: 0.001;
+      filter: blur(8px);
+      transform: translate3d(0, 1.125rem, 0) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-step-unfold {
+    from {
+      opacity: 0.001;
+      transform-origin: top center;
+      transform: perspective(900px) rotateX(-8deg) translate3d(0, 1.25rem, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform-origin: top center;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-pillar-rise {
+    from {
+      opacity: 0.001;
+      transform-origin: bottom center;
+      transform: translate3d(0, 2.125rem, 0) scaleY(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform-origin: bottom center;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-glide-tilt {
+    from {
+      opacity: 0.001;
+      transform: translate3d(-1.125rem, 1.5rem, 0) rotate(0.8deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Gated behind html.scroll-init so SSR and no-JS stay visible at rest */
   .scroll-init [data-animate],
   .scroll-init [data-stagger] > * {
     opacity: 0.001;
 
     &.is-visible {
       animation-name: reveal-enter;
-      animation-duration: var(--reveal-duration, 420ms);
-      animation-timing-function: var(--ease-snappy);
-      animation-delay: var(--animate-delay, 0ms);
+      animation-duration: 750ms;
+      animation-timing-function: var(--ease-out-expo);
       animation-fill-mode: both;
     }
 
-    /* Release compositor layers once animation finishes */
+    &[data-animate="zoom-in"].is-visible {
+      animation-name: reveal-zoom-in;
+    }
+
+    &[data-animate="creative-slide-right"].is-visible {
+      animation-name: reveal-creative-slide-right;
+    }
+
+    &[data-animate="creative-slide-left"].is-visible {
+      animation-name: reveal-creative-slide-left;
+    }
+
+    &[data-animate="curtain-up"].is-visible {
+      animation-name: reveal-curtain-up;
+    }
+
+    &[data-animate="card-fan-rise"].is-visible {
+      animation-name: reveal-card-fan-rise;
+    }
+
+    &[data-animate="focus-unblur"].is-visible {
+      animation-name: reveal-focus-unblur;
+    }
+
+    &[data-animate="step-unfold"].is-visible {
+      animation-name: reveal-step-unfold;
+    }
+
+    &[data-animate="pillar-rise"].is-visible {
+      animation-name: reveal-pillar-rise;
+    }
+
+    &[data-animate="glide-tilt"].is-visible {
+      animation-name: reveal-glide-tilt;
+    }
+
+    /* Release the composite layer once finished (must follow the rules above) */
     &.is-done {
       opacity: 1;
       animation: none;
+      transform: none;
+      filter: none;
+      clip-path: none;
       will-change: auto;
+    }
+  }
+
+  /* Stagger parent variant bindings matching AmsirarTrip's 9 reveal families */
+  .scroll-init [data-stagger="zoom-in"] > *.is-visible {
+    animation-name: reveal-zoom-in;
+  }
+
+  .scroll-init [data-stagger="creative-slide-right"] > *.is-visible {
+    animation-name: reveal-creative-slide-right;
+  }
+
+  .scroll-init [data-stagger="creative-slide-left"] > *.is-visible {
+    animation-name: reveal-creative-slide-left;
+  }
+
+  .scroll-init [data-stagger="curtain-up"] > *.is-visible {
+    animation-name: reveal-curtain-up;
+  }
+
+  .scroll-init [data-stagger="card-fan-rise"] > *.is-visible {
+    animation-name: reveal-card-fan-rise;
+  }
+
+  .scroll-init [data-stagger="focus-unblur"] > *.is-visible {
+    animation-name: reveal-focus-unblur;
+  }
+
+  .scroll-init [data-stagger="step-unfold"] > *.is-visible {
+    animation-name: reveal-step-unfold;
+  }
+
+  .scroll-init [data-stagger="pillar-rise"] > *.is-visible {
+    animation-name: reveal-pillar-rise;
+  }
+
+  .scroll-init [data-stagger="glide-tilt"] > *.is-visible {
+    animation-name: reveal-glide-tilt;
+  }
+
+  /* CSP-safe batch stagger delays (100ms AmsirarTrip cadence, zero inline style mutations) */
+  .scroll-init [data-stagger] > [data-stagger-idx="1"].is-visible {
+    animation-delay: 100ms;
+  }
+
+  .scroll-init [data-stagger] > [data-stagger-idx="2"].is-visible {
+    animation-delay: 200ms;
+  }
+
+  .scroll-init [data-stagger] > [data-stagger-idx="3"].is-visible {
+    animation-delay: 300ms;
+  }
+
+  .scroll-init [data-stagger] > [data-stagger-idx="4"].is-visible {
+    animation-delay: 400ms;
+  }
+
+  .scroll-init [data-stagger] > [data-stagger-idx="5"].is-visible {
+    animation-delay: 500ms;
+  }
+
+  /* Explicit delay utility classes (matching AmsirarTrip's animate-delay-* cadence) */
+  .animate-delay-0 {
+    animation-delay: 0ms;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. CSS Scroll-Driven view() animations (AmsirarTrip progressive enhancement)
+     ------------------------------------------------------------------------ */
+
+  @supports (animation-timeline: view()) {
+    @keyframes scroll-parallax-y {
+      from {
+        transform: translate3d(0, -6%, 0);
+      }
+
+      to {
+        transform: translate3d(0, 6%, 0);
+      }
+    }
+
+    @keyframes scroll-cinematic-enter {
+      from {
+        transform: translate3d(0, 1.5rem, 0) scale(0.95);
+      }
+
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes scroll-rule-wipe {
+      from {
+        transform: scaleX(0.25);
+        opacity: 0.35;
+      }
+
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes scroll-split-start {
+      from {
+        transform: translate3d(-1.125rem, 1rem, 0) scale(0.985);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+
+    @keyframes scroll-booking-aside {
+      from {
+        transform-origin: center right;
+        transform: perspective(900px) translate3d(1.375rem, 1.5rem, 0) rotateY(-6deg) scale(0.96);
+      }
+
+      to {
+        transform-origin: center right;
+        transform: none;
+      }
+    }
+
+    @keyframes scroll-contact-aside {
+      from {
+        clip-path: inset(12% 0 0 0 round 1rem);
+        transform: translate3d(0, 1.75rem, 0) scale(0.97);
+      }
+
+      to {
+        clip-path: inset(0 0 0 0 round 0);
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-scroll-parallax] > .parallax-media,
+      [data-scroll-parallax]:not(:has(> .parallax-media)) > img {
+        animation: scroll-parallax-y linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+
+      [data-scroll-cinematic] {
+        animation: scroll-cinematic-enter cubic-bezier(0.33, 1, 0.67, 1) both;
+        animation-timeline: view(35dvb 8dvb);
+        animation-range: entry-crossing 0% exit-crossing 0%;
+      }
+
+      [data-scroll-wipe] {
+        transform-origin: left center;
+        animation: scroll-rule-wipe ease-out both;
+        animation-timeline: view();
+        animation-range: entry 10% entry 80%;
+      }
+
+      [data-scroll-split="start"] {
+        animation: scroll-split-start var(--ease-snappy) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 26%;
+      }
+
+      [data-scroll-split="booking-aside"] {
+        animation: scroll-booking-aside var(--ease-snappy) both;
+        animation-timeline: view();
+        animation-range: entry 2% cover 28%;
+      }
+
+      [data-scroll-split="contact-aside"] {
+        animation: scroll-contact-aside var(--ease-snappy) both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 30%;
+      }
     }
   }
 
@@ -201,7 +553,19 @@
       opacity: 1;
       animation: none;
       transform: none;
+      filter: none;
+      clip-path: none;
       will-change: auto;
+    }
+
+    [data-scroll-parallax] > .parallax-media,
+    [data-scroll-parallax]:not(:has(> .parallax-media)) > img,
+    [data-scroll-cinematic],
+    [data-scroll-wipe],
+    [data-scroll-split] {
+      animation: none;
+      transform: none;
+      clip-path: none;
     }
 
     .hero-anim_pill,

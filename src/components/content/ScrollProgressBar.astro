@@ -37,13 +37,14 @@ const { render = true, class: className, ...rest } = Astro.props;
       cursor: pointer;
       user-select: none;
       touch-action: none;
+      transform-origin: right center;
       transition:
-        width var(--hover-duration) var(--hover-ease),
+        transform var(--hover-duration) var(--hover-ease),
         background-color var(--hover-duration) var(--hover-ease);
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
-          width: 0.5625rem;
+          transform: scaleX(1.5);
           background-color: color-mix(in sRGB, var(--dark-900) 24%, transparent);
         }
       }

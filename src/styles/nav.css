@@ -27,21 +27,23 @@
     color: var(--dark-800);
     border-radius: var(--radius-round);
     border: var(--card-border);
-    padding-block: 0.5rem;
-    padding-inline: clamp(1rem, calc(0.85rem + 0.7vw), 1.5rem) 0.625rem;
-    box-shadow: 0 0.75rem 2.25rem rgb(0 0 0 / 0.14);
+    padding-block: var(--space-2);
+    padding-inline: clamp(1rem, calc(0.85rem + 0.7vw), 1.5rem) var(--space-2);
+    box-shadow: var(--shadow-nav-pill);
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: clamp(0.75rem, calc(0.6rem + 0.65vw), 1.25rem);
+    gap: var(--space-3);
 
     @media (width < 64rem) {
-      padding: 0.625rem 1.25rem;
+      padding-block: var(--space-2);
+      padding-inline: var(--space-4);
     }
 
     @media (width < 48rem) {
-      padding: 0.4375rem 0.75rem;
+      padding-block: var(--space-2);
+      padding-inline: var(--space-3);
     }
   }
 

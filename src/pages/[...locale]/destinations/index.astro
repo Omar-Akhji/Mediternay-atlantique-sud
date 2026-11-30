@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 
 import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import Card from "@/components/item/Card.astro";
@@ -11,43 +10,65 @@ import Heading from "@/components/typography/Heading.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const rawDestinations = await getCollection("destinations");
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
 
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Destinations", path: "/destinations" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.destinations, path: localizePath("/destinations", locale) },
 ];
 
 const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildItemListSchema(
-    "Morocco Regional Travel Guides",
-    destinations.map((d) => ({ name: d.data.name, path: `/destinations/${d.id}` })),
+    t.pages.destinations.heroTitle,
+    destinations.map((d) => ({
+      name: d.data.name,
+      path: localizePath(`/destinations/${d.id}`, locale),
+    })),
     Astro.site,
   ),
 ];
 ---
 
 <BaseLayout
-  description="Compare Morocco's six travel regions with seasonal climate guides, realistic transit times, and private tours across both coasts and the Sahara."
+  description={t.pages.destinations.metaDescription}
+  {locale}
   {schema}
   schemaType="CollectionPage"
-  title="Morocco Destinations: Six Travel Regions"
+  title={t.pages.destinations.metaTitle}
 >
   <PageHero
     {breadcrumbs}
-    ctaHref="/tours"
-    ctaLabel="Browse All Tours"
-    description="From calm turquoise coves and cobalt Rif mountain alleys to medieval imperial medinas, golden Sahara sand seas, and wild southern ocean cliffs."
+    ctaHref={localizePath("/tours", locale)}
+    ctaLabel={t.pages.destinations.heroCta}
+    description={t.pages.destinations.heroDescription}
     image={heroAtlantic}
     imageAlt="Red sandstone sea arch along Morocco southern Atlantic coast at sunset"
-    kicker="Mediterranean North to Atlantic South"
+    kicker={t.pages.destinations.heroKicker}
     pageNumber="03"
-    title="Six regions of Morocco"
+    title={t.pages.destinations.heroTitle}
     variant="editorial"
   />
 
@@ -63,8 +84,8 @@ const schema = [
     >
       {destinations.map((dest) => (
         <Card
-          buttonHref={`/destinations/${dest.id}`}
-          buttonLabel="Read Regional Guide"
+          buttonHref={localizePath(`/destinations/${dest.id}`, locale)}
+          buttonLabel={t.pages.destinations.readRegionalGuide}
           eyebrow={`${dest.data.bestSeason}, ${dest.data.idealDuration}`}
           heading={dest.data.name}
           headingTag="h2"
@@ -83,26 +104,15 @@ const schema = [
     paddingTop="medium"
     theme="dark"
   >
-    <ContentWrapper>
-      <Eyebrow>Orientation &amp; Distances</Eyebrow>
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{t.pages.destinations.mapEyebrow}</Eyebrow>
       <Heading
         tag="h2"
         variant="h3"
       >
-        How Morocco's regions connect
+        {t.pages.destinations.mapHeading}
       </Heading>
     </ContentWrapper>
-    <MoroccoRouteMap />
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
-    <CtaBanner
-      heading="Not sure which regions fit your travel month?"
-      text="Tell us your season and trip length. Our local designers will match the ideal coastal, mountain, and desert combination."
-    />
+    <MoroccoRouteMap {locale} />
   </Section>
 </BaseLayout>

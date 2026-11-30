@@ -1,6 +1,5 @@
 ---
 import Button from "@/components/Button.astro";
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import DossierComparisonCards from "@/components/content/DossierComparisonCards.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import LegalDocument from "@/components/content/LegalDocument.astro";
@@ -8,12 +7,32 @@ import PageHero from "@/components/content/PageHero.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
+import {
+  formatLocaleDate,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
 
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const lastUpdatedLabel = formatLocaleDate(new Date("2026-11-27T00:00:00Z"), locale);
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Cookie Policy", path: "/cookie-policy" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.footer.cookiePolicy, path: localizePath("/cookie-policy", locale) },
 ];
 
 const sections = [
@@ -70,17 +89,18 @@ const storageCategoryCards = [
 
 <BaseLayout
   description="Transparent Cookie Policy for Mediterany Atlantic Sud detailing exact browser storage keys, zero default third-party tracking, and live consent management."
+  {locale}
   schema={[buildBreadcrumbSchema(breadcrumbs, Astro.site)]}
-  title="Cookie Policy & Browser Storage Preferences"
+  title={t.footer.cookiePolicy}
 >
   <PageHero
     {breadcrumbs}
     ctaHref="#cookie-controls"
-    ctaLabel="Manage cookie preferences"
+    ctaLabel={t.footer.cookiePreferences}
     description={`First-party browser storage disclosure for ${BUSINESS_INFO.legalName}. Zero third-party advertising pixels or behavioral trackers run on this site.`}
     kicker="Browser storage, consent, and zero ad tracking"
     pageNumber="13"
-    title="Cookie Policy"
+    title={t.footer.cookiePolicy}
     variant="compact"
   />
 
@@ -95,7 +115,8 @@ const storageCategoryCards = [
       dossierTitle="First-party storage & live consent controls"
       governingLaw="Moroccan Law No. 09-08 (CNDP) & EU ePrivacy principles"
       lastUpdatedIso="2026-11-27"
-      lastUpdatedLabel="November 27, 2026"
+      {lastUpdatedLabel}
+      {locale}
       {sections}
     >
       <section
@@ -302,7 +323,8 @@ const storageCategoryCards = [
           If we introduce any new storage key or optional analytics tool in the future, we will
           update the storage inventory above before activating it and request fresh opt-in consent.
           For questions about how personal data is handled beyond browser storage, read our{" "}
-          <a href="/privacy-policy">Privacy Policy</a> or write directly to our desk:
+          <a href={localizePath("/privacy-policy", locale)}>{t.footer.privacyPolicy}</a> or write
+          directly to our desk:
         </p>
         <address class="legal-doc_address text-style-small">
           <strong>{BUSINESS_INFO.legalName}</strong>
@@ -319,19 +341,5 @@ const storageCategoryCards = [
         </address>
       </section>
     </LegalDocument>
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
-    <CtaBanner
-      eyebrow="Privacy & Data Desk"
-      heading="Questions about data protection or route planning?"
-      primaryHref="/contact"
-      primaryLabel="Contact our Marrakech desk"
-      text="Our local team answers privacy requests, custom itinerary briefs, and booking terms directly from Marrakech."
-    />
   </Section>
 </BaseLayout>

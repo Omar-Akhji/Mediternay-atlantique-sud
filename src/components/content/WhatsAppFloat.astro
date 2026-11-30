@@ -3,34 +3,40 @@ import type { HTMLAttributes } from "astro/types";
 
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
 import { buildWhatsAppUrl } from "@/consts.ts";
+import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"a"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Prefilled message opened in WhatsApp concierge chat. */
   message?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
 const {
   render = true,
-  message = "Hello Mediterany Atlantic Sud, I would like assistance planning my Morocco trip.",
+  message: messageProp,
+  locale: localeProp,
   class: className,
   ...rest
 } = Astro.props;
 
-const href = buildWhatsAppUrl(message);
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const href = buildWhatsAppUrl(messageProp ?? t.whatsapp.defaultMessage);
 ---
 
 {render && (
   <a
-    aria-label="Chat with our Morocco concierge on WhatsApp"
+    aria-label={t.whatsapp.floatAria}
     class:list={["whatsapp-float_wrap", className]}
     {href}
     rel="noopener noreferrer"
     target="_blank"
     {...rest}
   >
-    <span class="whatsapp-float_label">WhatsApp Concierge</span>
+    <span class="whatsapp-float_label">{t.whatsapp.floatLabel}</span>
     <span
       aria-hidden="true"
       class="whatsapp-float_badge"
@@ -58,7 +64,7 @@ const href = buildWhatsAppUrl(message);
       background-color: var(--dark-900);
       color: var(--light-100);
       border: 0.0938rem solid color-mix(in sRGB, var(--light-100) 18%, transparent);
-      box-shadow: 0 0.75rem 2rem rgb(6 63 77 / 0.24);
+      box-shadow: var(--shadow-float);
       font-family: var(--mono-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
@@ -86,7 +92,7 @@ const href = buildWhatsAppUrl(message);
         min-block-size: 3rem;
         padding: 0.375rem 0.375rem 0.375rem 1.25rem;
         border-width: var(--border-width);
-        box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.28);
+        box-shadow: var(--shadow-float);
       }
 
       &:active {
@@ -95,8 +101,8 @@ const href = buildWhatsAppUrl(message);
 
       @media (hover: hover) {
         &:hover {
-          background-color: #042c36;
-          box-shadow: 0 1rem 2.25rem rgb(0 0 0 / 0.36);
+          background-color: var(--dark-950);
+          box-shadow: var(--shadow-float-hover);
         }
 
         &:hover .whatsapp-float_badge {

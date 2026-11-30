@@ -1,17 +1,36 @@
 ---
-import CtaBanner from "@/components/content/CtaBanner.astro";
 import DossierComparisonCards from "@/components/content/DossierComparisonCards.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import LegalDocument from "@/components/content/LegalDocument.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
+import {
+  formatLocaleDate,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
 
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const lastUpdatedLabel = formatLocaleDate(new Date("2026-11-27T00:00:00Z"), locale);
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Terms of Use & Booking Conditions (CGV)", path: "/terms-and-conditions" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.footer.termsOfUse, path: localizePath("/terms-and-conditions", locale) },
 ];
 
 const sections = [
@@ -82,8 +101,9 @@ const siteUseCards = [
 
 <BaseLayout
   description="Website Terms of Use, intellectual property rules, booking deposits, cancellation refund timelines, and Moroccan Law No. 11-16 travel agency disclosures for Mediterany Atlantic Sud."
+  {locale}
   schema={[buildBreadcrumbSchema(breadcrumbs, Astro.site)]}
-  title="Terms of Use & Booking Conditions (CGV)"
+  title={t.footer.termsOfUse}
 >
   <PageHero
     {breadcrumbs}
@@ -92,7 +112,7 @@ const siteUseCards = [
     description={`Booking conditions and website terms for ${BUSINESS_INFO.legalName} (${BUSINESS_INFO.regulatory.ministryLicense}).`}
     kicker="Website rules, bookings, and Law No. 11-16 conditions"
     pageNumber="14"
-    title="Terms of Use and Booking Conditions"
+    title={t.footer.termsOfUse}
     variant="compact"
   />
 
@@ -107,7 +127,8 @@ const siteUseCards = [
       dossierTitle="Website rules & Law No. 11-16 booking conditions"
       governingLaw="Moroccan Law No. 11-16 & Commercial Code"
       lastUpdatedIso="2026-11-27"
-      lastUpdatedLabel="November 27, 2026"
+      {lastUpdatedLabel}
+      {locale}
       {sections}
     >
       <section
@@ -132,8 +153,8 @@ const siteUseCards = [
         <p>
           By browsing this website or approving a written travel proposal, you confirm that you are
           at least 18 years old and agree to these terms, together with our{" "}
-          <a href="/privacy-policy">Privacy Policy</a> and{" "}
-          <a href="/cookie-policy">Cookie Policy</a>.
+          <a href={localizePath("/privacy-policy", locale)}>{t.footer.privacyPolicy}</a> and{" "}
+          <a href={localizePath("/cookie-policy", locale)}>{t.footer.cookiePolicy}</a>.
         </p>
         <p>
           Operator registration details: {BUSINESS_INFO.regulatory.category},{" "}
@@ -388,19 +409,5 @@ const siteUseCards = [
         </address>
       </section>
     </LegalDocument>
-  </Section>
-
-  <Section
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
-    <CtaBanner
-      eyebrow="Transparent Proposals"
-      heading="Ready for a written day-by-day Morocco proposal?"
-      primaryHref="/custom-trip"
-      primaryLabel="Build your custom itinerary"
-      text="Every proposal lists exact vehicles, vetted riads, driving hours, and itemized EUR pricing before any deposit is requested."
-    />
   </Section>
 </BaseLayout>

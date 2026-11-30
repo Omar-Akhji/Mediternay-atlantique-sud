@@ -7,43 +7,51 @@ import Footer from "@/components/global/Footer.astro";
 import MobileBottomNav from "@/components/global/MobileBottomNav.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 import BaseHead from "@/components/utility/BaseHead.astro";
+import { LOCALE_META, resolveLocale, type Locale } from "@/i18n/index.ts";
 import type { SeoProps } from "@/types.ts";
 
 type Props = SeoProps & {
   /** Theme for the whole page. `inherit` leaves the root defaults in place. */
   theme?: "inherit" | "light" | "dark" | "brand";
+  /** Active page locale; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 };
 
-const { theme = "light", schemaType = "WebPage", ...seo } = Astro.props;
+const { theme = "light", schemaType = "WebPage", locale: localeProp, ...seo } = Astro.props;
+
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const dir = LOCALE_META[locale].dir;
 ---
 
 <!doctype html>
 <html
   class:list={[theme !== "inherit" && `theme-${theme}`]}
-  lang="en"
+  {dir}
+  lang={locale}
 >
   <head>
     <BaseHead
       {...seo}
+      {locale}
       {schemaType}
     />
     <slot name="head" />
   </head>
   <body>
     <script src="../scripts/scroll-animate.ts"></script>
-    <SkipLink />
+    <SkipLink {locale} />
     <main
       id="main"
       tabindex="-1"
     >
       <slot />
     </main>
-    <Footer />
+    <Footer {locale} />
     <div class="bottom-dock_shell">
-      <MobileBottomNav />
-      <WhatsAppFloat />
+      <MobileBottomNav {locale} />
+      <WhatsAppFloat {locale} />
     </div>
     <ScrollProgressBar />
-    <CookieConsent />
+    <CookieConsent {locale} />
   </body>
 </html>

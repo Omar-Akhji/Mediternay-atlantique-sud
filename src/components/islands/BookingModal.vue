@@ -170,15 +170,12 @@ onBeforeUnmount(() => {
   >
     <div class="booking-modal_card theme-light">
       <div class="booking-modal_header">
-        <hgroup>
-          <p class="booking-modal_eyebrow">Mediterany Atlantic Sud Concierge</p>
-          <h2
-            id="booking-modal-title"
-            class="text-style-h4"
-          >
-            Request Private Itinerary
-          </h2>
-        </hgroup>
+        <h2
+          id="booking-modal-title"
+          class="text-style-h4"
+        >
+          Request Private Itinerary
+        </h2>
         <button
           v-if="!inline"
           ref="closeBtnRef"
@@ -612,15 +609,6 @@ onBeforeUnmount(() => {
     }
   }
 
-  .booking-modal_eyebrow {
-    font-family: var(--mono-family);
-    font-size: clamp(0.6875rem, calc(0.64rem + 0.25vw), 0.8125rem);
-    font-weight: var(--primary-medium);
-    letter-spacing: 0.01em;
-    color: var(--gold);
-    margin-block-end: clamp(0.375rem, calc(0.25rem + 0.4vw), 0.75rem);
-  }
-
   .booking-modal_close {
     width: 2.75rem;
     height: 2.75rem;
@@ -742,7 +730,7 @@ onBeforeUnmount(() => {
 
   .booking-modal_legend {
     padding-inline: 0.375rem;
-    font-family: var(--mono-family);
+    font-family: var(--primary-family);
     font-size: clamp(0.6875rem, calc(0.65rem + 0.2vw), 0.75rem);
     font-weight: var(--primary-semibold);
     color: var(--gold);

@@ -1,16 +1,21 @@
 ---
 import Button from "@/components/Button.astro";
+import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Target ID, without `#`. */
   target?: string;
-  /** Link text. */
+  /** Link text. Defaults to the active locale's skip-to-content string. */
   label?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true, target = "main", label = "Skip to main content" } = Astro.props;
+const { render = true, target = "main", label: labelProp, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const label = labelProp ?? getTranslations(locale).nav.skipToContent;
 ---
 
 {render && (

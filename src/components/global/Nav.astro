@@ -1,24 +1,30 @@
 ---
 import logo from "@/assets/logo/logo.svg";
+import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import Icon from "@/components/media/Icon.astro";
 import { SITE_NAME } from "@/consts.ts";
+import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Fix the nav over the page. */
   navOverlap?: boolean;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
-const { render = true, navOverlap = false } = Astro.props;
+const { render = true, navOverlap = false, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
 
 const topPillLinks = [
-  { label: "Tours", href: "/tours" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Excursions", href: "/excursions" },
-  { label: "Custom Trip", href: "/custom-trip" },
-  { label: "Contact", href: "/contact" },
+  { label: t.nav.tours, href: localizePath("/tours", locale) },
+  { label: t.nav.destinations, href: localizePath("/destinations", locale) },
+  { label: t.nav.excursions, href: localizePath("/excursions", locale) },
+  { label: t.nav.customTrip, href: localizePath("/custom-trip", locale) },
+  { label: t.nav.contact, href: localizePath("/contact", locale) },
 ] as const;
 ---
 
@@ -28,7 +34,7 @@ const topPillLinks = [
       <a
         aria-label={SITE_NAME}
         class="nav_logo"
-        href="/"
+        href={localizePath("/", locale)}
       >
         <Icon
           src={logo}
@@ -40,7 +46,7 @@ const topPillLinks = [
         class="nav_divider"
       />
       <nav
-        aria-label="Main"
+        aria-label={t.nav.ariaMain}
         class="nav_menu"
         data-nav-menu
       >
@@ -58,6 +64,11 @@ const topPillLinks = [
           ))}
         </ul>
       </nav>
+      <LanguageSwitcher
+        ariaLabel={t.nav.ariaLanguageHeader}
+        {locale}
+        variant="dropdown"
+      />
     </div>
   </header>
 )}

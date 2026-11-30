@@ -19,13 +19,32 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { FLEET_VEHICLES, TRANSFER_ROUTES, formatPrice } from "@/data/morocco.ts";
+import { FLEET_VEHICLES, TRANSFER_ROUTES } from "@/data/morocco.ts";
+import {
+  formatLocalePrice,
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
 
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
 const breadcrumbs = [
-  { name: "Home", path: "/" },
-  { name: "Private Transfers & Fleet", path: "/transfers" },
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.transfers, path: localizePath("/transfers", locale) },
 ];
 
 const schema = [
@@ -35,20 +54,21 @@ const schema = [
 ---
 
 <BaseLayout
-  description="Reliable Ministry-licensed private transfers across Morocco: Casablanca CMN to Marrakech, Marrakech to Essaouira or Taghazout, Tangier Port to Chefchaouen, and luxury 4x4/Mercedes fleet."
+  description={t.pages.transfers.metaDescription}
+  {locale}
   {schema}
-  title="Private Morocco Airport Transfers, Inter-City Drivers & Licensed Fleet"
+  title={t.pages.transfers.metaTitle}
 >
   <PageHero
     {breadcrumbs}
     ctaHref="#transfer-form"
-    ctaLabel="Reserve a Driver"
-    description="Travel door-to-door between Moroccan airports, ferry ports, and cities in air-conditioned green-plated Tourist Transport vehicles with live flight tracking."
+    ctaLabel={t.pages.transfers.heroCta}
+    description={t.pages.transfers.heroDescription}
     image={heroMed}
     imageAlt="Northern Morocco Mediterranean coastal road and turquoise cove"
-    kicker="Airport pickups and intercity chauffeurs"
+    kicker={t.pages.transfers.heroKicker}
     pageNumber="05"
-    title="Private Morocco transfers"
+    title={t.pages.transfers.heroTitle}
     variant="editorial"
   />
 
@@ -57,21 +77,18 @@ const schema = [
     paddingTop="medium"
     theme="light"
   >
-    <ContentWrapper>
-      <Eyebrow>Fixed Per-Vehicle Tariffs</Eyebrow>
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{t.pages.transfers.tariffsEyebrow}</Eyebrow>
       <Heading
         tag="h2"
         variant="h3"
       >
-        Popular inter-city &amp; airport corridors
+        {t.pages.transfers.tariffsHeading}
       </Heading>
-      <Paragraph maxWidth={60}>
-        All rates below are per private vehicle (not per person) and include highway tolls, fuel,
-        passenger insurance, and airport/ferry meet-and-greet.
-      </Paragraph>
+      <Paragraph maxWidth={60}>{t.pages.transfers.tariffsLead}</Paragraph>
     </ContentWrapper>
     <InfoTable
-      caption="Fixed per-vehicle Morocco transfer tariffs in EUR"
+      caption={t.pages.transfers.tariffsHeading}
       headers={[
         "Route",
         "Duration / Distance",
@@ -82,8 +99,8 @@ const schema = [
       rows={TRANSFER_ROUTES.map((r) => [
         r.route,
         `${r.duration} (${r.distance})`,
-        formatPrice(r.sedanEur),
-        formatPrice(r.minivanEur),
+        formatLocalePrice(r.sedanEur, locale),
+        formatLocalePrice(r.minivanEur, locale),
         r.highlights,
       ])}
     />
@@ -100,16 +117,17 @@ const schema = [
       interiorSrc={fleetInterior.src}
       sideSrc={fleetSide.src}
     />
-    <ContentWrapper>
-      <Eyebrow>Our Vehicles</Eyebrow>
+    <ContentWrapper data-stagger="curtain-up">
+      <Eyebrow>{t.pages.transfers.fleetEyebrow}</Eyebrow>
       <Heading
         tag="h2"
         variant="h3"
       >
-        Full Moroccan touring fleet
+        {t.pages.transfers.fleetHeading}
       </Heading>
     </ContentWrapper>
     <Grid
+      data-stagger="pillar-rise"
       large={3}
       medium={2}
     >
@@ -130,12 +148,12 @@ const schema = [
   >
     <ContentWrapper variant="columns">
       <ContentWrapper>
-        <Eyebrow>Reserve Your Driver</Eyebrow>
+        <Eyebrow>{t.pages.transfers.quoteEyebrow}</Eyebrow>
         <Heading
           tag="h2"
           variant="h3"
         >
-          Request a private transfer quote
+          {t.pages.transfers.quoteHeading}
         </Heading>
         <Paragraph>
           Include your flight or ferry number and luggage/surfboard count. We confirm fixed pricing
