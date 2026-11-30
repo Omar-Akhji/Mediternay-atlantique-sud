@@ -18,6 +18,7 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "connect-src 'self'",
+        "frame-src 'self' https://maps.google.com https://www.google.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

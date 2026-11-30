@@ -1,32 +1,5 @@
-export type CurrencyCode = "EUR" | "USD" | "MAD";
-
-export interface CurrencyConfig {
-  readonly code: CurrencyCode;
-  readonly label: string;
-  readonly rateFromEur: number;
-  readonly symbol: string;
-}
-
-const DEFAULT_CURRENCY: CurrencyConfig = {
-  code: "EUR",
-  symbol: "€",
-  rateFromEur: 1,
-  label: "EUR (€)",
-};
-
-export const CURRENCIES: readonly CurrencyConfig[] = [
-  DEFAULT_CURRENCY,
-  { code: "USD", symbol: "$", rateFromEur: 1.09, label: "USD ($)" },
-  { code: "MAD", symbol: "MAD ", rateFromEur: 10.8, label: "MAD (DH)" },
-];
-
-export function formatPrice(eurAmount: number, currency: CurrencyCode): string {
-  const config = CURRENCIES.find((c) => c.code === currency) ?? DEFAULT_CURRENCY;
-  const converted = Math.round((eurAmount * config.rateFromEur) / 5) * 5;
-  if (currency === "MAD") {
-    return `${converted.toLocaleString("en-US")} MAD`;
-  }
-  return `${config.symbol}${converted.toLocaleString("en-US")}`;
+export function formatPrice(eurAmount: number): string {
+  return `€${Math.round(eurAmount).toLocaleString("en-US")}`;
 }
 
 export interface HeroSlide {
@@ -253,7 +226,7 @@ export const DEPARTURE_GATEWAYS: readonly DepartureGateway[] = [
       {
         question: "Do Fes tours include an official local medina guide?",
         answer:
-          "Yes. Fes El Bali has over 9,000 labyrinthine alleys, so we always pair you with a Ministry-certified Fes historian to explore Bou Inania, the tanneries, and artisan foundouks authentically.",
+          "Yes. Fes El Bali has over 9,000 labyrinthine alleys, so we always pair you with a Ministry-certified Fes historian to walk Bou Inania, the tanneries, and working artisan foundouks with local historical context.",
       },
     ],
   },
@@ -388,7 +361,7 @@ export const REVIEW_STANDARDS: readonly ReviewStandard[] = [
   {
     id: "clear-pricing",
     label: "Written Tariffs",
-    title: "Itemized EUR, USD, and MAD quotes",
+    title: "Itemized written EUR quotes",
     detail:
       "Every written proposal separates transport, licensed city guides, riads, desert camps, and local Tourist Tax (Taxe de Séjour) with no surprise shopping detours.",
   },
@@ -411,9 +384,9 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
           "Yes. Every published circuit serves as a field-tested blueprint that we adapt around your arrival city, preferred pace, accommodation tier (boutique riads to 5-star palaces), dietary needs, and coastal or desert priorities.",
       },
       {
-        question: "Why are prices listed in EUR, and can I pay in USD or MAD?",
+        question: "Why are prices listed in EUR?",
         answer:
-          "EUR is the primary reference currency for Moroccan hospitality and licensed transport tariffs. Our site lets you preview estimates in EUR, USD, and Moroccan Dirhams (MAD), and your written quote breaks down all taxes including local Tourist Tax (Taxe de Séjour).",
+          "EUR is the reference currency for Moroccan hospitality and licensed transport tariffs. Every booking is confirmed via a written email proposal that itemizes transport, guides, riads, and local Tourist Tax (Taxe de Séjour).",
       },
       {
         question: "What is your deposit and cancellation policy?",
@@ -445,7 +418,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   },
   {
     id: "practical",
-    title: "Visas, Currency, Packing & Culture",
+    title: "Visas, Local Cash, Packing & Culture",
     items: [
       {
         question: "Do travelers need a visa for Morocco?",
@@ -490,80 +463,130 @@ export const ROUTE_MAP_NODES = [
     id: "tangier",
     label: "Tangier",
     region: "Mediterranean North",
-    x: 52,
-    y: 11,
-    driveNote: "Ferry & TNG Gateway · 2h15 to Chefchaouen",
+    coords: "35.76°N · 5.83°W",
+    x: 408.1,
+    y: 41.3,
+    labelSide: "left",
+    driveNote: "Ferry & TNG gateway · 2h15 to Chefchaouen",
   },
   {
     id: "alhoceima",
     label: "Al Hoceima",
     region: "Mediterranean North",
-    x: 70,
-    y: 14,
-    driveNote: "Turquoise Rif Coves · 3h15 from Chefchaouen",
+    coords: "35.25°N · 3.93°W",
+    x: 472.8,
+    y: 61.6,
+    labelSide: "right",
+    driveNote: "Turquoise Rif coves · 3h15 from Chefchaouen",
   },
   {
     id: "chefchaouen",
     label: "Chefchaouen",
     region: "Chefchaouen & Rif",
-    x: 58,
-    y: 19,
-    driveNote: "The Blue Pearl · 3h30 to Fes",
+    coords: "35.17°N · 5.26°W",
+    x: 427.5,
+    y: 64.8,
+    labelSide: "left-low",
+    driveNote: "Blue Rif medina · 3h30 to Fes",
+  },
+  {
+    id: "rabat",
+    label: "Rabat",
+    region: "Imperial Cities",
+    coords: "34.02°N · 6.84°W",
+    x: 373.6,
+    y: 110.5,
+    labelSide: "left",
+    driveNote: "Coastal capital · 1h15 to Casablanca, 2h30 to Fes",
   },
   {
     id: "casablanca",
     label: "Casablanca",
     region: "Imperial Cities",
-    x: 40,
-    y: 31,
-    driveNote: "CMN Intl Hub · 2h45 to Marrakech",
+    coords: "33.57°N · 7.59°W",
+    x: 348.1,
+    y: 128.4,
+    labelSide: "left-low",
+    driveNote: "CMN international hub · 2h45 to Marrakech",
   },
   {
     id: "fes",
     label: "Fes",
     region: "Imperial Cities",
-    x: 61,
-    y: 31,
-    driveNote: "UNESCO Medina · 7h15 to Merzouga",
+    coords: "34.03°N · 5.00°W",
+    x: 436.4,
+    y: 110.1,
+    labelSide: "right",
+    driveNote: "UNESCO medina · 7h15 south to Merzouga",
   },
   {
     id: "marrakech",
     label: "Marrakech",
     region: "Marrakech & High Atlas",
-    x: 41,
-    y: 50,
-    driveNote: "RAK Hub · 2h45 to Essaouira · 3h45 to Ait Benhaddou",
+    coords: "31.63°N · 7.98°W",
+    x: 334.8,
+    y: 205.5,
+    labelSide: "top-left",
+    driveNote: "RAK hub · 2h45 to Essaouira, 3h45 to Ait Benhaddou",
+  },
+  {
+    id: "ouarzazate",
+    label: "Ouarzazate",
+    region: "Sahara Desert",
+    coords: "30.93°N · 6.91°W",
+    x: 371.2,
+    y: 233.3,
+    labelSide: "right-low",
+    driveNote: "Ait Benhaddou & Dades gateway · 4h30 to Merzouga",
   },
   {
     id: "merzouga",
     label: "Merzouga",
     region: "Sahara Desert",
-    x: 72,
-    y: 53,
-    driveNote: "Erg Chebbi Dunes · 150m Golden Sand",
+    coords: "31.10°N · 4.01°W",
+    x: 470.1,
+    y: 226.5,
+    labelSide: "right",
+    driveNote: "Erg Chebbi dunes · 150m golden sand ridges",
+  },
+  {
+    id: "chigaga",
+    label: "Erg Chigaga",
+    region: "Sahara Desert",
+    coords: "29.83°N · 6.17°W",
+    x: 396.5,
+    y: 277,
+    labelSide: "right",
+    driveNote: "Wild Draa 4x4 dunes · 40 km off-road desert horizon",
   },
   {
     id: "essaouira",
     label: "Essaouira",
     region: "Atlantic South",
-    x: 28,
-    y: 51,
-    driveNote: "Ramparts & Ocean Breeze · 2h45 to Taghazout",
+    coords: "31.51°N · 9.76°W",
+    x: 274.1,
+    y: 210.2,
+    labelSide: "left",
+    driveNote: "Coastal ramparts & trade winds · 2h45 to Taghazout",
   },
   {
     id: "taghazout",
     label: "Taghazout & Legzira",
     region: "Atlantic South",
-    x: 27,
-    y: 66,
-    driveNote: "Surf Cliffs & Red Sea Arches",
+    coords: "29.95°N · 9.85°W",
+    x: 271,
+    y: 272.2,
+    labelSide: "left",
+    driveNote: "Surf cliffs & red sandstone arches · south toward Sidi Ifni",
   },
   {
     id: "dakhla",
     label: "Dakhla",
     region: "Atlantic South",
-    x: 18,
-    y: 88,
-    driveNote: "Sahara-Meets-Lagoon · Direct Flights from CMN/RAK",
+    coords: "23.72°N · 15.94°W",
+    x: 63.4,
+    y: 519.8,
+    labelSide: "right",
+    driveNote: "Saharan turquoise lagoon · direct flights from CMN/RAK",
   },
 ] as const;

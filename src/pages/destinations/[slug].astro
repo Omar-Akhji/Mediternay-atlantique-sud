@@ -42,11 +42,6 @@ interface Props {
 const { destination, serializedTours } = Astro.props;
 const { Content } = await render(destination);
 
-const keyWords = destination.data.regionKey.split(" ");
-const splitIdx = Math.max(1, Math.ceil(keyWords.length / 2));
-const titleLeft = keyWords.slice(0, splitIdx).join(" ");
-const titleRight = keyWords.slice(splitIdx).join(" ") || "MOROCCO";
-
 const destPath = `/destinations/${destination.id}`;
 const breadcrumbs = [
   { name: "Home", path: "/" },
@@ -92,10 +87,10 @@ const quickFacts = [
     description={destination.data.summary}
     image={destination.data.heroImage}
     imageAlt={destination.data.heroAlt}
+    kicker={destination.data.tagline}
     pageNumber="03"
-    subtitle={destination.data.tagline}
-    {titleLeft}
-    {titleRight}
+    title={destination.data.name}
+    variant="dossier"
   />
 
   <Section
@@ -175,8 +170,7 @@ const quickFacts = [
     </ContentWrapper>
     <TourFilter
       client:visible={{ rootMargin: "200px" }}
-      initialRegion={destination.data.regionKey}
-      showExtendedFilters={false}
+      initialFilter={{ region: destination.data.regionKey }}
       tours={serializedTours}
     />
   </Section>

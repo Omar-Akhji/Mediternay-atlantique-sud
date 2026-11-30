@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import arrow from "@/assets/icons/arrow.svg";
-import Icon from "@/components/media/Icon.astro";
+import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
+import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
 import Heading from "@/components/typography/Heading.astro";
 import { slotContent } from "@/utils/slots.ts";
 
@@ -44,11 +44,8 @@ const content = await slotContent(Astro.slots);
       >
         {heading}
       </Heading>
-      <Icon
-        class="accordion_icon"
-        src={arrow}
-        variant="small"
-      />
+      <AltArrowDownIcon class="icon small accordion_icon accordion_icon-down" />
+      <AltArrowUpIcon class="icon small accordion_icon accordion_icon-up" />
     </summary>
 
     <div class="accordion_body margin-trim">
@@ -97,13 +94,22 @@ const content = await slotContent(Astro.slots);
 
     .accordion_icon {
       flex: none;
-      rotate: 90deg;
-      transition: rotate var(--open-duration) var(--open-ease);
+      inline-size: 1em;
+      block-size: 1em;
     }
 
-    .accordion_item:is([open], .stacki-opened) .accordion_icon,
-    .stacki-designer .accordion_wrap.preview .accordion_icon {
-      rotate: -90deg;
+    .accordion_icon-up {
+      display: none;
+    }
+
+    .accordion_item:is([open], .stacki-opened) .accordion_icon-down,
+    .stacki-designer .accordion_wrap.preview .accordion_icon-down {
+      display: none;
+    }
+
+    .accordion_item:is([open], .stacki-opened) .accordion_icon-up,
+    .stacki-designer .accordion_wrap.preview .accordion_icon-up {
+      display: block;
     }
 
     .accordion_item::details-content {

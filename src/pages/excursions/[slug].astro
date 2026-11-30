@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
+import BookingSection from "@/components/content/BookingSection.astro";
 import CtaBanner from "@/components/content/CtaBanner.astro";
 import ExcursionProgram from "@/components/content/ExcursionProgram.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
@@ -10,7 +11,6 @@ import TripDetailsSidebar from "@/components/content/TripDetailsSidebar.astro";
 import TripDossier from "@/components/content/TripDossier.astro";
 import TripInfoCards from "@/components/content/TripInfoCards.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
-import TripBookingCard from "@/components/islands/TripBookingCard.vue";
 import Card from "@/components/item/Card.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
@@ -42,11 +42,6 @@ interface Props {
 const { excursion, relatedExcursions } = Astro.props;
 const { Content } = await render(excursion);
 
-const words = excursion.data.title.split(" ");
-const splitIdx = Math.max(1, Math.ceil(words.length / 2));
-const titleLeft = words.slice(0, splitIdx).join(" ");
-const titleRight = words.slice(splitIdx).join(" ") || "DAY TRIP";
-
 const excursionPath = `/excursions/${excursion.id}`;
 const breadcrumbs = [
   { name: "Home", path: "/" },
@@ -76,7 +71,7 @@ const excursionMetrics = [
   { label: "Duration", value: excursion.data.durationLabel },
   { label: "Departure", value: excursion.data.departureCity },
   { label: "Road Pace", value: excursion.data.driveTime },
-  { label: "Base Rate", value: `${formatPrice(excursion.data.priceEur, "EUR")} / guest` },
+  { label: "Base Rate", value: `${formatPrice(excursion.data.priceEur)} / guest` },
 ];
 
 const dossierAnchors = [
@@ -143,10 +138,10 @@ const goodToKnowItems = [
     description={excursion.data.summary}
     image={excursion.data.heroImage}
     imageAlt={excursion.data.heroAlt}
+    kicker={`Private day trip from ${excursion.data.departureCity}, ${excursion.data.durationLabel}`}
     pageNumber="04"
-    subtitle={`PRIVATE DAY EXCURSION FROM ${excursion.data.departureCity.toUpperCase()}`}
-    {titleLeft}
-    {titleRight}
+    title={excursion.data.title}
+    variant="dossier"
   />
 
   <Section
@@ -156,8 +151,8 @@ const goodToKnowItems = [
   >
     <TripDossier
       anchors={dossierAnchors}
-      dossierCode={`EXCURSION LOG · NO. ${String(excursion.data.order).padStart(2, "0")}`}
-      dossierTitle={excursion.data.title}
+      dossierCode={`Excursion log ${String(excursion.data.order).padStart(2, "0")}`}
+      dossierTitle={`Day schedule from ${excursion.data.departureCity}`}
       headingId="excursion-title"
     >
       <TripMetricsGrid metrics={excursionMetrics} />
@@ -224,18 +219,16 @@ const goodToKnowItems = [
           "Zero deposit required to confirm availability and pricing",
         ]}
         slot="aside"
-      >
-        <TripBookingCard
-          client:visible={{ rootMargin: "200px" }}
-          departureCity={excursion.data.departureCity}
-          driveLabel={excursion.data.driveTime}
-          durationLabel={excursion.data.durationLabel}
-          kind="excursion"
-          priceEur={excursion.data.priceEur}
-          title={excursion.data.title}
-        />
-      </TripDetailsSidebar>
+      />
     </TripDossier>
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <BookingSection destination={excursion.data.title} />
   </Section>
 
   <Section
@@ -261,11 +254,11 @@ const goodToKnowItems = [
         <Card
           buttonHref={`/excursions/${rel.id}`}
           buttonLabel="View Day Trip Details"
-          eyebrow={`From ${rel.data.departureCity} · ${rel.data.durationLabel}`}
+          eyebrow={`From ${rel.data.departureCity}, ${rel.data.durationLabel}`}
           heading={rel.data.title}
           image={rel.data.heroImage}
           imageAlt={rel.data.heroAlt}
-          meta={`From ${formatPrice(rel.data.priceEur, "EUR")}`}
+          meta={`From ${formatPrice(rel.data.priceEur)}`}
           text={rel.data.summary}
           variant="stacked"
         />
@@ -280,7 +273,7 @@ const goodToKnowItems = [
   >
     <CtaBanner
       heading={`Pair "${excursion.data.title}" with an airport transfer or multi-day tour`}
-      text="Our Marrakech desk can link single-day excursions with private inter-city transfers and handpicked riads under one unified itinerary."
+      text="Our Marrakech desk can link single-day excursions with private intercity transfers and vetted riads under one unified itinerary."
       whatsappText={`Hello Mediterany Atlantic Sud, I would like to book the private day excursion "${excursion.data.title}" from ${excursion.data.departureCity}.`}
     />
   </Section>

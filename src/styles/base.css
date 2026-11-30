@@ -38,27 +38,27 @@
   --aspect-golden-root: 1.272 / 1;
   --aspect-golden-portrait: 1 / 1.618;
 
-  /* Fibonacci fluid spatial rhythm (8, 13, 21, 34, 55, 89, 144) */
+  /* Spatial rhythm: 4px/8px-aligned rem-anchored fluid tokens (WCAG 1.4.4 200% zoom safe) */
   --fib-xs: 0.5rem;
-  --fib-sm: 0.8125rem;
-  --fib-md: 1.3125rem;
-  --fib-lg: clamp(1.3125rem, 2.5vw, 2.125rem);
-  --fib-xl: clamp(2.125rem, 4.5vw, 3.4375rem);
-  --fib-2xl: clamp(3.4375rem, 7vw, 5.5625rem);
-  --fib-3xl: clamp(5.5625rem, 11vw, 9rem);
+  --fib-sm: 0.75rem;
+  --fib-md: 1.25rem;
+  --fib-lg: clamp(1.5rem, calc(1.25rem + 1.1vw), 2rem);
+  --fib-xl: clamp(2rem, calc(1.5rem + 2.2vw), 3rem);
+  --fib-2xl: clamp(3rem, calc(2.1rem + 3.8vw), 4.75rem);
+  --fib-3xl: clamp(4.5rem, calc(3rem + 5.5vw), 7rem);
 
   /* Letter spacing */
-  --letter-spacing-tight: -0.025em;
+  --letter-spacing-tight: -0.02em;
   --letter-spacing-normal: 0em;
 
-  /* Line height (Golden Spiral & Root-Phi rhythm) */
-  --line-height-small: 1.08;
-  --line-height-medium: 1.14;
-  --line-height-large: 1.272;
-  --line-height-huge: 1.618;
+  /* Line height by typographic role */
+  --line-height-small: 1.12;
+  --line-height-medium: 1.22;
+  --line-height-large: 1.32;
+  --line-height-huge: 1.62;
 
   /* Borders & focus */
-  --border-width: 0.0625rem;
+  --border-width: 0.125rem;
   --focus-width: 0.125rem;
   --focus-offset: 0.1875rem;
   --focus-offset-inner: calc(var(--focus-width) * -1);
@@ -75,15 +75,15 @@
   --open-duration: var(--hover-duration);
   --open-ease: var(--hover-ease);
 
-  /* Concentric Card Geometry (outer = inner + shell padding) */
+  /* Concentric Card Geometry (outer = inner + shell padding, 4px/8px aligned) */
   --radius-small: 0.5rem;
-  --radius-main: 0.8125rem;
+  --radius-main: 0.75rem;
   --radius-round: 100vw;
   --card-shell-padding: 0.5rem;
-  --card-padding: var(--fib-md);
+  --card-padding: 1rem;
   --card-gap: var(--fib-md);
   --card-detail-gap: var(--fib-xs);
-  --card-radius: 1.3125rem;
+  --card-radius: 1.25rem;
   --card-inner-radius: calc(var(--card-radius) - var(--card-shell-padding));
   --card-border: var(--border-width) solid var(--border);
   --card-border-hover: color-mix(in oklch, var(--gold) 55%, transparent);
@@ -143,7 +143,7 @@
   --h3-min: 24;
   --h3-max: 41.89;
   --h3-line-height: var(--line-height-medium);
-  --h3-letter-spacing: var(--letter-spacing-tight);
+  --h3-letter-spacing: -0.015em;
   --h3-text-transform: none;
   --h3-margin-top: var(--space-6);
   --h3-margin-bottom: var(--space-5);
@@ -217,55 +217,62 @@
   --text-small-font-weight: var(--primary-regular);
   --text-small-text-wrap: pretty;
 
-  /* Site layout: Fibonacci fluid outer margins (21px -> 89px) & card gutters (21px -> 34px) */
-  --site-margin: clamp(1.3125rem, 5vw, 5.5625rem);
-  --site-margin-min: 21;
-  --site-margin-max: 89;
-  --site-gutter: var(--fib-lg);
-  --site-gutter-min: 21;
-  --site-gutter-max: 34;
+  /* Site layout: rem-anchored fluid outer margins (20px -> 80px) & gutters (20px -> 32px) */
+  --site-margin: clamp(1.25rem, calc(0.75rem + 3.5vw), 5rem);
+  --site-margin-min: 20;
+  --site-margin-max: 80;
+  --site-gutter: clamp(1.25rem, calc(1rem + 1vw), 2rem);
+  --site-gutter-min: 20;
+  --site-gutter-max: 32;
   --site-width: calc(100% - var(--site-margin) * 2);
 
-  /* Spacing: Fibonacci scale mapped onto Lumos slots */
-  --space-1: clamp(var(--space-1-min) / 16 * 1rem, ((var(--space-1-min) - ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--space-1-max) - var(--space-1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--space-1-max) / 16 * 1rem);
-  --space-1-min: 5;
+  /* Spacing: distinct monotonic 4px/8px-aligned scale with >= 2x group-to-section proximity */
+  --space-1: clamp(0.25rem, calc(0.2rem + 0.25vw), 0.5rem);
+  --space-1-min: 4;
   --space-1-max: 8;
-  --space-2: var(--fib-xs);
+  --space-2: 0.5rem;
   --space-2-min: 8;
   --space-2-max: 8;
-  --space-3: var(--fib-sm);
-  --space-3-min: 13;
-  --space-3-max: 13;
-  --space-4: var(--fib-md);
-  --space-4-min: 21;
-  --space-4-max: 21;
-  --space-5: var(--fib-lg);
-  --space-5-min: 21;
-  --space-5-max: 34;
-  --space-6: var(--fib-lg);
-  --space-6-min: 21;
-  --space-6-max: 34;
-  --space-7: var(--fib-xl);
-  --space-7-min: 34;
-  --space-7-max: 55;
-  --space-8: var(--fib-xl);
-  --space-8-min: 34;
-  --space-8-max: 55;
-  --section-space-small: var(--fib-xl);
-  --section-space-small-min: 34;
-  --section-space-small-max: 55;
-  --section-space-medium: var(--fib-2xl);
-  --section-space-medium-min: 55;
-  --section-space-medium-max: 89;
-  --section-space-large: var(--fib-3xl);
-  --section-space-large-min: 89;
-  --section-space-large-max: 144;
+  --space-3: 0.75rem;
+  --space-3-min: 12;
+  --space-3-max: 12;
+  --space-4: clamp(1rem, calc(0.9rem + 0.35vw), 1.25rem);
+  --space-4-min: 16;
+  --space-4-max: 20;
+  --space-5: clamp(1.5rem, calc(1.3rem + 0.7vw), 2rem);
+  --space-5-min: 24;
+  --space-5-max: 32;
+  --space-6: clamp(2rem, calc(1.6rem + 1.4vw), 3rem);
+  --space-6-min: 32;
+  --space-6-max: 48;
+  --space-7: clamp(3rem, calc(2.3rem + 2.2vw), 4.5rem);
+  --space-7-min: 48;
+  --space-7-max: 72;
+  --space-8: clamp(4rem, calc(3rem + 2.8vw), 6rem);
+  --space-8-min: 64;
+  --space-8-max: 96;
+  --section-space-small: clamp(2.75rem, calc(2rem + 2.2vw), 4.25rem);
+  --section-space-small-min: 44;
+  --section-space-small-max: 68;
+  --section-space-medium: clamp(4rem, calc(2.8rem + 3.4vw), 6.25rem);
+  --section-space-medium-min: 64;
+  --section-space-medium-max: 100;
+  --section-space-large: clamp(5.5rem, calc(3.8rem + 4.5vw), 8.25rem);
+  --section-space-large-min: 88;
+  --section-space-large-max: 132;
   --section-space-nav-overlap: clamp(var(--section-space-nav-overlap-min) / 16 * 1rem, ((var(--section-space-nav-overlap-min) - ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-nav-overlap-max) / 16 * 1rem);
   --section-space-nav-overlap-min: 80;
   --section-space-nav-overlap-max: 176;
 }
 
-/* Tiered shell dimensions across Tablet (48rem), Laptop (64rem), and Desktop (80rem) */
+/* Tiered shell dimensions across Mobile (< 48rem), Tablet (48rem), Laptop (64rem), and Desktop (80rem) */
+@media (width < 48rem) {
+  :root {
+    --site-margin: clamp(0.625rem, calc(0.45rem + 0.8vw), 0.875rem);
+    --site-margin-min: 10;
+  }
+}
+
 @media (width >= 48rem) {
   :root {
     --rail-width: 3.75rem;
@@ -300,6 +307,7 @@
   --text: var(--dark-900);
   --text-2: color-mix(in lab, currentcolor 78%, transparent);
   --border: color-mix(in lab, var(--text) 12%, transparent);
+  --card-border: var(--border-width) solid var(--border);
   --gold: var(--sahara-600);
   --gold-soft: var(--sahara-100);
   --heading-accent: var(--sahara-600);
@@ -341,6 +349,7 @@
   --text: var(--light-100);
   --text-2: color-mix(in lab, currentcolor 78%, transparent);
   --border: color-mix(in lab, var(--text) 12%, transparent);
+  --card-border: var(--border-width) solid var(--border);
   --gold: var(--sahara-400);
   --gold-soft: color-mix(in srgb, var(--sahara-400) 16%, transparent);
   --heading-accent: var(--sahara-400);
@@ -381,6 +390,7 @@
   --text: var(--brand-text);
   --text-2: color-mix(in lab, currentcolor 85%, transparent);
   --border: color-mix(in lab, var(--text) 14%, transparent);
+  --card-border: var(--border-width) solid var(--border);
   --gold: var(--sahara-300);
   --gold-soft: color-mix(in srgb, var(--sahara-300) 18%, transparent);
   --heading-accent: var(--sahara-300);
@@ -428,6 +438,10 @@
   margin: 0;
 }
 
+html {
+  scroll-padding-block-start: calc(var(--nav-height) + var(--space-4));
+}
+
 html,
 body {
   scrollbar-width: none;
@@ -468,6 +482,8 @@ a {
 
 a:not([class]) {
   text-decoration: underline;
+  text-underline-position: from-font;
+  text-underline-offset: 0.18em;
 }
 
 img,
@@ -564,7 +580,7 @@ select:has(option[value=""]:checked) {
 }
 
 :focus-visible {
-  outline: var(--gold) solid var(--focus-width);
+  outline: var(--sahara-300) solid var(--focus-width);
   outline-offset: var(--focus-offset);
 }
 

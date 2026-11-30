@@ -12,14 +12,14 @@ interface Props extends HTMLAttributes<"section"> {
   lead?: string;
   /** Ordered day-trip stages rendered in a two-column Swiss editorial ledger. */
   stages: readonly {
-    /** Narrative description for this stage of the day trip. */
-    description: string;
-    /** Stage context or hub label shown beneath the stage stamp. */
-    location: string;
     /** Concise stage stamp such as `Departure`, `Stop 01`, or `Return`. */
     time: string;
+    /** Stage context or hub label shown beneath the stage stamp. */
+    location: string;
     /** Concise stage heading. */
     title: string;
+    /** Narrative description for this stage of the day trip. */
+    description: string;
   }[];
 }
 
@@ -44,7 +44,7 @@ const {
       <div class="excursion-ledger_head-row">
         <span class="excursion-ledger_chapter-num">{chapterNumber}</span>
         <h3
-          class="excursion-ledger_title text-style-h3"
+          class="excursion-ledger_title text-style-h4"
           id="excursion-program-heading"
         >
           {programTitle}
@@ -91,17 +91,29 @@ const {
 
     .excursion-ledger_head-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--fib-sm);
     }
 
     .excursion-ledger_chapter-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fib-sm);
       font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
+      font-size: var(--h4);
+      font-weight: var(--h4-font-weight);
+      line-height: var(--h4-line-height);
       font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      color: var(--text-2);
       flex: none;
+
+      &::after {
+        content: "";
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-radius: var(--radius-round);
+        background-color: var(--gold);
+      }
     }
 
     .excursion-ledger_title {

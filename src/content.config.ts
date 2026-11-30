@@ -116,23 +116,4 @@ const excursions = defineCollection({
     }),
 });
 
-const journal = defineCollection({
-  loader: glob({ base: "./src/content/journal", pattern: "**/*.md" }),
-  schema: ({ image }: SchemaContext) =>
-    z.object({
-      title: z.string(),
-      category: z.enum(["Planning", "Sahara", "Coastal Routes", "Culture"]),
-      excerpt: z.string(),
-      quickAnswer: z.string(),
-      author: z.string(),
-      authorRole: z.string(),
-      publishDate: z.coerce.date(),
-      updatedDate: z.coerce.date().optional(),
-      readTime: z.string(),
-      heroImage: image(),
-      heroAlt: z.string().min(10).max(125),
-      relatedRegion: regionEnum,
-    }),
-});
-
-export const collections = { tours, destinations, excursions, journal };
+export const collections = { tours, destinations, excursions };

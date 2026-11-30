@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import arrow from "@/assets/icons/arrow.svg";
-import Icon from "@/components/media/Icon.astro";
+import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
+import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
 import { slotContent } from "@/utils/slots.ts";
 
 type Props = HTMLAttributes<"div"> & {
@@ -26,11 +26,8 @@ const content = await slotContent(Astro.slots);
   >
     <summary class="dropdown_toggle">
       <span class="dropdown_label text-style-trim">{label}</span>
-      <Icon
-        class="dropdown_icon"
-        src={arrow}
-        variant="small"
-      />
+      <AltArrowDownIcon class="icon small dropdown_icon dropdown_icon-down" />
+      <AltArrowUpIcon class="icon small dropdown_icon dropdown_icon-up" />
     </summary>
 
     <div class="dropdown_content">
@@ -133,15 +130,24 @@ const content = await slotContent(Astro.slots);
 
     .dropdown_icon {
       flex: none;
-      rotate: 90deg;
-      transition: rotate var(--open-duration) var(--open-ease);
+      inline-size: 1em;
+      block-size: 1em;
+    }
+
+    .dropdown_icon-up {
+      display: none;
     }
 
     /* The builder cannot set the `open` attribute, so its own classes dress
        the control as open alongside it, as `Modal` does. */
-    .dropdown_wrap:is([open], .stacki-opened) .dropdown_icon,
-    .stacki-designer .dropdown_wrap.preview .dropdown_icon {
-      rotate: -90deg;
+    .dropdown_wrap:is([open], .stacki-opened) .dropdown_icon-down,
+    .stacki-designer .dropdown_wrap.preview .dropdown_icon-down {
+      display: none;
+    }
+
+    .dropdown_wrap:is([open], .stacki-opened) .dropdown_icon-up,
+    .stacki-designer .dropdown_wrap.preview .dropdown_icon-up {
+      display: block;
     }
 
     .dropdown_wrap::details-content {

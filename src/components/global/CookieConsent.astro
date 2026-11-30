@@ -1,5 +1,7 @@
 ---
 import TactileSwitch from "@/components/form/TactileSwitch.astro";
+import CloseIcon from "@/components/icons/CloseIcon.astro";
+import CookieIcon from "@/components/icons/CookieIcon.astro";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -22,7 +24,13 @@ const { render = true } = Astro.props;
           class="cookie-consent_title"
           id="cookie-consent-title"
         >
-          Cookie and storage preferences
+          <span
+            aria-hidden="true"
+            class="cookie-consent_icon-badge"
+          >
+            <CookieIcon class="cookie-consent_icon" />
+          </span>
+          <span>Cookie and storage preferences</span>
         </h2>
         <p class="cookie-consent_desc text-style-small">
           This site uses essential storage to save your privacy choice. Optional preference and
@@ -92,18 +100,7 @@ const { render = true } = Astro.props;
             data-cookie-close
             type="button"
           >
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M6 6l12 12M18 6L6 18"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="1.8"
-              />
-            </svg>
+            <CloseIcon />
           </button>
         </div>
 
@@ -160,8 +157,8 @@ const { render = true } = Astro.props;
                     />
                   </div>
                   <p class="cookie-consent_category-text text-style-small">
-                    Allows this browser to remember optional interface choices such as currency
-                    display or itinerary filter selections on future visits.
+                    Allows this browser to remember optional interface choices such as itinerary
+                    filter selections on future visits.
                   </p>
                 </div>
 
@@ -243,7 +240,7 @@ const { render = true } = Astro.props;
     .cookie-consent_wrap {
       position: fixed;
       inset-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0rem));
-      inset-inline: max(1rem, var(--site-margin));
+      inset-inline: var(--site-margin);
       z-index: 95;
       max-width: 36rem;
       padding: var(--card-padding);
@@ -261,9 +258,12 @@ const { render = true } = Astro.props;
       }
 
       @media (width >= 48rem) {
-        inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
         inset-inline: max(1.25rem, var(--space-4)) auto;
         padding: 1.75rem 2rem;
+      }
+
+      @media (width >= 64rem) {
+        inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
       }
     }
 
@@ -274,11 +274,32 @@ const { render = true } = Astro.props;
     }
 
     .cookie-consent_title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-size: 1rem;
       font-weight: var(--primary-semibold);
       line-height: 1.3;
       color: var(--light-100);
       margin: 0;
+    }
+
+    .cookie-consent_icon-badge {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      border: var(--border-width) solid color-mix(in oklch, var(--sahara-400) 45%, transparent);
+      border-radius: var(--radius-round);
+      background-color: color-mix(in oklch, var(--sahara-400) 20%, transparent);
+      color: var(--sahara-400);
+    }
+
+    .cookie-consent_icon {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
     }
 
     .cookie-consent_desc {

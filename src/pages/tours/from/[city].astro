@@ -88,10 +88,10 @@ const schema = [
     description={gateway.intro}
     image={heroAsset.image}
     imageAlt={heroAsset.alt}
+    kicker={gateway.arrivalHub}
     pageNumber="02"
-    subtitle={gateway.arrivalHub}
-    titleLeft="TOURS"
-    titleRight={gateway.city}
+    title={`Private tours from ${gateway.city}`}
+    variant="editorial"
   />
 
   <Section
@@ -134,7 +134,7 @@ const schema = [
     </ContentWrapper>
     <TourFilter
       client:visible={{ rootMargin: "200px" }}
-      initialDeparture={gateway.slug}
+      initialFilter={{ departure: gateway.slug }}
       tours={orderedTours}
     />
   </Section>

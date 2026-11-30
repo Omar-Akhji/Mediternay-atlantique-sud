@@ -1,0 +1,280 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"nav"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Ordered section targets rendered along the vertical ruler. */
+  items: readonly LineSidebarItem[];
+  /** Optional small eyebrow label rendered above the interactive list. */
+  heading?: string;
+  /** Accessible landmark label for the sidebar navigation. Defaults to `"Dossier sections"`. */
+  ariaLabel?: string;
+  /** Horizontal placement inside wide parent containers. Defaults to `"start"`. */
+  align?: "end" | "start";
+  /**
+   * Index highlighted on initial load before scroll or hover interaction (`null` for none).
+   * Defaults to `0`.
+   */
+  defaultActive?: number | null;
+  /** Proximity falloff curve from cursor distance. Defaults to `"smooth"`. */
+  falloff?: "linear" | "sharp" | "smooth";
+  /**
+   * Vertical pointer proximity influence radius in CSS pixels. Defaults to `100`.
+   *
+   * @min 20
+   * @max 400
+   * @int
+   */
+  proximityRadius?: number;
+  /**
+   * Exponential smoothing time constant in milliseconds. Defaults to `100`.
+   *
+   * @min 0
+   * @max 1000
+   * @int
+   */
+  smoothing?: number;
+  /** Whether intermediate ruler ticks scale with cursor proximity. Defaults to `true`. */
+  scaleTick?: boolean;
+  /** Whether two-digit monospace indices (`01`, `02`, ...) are shown. Defaults to `true`. */
+  showIndex?: boolean;
+  /** Whether left-side ruler markers and intermediate ticks are shown. Defaults to `true`. */
+  showMarker?: boolean;
+}
+
+export interface LineSidebarItem {
+  /** Section anchor ID without the leading `#`. */
+  id: string;
+  /** Short navigation label displayed beside the ruler tick. */
+  label: string;
+}
+
+const {
+  render = true,
+  items,
+  heading,
+  ariaLabel = "Dossier sections",
+  align = "start",
+  defaultActive = 0,
+  falloff = "smooth",
+  proximityRadius = 100,
+  smoothing = 100,
+  scaleTick = true,
+  showIndex = true,
+  showMarker = true,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{render && items.length > 0 && (
+  <line-sidebar-nav
+    class:list={["line-sidebar_host", align === "end" && "line-sidebar_host--end"]}
+    data-default-active={defaultActive === null ? "" : String(defaultActive)}
+    data-falloff={falloff}
+    data-proximity-radius={String(proximityRadius)}
+    data-smoothing={String(smoothing)}
+  >
+    <nav
+      aria-label={ariaLabel}
+      class:list={[
+        "line-sidebar",
+        showMarker && "line-sidebar--markers",
+        scaleTick && "line-sidebar--scale-tick",
+        className,
+      ]}
+      {...rest}
+    >
+      {heading && <p class="line-sidebar_heading">{heading}</p>}
+      <ul
+        class="line-sidebar_list"
+        role="list"
+      >
+        {items.map((item, index) => (
+          <li class="line-sidebar_item">
+            {showMarker && (
+              <span
+                aria-hidden="true"
+                class="line-sidebar_marker"
+              />
+            )}
+            <a
+              aria-current={defaultActive === index ? "location" : undefined}
+              class="line-sidebar_link"
+              data-line-index={String(index)}
+              data-section-id={item.id}
+              href={`#${item.id}`}
+            >
+              {showIndex && (
+                <span class="line-sidebar_index">{String(index + 1).padStart(2, "0")}</span>
+              )}
+              <span class="line-sidebar_text">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </line-sidebar-nav>
+)}
+
+<style is:global>
+  @layer components {
+    .line-sidebar_host {
+      display: block;
+      inline-size: 100%;
+    }
+
+    .line-sidebar_host--end {
+      @media (width >= 64rem) {
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        margin-inline-start: auto;
+      }
+    }
+
+    .line-sidebar {
+      --accent-color: var(--gold);
+      --text-color: var(--text-2);
+      --marker-color: color-mix(in oklch, var(--text) 32%, transparent);
+      --marker-length: 3.75rem;
+      --marker-gap: 0rem;
+      --tick-scale: 0.5;
+      --max-shift: 1.875rem;
+      --item-gap: var(--fib-md);
+      --font-size: 1.1rem;
+      --line-dir: 1;
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-sm);
+      inline-size: 100%;
+    }
+
+    [dir="rtl"] .line-sidebar {
+      --line-dir: -1;
+    }
+
+    .line-sidebar_heading {
+      margin: 0;
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .line-sidebar_list {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding-block: 0.5rem;
+      padding-inline: 0 var(--max-shift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--item-gap);
+    }
+
+    .line-sidebar--markers .line-sidebar_list {
+      padding-inline-start: calc(var(--marker-length) + var(--marker-gap));
+    }
+
+    /* --effect (0..1) is driven on each item via a single rAF smoothing loop so color, shift and ticks stay synchronized. */
+    .line-sidebar_item {
+      position: relative;
+    }
+
+    /* Widen pointer responsiveness across the ruler gutter without expanding horizontal scroll width. */
+    .line-sidebar_item::before {
+      content: "";
+      position: absolute;
+      inset-block: -0.375rem;
+      inset-inline: calc(-1 * var(--marker-length) - var(--marker-gap)) 0;
+      pointer-events: none;
+    }
+
+    .line-sidebar_link {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--primary-family);
+      font-size: var(--font-size);
+      font-weight: var(--primary-medium);
+      line-height: 1.25;
+      text-decoration: none;
+      color: color-mix(
+        in oklch,
+        var(--accent-color) calc(var(--effect, 0) * 100%),
+        var(--text-color)
+      );
+      transform: translateX(calc(var(--effect, 0) * var(--max-shift) * var(--line-dir)));
+      border-radius: 0.25rem;
+
+      @media (pointer: coarse) {
+        min-block-size: 2.75rem;
+        align-items: center;
+      }
+    }
+
+    .line-sidebar_index {
+      font-family: var(--mono-family);
+      font-variant-numeric: tabular-nums;
+      margin-inline-end: 0.6rem;
+      font-size: calc(var(--font-size) * 0.85);
+      opacity: calc(0.55 + var(--effect, 0) * 0.45);
+    }
+
+    .line-sidebar_marker {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: calc(-1 * var(--marker-length) - var(--marker-gap));
+      block-size: var(--border-width);
+      inline-size: var(--marker-length);
+      background-color: color-mix(
+        in oklch,
+        var(--accent-color) calc(var(--effect, 0) * 100%),
+        var(--marker-color)
+      );
+      transform-origin: left center;
+      transform: translateY(-50%) scaleX(calc(0.7 + var(--effect, 0) * 0.5));
+      pointer-events: none;
+    }
+
+    [dir="rtl"] .line-sidebar_marker {
+      transform-origin: right center;
+    }
+
+    /* Short intermediate tick centered in the gap between adjacent items */
+    .line-sidebar--markers .line-sidebar_item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(100% + var(--item-gap) / 2);
+      inset-inline-start: calc(-1 * var(--marker-length) - var(--marker-gap));
+      block-size: 0.0625rem;
+      inline-size: calc(var(--marker-length) * var(--tick-scale));
+      background-color: var(--marker-color);
+      opacity: 0.5;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .line-sidebar--scale-tick .line-sidebar_item:not(:last-child)::after {
+      transform-origin: left center;
+      transform: translateY(-50%) scaleX(calc(0.7 + var(--effect, 0) * 0.6));
+    }
+
+    [dir="rtl"] .line-sidebar--scale-tick .line-sidebar_item:not(:last-child)::after {
+      transform-origin: right center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .line-sidebar {
+        --max-shift: 0rem;
+      }
+    }
+  }
+</style>
+
+<script src="../../scripts/line-sidebar.ts"></script>

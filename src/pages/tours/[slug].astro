@@ -2,28 +2,29 @@
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
+import BookingSection from "@/components/content/BookingSection.astro";
 import CtaBanner from "@/components/content/CtaBanner.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
+import LineSidebar from "@/components/content/LineSidebar.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import PageHero from "@/components/content/PageHero.astro";
-import PricingTable from "@/components/content/PricingTable.astro";
+import TourPricingFormats from "@/components/content/TourPricingFormats.astro";
 import TourItineraryTracker from "@/components/content/TourItineraryTracker.astro";
-import TripDetailsSidebar from "@/components/content/TripDetailsSidebar.astro";
 import TripDossier from "@/components/content/TripDossier.astro";
 import TripInfoCards from "@/components/content/TripInfoCards.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
-import TripBookingCard from "@/components/islands/TripBookingCard.vue";
-import Card from "@/components/item/Card.astro";
+import TourFilter from "@/components/islands/TourFilter.vue";
+import RoadIcon from "@/components/icons/RoadIcon.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import RichText from "@/components/typography/RichText.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { formatPrice } from "@/data/morocco.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { absoluteUrl, buildBreadcrumbSchema, buildTouristTripSchema } from "@/utils/schema.ts";
+import { serializeTour } from "@/utils/tours.ts";
 
 export async function getStaticPaths() {
   const tours = await getCollection("tours");
@@ -40,11 +41,6 @@ interface Props {
 
 const { tour, relatedTours } = Astro.props;
 const { Content } = await render(tour);
-
-const words = tour.data.shortTitle.split(" ");
-const splitIdx = Math.max(1, Math.ceil(words.length / 2));
-const titleLeft = words.slice(0, splitIdx).join(" ");
-const titleRight = words.slice(splitIdx).join(" ") || "MOROCCO";
 
 const tourPath = `/tours/${tour.id}`;
 const breadcrumbs = [
@@ -75,7 +71,7 @@ const tourMetrics = [
   { label: "Duration", value: tour.data.durationLabel },
   { label: "Start", value: tour.data.startCityLabel },
   { label: "End", value: tour.data.endCityLabel },
-  { label: "Style", value: `Private · ${tour.data.style}` },
+  { label: "Style", value: `Private, ${tour.data.style}` },
 ];
 
 const dossierAnchors = [
@@ -84,6 +80,7 @@ const dossierAnchors = [
   { id: "itinerary", label: "Road Log" },
   { id: "coverage", label: "Coverage" },
   { id: "pricing", label: "Tariffs" },
+  { id: "booking", label: "Book Route" },
   { id: "corridor", label: "Route Map" },
 ];
 
@@ -107,10 +104,10 @@ const goodToKnowItems = [
     description={tour.data.summary}
     image={tour.data.heroImage}
     imageAlt={tour.data.heroAlt}
+    kicker={`${tour.data.durationLabel}, departing ${tour.data.startCityLabel}`}
     pageNumber="02"
-    subtitle={tour.data.title}
-    {titleLeft}
-    {titleRight}
+    title={tour.data.shortTitle}
+    variant="dossier"
   />
 
   <Section
@@ -119,8 +116,7 @@ const goodToKnowItems = [
     theme="light"
   >
     <TripDossier
-      anchors={dossierAnchors}
-      dossierCode={`ROUTE DOSSIER · ${tour.data.durationLabel.toUpperCase()}`}
+      dossierCode={`Route dossier, ${tour.data.durationLabel}`}
       dossierTitle={tour.data.title}
       headingId="tour-title"
     >
@@ -141,7 +137,7 @@ const goodToKnowItems = [
           </h3>
         </div>
 
-        <RichText maxWidth={62}>
+        <RichText maxWidth={78}>
           <Content />
         </RichText>
 
@@ -198,21 +194,7 @@ const goodToKnowItems = [
         class="trip-dossier_chapter"
         id="pricing"
       >
-        <div class="trip-dossier_chapter-bar">
-          <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h3"
-            id="pricing-heading"
-          >
-            Private tariffs and accommodation tiers
-          </h3>
-        </div>
-        <p class="trip-dossier_chapter-lead">
-          Rates are quoted per traveler on a 100% private basis. Switch currencies or party size in
-          the calculator panel to compute your live group estimate.
-        </p>
-
-        <PricingTable rows={tour.data.groupPricing} />
+        <TourPricingFormats priceLabel={`From ${formatPrice(tour.data.priceEur)} per person`} />
 
         <div class="trip-dossier_tier-grid">
           {tour.data.accommodationTiers.map((acc, idx) => (
@@ -235,19 +217,22 @@ const goodToKnowItems = [
         </div>
       </section>
 
-      <TripDetailsSidebar slot="aside">
-        <TripBookingCard
-          client:visible={{ rootMargin: "200px" }}
-          departureCity={tour.data.startCityLabel}
-          driveLabel={tour.data.style}
-          durationLabel={tour.data.durationLabel}
-          groupPricing={tour.data.groupPricing}
-          kind="tour"
-          priceEur={tour.data.priceEur}
-          title={tour.data.shortTitle}
-        />
-      </TripDetailsSidebar>
+      <LineSidebar
+        align="end"
+        heading="Route index"
+        items={dossierAnchors}
+        slot="aside"
+      />
     </TripDossier>
+  </Section>
+
+  <Section
+    id="booking"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <BookingSection destination={tour.data.shortTitle} />
   </Section>
 
   <Section
@@ -264,7 +249,15 @@ const goodToKnowItems = [
       >
         Key stops along this itinerary
       </Heading>
-      <Paragraph>Route sequence: {tour.data.routeStops.join(" → ")}</Paragraph>
+      <Paragraph class="tour-route-sequence">
+        <span>Route sequence:</span>
+        {tour.data.routeStops.map((stop, index) => (
+          <>
+            {index > 0 && <RoadIcon class="tour-route-sequence_road" />}
+            <span>{stop}</span>
+          </>
+        ))}
+      </Paragraph>
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}
@@ -278,32 +271,20 @@ const goodToKnowItems = [
     theme="light"
   >
     <ContentWrapper>
-      <Eyebrow>Continue Exploring</Eyebrow>
+      <Eyebrow>Related Routes</Eyebrow>
       <Heading
         tag="h2"
         variant="h3"
       >
-        Other signature Morocco journeys
+        Other private Morocco routes
       </Heading>
     </ContentWrapper>
-    <Grid
-      large={3}
-      medium={2}
-    >
-      {relatedTours.map((rel) => (
-        <Card
-          buttonHref={`/tours/${rel.id}`}
-          buttonLabel="View Itinerary"
-          eyebrow={`${rel.data.durationLabel} · ${rel.data.startCityLabel}`}
-          heading={rel.data.shortTitle}
-          image={rel.data.heroImage}
-          imageAlt={rel.data.heroAlt}
-          meta={`From ${formatPrice(rel.data.priceEur, "EUR")}`}
-          text={rel.data.summary}
-          variant="stacked"
-        />
-      ))}
-    </Grid>
+    <TourFilter
+      client:visible={{ rootMargin: "200px" }}
+      headingTag="h3"
+      showControls={false}
+      tours={relatedTours.map((rel) => serializeTour(rel))}
+    />
   </Section>
 
   <Section
@@ -318,3 +299,21 @@ const goodToKnowItems = [
     />
   </Section>
 </BaseLayout>
+
+<style>
+  @layer components {
+    .tour-route-sequence {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tour-route-sequence_road {
+      inline-size: 0.75em;
+      block-size: 0.75em;
+      flex: none;
+      color: var(--gold);
+    }
+  }
+</style>

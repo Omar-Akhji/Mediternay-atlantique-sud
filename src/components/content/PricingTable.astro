@@ -21,7 +21,7 @@ interface Props extends HTMLAttributes<"div"> {
 const {
   render = true,
   rows,
-  note = "Rates are per person in EUR for a 100% private journey, including vehicle, licensed driver, and selected accommodations. Approximate USD & MAD equivalents are shown for planning clarity; local Taxe de Séjour is itemized transparently in your final quote.",
+  note = "Rates are per person in EUR for a 100% private journey, including vehicle, licensed driver, and selected accommodations. Local Taxe de Séjour is itemized transparently in your written email quote.",
   class: className,
   ...rest
 } = Astro.props;
@@ -51,19 +51,13 @@ const {
               <th scope="row">{row.travelers}</th>
               <td>
                 <strong class="pricing-table_amount">
-                  <data value={row.boutiqueEur}>{formatPrice(row.boutiqueEur, "EUR")}</data>
+                  <data value={row.boutiqueEur}>{formatPrice(row.boutiqueEur)}</data>
                 </strong>
-                <span class="pricing-table_equiv text-style-small">
-                  ≈ {formatPrice(row.boutiqueEur, "USD")} · {formatPrice(row.boutiqueEur, "MAD")}
-                </span>
               </td>
               <td>
                 <strong class="pricing-table_amount">
-                  <data value={row.luxuryEur}>{formatPrice(row.luxuryEur, "EUR")}</data>
+                  <data value={row.luxuryEur}>{formatPrice(row.luxuryEur)}</data>
                 </strong>
-                <span class="pricing-table_equiv text-style-small">
-                  ≈ {formatPrice(row.luxuryEur, "USD")} · {formatPrice(row.luxuryEur, "MAD")}
-                </span>
               </td>
             </tr>
           ))}
@@ -137,12 +131,6 @@ const {
       font-size: 1.1875rem;
       font-weight: var(--primary-semibold);
       color: var(--text);
-    }
-
-    .pricing-table_equiv {
-      display: block;
-      margin-top: 0.5rem;
-      color: var(--text-2);
     }
 
     .pricing-table_note {

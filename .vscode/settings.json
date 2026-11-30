@@ -18,6 +18,8 @@
   "oxc.typeAware": true,
   "oxc.fixKind": "safe_fix",
   "stylelint.validate": ["css", "astro", "vue"],
+  "tailwindCSS.validate": false,
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
   "[astro]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[vue]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
@@ -25,4 +27,6 @@
   "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "npm-visual-manager.ignoredPackages": [{ "name": "typescript" }],
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
 }

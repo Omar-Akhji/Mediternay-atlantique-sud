@@ -1,8 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import arrow from "@/assets/icons/arrow.svg";
-import Icon from "@/components/media/Icon.astro";
+import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
+import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
 import { slug } from "@/utils/slug.ts";
 
 type SelectOption = string | { value: string; label: string };
@@ -199,11 +199,8 @@ const text = label ?? wording.label;
           </option>
         ))}
       </select>
-      <Icon
-        class="form-select_mark"
-        src={arrow}
-        variant="small"
-      />
+      <AltArrowDownIcon class="icon small form-select_mark form-select_mark-down" />
+      <AltArrowUpIcon class="icon small form-select_mark form-select_mark-up" />
     </span>
   </label>
 )}
@@ -213,11 +210,18 @@ const text = label ?? wording.label;
     .form-select_control {
       position: relative;
       display: block;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      min-inline-size: 0;
     }
 
     .form-select_field {
       appearance: none;
-      padding-inline-end: 3em;
+      max-inline-size: 100%;
+      min-inline-size: 0;
+      padding-inline-end: 2.75rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
 
       &:has(option[value=""]:checked) {
         color: var(--text-2);
@@ -229,9 +233,15 @@ const text = label ?? wording.label;
       inset-inline-end: 1em;
       top: 50%;
       translate: 0 -50%;
-      rotate: 90deg;
+      inline-size: 1em;
+      block-size: 1em;
+      flex: none;
       pointer-events: none;
       color: var(--text-2);
+    }
+
+    .form-select_mark-up {
+      display: none;
     }
 
     /* The list the browser draws itself, where it will */
@@ -255,31 +265,29 @@ const text = label ?? wording.label;
         }
       }
 
-      .form-select_mark {
-        transition: rotate var(--open-duration) var(--open-ease);
+      .form-select_field:open ~ .form-select_mark-down {
+        display: none;
       }
 
-      .form-select_field:open ~ .form-select_mark {
-        rotate: -90deg;
+      .form-select_field:open ~ .form-select_mark-up {
+        display: block;
       }
 
       .form-select_field:open {
         background-color: var(--background-3);
-        border-end-start-radius: 0;
-        border-end-end-radius: 0;
+        border-color: var(--gold);
       }
 
       .form-select_field::picker(select) {
-        margin-block: 0;
-        padding: var(--space-1);
-        max-height: min(18rem, calc(100dvh - 6rem));
+        margin-block-start: 0.25rem;
+        padding: 0.375rem;
+        max-block-size: min(18rem, calc(100dvh - 6rem));
         position-try-order: normal;
         overscroll-behavior: contain;
         background-color: var(--background-3);
-        border: 0;
+        border: var(--border-width) solid var(--border);
         border-radius: var(--radius-small);
-        border-start-start-radius: 0;
-        border-start-end-radius: 0;
+        box-shadow: 0 0.75rem 2rem -0.5rem oklch(25% 0.04 214deg / 0.16);
         opacity: 0;
         scale: 0.98;
         transition:
@@ -305,19 +313,25 @@ const text = label ?? wording.label;
         display: flex;
         align-items: center;
         gap: var(--space-2);
-        padding: var(--space-1) var(--space-2);
+        min-block-size: 2.5rem;
+        padding: 0.5rem 0.75rem;
         font-size: var(--text-small);
-        line-height: var(--line-height-large);
+        line-height: 1.35;
         color: var(--text);
         background-color: transparent;
-        border-radius: var(--radius-small);
+        border-radius: calc(var(--radius-small) - 0.125rem);
         cursor: pointer;
         transition: background-color var(--hover-duration) var(--hover-ease);
 
         &:hover,
         &:focus {
-          background-color: var(--background-2);
+          background-color: var(--background);
           outline: 0;
+        }
+
+        &:checked {
+          background-color: color-mix(in oklch, var(--brand-500) 10%, transparent);
+          font-weight: var(--primary-semibold);
         }
       }
 
@@ -328,7 +342,7 @@ const text = label ?? wording.label;
       .form-select_field option::checkmark {
         order: 1;
         margin-inline-start: auto;
-        color: var(--text-2);
+        color: var(--gold);
       }
     }
   }

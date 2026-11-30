@@ -6,7 +6,7 @@ import BookingModal from "./BookingModal.vue";
 
 interface Props {
   images: { sahara: string; mediterranean: string; marrakech: string; atlantic: string };
-  logoSrc: string;
+  logoSrc?: string;
 }
 
 const props = defineProps<Props>();
@@ -105,6 +105,7 @@ const topNavLinks = [
   { label: "Destinations", href: "/destinations" },
   { label: "Excursions", href: "/excursions" },
   { label: "Custom Trip", href: "/custom-trip" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 </script>
 
@@ -122,15 +123,14 @@ const topNavLinks = [
       <div class="travel-hero_pager">
         <div
           class="travel-hero_dots"
-          role="tablist"
+          role="group"
           aria-label="Hero slides"
         >
           <button
             v-for="(slide, idx) in HERO_SLIDES"
             :key="slide.id"
             type="button"
-            role="tab"
-            :aria-selected="idx === activeIndex"
+            :aria-pressed="idx === activeIndex"
             :aria-label="`Slide ${slide.number}: ${slide.destination}`"
             class="travel-hero_dot"
             :class="{ 'is-active': idx === activeIndex }"
@@ -167,34 +167,39 @@ const topNavLinks = [
         >
           <svg
             v-if="userPaused"
-            viewBox="0 0 24 24"
             aria-hidden="true"
+            class="solar solar-play-broken"
+            fill="none"
+            height="24"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
           >
-            <polygon
-              points="8,5 19,12 8,19"
-              fill="currentColor"
+            <path
+              d="M3 12V18.9671C3 21.2763 5.53435 22.736 7.59662 21.6145L10.7996 19.8727M3 8V5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L14.0026 18.131"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
           </svg>
           <svg
             v-else
-            viewBox="0 0 24 24"
             aria-hidden="true"
+            class="solar solar-pause-broken"
+            fill="none"
+            height="24"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
           >
-            <rect
-              x="6"
-              y="5"
-              width="4"
-              height="14"
-              rx="1"
-              fill="currentColor"
+            <path
+              d="M2 18C2 19.8856 2 20.8284 2.58579 21.4142C3.17157 22 4.11438 22 6 22C7.88562 22 8.82843 22 9.41421 21.4142C10 20.8284 10 19.8856 10 18V6C10 4.11438 10 3.17157 9.41421 2.58579C8.82843 2 7.88562 2 6 2C4.11438 2 3.17157 2 2.58579 2.58579C2 3.17157 2 4.11438 2 6V14"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
-            <rect
-              x="14"
-              y="5"
-              width="4"
-              height="14"
-              rx="1"
-              fill="currentColor"
+            <path
+              d="M22 6C22 4.11438 22 3.17157 21.4142 2.58579C20.8284 2 19.8856 2 18 2C16.1144 2 15.1716 2 14.5858 2.58579C14 3.17157 14 4.11438 14 6V18C14 19.8856 14 20.8284 14.5858 21.4142C15.1716 22 16.1144 22 18 22C19.8856 22 20.8284 22 21.4142 21.4142C22 20.8284 22 19.8856 22 18V10"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
           </svg>
         </button>
@@ -207,6 +212,57 @@ const topNavLinks = [
         </span>
       </div>
     </aside>
+
+    <!-- Top floating white header pill -->
+    <header class="nav_pill travel-hero_header hero-anim_pill">
+      <a
+        href="/"
+        class="nav_logo"
+        :aria-label="`${SITE_NAME} Home`"
+      >
+        <slot name="logo">
+          <img
+            v-if="logoSrc"
+            :src="logoSrc"
+            :alt="SITE_NAME"
+            class="travel-hero_logo"
+            width="180"
+            height="44"
+          />
+        </slot>
+      </a>
+      <span
+        class="nav_divider"
+        aria-hidden="true"
+      />
+      <nav
+        class="nav_menu"
+        aria-label="Main"
+        data-nav-menu
+      >
+        <span
+          class="nav_indicator"
+          aria-hidden="true"
+          data-nav-indicator
+        />
+        <ul
+          class="nav_links"
+          role="list"
+        >
+          <li
+            v-for="link in topNavLinks"
+            :key="link.href"
+          >
+            <a
+              :href="link.href"
+              class="nav_link"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
@@ -229,54 +285,6 @@ const topNavLinks = [
         class="travel-hero_blur-pane"
         aria-hidden="true"
       />
-
-      <!-- Top floating white header pill -->
-      <header class="nav_pill travel-hero_header hero-anim_pill">
-        <a
-          href="/"
-          class="nav_logo"
-          :aria-label="`${SITE_NAME} Home`"
-        >
-          <img
-            :src="logoSrc"
-            :alt="SITE_NAME"
-            class="travel-hero_logo"
-            width="260"
-            height="44"
-          />
-        </a>
-        <span
-          class="nav_divider"
-          aria-hidden="true"
-        />
-        <nav
-          class="nav_menu"
-          aria-label="Main"
-          data-nav-menu
-        >
-          <span
-            class="nav_indicator"
-            aria-hidden="true"
-            data-nav-indicator
-          />
-          <ul
-            class="nav_links"
-            role="list"
-          >
-            <li
-              v-for="link in topNavLinks"
-              :key="link.href"
-            >
-              <a
-                :href="link.href"
-                class="nav_link"
-              >
-                {{ link.label }}
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </header>
 
       <!-- Staggered Hero Typography & Content -->
       <div
@@ -386,12 +394,12 @@ const topNavLinks = [
           class="travel-hero_social-link"
         >
           <svg
-            viewBox="0 0 24 24"
+            viewBox="0 0 640 640"
             aria-hidden="true"
           >
             <path
               fill="currentColor"
-              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 19.05 4.9 9.82 9.82 0 0 0 12.04 2Zm5.8 14.07c-.24.69-1.42 1.32-1.97 1.4-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.57.34.07.12.07.72-.17 1.41Z"
+              d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"
             />
           </svg>
         </a>
@@ -401,22 +409,25 @@ const topNavLinks = [
           class="travel-hero_social-link"
         >
           <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
-            aria-hidden="true"
             fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="solar solar-letter-broken"
           >
-            <rect
-              x="3"
-              y="5"
-              width="18"
-              height="14"
-              rx="2"
+            <path
+              d="M22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C21.4816 5.82475 21.7706 6.69989 21.8985 8"
+              stroke-linecap="round"
+              stroke="currentColor"
             />
-            <path d="M3 7l9 6 9-6" />
+            <path
+              d="M18 8L15.8411 9.79908C14.0045 11.3296 13.0861 12.0949 12 12.0949C11.3507 12.0949 10.7614 11.8214 10 11.2744M7.8 9.5L6.9 8.75L6 8"
+              stroke-linecap="round"
+              stroke="currentColor"
+            />
           </svg>
         </a>
         <a
@@ -425,16 +436,30 @@ const topNavLinks = [
           class="travel-hero_social-link"
         >
           <svg
-            viewBox="0 0 24 24"
             aria-hidden="true"
+            class="solar solar-smartphone-2-broken"
             fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            height="24"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
           >
             <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+              d="M20 14C20 17.7712 20 19.6569 18.8284 20.8284C17.6569 22 15.7712 22 12 22C8.22876 22 6.34315 22 5.17157 20.8284C4 19.6569 4 17.7712 4 14V10C4 6.22876 4 4.34315 5.17157 3.17157C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.17157C20 4.34315 20 6.22876 20 10"
+              stroke="currentColor"
+              stroke-linecap="round"
+            />
+            <path
+              d="M15 5H9"
+              stroke="currentColor"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="12"
+              cy="17"
+              r="2"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
           </svg>
         </a>
@@ -444,23 +469,23 @@ const topNavLinks = [
           class="travel-hero_social-link"
         >
           <svg
-            viewBox="0 0 24 24"
             aria-hidden="true"
+            class="solar solar-compass-broken"
             fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            height="24"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
           >
-            <circle
-              cx="12"
-              cy="12"
-              r="9"
+            <path
+              d="M13.024 14.5601C13.5166 14.363 13.763 14.2645 13.9562 14.095C14.0055 14.0518 14.0518 14.0055 14.095 13.9562C14.2645 13.763 14.363 13.5166 14.5601 13.024C15.484 10.7142 15.946 9.5593 15.4977 8.89964C15.3914 8.74324 15.2565 8.60834 15.1001 8.50206C14.4405 8.0538 13.2856 8.51575 10.9758 9.43966C10.4831 9.63673 10.2368 9.73527 10.0435 9.90474C9.99429 9.94792 9.94792 9.99429 9.90474 10.0435C9.73527 10.2368 9.63673 10.4831 9.43967 10.9758C8.51575 13.2856 8.0538 14.4405 8.50206 15.1001C8.60834 15.2565 8.74324 15.3914 8.89964 15.4977C9.5593 15.946 10.7142 15.484 13.024 14.5601Z"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
-            <polygon
-              points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"
-              fill="currentColor"
-              stroke="none"
+            <path
+              d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+              stroke="currentColor"
+              stroke-linecap="round"
             />
           </svg>
         </a>
@@ -481,6 +506,7 @@ const topNavLinks = [
     position: relative;
     display: grid;
     grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    grid-template-rows: 1fr;
     min-height: 100svh;
     background-color: var(--dark-900);
     color: var(--light-100);
@@ -488,12 +514,15 @@ const topNavLinks = [
 
     @media (width < 48rem) {
       grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
       min-height: auto;
     }
   }
 
   /* Left teal rail */
   .travel-hero_rail {
+    grid-column: 1;
+    grid-row: 1;
     position: relative;
     z-index: 30;
     background-color: var(--dark-900);
@@ -501,14 +530,17 @@ const topNavLinks = [
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-block: clamp(1.5rem, 3.5vh, 2.5rem);
+    padding-block: clamp(1.5rem, calc(1rem + 2svh), 2.5rem);
     border-inline-end: var(--border-width) solid
       color-mix(in sRGB, var(--light-100) 8%, transparent);
 
     @media (width < 48rem) {
+      grid-column: 1;
+      grid-row: 1;
       flex-direction: row;
-      justify-content: center;
-      padding: var(--space-3) var(--space-4);
+      justify-content: flex-end;
+      min-block-size: 4.25rem;
+      padding: var(--space-3) var(--site-margin);
       border-inline-end: none;
       border-block-end: var(--border-width) solid
         color-mix(in sRGB, var(--light-100) 10%, transparent);
@@ -525,7 +557,11 @@ const topNavLinks = [
     @media (width < 48rem) {
       flex-direction: row;
       margin-block: 0;
-      gap: var(--space-3);
+      gap: 0.375rem;
+    }
+
+    @media (24rem <= width < 48rem) {
+      gap: 0.5rem;
     }
   }
 
@@ -537,6 +573,7 @@ const topNavLinks = [
 
     @media (width < 48rem) {
       flex-direction: row;
+      gap: 0;
     }
   }
 
@@ -547,6 +584,15 @@ const topNavLinks = [
     place-items: center;
     border-radius: var(--radius-round);
     background-color: transparent;
+
+    @media (width < 48rem) {
+      inline-size: 1.5rem;
+      block-size: 2.5rem;
+    }
+
+    @media (24rem <= width < 48rem) {
+      inline-size: 1.75rem;
+    }
   }
 
   .travel-hero_dot::after {
@@ -562,8 +608,10 @@ const topNavLinks = [
       border-color var(--hover-duration) var(--hover-ease);
   }
 
-  .travel-hero_dot:hover::after {
-    border-color: var(--light-100);
+  @media (hover: hover) {
+    .travel-hero_dot:hover::after {
+      border-color: var(--light-100);
+    }
   }
 
   .travel-hero_dot.is-active::after {
@@ -587,14 +635,16 @@ const topNavLinks = [
     }
   }
 
-  .travel-hero_arrow-btn:hover {
-    color: var(--light-100);
-    transform: translateY(0.25rem);
+  @media (hover: hover) {
+    .travel-hero_arrow-btn:hover {
+      color: var(--light-100);
+      transform: translateY(0.25rem);
+    }
   }
 
   .travel-hero_arrow-btn svg {
     width: 1.25rem;
-    height: clamp(4.5rem, 11vh, 7.25rem);
+    height: clamp(4.5rem, calc(3rem + 6svh), 7.25rem);
     stroke: currentColor;
     stroke-width: 1.5;
     fill: none;
@@ -612,29 +662,56 @@ const topNavLinks = [
       color var(--hover-duration) var(--hover-ease),
       border-color var(--hover-duration) var(--hover-ease),
       background-color var(--hover-duration) var(--hover-ease);
+
+    @media (width < 48rem) {
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+
+    @media (24rem <= width < 48rem) {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
   }
 
-  .travel-hero_pause-btn:hover {
-    color: var(--light-100);
-    border-color: var(--light-100);
-    background-color: color-mix(in sRGB, var(--light-100) 10%, transparent);
+  @media (hover: hover) {
+    .travel-hero_pause-btn:hover {
+      color: var(--light-100);
+      border-color: var(--light-100);
+      background-color: color-mix(in sRGB, var(--light-100) 10%, transparent);
+    }
   }
 
   .travel-hero_pause-btn svg {
     width: 0.9375rem;
     height: 0.9375rem;
+
+    @media (width < 48rem) {
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+    }
   }
 
   .travel-hero_counter {
-    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+    font-size: clamp(1.125rem, calc(0.95rem + 0.5vw), 1.5rem);
     font-weight: var(--primary-semibold);
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     color: var(--sahara-400);
+
+    @media (width < 24rem) {
+      display: none;
+    }
+
+    @media (24rem <= width < 48rem) {
+      font-size: 0.9375rem;
+    }
   }
 
   /* Main Hero Stage */
   .travel-hero_stage {
+    grid-column: 2;
+    grid-row: 1;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -643,6 +720,8 @@ const topNavLinks = [
     isolation: isolate;
 
     @media (width < 48rem) {
+      grid-column: 1;
+      grid-row: 2;
       min-height: min(44rem, 86svh);
     }
   }
@@ -679,10 +758,10 @@ const topNavLinks = [
     }
   }
 
-  /* Signature split frosted-blur left half: Full scrim on Mobile, 62% on Tablet, 45% on Laptop & Desktop */
+  /* Signature split frosted-blur left half: Full scrim on Mobile, 62% on Tablet, 50% on Laptop & Desktop */
   .travel-hero_blur-pane {
     position: absolute;
-    inset: 0 55% 0 0;
+    inset: 0 50% 0 0;
     z-index: -1;
     backdrop-filter: blur(2.25rem) saturate(1.08);
     background: linear-gradient(
@@ -706,8 +785,20 @@ const topNavLinks = [
 
   /* Top floating header pill: visuals come from the shared .nav_pill rules in Nav.astro */
   .travel-hero_header {
-    align-self: center;
-    width: min(92%, 42rem);
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    z-index: 40;
+    place-self: start center;
+    margin-block-start: clamp(0.75rem, calc(0.5rem + 0.8vw), 1.25rem);
+
+    @media (width < 48rem) {
+      grid-column: 1;
+      grid-row: 1;
+      place-self: center start;
+      margin-block: 0;
+      margin-inline-start: var(--site-margin);
+    }
   }
 
   .travel-hero_logo {
@@ -725,10 +816,15 @@ const topNavLinks = [
     width: 100%;
     max-width: var(--max-width-main);
     margin-inline: auto;
-    padding-inline: clamp(1.5rem, 6vw, 5.5rem);
-    padding-block: clamp(2rem, 5vh, 3.75rem);
+    padding-inline: var(--site-margin);
+    padding-block: clamp(2rem, calc(1.25rem + 2.8svh), 3.75rem);
     gap: 1.375rem;
     text-shadow: 0 0.125rem 1rem rgb(5 46 56 / 0.28);
+
+    @media (width >= 48rem) {
+      padding-inline: clamp(1.5rem, calc(0.75rem + 4.5vw), 5.5rem);
+      padding-block-start: clamp(5.5rem, calc(4.5rem + 2.8svh), 7.5rem);
+    }
   }
 
   .travel-hero_headline-group {
@@ -738,15 +834,20 @@ const topNavLinks = [
   }
 
   .travel-hero_title {
-    display: flex;
-    flex-direction: column;
-    font-size: clamp(2.125rem, 7.6vw, 7.5rem);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    width: 100%;
+    font-size: clamp(2.125rem, calc(1.25rem + 6.2vw), 7.5rem);
     font-weight: var(--primary-bold);
     line-height: 0.96;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     overflow-wrap: break-word;
     text-box: normal;
+
+    @media (width < 48rem) {
+      grid-template-columns: 1fr;
+    }
   }
 
   .travel-hero_texture-defs {
@@ -757,17 +858,20 @@ const topNavLinks = [
   }
 
   .travel-hero_title-left {
+    grid-column: 1;
+    grid-row: 1;
     display: block;
     color: var(--light-100);
   }
 
   .travel-hero_title-right {
+    grid-column: 2;
+    grid-row: 2;
     display: block;
-    margin-inline-start: clamp(0rem, calc(var(--phi-minor) * 100%), 42%);
-    margin-top: clamp(0.25rem, 0.9vw, 0.75rem);
+    margin-block-start: clamp(0.25rem, calc(0.15rem + 0.6vw), 0.75rem);
 
     @media (width < 48rem) {
-      margin-inline-start: 0;
+      grid-column: 1;
     }
   }
 
@@ -783,9 +887,9 @@ const topNavLinks = [
   }
 
   .travel-hero_subtitle {
-    margin-block-start: calc(clamp(1.75rem, 4.5vh, 3.5rem) - 0.875rem);
+    margin-block-start: calc(clamp(1.75rem, calc(1rem + 2.6svh), 3.5rem) - 0.875rem);
     max-width: 34rem;
-    font-size: clamp(1.0625rem, 1.75vw, 1.75rem);
+    font-size: clamp(1.0625rem, calc(0.85rem + 0.9vw), 1.75rem);
     font-weight: var(--primary-medium);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -794,7 +898,7 @@ const topNavLinks = [
   }
 
   .travel-hero_desc {
-    font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+    font-size: clamp(0.875rem, calc(0.825rem + 0.15vw), 0.9375rem);
     line-height: 1.65;
     color: color-mix(in sRGB, var(--light-100) 84%, transparent);
     max-width: 46ch;
@@ -811,7 +915,7 @@ const topNavLinks = [
     width: min(86%, 22.5rem);
     background-color: color-mix(in sRGB, var(--light-100) 92%, transparent);
     border-radius: 0.75rem 0.75rem 0 0;
-    padding: 0.375rem clamp(1rem, 2.8vw, 2rem);
+    padding: 0.375rem clamp(1rem, calc(0.75rem + 1.4vw), 2rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -830,9 +934,11 @@ const topNavLinks = [
       color var(--hover-duration) var(--hover-ease);
   }
 
-  .travel-hero_social-link:hover {
-    color: var(--dark-900);
-    transform: translateY(-0.125rem);
+  @media (hover: hover) {
+    .travel-hero_social-link:hover {
+      color: var(--dark-900);
+      transform: translateY(-0.125rem);
+    }
   }
 
   .travel-hero_social-link svg {

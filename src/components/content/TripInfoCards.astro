@@ -1,6 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import CheckIcon from "@/components/icons/CheckIcon.astro";
+
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
@@ -36,7 +38,7 @@ const {
     <div class="trip-folio_head">
       <span class="trip-folio_chapter-num">{chapterNumber}</span>
       <h3
-        class="trip-folio_title text-style-h3"
+        class="trip-folio_title text-style-h4"
         id={`${idPrefix}-coverage-heading`}
       >
         Service coverage and field notes
@@ -64,18 +66,7 @@ const {
           >
             {included.map((item) => (
               <li class="trip-folio_item">
-                <svg
-                  aria-hidden="true"
-                  class="trip-folio_mark"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="1.8"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M4 10.5 8 14.5 16 5.5" />
-                </svg>
+                <CheckIcon class="trip-folio_mark" />
                 <span class="trip-folio_text">{item}</span>
               </li>
             ))}
@@ -148,17 +139,29 @@ const {
 
     .trip-folio_head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--fib-sm);
     }
 
     .trip-folio_chapter-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fib-sm);
       font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
+      font-size: var(--h4);
+      font-weight: var(--h4-font-weight);
+      line-height: var(--h4-line-height);
       font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      color: var(--text-2);
       flex: none;
+
+      &::after {
+        content: "";
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-radius: var(--radius-round);
+        background-color: var(--gold);
+      }
     }
 
     .trip-folio_title {
@@ -166,16 +169,12 @@ const {
       color: var(--text);
     }
 
-    /* Container-queried √φ (1.272fr / 1fr) contrast folio so right notes column stays >= 260px */
+    /* Single-column stack: Included, then Not included, then Good to know */
     .trip-folio_grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--fib-lg);
       align-items: start;
-
-      @container dossier (width >= 42rem) {
-        grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
-      }
     }
 
     .trip-folio_dark {
@@ -216,12 +215,8 @@ const {
       display: flex;
       flex-direction: column;
       gap: var(--fib-sm);
-      padding-top: var(--fib-sm);
-      border-top: var(--border-width) solid var(--border);
 
       &.is-notes {
-        border-top: 0;
-        padding-top: 0;
         padding-inline-start: var(--fib-md);
         border-inline-start: 0.125rem solid var(--gold);
       }

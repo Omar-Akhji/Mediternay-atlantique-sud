@@ -1,6 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import LineSidebar from "@/components/content/LineSidebar.astro";
+import TripDossier from "@/components/content/TripDossier.astro";
+import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { slotContent } from "@/utils/slots.ts";
 
@@ -15,9 +18,22 @@ interface Props extends HTMLAttributes<"div"> {
   lastUpdatedLabel: string;
   /** Primary governing legal framework shown in the metadata strip. */
   governingLaw: string;
-  /** Section links rendered in the table of contents. */
+  /** Dossier label rendered above the document title. */
+  dossierCode?: string;
+  /** Main editorial dossier heading displayed above the legal manifest. */
+  dossierTitle?: string;
+  /** Section links rendered in the right-hand magnetic index rail. */
   sections: readonly { id: string; label: string }[];
 }
+
+const defaultMeta: Record<Props["activePolicy"], { code: string; title: string }> = {
+  privacy: { code: "Privacy dossier, CNDP Law No. 09-08", title: "CNDP & traveler privacy notice" },
+  cookies: {
+    code: "Storage dossier, First-party consent",
+    title: "Browser storage & live consent controls",
+  },
+  terms: { code: "Terms dossier, Law No. 11-16", title: "Website rules & booking conditions" },
+};
 
 const {
   render = true,
@@ -25,146 +41,87 @@ const {
   lastUpdatedIso,
   lastUpdatedLabel,
   governingLaw,
+  dossierCode = defaultMeta[activePolicy].code,
+  dossierTitle = defaultMeta[activePolicy].title,
   sections,
   class: className,
   ...rest
 } = Astro.props;
 
-const content = await slotContent(Astro.slots);
+const renderedSlot = await slotContent(Astro.slots);
+const hasContent = renderedSlot.length > 0;
 
 const policyLinks = [
   { id: "privacy", label: "Privacy Policy (CNDP)", href: "/privacy-policy" },
   { id: "cookies", label: "Cookie Policy", href: "/cookie-policy" },
   { id: "terms", label: "Terms of Use & CGV", href: "/terms-and-conditions" },
 ] as const;
+
+const legalMetrics = [
+  { label: "Last updated", value: lastUpdatedLabel },
+  { label: "Operator", value: BUSINESS_INFO.legalName },
+  { label: "Framework", value: governingLaw },
+  { label: "Legal contact", value: BUSINESS_INFO.email },
+] as const;
 ---
 
-{render && content && (
+{render && hasContent && (
   <div
     class:list={["legal-doc_wrap", className]}
+    data-updated={lastUpdatedIso}
     {...rest}
   >
-    <!-- Sibling Policy Switcher -->
-    <nav
-      aria-label="Legal documents"
-      class="legal-doc_switcher"
-    >
-      <ul
-        class="legal-doc_switcher-list"
-        role="list"
+    <div class="legal-doc_bar">
+      <nav
+        aria-label="Legal documents"
+        class="legal-doc_switcher"
       >
-        {policyLinks.map((policy) => (
-          <li>
-            <a
-              aria-current={policy.id === activePolicy ? "page" : undefined}
-              class:list={["legal-doc_tab", policy.id === activePolicy && "is-active"]}
-              href={policy.href}
-            >
-              {policy.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+        <ol
+          class="legal-doc_switcher-list"
+          role="list"
+        >
+          {policyLinks.map((policy, idx) => (
+            <li>
+              <a
+                aria-current={policy.id === activePolicy ? "page" : undefined}
+                class:list={["legal-doc_tab", policy.id === activePolicy && "is-active"]}
+                href={policy.href}
+              >
+                <span class="legal-doc_tab-num">{String(idx + 1).padStart(2, "0")}</span>
+                <span>{policy.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-    <!-- Regulatory & Effective Date Strip -->
-    <dl class="legal-doc_meta">
-      <div class="legal-doc_meta-item">
-        <dt class="legal-doc_meta-term">Last updated</dt>
-        <dd class="legal-doc_meta-value">
-          <time datetime={lastUpdatedIso}>{lastUpdatedLabel}</time>
-        </dd>
-      </div>
-      <div class="legal-doc_meta-item">
-        <dt class="legal-doc_meta-term">Operator</dt>
-        <dd class="legal-doc_meta-value">{BUSINESS_INFO.legalName}</dd>
-      </div>
-      <div class="legal-doc_meta-item">
-        <dt class="legal-doc_meta-term">Governing framework</dt>
-        <dd class="legal-doc_meta-value">{governingLaw}</dd>
-      </div>
-      <div class="legal-doc_meta-item">
-        <dt class="legal-doc_meta-term">Legal contact</dt>
-        <dd class="legal-doc_meta-value">
-          <a
-            class="legal-doc_inline-link"
-            href={`mailto:${BUSINESS_INFO.email}`}
-          >
-            {BUSINESS_INFO.email}
-          </a>
-        </dd>
-      </div>
-    </dl>
-
-    <!-- Mobile Jump Menu -->
-    {sections.length > 0 && (
-      <details class="legal-doc_mobile-toc">
-        <summary class="legal-doc_mobile-summary">Jump to a clause ({sections.length})</summary>
-        <nav aria-label="On this page (mobile)">
-          <ol
-            class="legal-doc_toc-list"
-            role="list"
-          >
-            {sections.map((section, idx) => (
-              <li>
-                <a
-                  class="legal-doc_toc-link"
-                  href={`#${section.id}`}
-                >
-                  <span class="legal-doc_toc-num">{String(idx + 1).padStart(2, "0")}</span>
-                  <span>{section.label}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </details>
-    )}
-
-    <!-- Editorial Split: Sticky Index Rail + Document Clauses -->
-    <div class="legal-doc_layout">
-      {sections.length > 0 && (
-        <aside class="legal-doc_toc">
-          <p
-            class="legal-doc_toc-title"
-            id="legal-doc-toc-heading"
-          >
-            On this page
-          </p>
-          <nav aria-labelledby="legal-doc-toc-heading">
-            <ol
-              class="legal-doc_toc-list"
-              data-legal-toc
-              role="list"
-            >
-              {sections.map((section, idx) => (
-                <li>
-                  <a
-                    class="legal-doc_toc-link"
-                    data-section-id={section.id}
-                    href={`#${section.id}`}
-                  >
-                    <span class="legal-doc_toc-num">{String(idx + 1).padStart(2, "0")}</span>
-                    <span>{section.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <button
-            class="legal-doc_print-btn"
-            data-legal-print
-            type="button"
-          >
-            Print this policy
-          </button>
-        </aside>
-      )}
-
-      <article class="legal-doc_article">
-        <slot />
-      </article>
+      <button
+        class="legal-doc_print-btn"
+        data-legal-print
+        type="button"
+      >
+        Print policy
+      </button>
     </div>
+
+    <TripDossier
+      asideLabel="Policy navigation"
+      {dossierCode}
+      {dossierTitle}
+      headingId="legal-dossier-title"
+    >
+      <TripMetricsGrid metrics={legalMetrics} />
+
+      <slot />
+
+      <LineSidebar
+        align="end"
+        ariaLabel="Policy clauses"
+        heading="Clause index"
+        items={sections}
+        slot="aside"
+      />
+    </TripDossier>
   </div>
 )}
 
@@ -173,284 +130,123 @@ const policyLinks = [
 <style is:global>
   @layer components {
     .legal-doc_wrap {
-      width: 100%;
+      inline-size: 100%;
       display: flex;
       flex-direction: column;
-      gap: var(--space-5);
-
-      @media (width >= 48rem) {
-        gap: var(--space-6);
-      }
+      gap: var(--fib-lg);
     }
 
-    /* Sibling Policy Switcher */
-    .legal-doc_switcher-list {
+    /* Hairline sibling switcher matching .trip-dossier_nav */
+    .legal-doc_bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--fib-sm) var(--fib-md);
+      inline-size: 100%;
+      border-block: var(--border-width) solid var(--border);
+    }
+
+    .legal-doc_switcher {
+      min-inline-size: 0;
+      overflow-x: auto;
+    }
+
+    .legal-doc_switcher-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--fib-md);
+
+      @media (width >= 48rem) {
+        flex-wrap: wrap;
+        gap: var(--fib-lg);
+      }
     }
 
     .legal-doc_tab {
       display: inline-flex;
       align-items: center;
-      min-height: 2.75rem;
-      padding: 0.5rem 1.125rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background-2);
-      color: var(--text);
+      gap: var(--fib-xs);
+      min-block-size: 2.75rem;
+      padding-block: var(--fib-xs);
+      color: var(--text-2);
       font-family: var(--mono-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
+      white-space: nowrap;
       text-decoration: none;
+      border-block-end: 0.125rem solid transparent;
       transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy);
+        color var(--hover-duration) var(--ease-snappy),
+        border-color var(--hover-duration) var(--ease-snappy);
 
       &.is-active {
-        background-color: var(--dark-900);
-        border-color: var(--dark-900);
-        color: var(--light-100);
+        color: var(--text);
+        border-color: var(--gold);
       }
 
       @media (hover: hover) {
         &:hover:not(.is-active) {
-          background-color: var(--background-3);
-          border-color: var(--dark-900);
+          color: var(--text);
+          border-color: var(--gold);
         }
       }
     }
 
-    /* Effective Date & Operator Strip */
-    .legal-doc_meta {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      border: var(--card-border);
-      background-color: var(--background-3);
-
-      @media (width >= 48rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      @media (width >= 64rem) {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .legal-doc_meta-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      min-width: 0;
-    }
-
-    .legal-doc_meta-term {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-medium);
-      color: var(--sahara-600);
-    }
-
-    .legal-doc_meta-value {
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .legal-doc_inline-link {
-      color: var(--brand-500);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-
-    /* Mobile Collapsible TOC */
-    .legal-doc_mobile-toc {
-      border: var(--card-border);
-      border-radius: var(--radius-main);
-      background-color: var(--background-2);
-      padding: 0.75rem 1rem;
-
-      @media (width >= 64rem) {
-        display: none;
-      }
-    }
-
-    .legal-doc_mobile-summary {
-      min-height: 2.75rem;
-      display: flex;
-      align-items: center;
-      font-family: var(--mono-family);
-      font-size: 0.875rem;
+    .legal-doc_tab-num {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
       font-weight: var(--primary-semibold);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    /* Main Split Layout */
-    .legal-doc_layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-6);
-      align-items: start;
-
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
-        gap: var(--space-7);
-      }
-    }
-
-    .legal-doc_toc {
-      display: none;
-
-      @media (width >= 64rem) {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        position: sticky;
-        top: calc(var(--nav-height) + var(--space-4));
-        padding: var(--card-padding);
-        border-radius: var(--card-radius);
-        border: var(--card-border);
-        background-color: var(--background-3);
-      }
-    }
-
-    .legal-doc_toc-title {
-      font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
-      color: var(--sahara-600);
-      margin: 0;
-    }
-
-    .legal-doc_toc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .legal-doc_toc-link {
-      display: flex;
-      align-items: baseline;
-      gap: 0.625rem;
-      min-height: 2.75rem;
-      padding: 0.5rem 0.625rem;
-      border-radius: var(--radius-small);
-      color: var(--text);
-      font-size: var(--text-small);
-      line-height: 1.4;
-      text-decoration: none;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy);
-
-      &[data-active="true"] {
-        background-color: var(--background-2);
-        color: var(--brand-500);
-        font-weight: var(--primary-semibold);
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: var(--background-2);
-          color: var(--brand-500);
-        }
-      }
     }
 
     .legal-doc_print-btn {
-      min-height: 2.75rem;
-      width: 100%;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background-2);
-      color: var(--text);
+      min-block-size: 2.75rem;
+      padding-inline: var(--fib-xs);
+      border: 0;
+      border-block-end: 0.125rem solid transparent;
+      background-color: transparent;
+      color: var(--text-2);
       font-family: var(--mono-family);
       font-size: 0.8125rem;
       font-weight: var(--primary-medium);
+      white-space: nowrap;
       cursor: pointer;
       transition:
-        background-color var(--hover-duration) var(--ease-snappy),
+        color var(--hover-duration) var(--ease-snappy),
         border-color var(--hover-duration) var(--ease-snappy);
 
       @media (hover: hover) {
         &:hover {
-          background-color: var(--background-3);
-          border-color: var(--dark-900);
+          color: var(--text);
+          border-color: var(--gold);
         }
       }
     }
 
-    .legal-doc_toc-num {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      color: var(--sahara-600);
-      font-variant-numeric: tabular-nums;
-      flex: none;
-    }
-
-    /* Editorial Legal Article Column */
-    .legal-doc_article {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
-    }
-
     .legal-doc_section {
-      scroll-margin-top: calc(var(--nav-height) + var(--space-5));
-      padding-bottom: var(--space-5);
-      border-bottom: var(--border-width) solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-
-      &:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
-      }
-
-      & h2 {
-        font-size: var(--text-h4);
-        line-height: 1.272;
-        color: var(--text);
-        margin: 0;
-      }
-
-      & h3 {
-        font-size: var(--text-h5);
-        line-height: 1.3;
-        color: var(--text);
-        margin-top: 0.5rem;
-      }
-
       & p,
       & li {
-        max-width: 68ch;
+        max-inline-size: 74ch;
         color: var(--text);
         line-height: 1.65;
       }
 
-      & ul,
-      & ol {
+      & > ul,
+      & > ol {
         padding-inline-start: 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
       }
 
-      & ul {
+      & > ul {
         list-style-type: disc;
       }
 
-      & ol {
+      & > ol {
         list-style-type: decimal;
       }
 
@@ -470,15 +266,14 @@ const policyLinks = [
       }
     }
 
-    /* Live Status Card & Address Box inside Legal Clauses */
+    /* Editorial left-gold-accented callout blocks matching Tour Details tiers */
     .legal-doc_panel {
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      border: var(--card-border);
-      background-color: var(--background-3);
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      padding: var(--fib-md);
+      border-inline-start: 0.125rem solid var(--gold);
+      background-color: color-mix(in oklch, var(--text) 3%, transparent);
     }
 
     .legal-doc_address {
@@ -486,11 +281,10 @@ const policyLinks = [
       display: flex;
       flex-direction: column;
       gap: 0.375rem;
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      border: var(--card-border);
-      background-color: var(--background-3);
-      max-width: 40rem;
+      padding: var(--fib-md);
+      border-inline-start: 0.125rem solid var(--gold);
+      background-color: color-mix(in oklch, var(--text) 3%, transparent);
+      max-inline-size: 40rem;
     }
   }
 </style>

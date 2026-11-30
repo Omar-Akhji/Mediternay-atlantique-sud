@@ -1,11 +1,9 @@
 ---
-import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
-import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import CtaBanner from "@/components/content/CtaBanner.astro";
+import DossierComparisonCards from "@/components/content/DossierComparisonCards.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import LegalDocument from "@/components/content/LegalDocument.astro";
 import PageHero from "@/components/content/PageHero.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -17,15 +15,15 @@ const breadcrumbs = [
 ];
 
 const sections = [
-  { id: "controller-scope", label: "Data controller and legal scope" },
-  { id: "data-collected", label: "Personal data we collect" },
-  { id: "how-we-use-data", label: "How we use your data" },
-  { id: "sharing-transfers", label: "Sharing and international transfers" },
-  { id: "retention", label: "Data retention schedule" },
-  { id: "security", label: "Technical and organizational safeguards" },
-  { id: "your-rights", label: "Your rights under Law No. 09-08 and GDPR" },
-  { id: "children-privacy", label: "Family travel and minors" },
-  { id: "privacy-contact", label: "Contact the data protection desk" },
+  { id: "controller-scope", label: "Legal Scope" },
+  { id: "data-collected", label: "Data Collected" },
+  { id: "how-we-use-data", label: "How We Use It" },
+  { id: "sharing-transfers", label: "Sharing & Transfers" },
+  { id: "retention", label: "Retention" },
+  { id: "security", label: "Safeguards" },
+  { id: "your-rights", label: "Your Rights" },
+  { id: "children-privacy", label: "Family & Minors" },
+  { id: "privacy-contact", label: "Privacy Desk" },
 ] as const;
 
 const dataHeaders = ["Category", "Information provided", "When collected", "Legal basis"] as const;
@@ -102,6 +100,24 @@ const rightsControlItems = [
   "Portability: receive the itinerary and contact details you supplied in a standard readable format.",
   "Regulatory complaint: escalate unresolved concerns to the Moroccan CNDP (cndp.ma) or your local EU/UK supervisory authority.",
 ] as const;
+
+const rightsCards = [
+  {
+    badge: "Law No. 09-08",
+    featured: true,
+    footerLabel: "Verified requests",
+    footerValue: "Free reply within 30 days",
+    items: rightsAccessItems,
+    title: "Access, correction, and deletion",
+  },
+  {
+    badge: "GDPR & CNDP",
+    footerLabel: "Supervisory authority",
+    footerValue: "CNDP Morocco & EU/UK",
+    items: rightsControlItems,
+    title: "Control, portability, and recourse",
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -113,13 +129,11 @@ const rightsControlItems = [
     {breadcrumbs}
     ctaHref="#your-rights"
     ctaLabel="Read your data rights"
-    description={`Controller: ${BUSINESS_INFO.legalName} · ${BUSINESS_INFO.regulatory.cndpReceipt}`}
-    image={heroMed}
-    imageAlt="Northern Morocco Mediterranean coastline"
+    description={`Data controller: ${BUSINESS_INFO.legalName} (${BUSINESS_INFO.regulatory.cndpReceipt}).`}
+    kicker="CNDP data protection and traveler rights"
     pageNumber="12"
-    subtitle="CNDP DATA PROTECTION & TRAVELER RIGHTS"
-    titleLeft="PRIVACY"
-    titleRight="POLICY"
+    title="Privacy Policy"
+    variant="compact"
   />
 
   <Section
@@ -129,6 +143,8 @@ const rightsControlItems = [
   >
     <LegalDocument
       activePolicy="privacy"
+      dossierCode="Privacy dossier, 9 clauses"
+      dossierTitle="CNDP Law No. 09-08 & traveler privacy notice"
       governingLaw="Moroccan Law No. 09-08 (CNDP) & GDPR safeguards"
       lastUpdatedIso="2026-11-27"
       lastUpdatedLabel="November 27, 2026"
@@ -136,10 +152,18 @@ const rightsControlItems = [
     >
       <section
         aria-labelledby="heading-controller-scope"
-        class="legal-doc_section"
+        class="trip-dossier_chapter-first legal-doc_section"
         id="controller-scope"
       >
-        <h2 id="heading-controller-scope">1. Data controller and legal scope</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">01</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-controller-scope"
+          >
+            Data controller and legal scope
+          </h3>
+        </div>
         <p>
           <strong>{BUSINESS_INFO.legalName}</strong> acts as the data controller for personal
           information collected through this website and through direct trip inquiries sent by
@@ -160,10 +184,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-data-collected"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="data-collected"
       >
-        <h2 id="heading-data-collected">2. Personal data we collect</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">02</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-data-collected"
+          >
+            Personal data we collect
+          </h3>
+        </div>
         <p>
           We collect only the details necessary to design, quote, and operate your private journey
           across Morocco. This static website does not collect hidden behavioral profiles or
@@ -178,10 +210,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-how-we-use-data"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="how-we-use-data"
       >
-        <h2 id="heading-how-we-use-data">3. How we use your data</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">03</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-how-we-use-data"
+          >
+            How we use your data
+          </h3>
+        </div>
         <p>Our Marrakech and Tangier route specialists use your information solely to:</p>
         <ul>
           <li>Prepare accurate written day-by-day route proposals and itemized EUR quotes.</li>
@@ -206,10 +246,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-sharing-transfers"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="sharing-transfers"
       >
-        <h2 id="heading-sharing-transfers">4. Sharing and international transfers</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">04</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-sharing-transfers"
+          >
+            Sharing and international transfers
+          </h3>
+        </div>
         <p>
           Personal details are shared strictly on a need-to-know basis with the local hospitality
           and transport partners executing your confirmed itinerary:
@@ -237,10 +285,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-retention"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="retention"
       >
-        <h2 id="heading-retention">5. Data retention schedule</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">05</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-retention"
+          >
+            Data retention schedule
+          </h3>
+        </div>
         <p>
           We keep personal records only for the duration required to operate your journey and meet
           statutory bookkeeping duties, after which they are securely deleted.
@@ -254,10 +310,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-security"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="security"
       >
-        <h2 id="heading-security">6. Technical and organizational safeguards</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">06</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-security"
+          >
+            Technical and organizational safeguards
+          </h3>
+        </div>
         <p>
           We protect traveler communications through encrypted HTTPS/TLS web delivery, restricted
           access to booking dossiers limited to the specialists assigned to your trip, and a static
@@ -271,38 +335,42 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-your-rights"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="your-rights"
       >
-        <h2 id="heading-your-rights">7. Your rights under Law No. 09-08 and GDPR</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">07</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-your-rights"
+          >
+            Your rights under Law No. 09-08 and GDPR
+          </h3>
+        </div>
         <p>
           You hold full control over your personal information. We respond to verified privacy
           requests within 30 calendar days without charge.
         </p>
-        <Grid
-          medium={2}
-          variant="columns"
-          xsmall={1}
-        >
-          <ChecklistCard
-            heading="Access, correction, and deletion"
-            items={rightsAccessItems}
-            variant="check"
-          />
-          <ChecklistCard
-            heading="Control, portability, and recourse"
-            items={rightsControlItems}
-            variant="dot"
-          />
-        </Grid>
+        <DossierComparisonCards
+          cards={rightsCards}
+          headingTag="h4"
+        />
       </section>
 
       <section
         aria-labelledby="heading-children-privacy"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="children-privacy"
       >
-        <h2 id="heading-children-privacy">8. Family travel and minors</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">08</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-children-privacy"
+          >
+            Family travel and minors
+          </h3>
+        </div>
         <p>
           Our website and booking forms are intended for adults aged 18 or older. When families book
           private Morocco itineraries including children, passenger names, ages, and child-seat
@@ -312,10 +380,18 @@ const rightsControlItems = [
 
       <section
         aria-labelledby="heading-privacy-contact"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="privacy-contact"
       >
-        <h2 id="heading-privacy-contact">9. Contact the data protection desk</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">09</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-privacy-contact"
+          >
+            Contact the data protection desk
+          </h3>
+        </div>
         <p>
           To exercise any right under Law No. 09-08 or GDPR, or to ask a question about this Privacy
           Policy, contact our Marrakech desk directly. Include your name and booking or inquiry

@@ -1,21 +1,32 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { CURRENCIES, formatPrice, type CurrencyCode } from "@/data/morocco.ts";
+import { formatPrice } from "@/data/morocco.ts";
 import type { SerializedTour } from "@/types.ts";
 
+interface InitialFilter {
+  departure?: string;
+  region?: string;
+}
+
 interface Props {
+  basePath?: string;
+  ctaLabel?: string;
+  footnote?: string;
   headingTag?: "h2" | "h3";
-  initialDeparture?: string;
-  initialRegion?: string;
-  showExtendedFilters?: boolean;
+  initialFilter?: InitialFilter;
+  showControls?: boolean;
+  showDuration?: boolean;
   tours: SerializedTour[];
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  basePath: "/tours",
+  ctaLabel: "View Itinerary",
+  footnote: "100% private route",
   headingTag: "h3",
-  initialRegion: "All",
-  initialDeparture: "All",
-  showExtendedFilters: true,
+  initialFilter: () => ({}),
+  showControls: true,
+  showDuration: true,
 });
 
 const regions = [
@@ -28,27 +39,8 @@ const regions = [
   "Atlantic South",
 ] as const;
 
-const departures = [
-  { value: "All", label: "Any Start City" },
-  { value: "marrakech", label: "From Marrakech" },
-  { value: "tangier", label: "From Tangier" },
-  { value: "casablanca", label: "From Casablanca" },
-  { value: "fes", label: "From Fes" },
-] as const;
-
-const styles = [
-  "All",
-  "Desert Expedition",
-  "Coastal & Surf",
-  "Cultural & Heritage",
-  "Private Luxury",
-  "Grand Crossing",
-] as const;
-
-const selectedRegion = ref<string>(props.initialRegion);
-const selectedDeparture = ref<string>(props.initialDeparture);
-const selectedStyle = ref<string>("All");
-const currency = ref<CurrencyCode>("EUR");
+const selectedRegion = ref<string>(props.initialFilter.region ?? "All");
+const selectedDeparture = ref<string>(props.initialFilter.departure ?? "All");
 
 const filteredTours = computed<SerializedTour[]>(() =>
   props.tours.filter((tour) => {
@@ -58,35 +50,33 @@ const filteredTours = computed<SerializedTour[]>(() =>
       || tour.regionsCovered.includes(selectedRegion.value);
     const matchesDeparture =
       selectedDeparture.value === "All" || tour.departureCity === selectedDeparture.value;
-    const matchesStyle = selectedStyle.value === "All" || tour.style === selectedStyle.value;
-    return matchesRegion && matchesDeparture && matchesStyle;
+    return matchesRegion && matchesDeparture;
   }),
 );
 
 function resetFilters() {
   selectedRegion.value = "All";
   selectedDeparture.value = "All";
-  selectedStyle.value = "All";
 }
 </script>
 
 <template>
   <div class="tour-filter_wrap">
     <search
+      v-if="showControls"
       class="tour-filter_controls"
       aria-label="Filter private Morocco tours"
     >
       <div
         class="tour-filter_tabs"
-        role="tablist"
+        role="group"
         aria-label="Filter Morocco tours by region"
       >
         <button
           v-for="region in regions"
           :key="region"
           type="button"
-          role="tab"
-          :aria-selected="selectedRegion === region"
+          :aria-pressed="selectedRegion === region"
           class="tour-filter_tab"
           :class="{ 'is-active': selectedRegion === region }"
           @click="selectedRegion = region"
@@ -95,71 +85,12 @@ function resetFilters() {
         </button>
       </div>
 
-      <div class="tour-filter_bar">
-        <div
-          v-if="showExtendedFilters"
-          class="tour-filter_selects"
-        >
-          <label class="tour-filter_select-label">
-            <span class="sr-only">Departure city</span>
-            <select
-              v-model="selectedDeparture"
-              class="tour-filter_select"
-            >
-              <option
-                v-for="dep in departures"
-                :key="dep.value"
-                :value="dep.value"
-              >
-                {{ dep.label }}
-              </option>
-            </select>
-          </label>
-
-          <label class="tour-filter_select-label">
-            <span class="sr-only">Travel style</span>
-            <select
-              v-model="selectedStyle"
-              class="tour-filter_select"
-            >
-              <option
-                v-for="style in styles"
-                :key="style"
-                :value="style"
-              >
-                {{ style === "All" ? "All Travel Styles" : style }}
-              </option>
-            </select>
-          </label>
-        </div>
-
-        <div
-          class="tour-filter_currency"
-          role="group"
-          aria-label="Display currency"
-        >
-          <span class="tour-filter_currency-label">Currency:</span>
-          <button
-            v-for="curr in CURRENCIES"
-            :key="curr.code"
-            type="button"
-            class="tour-filter_curr-btn"
-            :class="{ 'is-active': currency === curr.code }"
-            :aria-pressed="currency === curr.code"
-            @click="currency = curr.code"
-          >
-            {{ curr.code }}
-          </button>
-        </div>
-      </div>
-
       <output
         class="tour-filter_status text-style-small"
         aria-label="Matching private tours count"
       >
         Showing <strong>{{ filteredTours.length }}</strong> private
-        {{ filteredTours.length === 1 ? "journey" : "journeys" }}
-        <span v-if="currency !== 'EUR'"> · Estimates converted from EUR base tariffs</span>
+        {{ filteredTours.length === 1 ? "route" : "routes" }}
       </output>
     </search>
 
@@ -260,16 +191,21 @@ function resetFilters() {
       >
         <!-- Outer Shell Header Bar -->
         <header class="tour-filter_bar-head">
-          <div class="tour-filter_bar-title">
-            <span class="tour-filter_region">{{ tour.region }}</span>
-            <span
-              class="tour-filter_slash"
-              aria-hidden="true"
-              >/</span
-            >
-            <span class="tour-filter_style">{{ tour.style }}</span>
+          <div
+            v-if="showDuration"
+            class="tour-filter_bar-title"
+          >
+            <span class="tour-filter_region">
+              Duration :
+              <data :value="tour.durationDays">
+                {{ tour.durationDays }} {{ tour.durationDays === 1 ? "day" : "days" }}
+                <template v-if="tour.durationDays > 1">
+                  / {{ tour.durationDays - 1 }}
+                  {{ tour.durationDays - 1 === 1 ? "night" : "nights" }}
+                </template>
+              </data>
+            </span>
           </div>
-          <span class="tour-filter_status-tag">{{ tour.durationLabel }}</span>
         </header>
 
         <!-- Inner Framed Panel -->
@@ -308,21 +244,12 @@ function resetFilters() {
             <p class="tour-filter_summary text-style-small">{{ tour.summary }}</p>
           </hgroup>
 
-          <!-- 3. 3-Column Hairline Metrics Strip -->
-          <dl class="tour-filter_metrics">
-            <div class="tour-filter_metric">
-              <dt class="tour-filter_metric-label">duration</dt>
-              <dd class="tour-filter_metric-val">
-                <data :value="tour.durationDays">{{ tour.durationDays }}d</data>
-              </dd>
-            </div>
+          <!-- 3. 2-Column Hairline Metrics Strip -->
+          <dl class="tour-filter_metrics has-two">
             <div class="tour-filter_metric is-accent">
               <dt class="tour-filter_metric-label">from / guest</dt>
-              <dd
-                class="tour-filter_metric-val"
-                :title="`Approx. ${formatPrice(tour.priceEur, 'MAD')}`"
-              >
-                <data :value="tour.priceEur">{{ formatPrice(tour.priceEur, currency) }}</data>
+              <dd class="tour-filter_metric-val">
+                <data :value="tour.priceEur">{{ formatPrice(tour.priceEur) }}</data>
               </dd>
             </div>
             <div class="tour-filter_metric">
@@ -333,12 +260,12 @@ function resetFilters() {
 
           <!-- 4. Footer Action Band -->
           <footer class="tour-filter_actions">
-            <span class="tour-filter_footnote">100% private route</span>
+            <span class="tour-filter_footnote">{{ footnote }}</span>
             <a
-              :href="`/tours/${tour.slug}`"
+              :href="`${basePath}/${tour.slug}`"
               class="button_wrap is-compact tour-filter_cta"
             >
-              <span class="button_text text-style-trim">View Itinerary</span>
+              <span class="button_text text-style-trim">{{ ctaLabel }}</span>
               <span
                 class="button_badge"
                 aria-hidden="true"
@@ -381,7 +308,9 @@ function resetFilters() {
 <style>
 @layer components {
   .tour-filter_wrap {
-    width: 100%;
+    inline-size: 100%;
+    min-inline-size: 0;
+    align-self: stretch;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -422,113 +351,22 @@ function resetFilters() {
     }
   }
 
-  .tour-filter_tab:active {
-    transform: scale(0.98);
+  .tour-filter_tab:not(:disabled):active {
+    transform: scale(0.96);
   }
 
-  .tour-filter_tab:hover,
   .tour-filter_tab.is-active {
     background-color: var(--dark-900);
     border-color: var(--dark-900);
     color: var(--light-100);
   }
 
-  .tour-filter_bar {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-
-    @media (width >= 48rem) {
-      flex-flow: row wrap;
-      align-items: center;
-      justify-content: space-between;
+  @media (hover: hover) {
+    .tour-filter_tab:hover {
+      background-color: var(--dark-900);
+      border-color: var(--dark-900);
+      color: var(--light-100);
     }
-  }
-
-  .tour-filter_selects {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-
-    @media (width >= 30rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (width >= 48rem) {
-      display: flex;
-      flex-wrap: wrap;
-    }
-  }
-
-  .tour-filter_select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.4375rem 1.125rem;
-    border-radius: var(--radius-round);
-    border: var(--border-width) solid var(--border);
-    background-color: var(--background-3);
-    color: var(--text);
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-semibold);
-
-    @media (width >= 48rem) {
-      width: auto;
-      min-height: 2.5rem;
-    }
-
-    @media (pointer: coarse) {
-      min-height: 2.75rem;
-    }
-  }
-
-  .tour-filter_currency {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    padding: 0.25rem;
-    border-radius: var(--radius-round);
-    border: var(--border-width) solid var(--border);
-    background-color: var(--background-3);
-  }
-
-  .tour-filter_currency-label {
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    letter-spacing: 0.01em;
-    padding-inline: 0.5rem 0.25rem;
-    color: var(--text-2);
-  }
-
-  .tour-filter_curr-btn {
-    min-height: 2rem;
-    padding: 0.3125rem 0.6875rem;
-    border-radius: var(--radius-round);
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-semibold);
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-    transition:
-      background-color var(--hover-duration) var(--hover-ease),
-      color var(--hover-duration) var(--hover-ease),
-      transform var(--hover-duration) var(--ease-out-expo);
-
-    @media (pointer: coarse) {
-      min-height: 2.75rem;
-      min-width: 2.75rem;
-    }
-  }
-
-  .tour-filter_curr-btn:active {
-    transform: scale(0.96);
-  }
-
-  .tour-filter_curr-btn.is-active {
-    background-color: var(--brand-500);
-    color: var(--light-100);
   }
 
   .tour-filter_status {
@@ -556,6 +394,7 @@ function resetFilters() {
   /* Framed Shell + Hairline Inner Panel Card Grid (4-tier grid + container-responsive card internals) */
   .tour-filter_list {
     display: grid;
+    inline-size: 100%;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--site-gutter);
 
@@ -747,6 +586,10 @@ function resetFilters() {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: var(--card-border);
     margin: 0;
+
+    &.has-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .tour-filter_metric {

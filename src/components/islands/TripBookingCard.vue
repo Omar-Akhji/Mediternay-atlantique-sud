@@ -2,7 +2,7 @@
 import { computed, ref } from "vue";
 import BookingModal from "@/components/islands/BookingModal.vue";
 import { buildWhatsAppUrl } from "@/consts.ts";
-import { CURRENCIES, formatPrice, type CurrencyCode } from "@/data/morocco.ts";
+import { formatPrice } from "@/data/morocco.ts";
 
 interface PricingTierRow {
   readonly boutiqueEur: number;
@@ -22,8 +22,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), { groupPricing: () => [] });
 
-const currencies: readonly CurrencyCode[] = CURRENCIES.map((c) => c.code);
-const currency = ref<CurrencyCode>("EUR");
 const travelers = ref(2);
 const tier = ref<"boutique" | "luxury">("boutique");
 const modalOpen = ref(false);
@@ -48,8 +46,8 @@ const activePerPersonEur = computed(() => {
 });
 
 const estimatedTotalEur = computed(() => activePerPersonEur.value * travelers.value);
-const formattedPerPerson = computed(() => formatPrice(activePerPersonEur.value, currency.value));
-const formattedTotal = computed(() => formatPrice(estimatedTotalEur.value, currency.value));
+const formattedPerPerson = computed(() => formatPrice(activePerPersonEur.value));
+const formattedTotal = computed(() => formatPrice(estimatedTotalEur.value));
 
 const tierDisplay = computed(() =>
   tier.value === "luxury" ? "Signature Luxury (5-Star)" : "Boutique Handpicked",
@@ -90,24 +88,6 @@ function incrementTravelers() {
               <data :value="activePerPersonEur">{{ formattedPerPerson }}</data>
               <span class="trip-booking_unit">/ guest</span>
             </p>
-          </div>
-
-          <div
-            class="trip-booking_currency"
-            role="group"
-            aria-label="Display currency"
-          >
-            <button
-              v-for="code in currencies"
-              :key="code"
-              type="button"
-              class="trip-booking_currency-btn"
-              :class="{ 'is-active': currency === code }"
-              :aria-pressed="currency === code"
-              @click="currency = code"
-            >
-              {{ code }}
-            </button>
           </div>
         </header>
 
@@ -290,10 +270,9 @@ function incrementTravelers() {
 
   .trip-booking_head {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--fib-sm);
+    gap: var(--fib-xs);
     padding-bottom: var(--fib-sm);
     border-bottom: var(--border-width) solid var(--border);
   }
@@ -329,37 +308,6 @@ function incrementTravelers() {
     font-size: 0.8125rem;
     font-weight: var(--primary-medium);
     color: var(--text-2);
-  }
-
-  .trip-booking_currency {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border-radius: var(--radius-round);
-    background-color: var(--background);
-    border: var(--border-width) solid var(--border);
-  }
-
-  .trip-booking_currency-btn {
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    padding: 0.25rem 0.625rem;
-    border-radius: var(--radius-round);
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-semibold);
-    color: var(--text-2);
-    background-color: transparent;
-    cursor: pointer;
-    transition:
-      background-color var(--hover-duration) var(--ease-snappy),
-      color var(--hover-duration) var(--ease-snappy);
-
-    &.is-active {
-      background-color: var(--dark-900);
-      color: var(--light-100);
-    }
   }
 
   .trip-booking_controls {
@@ -453,15 +401,19 @@ function incrementTravelers() {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.375rem;
     padding: 0.25rem;
-    border-radius: var(--radius-main);
+    border-radius: var(--radius-round);
     border: var(--border-width) solid var(--border);
     background-color: var(--background);
   }
 
   .trip-booking_tier-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     min-height: 2.75rem;
     padding: 0.5rem 0.625rem;
-    border-radius: var(--radius-small);
+    border-radius: var(--radius-round);
     font-family: var(--mono-family);
     font-size: 0.75rem;
     font-weight: var(--primary-medium);
@@ -519,8 +471,8 @@ function incrementTravelers() {
     gap: var(--fib-sm);
   }
 
-  .trip-booking_primary:active {
-    transform: scale(0.985);
+  .trip-booking_primary:not(:disabled):active {
+    transform: scale(0.96);
   }
 
   .trip-booking_wa-link {

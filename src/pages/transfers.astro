@@ -46,10 +46,10 @@ const schema = [
     description="Travel door-to-door between Moroccan airports, ferry ports, and cities in air-conditioned green-plated Tourist Transport vehicles with live flight tracking."
     image={heroMed}
     imageAlt="Northern Morocco Mediterranean coastal road and turquoise cove"
+    kicker="Airport pickups and intercity chauffeurs"
     pageNumber="05"
-    subtitle="AIRPORT PICKUPS & INTER-CITY CHAUFFEURS"
-    titleLeft="PRIVATE"
-    titleRight="TRANSFERS"
+    title="Private Morocco transfers"
+    variant="editorial"
   />
 
   <Section
@@ -71,7 +71,7 @@ const schema = [
       </Paragraph>
     </ContentWrapper>
     <InfoTable
-      caption="Fixed per-vehicle Morocco transfer tariffs in EUR and MAD"
+      caption="Fixed per-vehicle Morocco transfer tariffs in EUR"
       headers={[
         "Route",
         "Duration / Distance",
@@ -82,8 +82,8 @@ const schema = [
       rows={TRANSFER_ROUTES.map((r) => [
         r.route,
         `${r.duration} (${r.distance})`,
-        `${formatPrice(r.sedanEur, "EUR")} (≈ ${formatPrice(r.sedanEur, "MAD")})`,
-        `${formatPrice(r.minivanEur, "EUR")} (≈ ${formatPrice(r.minivanEur, "MAD")})`,
+        formatPrice(r.sedanEur),
+        formatPrice(r.minivanEur),
         r.highlights,
       ])}
     />

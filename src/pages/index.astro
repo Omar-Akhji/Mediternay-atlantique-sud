@@ -11,6 +11,8 @@ import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import logoSvg from "@/assets/logo/logo.svg";
 import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import CtaBanner from "@/components/content/CtaBanner.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
@@ -19,7 +21,6 @@ import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro"
 import TrustStrip from "@/components/content/TrustStrip.astro";
 import FleetTourneoShowcase from "@/components/islands/FleetTourneoShowcase.vue";
 import HeroStage from "@/components/islands/HeroStage.vue";
-import TourFilter from "@/components/islands/TourFilter.vue";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
@@ -27,11 +28,10 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { SITE_NAME } from "@/consts.ts";
+import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
 import { DEPARTURE_GATEWAYS, TRUST_PILLARS } from "@/data/morocco.ts";
 import LandingLayout from "@/layouts/LandingLayout.astro";
 import { buildTravelAgencySchema, absoluteUrl } from "@/utils/schema.ts";
-import { serializeTour } from "@/utils/tours.ts";
 
 const gatewayImages = {
   marrakech: {
@@ -52,12 +52,7 @@ const gatewayImages = {
   },
 } as const;
 
-const [allTours, rawDestinations] = await Promise.all([
-  getCollection("tours"),
-  getCollection("destinations"),
-]);
-const sortedTours = allTours.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured));
-const serializedTours = sortedTours.map((tour) => serializeTour(tour));
+const rawDestinations = await getCollection("destinations");
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
 
 const homeSchema = [
@@ -67,7 +62,7 @@ const homeSchema = [
 ---
 
 <LandingLayout
-  description="Private Morocco journeys from Tangier's Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla."
+  description="Private Morocco tours from Tangier's Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla."
   schema={homeSchema}
   title="Private Morocco Tours: North to Sahara & South"
 >
@@ -80,8 +75,13 @@ const homeSchema = [
       marrakech: heroMarrakech.src,
       atlantic: heroAtlantic.src,
     }}
-    logoSrc={logoSvg.src}
-  />
+  >
+    <Icon
+      slot="logo"
+      src={logoSvg}
+      variant="full-width"
+    />
+  </HeroStage>
 
   <!-- Book Direct Trust Strip -->
   <Section
@@ -92,7 +92,7 @@ const homeSchema = [
     <TrustStrip items={TRUST_PILLARS} />
   </Section>
 
-  <!-- Dual Coast to Desert Story -->
+  <!-- About Mediterany Atlantic Sud -->
   <Section
     id="about"
     paddingBottom="medium"
@@ -100,7 +100,7 @@ const homeSchema = [
     theme="light"
   >
     <ContentWrapper data-animate="fade-up">
-      <Eyebrow>Mediterany Atlantic Sud</Eyebrow>
+      <Eyebrow>About Mediterany Atlantic Sud</Eyebrow>
       <Heading
         maxWidth={24}
         tag="h2"
@@ -112,7 +112,7 @@ const homeSchema = [
         maxWidth={64}
         variant="large"
       >
-        Most operators recycle a single highway loop. We design private journeys spanning all of
+        Most operators recycle a single highway loop. We design private routes spanning all of
         Morocco, from the turquoise Mediterranean coves of Tangier and Al Hoceima to medieval Fes,
         starlit Sahara camps, and the wild Atlantic South of Essaouira, Legzira, and Dakhla.
       </Paragraph>
@@ -122,49 +122,39 @@ const homeSchema = [
         Tangier specialists for transparent EUR pricing and zero middleman markup.
       </Paragraph>
       <ButtonWrapper>
-        <Button href="/about">Meet Our Moroccan Team</Button>
+        <Button href="/tours">Explore Private Tours</Button>
         <Button
           emphasis="secondary"
-          href="/custom-trip"
+          href="/contact"
         >
-          Build a Custom Route
+          Contact Our Desk
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-  </Section>
-
-  <!-- Featured & Filterable Tours -->
-  <Section
-    id="tours"
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <ContentWrapper
-      data-animate="fade-up"
-      variant="auto-width"
-    >
-      <ContentWrapper>
-        <Eyebrow>Private Circuits</Eyebrow>
-        <Heading tag="h2">Signature Morocco itineraries</Heading>
-        <Paragraph maxWidth={56}>
-          Filter by region, departure city, or travel style, and preview transparent rates in EUR,
-          USD, or Moroccan Dirhams (MAD).
-        </Paragraph>
-      </ContentWrapper>
-      <ButtonWrapper slot="column2">
-        <Button
-          emphasis="secondary"
-          href="/tours"
-        >
-          View All Tours
-        </Button>
-      </ButtonWrapper>
-    </ContentWrapper>
-    <TourFilter
-      client:visible={{ rootMargin: "200px" }}
-      tours={serializedTours}
-    />
+    <Grid variant="golden-root">
+      <ChecklistCard
+        heading="Our Responsible Travel Standards"
+        headingTag="h3"
+        items={[
+          "100% direct local partnerships supporting family-owned riads, Amazigh mountain lodges, and women's argan & weaving cooperatives.",
+          "Zero commission-trap souvenir detours: every stop is chosen for local history, architecture, and workshops you want to visit.",
+          "Ethical camel care and low-impact solar-powered desert camps in Erg Chebbi and Erg Chigaga.",
+          "Fair compensation and full social coverage for our drivers, state-certified guides, and desert hosts.",
+        ]}
+      />
+      <ChecklistCard
+        heading="Licensing & Regulatory Transparency (Morocco)"
+        headingTag="h3"
+        items={[
+          `Legal Entity: ${BUSINESS_INFO.legalName}`,
+          `Ministry of Tourism: ${BUSINESS_INFO.regulatory.ministryLicense}`,
+          `Activity Class: ${BUSINESS_INFO.regulatory.category}`,
+          `Commercial Registry: ${BUSINESS_INFO.regulatory.rcNumber}, ${BUSINESS_INFO.regulatory.iceNumber}`,
+          `Data Protection: ${BUSINESS_INFO.regulatory.cndpReceipt}`,
+        ]}
+        variant="dot"
+      />
+    </Grid>
   </Section>
 
   <!-- Six Moroccan Regions -->

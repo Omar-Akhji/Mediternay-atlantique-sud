@@ -4,201 +4,139 @@ import type { HTMLAttributes } from "astro/types";
 import { Image } from "astro:assets";
 
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
+import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
+
+type PageHeroVariant = "editorial" | "dossier" | "compact";
 
 interface Props extends HTMLAttributes<"section"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Left half of the staggered display headline with chalk texture. */
-  titleLeft: string;
-  /** Right half of the staggered display headline. */
-  titleRight: string;
-  /** Uppercase subheading beneath the display title. */
-  subtitle?: string;
-  /** Concise intro copy beneath the subheading. */
+  /** Primary page heading rendered in natural sentence case. */
+  title: string;
+  /** Optional short category or route kicker rendered above the heading in Sahara ochre. */
+  kicker?: string;
+  /** Concise intro copy beneath the heading. */
   description: string;
-  /** Background hero photograph. */
-  image: ImageMetadata;
+  /** Visual height and composition calibrated to the page mode. Defaults to `"editorial"`. */
+  variant?: PageHeroVariant;
+  /** Background or inset regional photograph. Omit on typographic legal mastheads. */
+  image?: ImageMetadata;
   /** Descriptive alt text for the hero photograph. */
-  imageAlt: string;
-  /** Optional breadcrumb trail rendered inside the frosted panel. */
+  imageAlt?: string;
+  /** Optional breadcrumb trail rendered above the headline. */
   breadcrumbs?: BreadcrumbItem[];
-  /** Optional circular-arrow action label. */
+  /** Optional primary action label. */
   ctaLabel?: string;
-  /** Optional action link destination. */
+  /** Optional primary action destination. */
   ctaHref?: string;
-  /** Two-digit section number shown in the hero-scoped petrol-teal rail. Defaults to `02`. */
+  /** Optional two-digit index marker shown alongside the kicker. */
   pageNumber?: string;
 }
 
 const {
   render = true,
-  titleLeft,
-  titleRight,
-  subtitle,
+  title,
+  kicker,
   description,
+  variant = "editorial",
   image,
-  imageAlt,
+  imageAlt = "",
   breadcrumbs = [],
   ctaLabel,
   ctaHref,
-  pageNumber = "02",
+  pageNumber,
   class: className,
   ...rest
 } = Astro.props;
 
-const activeDot = (Math.max(1, Math.trunc(Number(pageNumber)) || 1) - 1) % 4;
+const isFullBleedPhoto = variant !== "compact" && Boolean(image);
+const isInsetPhoto = variant === "compact" && Boolean(image);
+const hasKickerRow = Boolean(kicker || pageNumber);
 ---
 
-{render && titleLeft && (
+{render && title && (
   <section
-    class:list={["page-hero_wrap theme-dark", className]}
+    class:list={[
+      "page-hero_wrap theme-dark",
+      `is-${variant}`,
+      isInsetPhoto && "has-inset-photo",
+      className,
+    ]}
     {...rest}
   >
-    <!-- Hero-scoped left petrol-teal rail (matches Home Hero and ends cleanly with the hero) -->
-    <aside
-      aria-label="Page section indicator"
-      class="page-hero_rail"
-    >
-      <div
-        aria-hidden="true"
-        class="page-hero_pager"
-      >
-        <div class="page-hero_dots">
-          {[0, 1, 2, 3].map((idx) => (
-            <span class:list={["page-hero_dot", idx === activeDot && "is-active"]} />
-          ))}
-        </div>
-        <svg
-          aria-hidden="true"
-          class="page-hero_arrow"
-          viewBox="0 0 24 116"
-        >
-          <line
-            x1="12"
-            x2="12"
-            y1="0"
-            y2="110"
-          />
-          <polyline points="4,101 12,111 20,101" />
-        </svg>
-        <span class="page-hero_counter">{pageNumber}</span>
-      </div>
-    </aside>
-
-    <!-- Main hero stage matching HeroStage.vue -->
     <div class="page-hero_stage">
-      <Image
-        alt={imageAlt}
-        class="page-hero_bg"
-        layout="full-width"
-        priority
-        src={image}
-      />
-      <div
-        aria-hidden="true"
-        class="page-hero_blur-pane"
-      />
+      {isFullBleedPhoto && image && (
+        <>
+          <Image
+            alt={imageAlt}
+            class="page-hero_bg"
+            layout="full-width"
+            priority
+            src={image}
+          />
+          <div
+            aria-hidden="true"
+            class="page-hero_scrim"
+          />
+        </>
+      )}
 
       <div class="page-hero_inner">
-        {breadcrumbs.length > 0 && (
-          <div class="page-hero_crumbs hero-anim_eyebrow">
-            <Breadcrumbs items={breadcrumbs} />
-          </div>
-        )}
-
-        <hgroup class="page-hero_headline-group">
-          <h1 class="page-hero_title">
-            <span class="page-hero_title-left hero-anim_title-left">
-              <svg
-                aria-hidden="true"
-                class="page-hero_texture-defs"
-                focusable="false"
-              >
-                <defs>
-                  <filter
-                    height="110%"
-                    id="page-chalk-texture"
-                    width="110%"
-                    x="-5%"
-                    y="-5%"
-                  >
-                    <feTurbulence
-                      baseFrequency="0.68"
-                      numOctaves="3"
-                      result="noise"
-                      seed="7"
-                      type="fractalNoise"
-                    />
-                    <feColorMatrix
-                      in="noise"
-                      result="grain"
-                      type="matrix"
-                      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
-                    />
-                    <feComposite
-                      in="SourceGraphic"
-                      in2="grain"
-                      operator="in"
-                    />
-                  </filter>
-                </defs>
-              </svg>
-              <span class="page-hero_title-textured">{titleLeft}</span>
-            </span>
-            <span class="page-hero_title-right hero-anim_title-right">
-              <span class="page-hero_title-solid">{titleRight}</span>
-            </span>
-          </h1>
-          {subtitle && <p class="page-hero_subtitle hero-anim_subtitle">{subtitle}</p>}
-        </hgroup>
-
-        <div class="page-hero_copy">
-          <p class="page-hero_desc hero-anim_desc">{description}</p>
-          {ctaLabel && ctaHref && (
-            <a
-              class="button_wrap page-hero_cta hero-anim_cta"
-              href={ctaHref}
-            >
-              <span class="button_text text-style-trim">{ctaLabel}</span>
-              <span
-                aria-hidden="true"
-                class="button_badge"
-              >
-                <span class="button_arrows">
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-default"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                  </svg>
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-hover"
-                    fill="none"
-                    focusable="false"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1.8"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                  </svg>
-                </span>
-              </span>
-            </a>
+        <div class="page-hero_body">
+          {breadcrumbs.length > 0 && (
+            <div class="page-hero_crumbs">
+              <Breadcrumbs items={breadcrumbs} />
+            </div>
           )}
+
+          <hgroup class="page-hero_headline-group">
+            {hasKickerRow && (
+              <p class="page-hero_kicker">
+                {pageNumber && <span class="page-hero_index">{pageNumber}</span>}
+                {kicker && <span>{kicker}</span>}
+              </p>
+            )}
+            <h1 class="page-hero_title">{title}</h1>
+            <p class="page-hero_desc">{description}</p>
+          </hgroup>
+
+          {ctaLabel && ctaHref && (
+            <div class="page-hero_actions">
+              <a
+                class="button_wrap page-hero_cta"
+                href={ctaHref}
+              >
+                <span class="button_text text-style-trim">{ctaLabel}</span>
+                <span
+                  aria-hidden="true"
+                  class="button_badge"
+                >
+                  <span class="button_arrows">
+                    <ArrowUpRightIcon class="button_arrow button_arrow-default" />
+                    <ArrowRightIcon class="button_arrow button_arrow-hover" />
+                  </span>
+                </span>
+              </a>
+            </div>
+          )}
+
+          <slot />
         </div>
 
-        <slot />
+        {isInsetPhoto && image && (
+          <figure class="page-hero_inset">
+            <Image
+              alt={imageAlt}
+              class="page-hero_inset-img"
+              priority
+              sizes="(min-width: 64rem) 34vw, 92vw"
+              src={image}
+              widths={[480, 760, 1080]}
+            />
+          </figure>
+        )}
       </div>
     </div>
   </section>
@@ -209,97 +147,47 @@ const activeDot = (Math.max(1, Math.trunc(Number(pageNumber)) || 1) - 1) % 4;
     .page-hero_wrap {
       position: relative;
       display: grid;
-      grid-template-columns: var(--rail-width) minmax(0, 1fr);
-      min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr);
       background-color: var(--dark-900);
       color: var(--light-100);
+      border-block-end: var(--border-width) solid
+        color-mix(in oklch, var(--light-100) 14%, transparent);
       overflow: clip;
-
-      @media (width < 48rem) {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
     }
 
-    /* Hero-scoped left petrol-teal rail matching HeroStage.vue */
-    .page-hero_rail {
-      position: relative;
-      z-index: 30;
-      background-color: var(--dark-900);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-block: clamp(1.5rem, 3.5vh, 2.5rem);
-      border-inline-end: var(--border-width) solid
-        color-mix(in sRGB, var(--light-100) 8%, transparent);
-
-      @media (width < 48rem) {
-        display: none;
-      }
-    }
-
-    .page-hero_pager {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.125rem;
-      margin-block: auto;
-    }
-
-    .page-hero_dots {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    .page-hero_dot {
-      width: 0.5625rem;
-      height: 0.5625rem;
-      border-radius: var(--radius-round);
-      border: 0.0938rem solid var(--sahara-400);
-      background-color: transparent;
-
-      &.is-active {
-        width: 0.875rem;
-        height: 0.875rem;
-        background-color: var(--sahara-400);
-        border-color: var(--sahara-400);
-      }
-    }
-
-    .page-hero_arrow {
-      width: 1.25rem;
-      height: clamp(4.5rem, 11vh, 7.25rem);
-      stroke: var(--sahara-400);
-      stroke-width: 1.5;
-      fill: none;
-    }
-
-    .page-hero_counter {
-      font-size: clamp(1.125rem, 1.5vw, 1.5rem);
-      font-weight: var(--primary-semibold);
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--sahara-400);
-    }
-
-    /* Main Hero Stage matching HeroStage.vue */
     .page-hero_stage {
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      min-height: 100svh;
-      padding-top: clamp(8.5rem, 15vh, 11rem);
-      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+      justify-content: flex-end;
       isolation: isolate;
+      min-block-size: clamp(26rem, calc(16rem + 22svh), 33rem);
+      padding-block: calc(var(--nav-height) + var(--space-5))
+        clamp(2.5rem, calc(1.75rem + 2svh), 3.75rem);
+
+      .page-hero_wrap.is-dossier & {
+        min-block-size: clamp(29rem, calc(18rem + 24svh), 37rem);
+        padding-block: calc(var(--nav-height) + var(--space-6))
+          clamp(2.75rem, calc(2rem + 2.2svh), 4rem);
+      }
+
+      .page-hero_wrap.is-compact & {
+        justify-content: center;
+        min-block-size: clamp(18.5rem, calc(11.5rem + 12svh), 23rem);
+        padding-block: calc(var(--nav-height) + var(--space-4))
+          clamp(2rem, calc(1.5rem + 1.5svh), 3rem);
+      }
 
       @media (width < 48rem) {
-        min-height: min(44rem, 84svh);
-        padding-top: var(--space-7);
-        padding-bottom: var(--section-space-small);
+        min-block-size: auto;
+        justify-content: flex-end;
+        padding-block: var(--space-5) var(--space-6);
+
+        .page-hero_wrap.is-dossier &,
+        .page-hero_wrap.is-compact & {
+          min-block-size: auto;
+          padding-block: var(--space-5) var(--space-6);
+        }
       }
     }
 
@@ -307,136 +195,206 @@ const activeDot = (Math.max(1, Math.trunc(Number(pageNumber)) || 1) - 1) % 4;
       position: absolute;
       inset: 0;
       z-index: -2;
-      width: 100%;
-      height: 100%;
+      inline-size: 100%;
+      block-size: 100%;
       object-fit: cover;
       object-position: center;
     }
 
-    /* Signature split frosted-blur canvas: Full on Mobile, 62% on Tablet, 45% on Laptop & Desktop */
-    .page-hero_blur-pane {
+    /* Directional WCAG AA scrim: guarantees >= 7:1 ink contrast while keeping trailing photography crisp */
+    .page-hero_scrim {
       position: absolute;
-      inset: 0 55% 0 0;
+      inset: 0;
       z-index: -1;
-      backdrop-filter: blur(2.25rem) saturate(1.08);
-      background: linear-gradient(
-        180deg,
-        rgb(6 63 77 / 0.16) 0%,
-        rgb(6 63 77 / 0.56) 54%,
-        rgb(3 24 30 / 0.86) 100%
-      );
       pointer-events: none;
+      background:
+        linear-gradient(
+          95deg,
+          rgb(6 63 77 / 0.94) 0%,
+          rgb(6 63 77 / 0.86) 44%,
+          rgb(6 63 77 / 0.44) 68%,
+          rgb(3 24 30 / 0.22) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgb(3 24 30 / 0.5) 0%,
+          rgb(3 24 30 / 0.08) 38%,
+          rgb(3 24 30 / 0.56) 100%
+        );
 
-      @media (48rem <= width < 64rem) {
-        inset: 0 38% 0 0;
+      [dir="rtl"] & {
+        background:
+          linear-gradient(
+            265deg,
+            rgb(6 63 77 / 0.94) 0%,
+            rgb(6 63 77 / 0.86) 44%,
+            rgb(6 63 77 / 0.44) 68%,
+            rgb(3 24 30 / 0.22) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgb(3 24 30 / 0.5) 0%,
+            rgb(3 24 30 / 0.08) 38%,
+            rgb(3 24 30 / 0.56) 100%
+          );
+      }
+
+      .page-hero_wrap.is-dossier & {
+        background:
+          linear-gradient(
+            90deg,
+            rgb(3 24 30 / 0.84) 0%,
+            rgb(6 63 77 / 0.58) 54%,
+            rgb(3 24 30 / 0.16) 100%
+          ),
+          linear-gradient(
+            180deg,
+            rgb(3 24 30 / 0.52) 0%,
+            rgb(6 63 77 / 0.12) 34%,
+            rgb(3 24 30 / 0.72) 70%,
+            rgb(3 24 30 / 0.92) 100%
+          );
       }
 
       @media (width < 48rem) {
-        inset: 0;
-        backdrop-filter: blur(1.25rem);
-        background: linear-gradient(180deg, rgb(6 63 77 / 0.36) 0%, rgb(3 24 30 / 0.78) 100%);
+        background: linear-gradient(
+          180deg,
+          rgb(6 63 77 / 0.72) 0%,
+          rgb(6 63 77 / 0.84) 55%,
+          rgb(3 24 30 / 0.94) 100%
+        );
       }
     }
 
     .page-hero_inner {
-      width: 100%;
-      max-width: var(--max-width-main);
+      inline-size: var(--site-width);
+      max-inline-size: var(--max-width-main);
       margin-inline: auto;
-      padding-inline: clamp(1.5rem, 6vw, 5.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: end;
+
+      .page-hero_wrap.has-inset-photo & {
+        @media (width >= 64rem) {
+          grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+          gap: var(--space-6);
+          align-items: center;
+        }
+      }
+    }
+
+    .page-hero_body {
+      min-inline-size: 0;
+      max-inline-size: 46rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      text-shadow: 0 0.125rem 1rem rgb(5 46 56 / 0.28);
+      align-items: flex-start;
+      gap: var(--space-4);
+
+      .page-hero_wrap.is-compact:not(.has-inset-photo) & {
+        max-inline-size: 52rem;
+      }
     }
 
     .page-hero_crumbs {
-      max-width: 34rem;
-      margin-block-end: clamp(0.5rem, 3vh, 2rem);
+      max-inline-size: 100%;
     }
 
     .page-hero_headline-group {
       display: flex;
       flex-direction: column;
-      gap: clamp(1.5rem, 4vh, 3rem);
+      gap: var(--space-3);
+      min-inline-size: 0;
+    }
 
-      &:not(:has(.page-hero_subtitle)) {
-        margin-block-end: clamp(0.5rem, 3vh, 2rem);
-      }
+    .page-hero_kicker {
+      margin: 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2);
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      color: var(--sahara-400);
+    }
+
+    .page-hero_index {
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--primary-semibold);
+      color: color-mix(in oklch, var(--sahara-400) 78%, var(--light-100));
     }
 
     .page-hero_title {
-      display: flex;
-      flex-direction: column;
-      font-size: clamp(2rem, 6.8vw, 6.75rem);
-      font-weight: var(--primary-bold);
-      line-height: 0.96;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      overflow-wrap: break-word;
-      text-box: normal;
-    }
-
-    .page-hero_texture-defs {
-      position: absolute;
-      width: 0;
-      height: 0;
-      pointer-events: none;
-    }
-
-    .page-hero_title-left {
-      display: block;
+      margin: 0;
+      font-family: var(--primary-family);
+      font-size: clamp(2rem, calc(1.35rem + 2.2vw), 3.5rem);
+      font-weight: var(--primary-semibold);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       color: var(--light-100);
-    }
+      text-wrap: balance;
+      overflow-wrap: break-word;
+      text-box: trim-both cap alphabetic;
 
-    .page-hero_title-right {
-      display: block;
-      margin-inline-start: clamp(0rem, calc(var(--phi-minor) * 100%), 42%);
-      margin-top: clamp(0.25rem, 0.9vw, 0.75rem);
+      .page-hero_wrap.is-dossier & {
+        font-size: clamp(1.875rem, calc(1.25rem + 2vw), 3.125rem);
+        line-height: 1.1;
+      }
 
-      @media (width < 48rem) {
-        margin-inline-start: 0;
+      .page-hero_wrap.is-compact & {
+        font-size: clamp(1.75rem, calc(1.25rem + 1.5vw), 2.75rem);
+        line-height: 1.12;
       }
     }
 
-    .page-hero_title-solid {
-      display: inline-block;
-      color: var(--light-100);
-    }
-
-    .page-hero_title-textured {
-      display: inline-block;
-      color: var(--light-100);
-      filter: url("#page-chalk-texture");
-    }
-
-    .page-hero_copy {
-      max-width: 34rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .page-hero_subtitle {
-      max-width: 34rem;
-      font-size: clamp(1rem, 1.65vw, 1.65rem);
-      font-weight: var(--primary-medium);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--light-100);
-      line-height: 1.25;
-    }
-
     .page-hero_desc {
-      font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
-      line-height: 1.65;
-      color: color-mix(in sRGB, var(--light-100) 84%, transparent);
-      max-width: 48ch;
+      margin: 0;
+      padding-block-start: var(--space-1);
+      font-size: clamp(0.9375rem, calc(0.875rem + 0.22vw), 1.0625rem);
+      line-height: 1.62;
+      letter-spacing: 0.01em;
+      color: color-mix(in sRGB, var(--light-100) 86%, transparent);
+      max-inline-size: 58ch;
+      text-wrap: pretty;
+    }
+
+    .page-hero_actions {
+      padding-block-start: var(--space-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
     }
 
     .page-hero_cta {
-      margin-top: 0.5rem;
       align-self: flex-start;
       text-shadow: none;
+    }
+
+    .page-hero_inset {
+      margin: 0;
+      position: relative;
+      border-radius: var(--card-inner-radius);
+      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 16%, transparent);
+      overflow: clip;
+      aspect-ratio: 16 / 9;
+      max-block-size: 13.5rem;
+      inline-size: 100%;
+
+      @media (width >= 64rem) {
+        aspect-ratio: var(--aspect-golden);
+        max-block-size: 15.5rem;
+      }
+    }
+
+    .page-hero_inset-img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
     }
   }
 </style>

@@ -4,19 +4,34 @@ import { getCollection } from "astro:content";
 import destEssaouira from "@/assets/images/dest-essaouira-medina.webp";
 import CtaBanner from "@/components/content/CtaBanner.astro";
 import PageHero from "@/components/content/PageHero.astro";
-import Card from "@/components/item/Card.astro";
+import TourFilter from "@/components/islands/TourFilter.vue";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { formatPrice } from "@/data/morocco.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
 
 const rawExcursions = await getCollection("excursions");
 const excursions = rawExcursions.toSorted((a, b) => a.data.order - b.data.order);
+
+const serializedExcursions = excursions.map((exc) => ({
+  slug: exc.id,
+  title: exc.data.title,
+  shortTitle: exc.data.title,
+  region: "Day Trip",
+  regionsCovered: [],
+  style: exc.data.driveTime,
+  departureCity: exc.data.departureCity,
+  startCityLabel: exc.data.departureCity,
+  durationDays: 1,
+  durationLabel: exc.data.durationLabel,
+  priceEur: exc.data.priceEur,
+  summary: exc.data.summary,
+  imageSrc: exc.data.heroImage.src,
+  imageAlt: exc.data.heroAlt,
+}));
 
 const breadcrumbs = [
   { name: "Home", path: "/" },
@@ -46,10 +61,10 @@ const schema = [
     description="Short on time or anchored in one city? Every excursion operates with a private vehicle and flexible departure time, returning comfortably to your riad by evening."
     image={destEssaouira}
     imageAlt="Whitewashed coastal ramparts and fishing harbor of Essaouira, Morocco"
+    kicker="Single-day departures from Marrakech, Tangier, and the coast"
     pageNumber="04"
-    subtitle="SINGLE-DAY EXCURSIONS FROM MARRAKECH, TANGIER & COAST"
-    titleLeft="DAY"
-    titleRight="TRIPS"
+    title="Private Morocco day trips"
+    variant="editorial"
   />
 
   <Section
@@ -63,33 +78,24 @@ const schema = [
         tag="h2"
         variant="h2"
       >
-        Six curated Moroccan day escapes
+        Six private Moroccan day trips
       </Heading>
       <Paragraph maxWidth={62}>
         Select any route below to inspect full driving pacing, stop highlights, inclusions, and live
-        group pricing in EUR, USD, or MAD.
+        group pricing in EUR.
       </Paragraph>
     </ContentWrapper>
 
-    <Grid
-      data-stagger="card-fan-rise"
-      large={3}
-      medium={2}
-    >
-      {excursions.map((exc) => (
-        <Card
-          buttonHref={`/excursions/${exc.id}`}
-          buttonLabel="View Day Trip Details"
-          eyebrow={`From ${exc.data.departureCity} · ${exc.data.durationLabel}`}
-          heading={exc.data.title}
-          image={exc.data.heroImage}
-          imageAlt={exc.data.heroAlt}
-          meta={`From ${formatPrice(exc.data.priceEur, "EUR")}`}
-          text={`${exc.data.summary} (${exc.data.driveTime}.)`}
-          variant="stacked"
-        />
-      ))}
-    </Grid>
+    <TourFilter
+      basePath="/excursions"
+      client:visible={{ rootMargin: "200px" }}
+      ctaLabel="View Day Trip Details"
+      footnote="Private day trip"
+      headingTag="h3"
+      showControls={false}
+      showDuration={false}
+      tours={serializedExcursions}
+    />
   </Section>
 
   <Section

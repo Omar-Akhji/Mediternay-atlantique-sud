@@ -90,13 +90,12 @@ excluded:
   - "Lunches, personal drinks & gratuities"
 accommodationTiers:
   - tier: "Boutique Handpicked"
-    examples: "Kasbah Tamnougalt · Erg Chigaga Luxury Camp · Riad Maryam Taroudant"
-    notes: "Authentic earthen architecture and intimate off-grid luxury desert tents."
+    examples: "Kasbah Tamnougalt, Erg Chigaga Luxury Camp, Riad Maryam Taroudant"
+    notes: "Earthen kasbah architecture and quiet off-grid en-suite desert tents."
   - tier: "Signature Luxury (5-Star)"
-    examples: "Dar Qamar · Azalai Desert Camp · Palais Claudio Bravo / Dar Al Hossoun"
-    notes: "Top-tier architectural sanctuaries and ultra-private desert glamping."
+    examples: "Dar Qamar, Azalai Desert Camp, Palais Claudio Bravo / Dar Al Hossoun"
+    notes: "Five-star desert lodges and private courtyard estates."
 ---
 
-For travelers who want untouched desert horizons far beyond tour-bus trails, **Erg Chigaga**
-delivers authentic 4x4 Saharan adventure paired with serene garden retreats in the Draa Valley and
-Taroudant.
+For travelers who want wide-open desert dunes well beyond coach-tour stops, **Erg Chigaga** pairs
+off-road 4x4 Saharan driving with quiet garden stays in the Draa Valley and Taroudant.

@@ -98,11 +98,6 @@ export const FOOTER_COLUMNS = [
     heading: "Agency & Legal",
     links: [
       { label: "Plan a Custom Trip", href: "/custom-trip" },
-      { label: "Travel Journal & Guides", href: "/journal" },
-      { label: "About Our Local Team", href: "/about" },
-      { label: "Traveler Stories", href: "/reviews" },
-      { label: "Practical FAQ", href: "/faq" },
-      { label: "Contact Concierge", href: "/contact" },
       { label: "Privacy Policy (CNDP)", href: "/privacy-policy" },
       { label: "Cookie Policy", href: "/cookie-policy" },
       { label: "Terms of Use & CGV", href: "/terms-and-conditions" },

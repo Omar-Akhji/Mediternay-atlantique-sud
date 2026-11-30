@@ -1,0 +1,362 @@
+---
+import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
+import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
+import TripAdvisorSealIcon from "@/components/icons/TripAdvisorSealIcon.astro";
+import BookingModal from "@/components/islands/BookingModal.vue";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Destination or route name preselected in the booking inquiry form. */
+  destination: string;
+}
+
+const { render = true, destination } = Astro.props;
+
+const perks = [
+  "Licensed drivers & certified city guides",
+  "Flexible daily departures & custom pickup from riads",
+  "Direct 24/7 on-trip assistance & transparent pricing",
+] as const;
+---
+
+{render && (
+  <div class="booking-section_shell">
+    <div class="booking-section_grid">
+      <BookingModal
+        client:visible={{ rootMargin: "200px" }}
+        initialDestination={destination}
+        inline
+      />
+
+      <aside
+        aria-labelledby="booking-aside-title"
+        class="booking-section_aside"
+      >
+        <div class="booking-section_top">
+          <hgroup class="booking-section_head">
+            <p class="booking-section_eyebrow">Guest Reviews</p>
+            <h3
+              class="text-style-h4"
+              id="booking-aside-title"
+            >
+              Find Us on TripAdvisor
+            </h3>
+          </hgroup>
+
+          <div class="booking-section_seal">
+            <TripAdvisorSealIcon />
+          </div>
+
+          <div class="booking-section_rating">
+            <div class="booking-section_score">5.0</div>
+            <div class="text-style-small booking-section_score-label">
+              Average guest rating
+              <span class="booking-section_score-sub">Based on 180+ travellers</span>
+            </div>
+          </div>
+
+          <p class="booking-section_copy text-style-small">
+            Read honest reviews and, if you prefer, request your reservation directly through our
+            TripAdvisor listing.
+          </p>
+
+          <ol
+            class="booking-section_perks"
+            role="list"
+          >
+            {perks.map((perk, index) => (
+              <li class="booking-section_perk">
+                <span
+                  aria-hidden="true"
+                  class="booking-section_index"
+                >
+                  0{index + 1}
+                </span>
+                <span class="text-style-small">{perk}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <a
+          class="button_wrap is-full booking-section_cta"
+          href="/#reviews"
+        >
+          <span class="button_text text-style-trim">Check reviews &amp; book</span>
+          <span
+            aria-hidden="true"
+            class="button_badge"
+          >
+            <span class="button_arrows">
+              <ArrowUpRightIcon class="button_arrow button_arrow-default" />
+              <ArrowRightIcon class="button_arrow button_arrow-hover" />
+            </span>
+          </span>
+        </a>
+      </aside>
+    </div>
+  </div>
+)}
+
+<style>
+  @layer components {
+    .booking-section_shell {
+      --_shell-bg: var(--light-300);
+
+      inline-size: 100%;
+      padding: var(--card-shell-padding);
+      border-radius: var(--card-radius);
+      border: 0.125rem solid var(--gold);
+      background-color: var(--_shell-bg);
+      transition: border-color var(--hover-duration) var(--ease-snappy);
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--sahara-300);
+        }
+      }
+    }
+
+    .booking-section_grid {
+      --_seam-width: 2px;
+      --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
+      --_frame-border-width: var(--border-width);
+      --_frame-border: var(--_frame-border-width) solid
+        color-mix(in oklch, var(--dark-900) 16%, transparent);
+      --_inner-radius: calc(var(--card-inner-radius) - var(--_frame-border-width));
+
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      inline-size: 100%;
+      align-items: stretch;
+      border: var(--_frame-border);
+      border-radius: var(--card-inner-radius);
+      background-color: transparent;
+      background-clip: padding-box;
+
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+      }
+    }
+
+    .booking-section_grid :global(.booking-modal_wrap.is-inline) {
+      z-index: 1;
+      block-size: 100%;
+    }
+
+    .booking-section_grid :global(.booking-modal_card) {
+      max-width: none;
+      block-size: 100%;
+      border: 0;
+      box-shadow: none;
+      border-radius: var(--_inner-radius) var(--_inner-radius) 0 0;
+
+      @media (width >= 64rem) {
+        border-radius: var(--_inner-radius) 0 0 var(--_inner-radius);
+      }
+    }
+
+    .booking-section_aside {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1rem, calc(0.75rem + 1.2vw), 1.5rem);
+      padding: clamp(1.125rem, calc(0.85rem + 1.8vw), 2rem);
+      min-inline-size: 0;
+      border: 0;
+      border-block-start: var(--_seam-width) dashed var(--_seam-color);
+      border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
+      background-color: var(--background-3);
+      color: var(--text);
+
+      /* Sub-pixel-immune semicircular notches along the dashed tear line */
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: calc(var(--_seam-width) * -0.5);
+        inline-size: 0.625rem;
+        block-size: 1.25rem;
+        background-color: var(--_shell-bg);
+        border: var(--_frame-border);
+        transform: translateY(-50%);
+        pointer-events: none;
+
+        @media (width >= 30rem) {
+          inline-size: 0.875rem;
+          block-size: 1.75rem;
+        }
+      }
+
+      &::before {
+        inset-inline-start: calc(var(--_frame-border-width) * -1);
+        border-inline-start: 0;
+        border-radius: 0 var(--radius-round) var(--radius-round) 0;
+        box-shadow: -0.1875rem 0 0 0 var(--_shell-bg);
+      }
+
+      &::after {
+        inset-inline-end: calc(var(--_frame-border-width) * -1);
+        border-inline-end: 0;
+        border-radius: var(--radius-round) 0 0 var(--radius-round);
+        box-shadow: 0.1875rem 0 0 0 var(--_shell-bg);
+      }
+
+      @media (width >= 64rem) {
+        border-block-start: 0;
+        border-inline-start: var(--_seam-width) dashed var(--_seam-color);
+        border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
+
+        &::before,
+        &::after {
+          inline-size: 1.75rem;
+          block-size: 0.875rem;
+          inset-inline: calc(-0.875rem - var(--_seam-width) * 0.5) auto;
+          transform: none;
+        }
+
+        &::before {
+          inset-block: calc(var(--_frame-border-width) * -1) auto;
+          border: var(--_frame-border);
+          border-block-start: 0;
+          border-radius: 0 0 var(--radius-round) var(--radius-round);
+          box-shadow: 0 -0.1875rem 0 0 var(--_shell-bg);
+        }
+
+        &::after {
+          inset-block: auto calc(var(--_frame-border-width) * -1);
+          border: var(--_frame-border);
+          border-block-end: 0;
+          border-radius: var(--radius-round) var(--radius-round) 0 0;
+          box-shadow: 0 0.1875rem 0 0 var(--_shell-bg);
+        }
+      }
+    }
+
+    .booking-section_eyebrow {
+      margin: 0 0 clamp(0.375rem, calc(0.25rem + 0.4vw), 0.75rem);
+      font-family: var(--mono-family);
+      font-size: clamp(0.6875rem, calc(0.64rem + 0.25vw), 0.8125rem);
+      font-weight: var(--primary-medium);
+      color: var(--gold);
+    }
+
+    .booking-section_copy {
+      margin: 0;
+      font-size: clamp(0.8125rem, calc(0.78rem + 0.2vw), 0.875rem);
+      color: var(--text-2);
+    }
+
+    .booking-section_perks {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.625rem, calc(0.5rem + 0.4vw), 0.875rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .booking-section_perk {
+      display: grid;
+      grid-template-columns: clamp(1.75rem, calc(1.6rem + 0.4vw), 2rem) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(0.5rem, calc(0.4rem + 0.4vw), 0.75rem);
+
+      & .text-style-small {
+        font-size: clamp(0.8125rem, calc(0.78rem + 0.2vw), 0.875rem);
+      }
+    }
+
+    .booking-section_index {
+      display: grid;
+      place-items: center;
+      inline-size: clamp(1.75rem, calc(1.6rem + 0.4vw), 2rem);
+      block-size: clamp(1.75rem, calc(1.6rem + 0.4vw), 2rem);
+      border: var(--card-border);
+      border-radius: var(--radius-round);
+      font-family: var(--mono-family);
+      font-size: clamp(0.6875rem, calc(0.65rem + 0.15vw), 0.75rem);
+      font-weight: var(--primary-semibold);
+      color: var(--gold);
+    }
+
+    .booking-section_top {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.875rem, calc(0.7rem + 1vw), 1.5rem);
+      min-inline-size: 0;
+    }
+
+    .booking-section_head {
+      text-align: center;
+
+      & h3 {
+        font-size: clamp(1.25rem, calc(1rem + 1.15vw), 1.75rem);
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+    }
+
+    .booking-section_seal {
+      display: grid;
+      place-items: center;
+      align-self: center;
+      inline-size: clamp(4.75rem, calc(4rem + 2.5vw), 7rem);
+      block-size: clamp(4.75rem, calc(4rem + 2.5vw), 7rem);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--radius-round);
+      color: var(--gold);
+
+      & svg {
+        inline-size: clamp(2.875rem, calc(2.4rem + 1.5vw), 4.25rem);
+        block-size: clamp(2.875rem, calc(2.4rem + 1.5vw), 4.25rem);
+      }
+    }
+
+    .booking-section_rating {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      max-inline-size: 100%;
+      gap: clamp(0.5rem, calc(0.4rem + 0.4vw), 0.75rem);
+      padding: clamp(0.5rem, calc(0.4rem + 0.35vw), 0.625rem)
+        clamp(0.75rem, calc(0.6rem + 0.6vw), 1rem);
+      border: var(--card-border);
+      border-radius: var(--radius-small);
+      background-color: var(--background);
+    }
+
+    .booking-section_score {
+      font-family: var(--mono-family);
+      font-size: clamp(1.375rem, calc(1.15rem + 0.75vw), 1.75rem);
+      font-weight: var(--primary-semibold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    .booking-section_score-label {
+      font-size: clamp(0.75rem, calc(0.72rem + 0.2vw), 0.875rem);
+      color: var(--text);
+    }
+
+    .booking-section_score-sub {
+      display: block;
+      color: var(--gold);
+      font-weight: var(--primary-medium);
+    }
+
+    .booking-section_cta {
+      margin-block-start: auto;
+      min-inline-size: 0;
+      font-size: clamp(0.8125rem, calc(0.78rem + 0.25vw), 0.9375rem);
+    }
+  }
+</style>

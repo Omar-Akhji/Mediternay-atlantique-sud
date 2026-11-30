@@ -1,8 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import { slotContent } from "@/utils/slots.ts";
-
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
@@ -12,6 +10,8 @@ interface Props extends HTMLAttributes<"div"> {
   dossierCode?: string;
   /** Main editorial dossier heading displayed at the top of the unboxed flow. */
   dossierTitle?: string;
+  /** Accessible landmark label for the sticky sidebar column. */
+  asideLabel?: string;
   /** HTML ID for the dossier heading. Defaults to `dossier-title`. */
   headingId?: string;
 }
@@ -21,16 +21,17 @@ const {
   anchors = [],
   dossierCode,
   dossierTitle,
+  asideLabel = "Route navigation and details",
   headingId = "dossier-title",
   class: className,
   ...rest
 } = Astro.props;
 
-const mainContent = await slotContent(Astro.slots);
-const asideContent = await slotContent(Astro.slots, "aside");
+const hasMain = Astro.slots.has("default");
+const hasAside = Astro.slots.has("aside");
 ---
 
-{render && mainContent && (
+{render && hasMain && (
   <div
     class:list={["trip-dossier_wrap", className]}
     {...rest}
@@ -81,9 +82,9 @@ const asideContent = await slotContent(Astro.slots, "aside");
         </div>
       </article>
 
-      {asideContent && (
+      {hasAside && (
         <aside
-          aria-label="Rate estimator and desk details"
+          aria-label={asideLabel}
           class="trip-dossier_aside"
         >
           <slot name="aside" />
@@ -154,7 +155,7 @@ const asideContent = await slotContent(Astro.slots, "aside");
       font-weight: var(--primary-semibold);
     }
 
-    /* Golden Ratio (1.618fr / 1fr) unboxed editorial spread + sticky booking column */
+    /* Editorial details spread + compact sticky route index column */
     .trip-dossier_grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -162,7 +163,8 @@ const asideContent = await slotContent(Astro.slots, "aside");
       align-items: start;
 
       @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 15.5rem;
+        column-gap: var(--fib-lg);
       }
     }
 
@@ -187,7 +189,7 @@ const asideContent = await slotContent(Astro.slots, "aside");
       font-size: 0.75rem;
       font-weight: var(--primary-semibold);
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.01em;
       color: var(--gold);
     }
 
@@ -222,17 +224,29 @@ const asideContent = await slotContent(Astro.slots, "aside");
 
     .trip-dossier_chapter-bar {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--fib-sm);
     }
 
     .trip-dossier_chapter-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fib-sm);
       font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
+      font-size: var(--h4);
+      font-weight: var(--h4-font-weight);
+      line-height: var(--h4-line-height);
       font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      color: var(--text-2);
       flex: none;
+
+      &::after {
+        content: "";
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-radius: var(--radius-round);
+        background-color: var(--gold);
+      }
     }
 
     .trip-dossier_chapter-title {
@@ -247,30 +261,21 @@ const asideContent = await slotContent(Astro.slots, "aside");
       line-height: var(--line-height-huge);
     }
 
-    /* Hairline 2-column accommodation ledger (unboxed, container-queried) */
+    /* Accommodation tiers share the same block design and spacing as the Not included / Good to know blocks */
     .trip-dossier_tier-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--fib-md);
-      margin-top: var(--fib-sm);
-
-      @container dossier (width >= 38rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--fib-lg);
-      }
+      gap: var(--fib-lg);
+      padding-top: var(--fib-lg);
+      border-top: var(--border-width) solid var(--border);
     }
 
     .trip-dossier_tier-entry {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: var(--fib-sm);
-      padding-top: var(--fib-md);
-      border-top: var(--border-width) solid var(--border);
-
-      &.is-featured {
-        border-top: 0.125rem solid var(--gold);
-      }
+      padding-inline-start: var(--fib-md);
+      border-inline-start: 0.125rem solid var(--gold);
     }
 
     .trip-dossier_tier-head {
@@ -283,8 +288,12 @@ const asideContent = await slotContent(Astro.slots, "aside");
 
     .trip-dossier_tier-name {
       margin: 0;
-      font-size: 1rem;
-      font-weight: var(--primary-semibold);
+      font-family: var(--h5-font-family);
+      font-size: var(--h5);
+      font-weight: var(--h5-font-weight);
+      line-height: var(--h5-line-height);
+      letter-spacing: var(--h5-letter-spacing);
+      text-transform: var(--h5-text-transform);
       color: var(--text);
     }
 
@@ -303,8 +312,6 @@ const asideContent = await slotContent(Astro.slots, "aside");
     }
 
     .trip-dossier_tier-foot {
-      padding-top: var(--fib-sm);
-      border-top: var(--border-width) solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 0.25rem;

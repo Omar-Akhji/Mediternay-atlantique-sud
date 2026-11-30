@@ -9,5 +9,5 @@ export async function slotContent(slots: Slots, name = "default"): Promise<strin
     return "";
   }
   const html = await slots.render(name);
-  return html.replaceAll(/<!--[\s\S]*?-->/gu, "").trim();
+  return html.replaceAll(/<!--[\s\S]*?-->/gu, "").trim() ? html : "";
 }

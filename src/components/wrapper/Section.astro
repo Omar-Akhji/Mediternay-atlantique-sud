@@ -1,8 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import { slotContent } from "@/utils/slots.ts";
-
 type SectionSpace = "none" | "even" | "small" | "medium" | "large" | "navoverlap";
 
 type ContainerGap =
@@ -50,11 +48,11 @@ const padSuffix: Partial<Record<SectionSpace, string>> = { none: "0", even: "sit
 const padClass = (side: "top" | "bottom", value: SectionSpace) =>
   Boolean(value) && value !== "medium" && `padding-${side}-${padSuffix[value] ?? value}`;
 
-const content = await slotContent(Astro.slots);
-const background = await slotContent(Astro.slots, "background");
+const hasContent = Astro.slots.has("default");
+const hasBackground = Astro.slots.has("background");
 ---
 
-{render && (content || background) && (
+{render && (hasContent || hasBackground) && (
   <section
     class:list={[
       "section",
@@ -67,13 +65,13 @@ const background = await slotContent(Astro.slots, "background");
     ]}
     {...rest}
   >
-    <Fragment set:html={background} />
-    {content && (
+    {hasBackground && <slot name="background" />}
+    {hasContent && (
       <div
         class:list={["container", gap !== "8" && `gap-${gap}`, containerClass, containerAttrsClass]}
         {...containerRest}
       >
-        <Fragment set:html={content} />
+        <slot />
       </div>
     )}
   </section>

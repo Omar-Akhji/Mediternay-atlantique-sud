@@ -106,7 +106,7 @@ itinerary:
       Mohammed V Airport."
 included:
   - "Private air-conditioned Mercedes V-Class or executive SUV with licensed driver"
-  - "7 nights handpicked historic riads with daily Moroccan breakfast"
+  - "7 nights in vetted historic riads with daily Moroccan breakfast"
   - "State-certified local cultural guides in Rabat, Volubilis, Fes & Marrakech"
   - "Hassan II Mosque interior guided entry ticket"
   - "Airport arrival meet-and-greet and departure transfer"
@@ -116,11 +116,11 @@ excluded:
   - "Optional cooking class or hammam upgrades & gratuities"
 accommodationTiers:
   - tier: "Boutique Handpicked"
-    examples: "Riad Dar El Kebira · Lina Ryad · Riad Fes Maya · Riad El Fenn / Dar Anika"
-    notes: "Restored courtyard riads chosen for peaceful architecture and medina access."
+    examples: "Riad Dar El Kebira, Lina Ryad, Riad Fes Maya, Riad El Fenn / Dar Anika"
+    notes: "Restored courtyard riads chosen for quiet architecture and medina access."
   - tier: "Signature Luxury (5-Star)"
-    examples: "The View Rabat · Riad Fes Relais & Châteaux · La Mamounia / Royal Mansour"
-    notes: "Iconic five-star palace suites with private butler and concierge privileges."
+    examples: "The View Rabat, Riad Fes Relais & Châteaux, La Mamounia / Royal Mansour"
+    notes: "Five-star historic palace hotels with dedicated suite and concierge service."
 ---
 
 Ideal for first-time visitors arriving via Casablanca, this 8-day cultural loop weaves together

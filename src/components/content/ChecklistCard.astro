@@ -1,6 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import CheckSmallIcon from "@/components/icons/CheckSmallIcon.astro";
+import DotSmallIcon from "@/components/icons/DotSmallIcon.astro";
+import MinusSmallIcon from "@/components/icons/MinusSmallIcon.astro";
+
 interface Props extends HTMLAttributes<"article"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
@@ -44,44 +48,9 @@ const HeadingTag = headingTag;
             aria-hidden="true"
             class="checklist-card_mark"
           >
-            {variant === "check" && (
-              <svg
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.5"
-                viewBox="0 0 16 16"
-              >
-                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-              </svg>
-            )}
-            {variant === "minus" && (
-              <svg
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="1.5"
-                viewBox="0 0 16 16"
-              >
-                <path d="M3.5 8h9" />
-              </svg>
-            )}
-            {variant === "dot" && (
-              <svg
-                aria-hidden="true"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-              >
-                <circle
-                  cx="8"
-                  cy="8"
-                  r="2.25"
-                />
-              </svg>
-            )}
+            {variant === "check" && <CheckSmallIcon />}
+            {variant === "minus" && <MinusSmallIcon />}
+            {variant === "dot" && <DotSmallIcon />}
           </span>
           <span>{item}</span>
         </li>

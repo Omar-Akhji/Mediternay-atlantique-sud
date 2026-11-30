@@ -39,9 +39,11 @@ const { theme = "light", schemaType = "WebPage", ...seo } = Astro.props;
       <slot />
     </main>
     <Footer />
-    <MobileBottomNav />
+    <div class="bottom-dock_shell">
+      <MobileBottomNav />
+      <WhatsAppFloat />
+    </div>
     <ScrollProgressBar />
     <CookieConsent />
-    <WhatsAppFloat />
   </body>
 </html>

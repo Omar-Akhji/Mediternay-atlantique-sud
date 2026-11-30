@@ -122,7 +122,7 @@ if (render && import.meta.env.DEV) {
         <div class="card_visual">
           <Img
             alt={imageAlt ?? ""}
-            class={variant === "stacked" ? "card_img-specimen" : undefined}
+            class:list={[variant === "stacked" && "card_img-specimen"]}
             src={image!}
           />
           {variant === "cover" && <Overlay variant="gradient" />}

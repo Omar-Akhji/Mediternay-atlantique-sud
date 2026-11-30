@@ -1,13 +1,11 @@
 ---
-import destEssaouira from "@/assets/images/dest-essaouira-medina.webp";
 import Button from "@/components/Button.astro";
-import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import CtaBanner from "@/components/content/CtaBanner.astro";
+import DossierComparisonCards from "@/components/content/DossierComparisonCards.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import LegalDocument from "@/components/content/LegalDocument.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import { BUSINESS_INFO } from "@/consts.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -19,13 +17,13 @@ const breadcrumbs = [
 ];
 
 const sections = [
-  { id: "cookie-controls", label: "Your live consent settings" },
-  { id: "what-are-cookies", label: "What cookies and browser storage are" },
-  { id: "storage-inventory", label: "Complete storage inventory" },
-  { id: "cookie-categories", label: "Storage categories we define" },
-  { id: "third-party-services", label: "External services and links" },
-  { id: "browser-controls", label: "Browser controls and signals" },
-  { id: "cookie-contact", label: "Policy updates and contact" },
+  { id: "cookie-controls", label: "Live Settings" },
+  { id: "what-are-cookies", label: "How It Works" },
+  { id: "storage-inventory", label: "Inventory" },
+  { id: "cookie-categories", label: "Categories" },
+  { id: "third-party-services", label: "External Links" },
+  { id: "browser-controls", label: "Browser Signals" },
+  { id: "cookie-contact", label: "Updates & Desk" },
 ] as const;
 
 const storageHeaders = ["Key name", "Mechanism", "Category", "Purpose", "Duration"] as const;
@@ -46,9 +44,27 @@ const necessaryItems = [
 ] as const;
 
 const optionalItems = [
-  "Experience preferences (opt-in): reserves permission to save display settings such as preferred currency or route filters.",
+  "Experience preferences (opt-in): reserves permission to save display settings such as route filters.",
   "Privacy-first analytics (opt-in): no third-party analytics or ad scripts are currently loaded on this website.",
   "You can grant, withdraw, or reset optional permission at any time from this page or the footer.",
+] as const;
+
+const storageCategoryCards = [
+  {
+    badge: "Always active",
+    featured: true,
+    footerLabel: "First-party device key",
+    footerValue: "180-day localStorage",
+    items: necessaryItems,
+    title: "Strictly necessary storage",
+  },
+  {
+    badge: "Off by default",
+    footerLabel: "Opt-in consent",
+    footerValue: "Change or reset anytime",
+    items: optionalItems,
+    title: "Optional categories",
+  },
 ] as const;
 ---
 
@@ -61,13 +77,11 @@ const optionalItems = [
     {breadcrumbs}
     ctaHref="#cookie-controls"
     ctaLabel="Manage cookie preferences"
-    description={`Transparent first-party storage disclosure for ${BUSINESS_INFO.legalName}. Zero third-party advertising pixels or behavioral trackers run on this site.`}
-    image={destEssaouira}
-    imageAlt="Atlantic waves meeting the fortified stone ramparts of Essaouira medina in Morocco"
+    description={`First-party browser storage disclosure for ${BUSINESS_INFO.legalName}. Zero third-party advertising pixels or behavioral trackers run on this site.`}
+    kicker="Browser storage, consent, and zero ad tracking"
     pageNumber="13"
-    subtitle="BROWSER STORAGE, CONSENT & ZERO AD TRACKING"
-    titleLeft="COOKIE"
-    titleRight="POLICY"
+    title="Cookie Policy"
+    variant="compact"
   />
 
   <Section
@@ -77,6 +91,8 @@ const optionalItems = [
   >
     <LegalDocument
       activePolicy="cookies"
+      dossierCode="Storage dossier, 7 clauses"
+      dossierTitle="First-party storage & live consent controls"
       governingLaw="Moroccan Law No. 09-08 (CNDP) & EU ePrivacy principles"
       lastUpdatedIso="2026-11-27"
       lastUpdatedLabel="November 27, 2026"
@@ -84,10 +100,18 @@ const optionalItems = [
     >
       <section
         aria-labelledby="heading-cookie-controls"
-        class="legal-doc_section"
+        class="trip-dossier_chapter-first legal-doc_section"
         id="cookie-controls"
       >
-        <h2 id="heading-cookie-controls">1. Your live consent settings</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">01</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-cookie-controls"
+          >
+            Your live consent settings
+          </h3>
+        </div>
         <p>
           You control how your browser stores preferences on Mediterany Atlantic Sud. Change your
           choices or wipe the stored consent record at any moment using the controls below or the
@@ -125,10 +149,18 @@ const optionalItems = [
 
       <section
         aria-labelledby="heading-what-are-cookies"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="what-are-cookies"
       >
-        <h2 id="heading-what-are-cookies">2. What cookies and browser storage are</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">02</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-what-are-cookies"
+          >
+            What cookies and browser storage are
+          </h3>
+        </div>
         <p>
           Cookies are small text files placed on your device by a website. Modern browsers also
           provide <code>localStorage</code>, a first-party key-value store that stays inside your
@@ -144,10 +176,18 @@ const optionalItems = [
 
       <section
         aria-labelledby="heading-storage-inventory"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="storage-inventory"
       >
-        <h2 id="heading-storage-inventory">3. Complete storage inventory</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">03</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-storage-inventory"
+          >
+            Complete storage inventory
+          </h3>
+        </div>
         <p>
           The table below lists every cookie and browser storage key actively written by this
           domain. No third-party marketing or retargeting cookies exist on this site.
@@ -161,38 +201,42 @@ const optionalItems = [
 
       <section
         aria-labelledby="heading-cookie-categories"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="cookie-categories"
       >
-        <h2 id="heading-cookie-categories">4. Storage categories we define</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">04</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-cookie-categories"
+          >
+            Storage categories we define
+          </h3>
+        </div>
         <p>
           Our preference dialog separates essential site operation from optional features so you
           never have to accept tracking just to read route details.
         </p>
-        <Grid
-          medium={2}
-          variant="columns"
-          xsmall={1}
-        >
-          <ChecklistCard
-            heading="Strictly necessary storage"
-            items={necessaryItems}
-            variant="check"
-          />
-          <ChecklistCard
-            heading="Optional categories (off by default)"
-            items={optionalItems}
-            variant="dot"
-          />
-        </Grid>
+        <DossierComparisonCards
+          cards={storageCategoryCards}
+          headingTag="h4"
+        />
       </section>
 
       <section
         aria-labelledby="heading-third-party-services"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="third-party-services"
       >
-        <h2 id="heading-third-party-services">5. External services and links</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">05</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-third-party-services"
+          >
+            External services and links
+          </h3>
+        </div>
         <p>
           Several action buttons on this website let you contact our Marrakech desk directly through
           external tools:
@@ -215,10 +259,18 @@ const optionalItems = [
 
       <section
         aria-labelledby="heading-browser-controls"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="browser-controls"
       >
-        <h2 id="heading-browser-controls">6. Browser controls and signals</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">06</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-browser-controls"
+          >
+            Browser controls and signals
+          </h3>
+        </div>
         <p>
           In addition to our on-site consent controls, you can inspect, block, or delete cookies and
           site storage at any time inside your browser settings (Chrome, Safari, Firefox, or Edge).
@@ -234,10 +286,18 @@ const optionalItems = [
 
       <section
         aria-labelledby="heading-cookie-contact"
-        class="legal-doc_section"
+        class="trip-dossier_chapter legal-doc_section"
         id="cookie-contact"
       >
-        <h2 id="heading-cookie-contact">7. Policy updates and contact</h2>
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">07</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="heading-cookie-contact"
+          >
+            Policy updates and contact
+          </h3>
+        </div>
         <p>
           If we introduce any new storage key or optional analytics tool in the future, we will
           update the storage inventory above before activating it and request fresh opt-in consent.

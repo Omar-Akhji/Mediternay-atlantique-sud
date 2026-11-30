@@ -1,0 +1,195 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /**
+   * Two comparison cards rendered side-by-side (`Private departure` / `Small-Group Shared`
+   * anatomy).
+   */
+  cards: readonly [ComparisonCardItem, ComparisonCardItem];
+  /** Semantic heading level for the card titles. Defaults to `h4`. */
+  headingTag?: "h3" | "h4" | "h5";
+}
+
+export interface ComparisonCardItem {
+  /** Card title shown in the top header row. */
+  title: string;
+  /** Concise status or category pill badge beside the title. */
+  badge: string;
+  /** Highlight this card with the featured gold border and warm tint. */
+  featured?: boolean;
+  /** Ordered comparison bullet items (`Lead: detail` splits into bold lead). */
+  items: readonly string[];
+  /** Muted monospace label shown above the footer value. */
+  footerLabel: string;
+  /** Primary footer value highlighted at the bottom of the card. */
+  footerValue: string;
+}
+
+const { render = true, cards, headingTag = "h4", class: className, ...rest } = Astro.props;
+
+const HeadingTag = headingTag;
+
+function splitLeadItem(text: string): { lead: string | null; rest: string } {
+  const separatorIndex = text.indexOf(": ");
+  if (separatorIndex === -1) {
+    return { lead: null, rest: text };
+  }
+  return { lead: text.slice(0, separatorIndex), rest: text.slice(separatorIndex + 2) };
+}
+---
+
+{render && cards.length === 2 && (
+  <div
+    class:list={["dossier-compare_grid", className]}
+    {...rest}
+  >
+    {cards.map((card) => (
+      <article class:list={["dossier-compare_card", card.featured && "is-featured"]}>
+        <div>
+          <div class="dossier-compare_head">
+            <HeadingTag class="dossier-compare_title">{card.title}</HeadingTag>
+            <span class:list={["dossier-compare_badge", card.featured && "is-gold"]}>
+              {card.badge}
+            </span>
+          </div>
+          <ul
+            class="dossier-compare_list"
+            role="list"
+          >
+            {card.items.map((item) => {
+              const parts = splitLeadItem(item);
+              return (
+                <li class="dossier-compare_item">
+                  {parts.lead ?
+                    <Fragment>
+                      <strong>{parts.lead}:</strong> {parts.rest}
+                    </Fragment>
+                  : item}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div class="dossier-compare_foot">
+          <span class="dossier-compare_foot-label">{card.footerLabel}</span>
+          <span class:list={["dossier-compare_foot-value", card.featured && "is-gold"]}>
+            {card.footerValue}
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .dossier-compare_grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+
+      @media (width < 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .dossier-compare_card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      min-inline-size: 0;
+      padding: 1.125rem;
+      border-radius: var(--card-inner-radius);
+      border: var(--border-width) solid var(--border);
+      background-color: var(--background);
+
+      &.is-featured {
+        border: 0.125rem solid color-mix(in oklch, var(--gold) 45%, transparent);
+        background-color: var(--background-3);
+      }
+    }
+
+    .dossier-compare_head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block-end: 0.625rem;
+      border-block-end: var(--border-width) solid var(--border);
+    }
+
+    .dossier-compare_title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .dossier-compare_badge {
+      padding: 0.2rem 0.625rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border);
+      background-color: var(--background-2);
+      font-family: var(--mono-family);
+      font-size: 0.6875rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+
+      &.is-gold {
+        border-color: color-mix(in oklch, var(--gold) 40%, transparent);
+        background-color: color-mix(in oklch, var(--gold) 12%, transparent);
+        color: var(--gold);
+      }
+    }
+
+    .dossier-compare_list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin: 0.625rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dossier-compare_item {
+      font-size: var(--text-small);
+      line-height: 1.55;
+      color: var(--text-2);
+
+      & strong {
+        color: var(--text);
+        font-weight: var(--primary-semibold);
+      }
+    }
+
+    .dossier-compare_foot {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-block-start: 0.625rem;
+      border-block-start: var(--border-width) solid var(--border);
+      font-family: var(--mono-family);
+    }
+
+    .dossier-compare_foot-label {
+      font-size: 0.75rem;
+      color: var(--text-2);
+    }
+
+    .dossier-compare_foot-value {
+      font-size: 1rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+
+      &.is-gold {
+        color: var(--gold);
+      }
+    }
+  }
+</style>

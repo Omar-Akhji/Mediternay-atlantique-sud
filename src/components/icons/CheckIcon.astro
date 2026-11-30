@@ -1,0 +1,26 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{render && (
+  <svg
+    aria-hidden="true"
+    class:list={[className]}
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.8"
+    viewBox="0 0 20 20"
+    {...rest}
+  >
+    <path d="M4 10.5 8 14.5 16 5.5" />
+  </svg>
+)}

@@ -6,6 +6,8 @@ import close from "@/assets/icons/close.svg";
 import pause from "@/assets/icons/pause.svg";
 import play from "@/assets/icons/play.svg";
 import Icon from "@/components/media/Icon.astro";
+import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
+import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import { slotContent } from "@/utils/slots.ts";
 
 type Emphasis = "primary" | "secondary";
@@ -147,32 +149,8 @@ const named = {
         class="button_badge"
       >
         <span class="button_arrows">
-          <svg
-            aria-hidden="true"
-            class="button_arrow button_arrow-default"
-            fill="none"
-            focusable="false"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-          </svg>
-          <svg
-            aria-hidden="true"
-            class="button_arrow button_arrow-hover"
-            fill="none"
-            focusable="false"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-          </svg>
+          <ArrowUpRightIcon class="button_arrow button_arrow-default" />
+          <ArrowRightIcon class="button_arrow button_arrow-hover" />
         </span>
       </span>
     )}

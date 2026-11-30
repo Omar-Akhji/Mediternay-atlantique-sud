@@ -301,7 +301,7 @@ onBeforeUnmount(() => {
           <div class="tourneo-stack_title-group">
             <div class="eyebrow_wrap">
               <p class="eyebrow_text text-style-small">
-                Private Touring Fleet · Scroll to Turn &amp; Inspect Cabin
+                Private touring fleet, scroll to turn and inspect cabin
               </p>
             </div>
             <h2 class="text-style-h2 tourneo-stack_heading">Ford Tourneo Custom 2025</h2>
