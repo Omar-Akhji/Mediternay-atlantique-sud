@@ -5,8 +5,8 @@
 
 .heading,
 .text {
-  margin-top: var(--_margin-top);
-  max-width: var(--_mw, none);
+  margin-block-start: var(--_margin-top);
+  max-inline-size: var(--_mw, none);
 }
 
 .eyebrow_wrap + .heading {
@@ -20,7 +20,7 @@
   border-inline-start: 0.125rem solid var(--gold);
   padding-inline-start: var(--space-4);
   padding-block: 0.25rem;
-  max-width: min(var(--_mw, 60ch), 64ch);
+  max-inline-size: min(var(--_mw, 60ch), 64ch);
   color: var(--text-2);
 }
 
@@ -43,17 +43,16 @@
 
 /* Section header bottom divider matching AmsirarTrip (pb-6 sm:pb-8 + hairline rule) */
 .container > .layout:has(.heading):not(:last-child) {
-  padding-bottom: 1.5rem;
-  border-bottom: var(--border-width) solid var(--border);
+  padding-block-end: 1.5rem;
+  border-block-end: var(--border-width) solid var(--border);
 
   @media (width >= 48rem) {
-    padding-bottom: 2rem;
+    padding-block-end: 2rem;
   }
 }
 
 .section {
-  padding-top: var(--section-space-medium);
-  padding-bottom: var(--section-space-medium);
+  padding-block: var(--section-space-medium);
   background-color: var(--background);
   color: var(--text);
   display: flex;
@@ -69,8 +68,8 @@
 }
 
 .container {
-  width: var(--site-width);
-  max-width: var(--max-width-main);
+  inline-size: var(--site-width);
+  max-inline-size: var(--max-width-main);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -88,26 +87,25 @@
   }
 
   & > * {
-    min-width: 0;
+    min-inline-size: 0;
   }
 
   & > [class] {
-    margin-top: 0;
-    margin-bottom: 0;
+    margin-block: 0;
   }
 }
 
 .button-wrapper {
-  margin-top: var(--space-5);
+  margin-block-start: var(--space-5);
   display: flex;
   flex-flow: wrap;
   align-items: center;
   justify-content: var(--_alignment, start);
   gap: var(--space-3) var(--space-3);
-  max-width: 100%;
+  max-inline-size: 100%;
 
   @media (width >= 48rem) {
-    margin-top: var(--space-6);
+    margin-block-start: var(--space-6);
   }
 }
 
@@ -115,8 +113,8 @@
   background-color: var(--background-skeleton);
 
   &.densities {
-    width: auto;
-    max-width: 100%;
+    inline-size: auto;
+    max-inline-size: 100%;
   }
 
   &.transparent {
@@ -127,7 +125,7 @@
 
 .video {
   background-color: var(--background-skeleton);
-  height: auto;
+  block-size: auto;
 
   &.transparent {
     background-color: transparent;
@@ -140,8 +138,8 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 /* Flex */
@@ -199,25 +197,28 @@
 /* Trim, clamp & cover */
 :is(.margin-trim, .heading, .text, .layout > *) {
   & > :first-child {
-    margin-top: 0;
+    margin-block-start: 0;
   }
 
   & > :last-child {
-    margin-bottom: 0;
+    margin-block-end: 0;
   }
 }
 
 [class*="line-clamp"] {
   display: -webkit-box;
-  line-clamp: 1;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+
+  @supports (line-clamp: 1) {
+    line-clamp: 1;
+  }
 }
 
 .cover-absolute {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   position: absolute;
   inset: 0%;
 }

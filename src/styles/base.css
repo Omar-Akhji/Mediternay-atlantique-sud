@@ -469,14 +469,25 @@ html {
 
 html,
 body {
-  overflow-x: clip;
-  scrollbar-width: none;
+  @supports not (overflow-inline: clip) {
+    /* eslint-disable-next-line css/prefer-logical-properties -- fallback for engines without overflow-inline */
+    overflow-x: clip;
+  }
+
+  @supports (scrollbar-width: none) {
+    scrollbar-width: none;
+  }
+
+  @supports (overflow-inline: clip) {
+    overflow-inline: clip;
+  }
+
   -ms-overflow-style: none;
 
   &::-webkit-scrollbar {
     display: none;
-    width: 0;
-    height: 0;
+    inline-size: 0;
+    block-size: 0;
     background: transparent;
   }
 }
@@ -484,11 +495,19 @@ body {
 body {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-block-size: 100svb;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+
+  @supports not (overflow-inline: clip) {
+    /* eslint-disable-next-line css/prefer-logical-properties -- fallback for engines without overflow-inline */
+    overflow-x: clip;
+  }
+
+  @supports (overflow-inline: clip) {
+    overflow-inline: clip;
+  }
 
   > main {
     display: flex;
@@ -498,7 +517,9 @@ body {
 }
 
 blockquote {
-  hanging-punctuation: first last;
+  @supports (hanging-punctuation: first last) {
+    hanging-punctuation: first last;
+  }
 }
 
 a {
@@ -518,19 +539,22 @@ video,
 canvas,
 svg {
   display: block;
-  max-width: 100%;
+  max-inline-size: 100%;
 }
 
 img,
 video {
-  width: 100%;
+  inline-size: 100%;
   object-fit: cover;
 }
 
 img {
-  height: auto;
+  block-size: auto;
   overflow: clip;
-  user-select: none;
+
+  @supports (user-select: none) {
+    user-select: none;
+  }
 }
 
 button {
@@ -554,13 +578,15 @@ label[for],
 
 button,
 label:has(input:is([type="radio"], [type="checkbox"])) {
-  user-select: none;
+  @supports (user-select: none) {
+    user-select: none;
+  }
 }
 
 input,
 textarea,
 select {
-  scroll-margin-bottom: 6.5rem;
+  scroll-margin-block-end: 6.5rem;
 }
 
 input,
@@ -772,7 +798,9 @@ h6,
 .eyebrow_text,
 .text-style-display,
 [class*="text-style-h"]:not(input, textarea, select) {
-  text-box: trim-both cap alphabetic;
+  @supports (text-box: trim-both cap alphabetic) {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 .theme-dark p {

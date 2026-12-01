@@ -56,18 +56,18 @@ const schema = [
   />
 
   <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
-    <CustomTripWizard client:visible={{ rootMargin: "200px" }} />
-  </Section>
-
-  <Section
     paddingBottom="small"
     paddingTop="small"
     theme="dark"
   >
     <TrustStrip items={t.home.trustPillars} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="small"
+    theme="light"
+  >
+    <CustomTripWizard client:visible={{ rootMargin: "200px" }} />
   </Section>
 </BaseLayout>
