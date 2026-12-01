@@ -159,13 +159,11 @@ const withinLimit = (widths: number[]) => {
   return kept.at(-1) === limit ? kept : [...kept, limit];
 };
 
-if (cropsToRatio && import.meta.env.DEV) {
-  const dropped = BREAKPOINTS.filter(
-    (w) => w <= (source as ImageMetadata).width && w > (widthLimit as number),
-  );
+if (source !== undefined && width !== undefined && height !== undefined && import.meta.env.DEV) {
+  const dropped = BREAKPOINTS.filter((w) => w <= source.width && w > (widthLimit as number));
   if (variant === "full-width" && dropped.length > 0) {
     console.warn(
-      `[lumos] <Img> crops to ${width}×${height}, which a ${source!.width}×${source!.height} source can only hold up to ${widthLimit}px wide. Widths ${dropped.join(", ")} were dropped rather than enlarged; a source that tall is needed to serve them.`,
+      `[lumos] <Img> crops to ${width}×${height}, which a ${source.width}×${source.height} source can only hold up to ${widthLimit}px wide. Widths ${dropped.join(", ")} were dropped rather than enlarged; a source that tall is needed to serve them.`,
     );
   }
 }

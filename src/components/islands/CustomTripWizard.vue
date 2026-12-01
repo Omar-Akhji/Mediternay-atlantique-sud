@@ -110,12 +110,24 @@ const errorEmailId = `${wizardDateUid}-error-email`;
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
-function formatIsoDay(iso: string): string {
-  const parts = iso.split("-", 3).map(Number);
-  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) {
-    return iso;
+function parseIsoDate(iso: string): Date | null {
+  const [year, month, day] = iso.split("-", 3).map(Number);
+  if (
+    year === undefined
+    || month === undefined
+    || day === undefined
+    || Number.isNaN(year)
+    || Number.isNaN(month)
+    || Number.isNaN(day)
+  ) {
+    return null;
   }
-  return dateFormatter.format(new Date(parts[0]!, parts[1]! - 1, parts[2]!));
+  return new Date(year, month - 1, day);
+}
+
+function formatIsoDay(iso: string): string {
+  const parsed = parseIsoDate(iso);
+  return parsed ? dateFormatter.format(parsed) : iso;
 }
 
 const formattedDateRange = computed(() => {
@@ -153,14 +165,12 @@ function syncDaysFromRange(payload: { endDate: string; startDate: string }) {
   if (!payload.startDate || !payload.endDate) {
     return;
   }
-  const startParts = payload.startDate.split("-", 3).map(Number);
-  const endParts = payload.endDate.split("-", 3).map(Number);
-  if (startParts.length !== 3 || endParts.length !== 3) {
+  const start = parseIsoDate(payload.startDate);
+  const end = parseIsoDate(payload.endDate);
+  if (!start || !end) {
     return;
   }
-  const startMs = new Date(startParts[0]!, startParts[1]! - 1, startParts[2]!).getTime();
-  const endMs = new Date(endParts[0]!, endParts[1]! - 1, endParts[2]!).getTime();
-  const spanDays = Math.round((endMs - startMs) / 86_400_000) + 1;
+  const spanDays = Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
   if (spanDays >= 3) {
     days.value = Math.min(16, Math.max(3, spanDays));
   }
@@ -1201,7 +1211,7 @@ async function copyBlueprint() {
 
   .trip-wizard_wrap {
     --_notch-bg: var(--background);
-    --_seam-width: 2px;
+    --_seam-width: var(--border-width);
     --_seam-color: color-mix(in oklch, var(--light-100) 44%, transparent);
     --_frame-border-width: var(--border-width);
     --_frame-border: var(--card-border);

@@ -129,7 +129,6 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
       display: grid;
       grid-template-columns: 3rem minmax(0, 1fr);
       border-block-end: var(--border-width) solid var(--border);
-      transition: background-color var(--hover-duration) var(--ease-snappy);
 
       @media (width >= 48rem) {
         grid-template-columns: 3.75rem minmax(0, 1fr);
@@ -137,12 +136,6 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
 
       &:last-child {
         border-block-end: 0;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: color-mix(in oklch, var(--text) 3%, transparent);
-        }
       }
     }
 

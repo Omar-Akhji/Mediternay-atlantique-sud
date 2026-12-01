@@ -7,16 +7,15 @@ import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import PageHero from "@/components/content/PageHero.astro";
-import TourPricingFormats from "@/components/content/TourPricingFormats.astro";
 import TourItineraryTracker from "@/components/content/TourItineraryTracker.astro";
+import TourPricingFormats from "@/components/content/TourPricingFormats.astro";
+import TourRouteSequence from "@/components/content/TourRouteSequence.astro";
 import TripDossier from "@/components/content/TripDossier.astro";
 import TripInfoCards from "@/components/content/TripInfoCards.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
-import RoadIcon from "@/components/icons/RoadIcon.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
 import RichText from "@/components/typography/RichText.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
@@ -268,15 +267,7 @@ const goodToKnowItems = [
       >
         Key stops along this itinerary
       </Heading>
-      <Paragraph class="tour-route-sequence">
-        <span>Route sequence:</span>
-        {tour.data.routeStops.map((stop, index) => (
-          <>
-            {index > 0 && <RoadIcon class="tour-route-sequence_road" />}
-            <span>{stop}</span>
-          </>
-        ))}
-      </Paragraph>
+      <TourRouteSequence stops={tour.data.routeStops} />
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}
@@ -309,21 +300,3 @@ const goodToKnowItems = [
     />
   </Section>
 </BaseLayout>
-
-<style>
-  @layer components {
-    .tour-route-sequence {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .tour-route-sequence_road {
-      inline-size: 0.75em;
-      block-size: 0.75em;
-      flex: none;
-      color: var(--gold);
-    }
-  }
-</style>

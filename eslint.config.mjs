@@ -393,7 +393,7 @@ export default defineConfig(
       "baseline-js/use-baseline": [
         "error",
         {
-          available: "widely",
+          available: "newly",
           ignoreFeatures: ["autonomous-custom-elements"],
           includeJsBuiltins: { preset: "type-aware" },
           includeWebApis: { preset: "type-aware" },
@@ -435,7 +435,7 @@ export default defineConfig(
             "view-transition-new",
             "view-transition-old",
           ],
-          available: "widely",
+          available: "newly",
         },
       ],
     },

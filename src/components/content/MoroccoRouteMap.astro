@@ -112,23 +112,23 @@ function dedupeRoutePlaces(places: readonly string[]): string[] {
 }
 
 function buildRouteEmbedUrl(places: readonly string[], mapType: "k" | "m" = "m"): string {
-  if (places.length < 2) {
+  const [origin, ...stops] = places;
+  if (!origin || stops.length === 0) {
     const fallback = new URLSearchParams({
       hl: "en",
       output: "embed",
-      q: places[0] ?? "Morocco",
+      q: origin ?? "Morocco",
       t: mapType,
       z: "7",
     });
     return `https://maps.google.com/maps?${fallback.toString()}`;
   }
-  const [origin, ...stops] = places;
   const params = new URLSearchParams({
     daddr: stops.join(" to:"),
     f: "d",
     hl: "en",
     output: "embed",
-    saddr: origin!,
+    saddr: origin,
     source: "s_d",
     t: mapType,
   });
@@ -165,7 +165,9 @@ function toWaypoints(ids: readonly RouteNode["id"][]): MapWaypoint[] {
 
 const hasActiveTour = activeStops.length > 0;
 const tourRoutePlaces =
-  hasActiveTour ? dedupeRoutePlaces(activeStops.map((stop) => resolveRoutePlace(stop))) : [];
+  hasActiveTour ?
+    dedupeRoutePlaces(activeStops.map((stop: string) => resolveRoutePlace(stop)))
+  : [];
 
 const tourCorridor: MapCorridor | null =
   hasActiveTour ?
@@ -179,7 +181,7 @@ const tourCorridor: MapCorridor | null =
       routePlaces: tourRoutePlaces,
       routeNote: `Driving route: ${activeStops.join(" → ")}`,
       directionsUrl: buildDirectionsUrl(tourRoutePlaces),
-      waypoints: activeStops.map((stop, idx) => ({
+      waypoints: activeStops.map((stop: string, idx: number) => ({
         id: `stop-${idx + 1}`,
         label: stop,
         query: resolveRoutePlace(stop),
@@ -295,7 +297,11 @@ const NATIONAL_CORRIDORS: readonly MapCorridor[] = [
 const CORRIDORS: readonly MapCorridor[] =
   tourCorridor ? [tourCorridor, ...NATIONAL_CORRIDORS.slice(1)] : NATIONAL_CORRIDORS;
 
-const defaultCorridor = CORRIDORS[0]!;
+const [firstCorridor] = CORRIDORS;
+if (!firstCorridor) {
+  throw new Error("Expected at least one route corridor.");
+}
+const defaultCorridor = firstCorridor;
 const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 ---
 
@@ -749,7 +755,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       --_radius: var(--card-radius);
       --_inner-radius: calc(var(--_radius) - var(--_shell-pad));
       --_shell-bg: var(--background);
-      --_frame-border-width: 2px;
+      --_frame-border-width: var(--border-width);
       --_frame-border: var(--_frame-border-width) solid var(--border);
 
       container-type: inline-size;
@@ -848,7 +854,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       color: var(--dark-900);
       border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
         calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0;
-      border-block-end: 2px dashed var(--border);
+      border-block-end: var(--border-width) dashed var(--border);
 
       /* Sub-pixel-immune semicircular notches along the dashed tear line */
       &::before,
@@ -882,7 +888,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0
           calc(var(--_inner-radius) - var(--_frame-border-width));
         border-block-end: 0;
-        border-inline-end: 2px dashed var(--border);
+        border-inline-end: var(--border-width) dashed var(--border);
 
         &::before,
         &::after {

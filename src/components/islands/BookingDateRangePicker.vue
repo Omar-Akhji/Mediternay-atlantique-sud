@@ -54,11 +54,18 @@ function parseIsoDate(iso: string): Date | null {
   if (!iso) {
     return null;
   }
-  const parts = iso.split("-", 3).map(Number);
-  if (parts.length !== 3 || parts.some((num) => Number.isNaN(num))) {
+  const [year, month, day] = iso.split("-", 3).map(Number);
+  if (
+    year === undefined
+    || month === undefined
+    || day === undefined
+    || Number.isNaN(year)
+    || Number.isNaN(month)
+    || Number.isNaN(day)
+  ) {
     return null;
   }
-  return new Date(parts[0]!, parts[1]! - 1, parts[2]!);
+  return new Date(year, month - 1, day);
 }
 
 function formatDotDate(iso: string): string {

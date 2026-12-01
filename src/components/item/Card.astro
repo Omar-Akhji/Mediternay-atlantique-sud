@@ -72,7 +72,8 @@ const {
   ...rest
 } = Astro.props as AllProps;
 
-const hasImage = variant !== "default" && Boolean(image);
+const visualImage = variant === "default" ? undefined : image;
+const hasImage = Boolean(visualImage);
 const hasHeader = variant !== "cover" && Boolean(eyebrow || meta);
 const hasContent = Boolean(eyebrow || meta || heading || text || buttonLabel);
 const hasTheme = variant !== "stacked" && theme !== "inherit";
@@ -118,12 +119,12 @@ if (render && import.meta.env.DEV) {
       </div>
     )}
     <div class="card_panel">
-      {hasImage && (
+      {visualImage && (
         <div class="card_visual">
           <Img
             alt={imageAlt ?? ""}
             class:list={[variant === "stacked" && "card_img-specimen"]}
-            src={image!}
+            src={visualImage}
           />
           {variant === "cover" && <Overlay variant="gradient" />}
         </div>

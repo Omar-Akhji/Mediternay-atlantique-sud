@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import RoadIcon from "@/components/icons/RoadIcon.astro";
+
+interface Props extends HTMLAttributes<"p"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Lead label before the sequence of stops. */
+  label?: string;
+  /** Ordered corridor stop names. */
+  stops: readonly string[];
+}
+
+const { render = true, label = "Route sequence:", stops, class: className, ...rest } = Astro.props;
+---
+
+{render && stops.length > 0 && (
+  <p
+    class:list={["text-style-main tour-route-sequence_wrap", className]}
+    {...rest}
+  >
+    <span>{label}</span>
+    {stops.map((stop, index) => (
+      <>
+        {index > 0 && <RoadIcon class="tour-route-sequence_road" />}
+        <span>{stop}</span>
+      </>
+    ))}
+  </p>
+)}
+
+<style is:global>
+  @layer components {
+    .tour-route-sequence_wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--fib-xs);
+    }
+
+    .tour-route-sequence_road {
+      inline-size: 0.75em;
+      block-size: 0.75em;
+      flex: none;
+      color: var(--gold);
+    }
+  }
+</style>

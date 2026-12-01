@@ -680,9 +680,9 @@ onBeforeUnmount(() => {
   }
 
   /* Locked-Height Desktop Stage:
-     Mobile (< 48rem) & Tablet (48rem–64rem): clean stacked stage with interactive tabs;
-     Laptop (64rem–80rem): 56% / 44% sticky split sized for 13" screens;
-     Desktop (80rem+): 58% / 42% spacious sticky split. */
+       Mobile (< 48rem) & Tablet (48rem–64rem): clean stacked stage with interactive tabs;
+       Laptop (64rem–80rem): 56% / 44% sticky split sized for 13" screens;
+       Desktop (80rem+): 58% / 42% spacious sticky split. */
   .tourneo-stack_stage {
     --split: 0;
     --aside-col: 44%;

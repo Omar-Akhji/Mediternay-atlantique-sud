@@ -1,4 +1,6 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
@@ -6,7 +8,7 @@ import BookingModal from "@/components/islands/BookingModal.vue";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
-interface Props {
+interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Destination or route name preselected in the booking inquiry form. */
@@ -15,7 +17,7 @@ interface Props {
   locale?: Locale;
 }
 
-const { render = true, destination, locale: localeProp } = Astro.props;
+const { render = true, destination, locale: localeProp, class: className, ...rest } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
@@ -27,7 +29,10 @@ const perks = [
 ---
 
 {render && (
-  <div class="booking-section_shell">
+  <div
+    class:list={["booking-section_wrap", className]}
+    {...rest}
+  >
     <div class="booking-section_grid">
       <BookingModal
         client:visible={{ rootMargin: "200px" }}
@@ -107,9 +112,9 @@ const perks = [
   </div>
 )}
 
-<style>
+<style is:global>
   @layer components {
-    .booking-section_shell {
+    .booking-section_wrap {
       --_shell-bg: var(--light-300);
 
       inline-size: 100%;
@@ -127,7 +132,7 @@ const perks = [
     }
 
     .booking-section_grid {
-      --_seam-width: 2px;
+      --_seam-width: 0.125rem;
       --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
       --_frame-border-width: var(--border-width);
       --_frame-border: var(--_frame-border-width) solid
@@ -150,12 +155,12 @@ const perks = [
       }
     }
 
-    .booking-section_grid :global(.booking-modal_wrap.is-inline) {
+    .booking-section_grid .booking-modal_wrap.is-inline {
       z-index: 1;
       block-size: 100%;
     }
 
-    .booking-section_grid :global(.booking-modal_card) {
+    .booking-section_grid .booking-modal_card {
       max-width: none;
       block-size: 100%;
       border: 0;

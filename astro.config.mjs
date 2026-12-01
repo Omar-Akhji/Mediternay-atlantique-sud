@@ -16,6 +16,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  markdown: { syntaxHighlight: false },
   security: {
     csp: {
       directives: [
@@ -29,7 +30,12 @@ export default defineConfig({
         "form-action 'self'",
       ],
       scriptDirective: { resources: ["'self'", "'inline-speculation-rules'"] },
-      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: "attribute" }] },
+      styleDirective: {
+        resources: [
+          { resource: "'self'", kind: "element" },
+          { resource: "'unsafe-inline'", kind: "attribute" },
+        ],
+      },
     },
   },
   integrations: [

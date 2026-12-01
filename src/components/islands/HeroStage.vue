@@ -43,9 +43,13 @@ const documentHidden = ref(false);
 let autoplayTimer: ReturnType<typeof setInterval> | null = null;
 let motionQuery: MediaQueryList | null = null;
 
-const activeSlide = computed(
-  () => localizedSlides.value[activeIndex.value] ?? localizedSlides.value[0]!,
-);
+const activeSlide = computed(() => {
+  const fallback = localizedSlides.value[0];
+  if (!fallback) {
+    throw new Error("HERO_SLIDES must contain at least one slide.");
+  }
+  return localizedSlides.value[activeIndex.value] ?? fallback;
+});
 
 const whatsappHref = computed(() => buildWhatsAppUrl(t.value.whatsapp.defaultMessage));
 
