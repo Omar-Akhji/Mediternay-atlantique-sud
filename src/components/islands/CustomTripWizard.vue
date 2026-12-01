@@ -40,16 +40,14 @@ const regionOptions: readonly RegionOption[] = [
 const stayTiers: readonly StayTierOption[] = [
   {
     id: "boutique",
-    title: "Boutique handpicked",
-    description:
-      "Character-rich 4-star courtyard riads, kasbah lodges, and en-suite luxury desert camp.",
+    title: "Boutique riads (4-star)",
+    description: "4-star courtyard riads, kasbah lodges, and an en-suite desert camp.",
     rateNote: "From €195 / day base",
   },
   {
     id: "luxury",
     title: "Signature luxury (5-star)",
-    description:
-      "Relais & Châteaux palaces, pool villas, premier desert suites, and private concierge.",
+    description: "Relais & Châteaux palaces, pool villas, desert suites, and private concierge.",
     rateNote: "From €310 / day base",
   },
 ] as const;
@@ -220,7 +218,7 @@ const blueprintText = computed(() =>
     `Duration: ${safeDays.value} days, ${safeTravelers.value} ${safeTravelers.value === 1 ? "traveler" : "travelers"} (${vehicleNote.value})`,
     `Dates: ${formattedDateRange.value}`,
     `Regions: ${selectedRegions.value.join(", ")}`,
-    `Stay tier: ${comfortTier.value === "luxury" ? "Signature luxury (5-star)" : "Boutique handpicked"}`,
+    `Stay tier: ${comfortTier.value === "luxury" ? "Signature luxury (5-star)" : "Boutique riads (4-star)"}`,
     `Priorities: ${selectedInterests.value.join(", ")}`,
     `Indicative estimate: ${formatPrice(estimatedPerPersonEur.value)} / person (${formatPrice(estimatedTotalEur.value)} total in EUR)`,
     notes.value.trim() ? `Notes: ${notes.value.trim()}` : null,
@@ -1107,7 +1105,9 @@ async function copyBlueprint() {
           <div class="trip-wizard_recap-row">
             <dt>Stay tier</dt>
             <dd>
-              {{ comfortTier === "luxury" ? "Signature luxury (5-star)" : "Boutique handpicked" }}
+              {{
+                comfortTier === "luxury" ? "Signature luxury (5-star)" : "Boutique riads (4-star)"
+              }}
             </dd>
           </div>
           <div class="trip-wizard_recap-corridors">

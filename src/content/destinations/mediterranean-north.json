@@ -1,0 +1,50 @@
+{
+  "name": "Mediterranean North",
+  "regionKey": "Mediterranean North",
+  "tagline": "Calm turquoise coves, Andalusian medinas & the Strait of Gibraltar",
+  "summary": "Stretching from Tangier and Cap Spartel past Tetouan's UNESCO medina, Tamuda Bay's coastal hotels, and the cliff-ringed coves of Al Hoceima National Park, Morocco's Mediterranean North pairs Spanish-Moorish architecture with warm, swimmable water.",
+  "bestSeason": "May to October",
+  "idealDuration": "3 to 5 days",
+  "nearestAirports": "Tangier Ibn Battouta (TNG), Tetouan (TTU), Al Hoceima (AHU) & Tangier Ville Ferry",
+  "heroImage": "../../assets/images/hero-mediterranean-tangier.webp",
+  "heroAlt": "Turquoise Mediterranean cove and whitewashed limestone cliffs along Morocco northern coast",
+  "highlights": [
+    "Cap Spartel lighthouse where the Atlantic meets the Mediterranean",
+    "Tetouan's UNESCO-listed Andalusian medina and artisan school",
+    "Tamuda Bay beachfront hotels",
+    "Al Hoceima National Park rocky coves and private boat trips",
+    "Tangier Kasbah Museum, historic cafés & coastal walks"
+  ],
+  "touristTypes": [
+    "Luxury Coastal Travelers",
+    "Cultural Explorers",
+    "Mediterranean Road-Trippers"
+  ],
+  "seasonalGuide": [
+    {
+      "season": "Spring (Apr to Jun)",
+      "weather": "20 to 26°C, green Rif hills, light sea breeze",
+      "bestFor": "Coastal drives, Tangier & Tetouan walking tours, quiet beaches"
+    },
+    {
+      "season": "Summer (Jul to Sep)",
+      "weather": "26 to 31°C, warm calm Mediterranean water (23 to 25°C)",
+      "bestFor": "Swimming coves in Al Hoceima, private boat charters, Tamuda Bay stays"
+    },
+    {
+      "season": "Autumn & Winter (Oct to Mar)",
+      "weather": "15 to 22°C, clear skies with occasional Atlantic rain",
+      "bestFor": "Slow heritage stays in Tangier, seafood & gallery visits"
+    }
+  ],
+  "localTips": [
+    "Take the 1-hour Tarifa to Tangier Ville fast ferry for a direct crossing from southern Spain.",
+    "Coastal roads between Tetouan and Al Hoceima wind through steep Rif cliffs, so a local driver makes the trip far easier.",
+    "Book Al Hoceima boat charters in the morning when the coves are calmest."
+  ],
+  "order": 1,
+  "overview": [
+    "From the headland of Tangier to the sheltered coves of Al Hoceima National Park, Morocco's Mediterranean North has a slower coastal pace and strong Andalusian roots.",
+    "Start on Tangier's hilltop Kasbah watching ships cross the Strait of Gibraltar, then walk Tetouan's whitewashed UNESCO medina, where carved plasterwork and tiled fountains recall fifteenth-century Granada. Along Tamuda Bay, sandy beaches line up with coastal resorts, while further east the road runs above rocky bays reached only by boat."
+  ]
+}

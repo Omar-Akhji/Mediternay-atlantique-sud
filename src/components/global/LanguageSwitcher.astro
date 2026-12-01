@@ -1,13 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import {
-  LOCALE_META,
-  localizePath,
-  resolveLocale,
-  SUPPORTED_LOCALES,
-  type Locale,
-} from "@/i18n/index.ts";
+import { LOCALE_META, resolveLocale, SUPPORTED_LOCALES, type Locale } from "@/i18n/index.ts";
+import { getLocalizedHref } from "@/i18n/urls.ts";
 
 interface Props extends HTMLAttributes<"nav"> {
   /** Set to `false` to omit the component. */
@@ -34,7 +29,7 @@ const currentPath = Astro.url.pathname;
 
 const links = SUPPORTED_LOCALES.map((loc) => ({
   code: LOCALE_META[loc].code,
-  href: localizePath(currentPath, loc),
+  href: getLocalizedHref(currentPath, loc),
   hreflang: loc,
   isCurrent: loc === activeLocale,
   locale: loc,

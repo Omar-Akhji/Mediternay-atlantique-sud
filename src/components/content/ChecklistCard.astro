@@ -1,20 +1,23 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import CheckSmallIcon from "@/components/icons/CheckSmallIcon.astro";
-import DotSmallIcon from "@/components/icons/DotSmallIcon.astro";
-import MinusSmallIcon from "@/components/icons/MinusSmallIcon.astro";
+interface TableRowItem {
+  readonly label: string;
+  readonly value: string;
+}
 
 interface Props extends HTMLAttributes<"article"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Card title displayed above the list. */
+  /** Ledger table title displayed above the hairline rules. */
   heading: string;
   /** Semantic heading level. Defaults to `h3`. */
   headingTag?: "h2" | "h3" | "h4";
-  /** List items rendered inside the card. */
-  items: readonly string[];
-  /** Visual marker style. Defaults to `check`. */
+  /** Single-column statements rendered as numbered ledger rows (`01`, `02`, ...). */
+  items?: readonly string[];
+  /** Two-column key/value rows rendered as a numbered specification ledger. */
+  rows?: readonly TableRowItem[];
+  /** Visual accent style. Defaults to `check`. */
   variant?: "check" | "minus" | "dot";
 }
 
@@ -22,94 +25,205 @@ const {
   render = true,
   heading,
   headingTag = "h3",
-  items,
+  items = [],
+  rows = [],
   variant = "check",
   class: className,
   ...rest
 } = Astro.props;
 
 const HeadingTag = headingTag;
+const isKeyValue = rows.length > 0;
+const rowCount = isKeyValue ? rows.length : items.length;
+const shouldRender = render && Boolean(heading) && rowCount > 0;
 ---
 
-{render && heading && items.length > 0 && (
+{shouldRender && (
   <article
-    class:list={["checklist-card_wrap", variant, className]}
+    class:list={["checklist-card_wrap", variant, isKeyValue && "is-kv", className]}
     data-animate="glide-tilt"
     {...rest}
   >
-    <HeadingTag class="text-style-h5 checklist-card_title">{heading}</HeadingTag>
-    <ul
-      class="checklist-card_list"
-      role="list"
-    >
-      {items.map((item) => (
-        <li class="checklist-card_item text-style-small">
-          <span
-            aria-hidden="true"
-            class="checklist-card_mark"
-          >
-            {variant === "check" && <CheckSmallIcon />}
-            {variant === "minus" && <MinusSmallIcon />}
-            {variant === "dot" && <DotSmallIcon />}
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
+    <header class="checklist-card_head">
+      <HeadingTag class="text-style-h5 checklist-card_title">{heading}</HeadingTag>
+    </header>
+
+    {isKeyValue ?
+      <dl class="checklist-card_rows is-kv">
+        {rows.map((row, idx) => (
+          <div class="checklist-card_row">
+            <dt class="checklist-card_key">
+              <span
+                aria-hidden="true"
+                class="checklist-card_idx"
+              >
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span>{row.label}</span>
+            </dt>
+            <dd class="checklist-card_val is-value">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    : <ol
+        class="checklist-card_rows"
+        role="list"
+      >
+        {items.map((item, idx) => (
+          <li class="checklist-card_row">
+            <span
+              aria-hidden="true"
+              class="checklist-card_idx-cell"
+            >
+              <span class="checklist-card_idx">{String(idx + 1).padStart(2, "0")}</span>
+            </span>
+            <span class="checklist-card_val">{item}</span>
+          </li>
+        ))}
+      </ol>
+    }
   </article>
 )}
 
 <style is:global>
   @layer components {
     .checklist-card_wrap {
-      min-width: 0;
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      border: var(--card-border);
-      background-color: var(--background-2);
+      inline-size: 100%;
+      min-inline-size: 0;
+      block-size: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: 1fr;
+      background-color: transparent;
+      border-block: var(--border-width) solid var(--border);
+    }
+
+    .checklist-card_head {
       display: flex;
-      flex-direction: column;
-      gap: var(--card-gap);
-      height: 100%;
-      transition: border-color var(--hover-duration) var(--ease-snappy);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--fib-sm);
+      padding-block: var(--fib-sm);
+      padding-inline: 0;
+      border-block-end: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        padding-block: var(--fib-md);
+      }
+    }
+
+    .checklist-card_title {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .checklist-card_rows {
+      display: contents;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist-card_row {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      border-block-end: var(--border-width) solid var(--border);
+      transition: background-color var(--hover-duration) var(--ease-snappy);
+
+      @media (width >= 48rem) {
+        grid-template-columns: 3.75rem minmax(0, 1fr);
+      }
+
+      &:last-child {
+        border-block-end: 0;
+      }
 
       @media (hover: hover) {
         &:hover {
-          border-color: var(--card-border-hover);
+          background-color: color-mix(in oklch, var(--text) 3%, transparent);
         }
       }
     }
 
-    .checklist-card_list {
+    .checklist-card_rows.is-kv .checklist-card_row {
+      grid-template-columns: minmax(9rem, 38%) minmax(0, 1fr);
+
+      @media (width < 32rem) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .checklist-card_idx-cell,
+    .checklist-card_key,
+    .checklist-card_val {
+      min-inline-size: 0;
       display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
+      align-items: center;
+      padding-block: var(--fib-sm);
+      padding-inline: var(--fib-sm);
+      overflow-wrap: break-word;
+
+      @media (width >= 48rem) {
+        padding-block: var(--fib-md);
+        padding-inline: var(--fib-md);
+      }
     }
 
-    .checklist-card_item {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--card-detail-gap);
-      color: var(--text);
-      line-height: 1.55;
+    .checklist-card_idx-cell {
+      padding-inline-start: 0;
+      white-space: nowrap;
     }
 
-    .checklist-card_mark {
-      display: grid;
-      place-items: center;
-      width: 1rem;
-      height: 1.5rem;
-      color: var(--gold);
-      flex: none;
-    }
-
-    .checklist-card_mark svg {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    .checklist-card_wrap.minus .checklist-card_mark {
+    .checklist-card_key {
+      padding-inline-start: 0;
+      gap: 0.375rem;
+      font-family: var(--primary-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-medium);
       color: var(--text-2);
+      line-height: 1.45;
+    }
+
+    .checklist-card_idx {
+      flex: none;
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    .checklist-card_wrap.minus .checklist-card_idx {
+      color: var(--text-2);
+    }
+
+    .checklist-card_val {
+      margin: 0;
+      padding-inline-end: 0;
+      border-inline-start: var(--border-width) solid var(--border);
+      font-size: var(--text-small);
+      color: var(--text-2);
+      line-height: 1.55;
+
+      &.is-value {
+        font-size: 0.9375rem;
+        font-weight: var(--primary-semibold);
+        color: var(--text);
+        line-height: 1.4;
+      }
+    }
+
+    @media (width < 32rem) {
+      .checklist-card_rows.is-kv .checklist-card_key {
+        padding-block: var(--fib-sm) 0.25rem;
+        padding-inline: 0;
+      }
+
+      .checklist-card_rows.is-kv .checklist-card_val {
+        padding-block: 0 var(--fib-sm);
+        padding-inline: 0;
+        border-inline-start: 0;
+      }
     }
   }
 </style>

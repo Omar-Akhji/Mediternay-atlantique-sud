@@ -1,0 +1,50 @@
+{
+  "name": "Marrakech & The High Atlas",
+  "regionKey": "Marrakech & High Atlas",
+  "tagline": "Ochre palace gardens, culinary rooftops & Berber mountain valleys",
+  "summary": "South of Marrakech's terracotta medina walls rise the snow-dusted peaks of Jebel Toubkal. Pairing the city with the nearby High Atlas valleys combines restored riads, gardens, Amazigh villages, and regional cooking.",
+  "bestSeason": "Year-round (peak: March to May & October to November)",
+  "idealDuration": "3 to 5 days",
+  "nearestAirports": "Marrakech Menara International Airport (RAK)",
+  "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
+  "heroAlt": "Marrakech riad courtyard terrace overlooking terracotta roofs and High Atlas mountains",
+  "highlights": [
+    "Architectural walk through Bahia Palace, Ben Youssef Madrasa & historic riads",
+    "Jardin Majorelle, YSL Museum & quiet Palmeraie or Agafay desert sunset dinners",
+    "Private Amazigh lunch & ridge walks in Imlil, Ouirgane & Ourika High Atlas valleys",
+    "Hands-on Moroccan cooking classes with medina market spice sourcing",
+    "Traditional beldi hammam & rooftop sunset dining"
+  ],
+  "touristTypes": [
+    "Luxury & Design Travelers",
+    "Gastronomy & Wellness Seekers",
+    "Families & Honeymooners"
+  ],
+  "seasonalGuide": [
+    {
+      "season": "Spring (Mar to May)",
+      "weather": "22 to 28°C, snow still on High Atlas peaks",
+      "bestFor": "Combining Marrakech gardens with High Atlas day hikes & desert departures"
+    },
+    {
+      "season": "Autumn & Winter (Oct to Feb)",
+      "weather": "18 to 25°C sunny days, cool 8 to 12°C evenings",
+      "bestFor": "Winter sun breaks, warm courtyard lunches & fireplace evenings"
+    },
+    {
+      "season": "Summer (Jun to Aug)",
+      "weather": "33 to 40°C in the city, 22 to 26°C up in the High Atlas",
+      "bestFor": "Morning sightseeing paired with poolside hotels or cooler High Atlas mountain lodges"
+    }
+  ],
+  "localTips": [
+    "Split your stay between 2 or 3 nights in a quiet medina riad and 1 or 2 nights in a High Atlas lodge like Ouirgane or Imlil.",
+    "Book popular Marrakech restaurants and YSL/Majorelle timed entries 2 to 3 weeks ahead. Our desk handles every reservation.",
+    "Use Marrakech as your base for both Sahara trips and Atlantic coastal drives."
+  ],
+  "order": 4,
+  "overview": [
+    "Known as the Ochre City for its rammed-earth walls, Marrakech pairs old craft souks with contemporary museums, botanical gardens, and traditional hammams.",
+    "Less than 75 minutes south of the medina, city traffic gives way to walnut groves, earthen villages, and cedar ridges in the High Atlas Mountains. Hiking with a local Amazigh guide in Imlil or eating slow-cooked lamb tagine overlooking the Ouirgane valley balances the pace of the city."
+  ]
+}

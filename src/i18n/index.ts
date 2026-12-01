@@ -1,14 +1,21 @@
-import type { Locale } from "./config.ts";
-import { de } from "./dictionaries/de.ts";
-import { en, type TranslationDictionary } from "./dictionaries/en.ts";
-import { es } from "./dictionaries/es.ts";
-import { fr } from "./dictionaries/fr.ts";
+import deJson from "@/content/i18n/de.json";
+import enJson from "@/content/i18n/en.json";
+import esJson from "@/content/i18n/es.json";
+import frJson from "@/content/i18n/fr.json";
 
-const DICTIONARIES: Record<Locale, TranslationDictionary> = { en, fr, es, de };
+import { resolveLocale, type Locale } from "./config.ts";
+import type { TranslationDictionary } from "./schema.ts";
 
-/** Return the strongly typed translation dictionary for the given locale. */
-export function getTranslations(locale: Locale): TranslationDictionary {
-  return DICTIONARIES[locale];
+const DICTIONARIES: Record<Locale, TranslationDictionary> = {
+  en: enJson,
+  fr: frJson,
+  es: esJson,
+  de: deJson,
+};
+
+/** Return the strongly typed JSON translation dictionary for the given locale. */
+export function getTranslations(locale: string | undefined): TranslationDictionary {
+  return DICTIONARIES[resolveLocale(locale)];
 }
 
 export {
@@ -31,4 +38,4 @@ export {
   type LocaleMeta,
   type PluralForms,
 } from "./config.ts";
-export type { HeroSlideTranslation, TranslationDictionary } from "./dictionaries/en.ts";
+export type { HeroSlideTranslation, TranslationDictionary } from "./schema.ts";

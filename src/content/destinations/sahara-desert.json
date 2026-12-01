@@ -1,0 +1,50 @@
+{
+  "name": "Sahara Desert (Erg Chebbi & Erg Chigaga)",
+  "regionKey": "Sahara Desert",
+  "tagline": "150-meter dunes, kasbah valleys & en-suite Berber desert camps",
+  "summary": "Travel beyond the High Atlas along the Road of a Thousand Kasbahs, passing UNESCO Ait Benhaddou, Todra Gorges, and the palm-lined Draa Valley to reach Morocco's two main ergs: the 150-meter dunes of Erg Chebbi (Merzouga) and off-road Erg Chigaga.",
+  "bestSeason": "October to April",
+  "idealDuration": "3 to 5 days",
+  "nearestAirports": "Ouarzazate (OZZ), Errachidia (ERH), Marrakech (RAK) & Fes (FEZ)",
+  "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
+  "heroAlt": "Sunset over Erg Chebbi Sahara desert dunes with camel caravan and Berber tented camp",
+  "highlights": [
+    "Private en-suite Berber tented camps with Moroccan dinners under clear desert skies",
+    "Sunset camel ride or private 4x4 crossing in Erg Chebbi or remote Erg Chigaga",
+    "UNESCO Ksar Ait Benhaddou, Skoura palm oasis & Dades / Todra limestone gorges",
+    "Gnawa music in Khamlia & tea with nomadic desert families",
+    "Sandboarding, sunrise dune climbs & stargazing"
+  ],
+  "touristTypes": [
+    "Adventure & Luxury Travelers",
+    "Couples & Honeymooners",
+    "Photographers & Families"
+  ],
+  "seasonalGuide": [
+    {
+      "season": "Autumn & Spring (Oct to Nov, Mar to Apr)",
+      "weather": "22 to 29°C daytime, comfortable 10 to 15°C desert nights",
+      "bestFor": "Sahara camping, camel rides, valley hikes & stargazing"
+    },
+    {
+      "season": "Winter (Dec to Feb)",
+      "weather": "18 to 22°C sunny days, chilly 3 to 7°C nights",
+      "bestFor": "Clear winter skies. Our partner camps provide heated tents and wool blankets"
+    },
+    {
+      "season": "Summer (Jun to Aug)",
+      "weather": "38 to 44°C midday",
+      "bestFor": "Too hot for multi-day camping. Visit the Mediterranean North or Atlantic South instead"
+    }
+  ],
+  "localTips": [
+    "Pick Erg Chebbi (Merzouga) for 150m orange dunes and direct Marrakech-to-Fes one-way routes. Pick Erg Chigaga if you want remote 4x4 solitude 60 km off the paved road.",
+    "Spend two nights in the desert when your schedule allows. A full day in the dunes and oases is far calmer than a single overnight.",
+    "All our partner desert camps have private en-suite hot showers, proper mattresses, and solar-powered lighting."
+  ],
+  "order": 5,
+  "overview": [
+    "Once you cross the Tizi n'Tichka pass or descend through the Ziz palm canyon, earthen fortresses, date-palm oases, and steep canyon walls open onto the dunes of the Moroccan Sahara.",
+    "We organize private trips to both Erg Chebbi (Merzouga), known for its 150-meter dunes and direct link between Marrakech and Fes, and Erg Chigaga, Morocco's widest erg reached only by 4x4 across the dry lakebed of Iriqui. Every route pairs realistic daily driving times with local Amazigh hosts."
+  ]
+}

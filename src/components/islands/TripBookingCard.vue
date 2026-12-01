@@ -50,7 +50,7 @@ const formattedPerPerson = computed(() => formatPrice(activePerPersonEur.value))
 const formattedTotal = computed(() => formatPrice(estimatedTotalEur.value));
 
 const tierDisplay = computed(() =>
-  tier.value === "luxury" ? "Signature Luxury (5-Star)" : "Boutique Handpicked",
+  tier.value === "luxury" ? "Signature Luxury (5-Star)" : "Boutique Riads (4-Star)",
 );
 
 const whatsappHref = computed(() => {
@@ -142,7 +142,7 @@ function incrementTravelers() {
               :aria-pressed="tier === 'boutique'"
               @click="tier = 'boutique'"
             >
-              Boutique Handpicked
+              Boutique Riads (4-Star)
             </button>
             <button
               type="button"

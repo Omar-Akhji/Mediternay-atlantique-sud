@@ -1,0 +1,50 @@
+{
+  "name": "Atlantic South (Essaouira, Taghazout, Legzira & Dakhla)",
+  "regionKey": "Atlantic South",
+  "tagline": "Coastal ramparts, long Atlantic surf cliffs, red sea arches & Saharan lagoons",
+  "summary": "Morocco's southern Atlantic coast runs from Essaouira's blue-and-white fortress and Taghazout's surf breaks past Mirleft's cliffs, Legzira's red sandstone arches, and Dakhla's desert lagoon.",
+  "bestSeason": "Year-round (warmest: April to November, surf: October to March)",
+  "idealDuration": "4 to 7 days",
+  "nearestAirports": "Essaouira (ESU), Agadir Al Massira (AGA) & Dakhla (VIL)",
+  "heroImage": "../../assets/images/hero-atlantic-south-legzira.webp",
+  "heroAlt": "Red sandstone natural sea arch at Legzira beach overlooking Atlantic surf at sunset",
+  "highlights": [
+    "Essaouira's 18th-century Skala ramparts, woodworking souks & grilled harbor seafood",
+    "Taghazout & Imsouane oceanfront yoga lodges and long right-hand point breaks",
+    "Mirleft's cliffside beaches, Sidi Ifni Art Deco squares & Legzira sea arches",
+    "Dakhla Saharan lagoon: kitesurfing, oyster farms & White Dune excursions",
+    "Argan biosphere valleys & Paradise Valley palm pools inland from Agadir"
+  ],
+  "touristTypes": [
+    "Road-Trippers & Nature Lovers",
+    "Surfers, Kitesurfers & Wellness Travelers",
+    "Coastal Slow Travelers"
+  ],
+  "seasonalGuide": [
+    {
+      "season": "Spring & Autumn (Apr to Jun, Sep to Nov)",
+      "weather": "22 to 27°C, light trade winds, quiet beaches",
+      "bestFor": "Coastal road trips, Essaouira walks, Legzira sunset walks & Dakhla lagoon"
+    },
+    {
+      "season": "Summer (Jul to Aug)",
+      "weather": "22 to 28°C (cool ocean breeze keeps the coast mild while inland cities heat up)",
+      "bestFor": "Escaping summer heat, kitesurfing in Essaouira & Dakhla, beach lodges"
+    },
+    {
+      "season": "Winter (Dec to Mar)",
+      "weather": "19 to 23°C sunny skies, steady North Atlantic swell",
+      "bestFor": "Surfing in Taghazout & Imsouane, winter sun in Agadir, Mirleft & Dakhla"
+    }
+  ],
+  "localTips": [
+    "Essaouira stays breezy all year. Pack a light windbreaker for sunset walks along the Skala ramparts even in July.",
+    "Time your visit to Legzira Beach around low tide so you can walk safely under the red rock arches.",
+    "For Dakhla, pair an Atlantic drive from Marrakech to Mirleft with a short domestic flight from Agadir or Casablanca to Dakhla (VIL)."
+  ],
+  "order": 6,
+  "overview": [
+    "Start behind the UNESCO fortified walls of Essaouira, where cedar woodworkers operate steps from blue fishing trawlers, then follow the coastal highway south to the surf villages of Imsouane and Taghazout.",
+    "South of Agadir, the Anti-Atlas coast leads to Mirleft and Sidi Ifni, known for Spanish Art Deco facades and the red sandstone sea arches of Legzira Beach. Farther south, Dakhla sits on a 40-kilometer lagoon peninsula popular for kitesurfing, fresh oysters, and waterfront lodges between the Sahara and the ocean."
+  ]
+}

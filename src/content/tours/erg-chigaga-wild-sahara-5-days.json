@@ -1,0 +1,113 @@
+{
+  "title": "5-Day Wild Erg Chigaga Sahara & Draa Valley 4x4 Expedition",
+  "shortTitle": "Wild Erg Chigaga 4x4 Expedition",
+  "region": "Sahara Desert",
+  "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
+  "style": "Private Luxury",
+  "departureCity": "marrakech",
+  "startCityLabel": "Marrakech",
+  "endCityLabel": "Marrakech",
+  "durationDays": 5,
+  "durationLabel": "5 Days / 4 Nights",
+  "priceEur": 980,
+  "featured": false,
+  "summary": "Drive 60 kilometers off the paved road by private 4x4 into Erg Chigaga, Morocco's widest sand sea, returning via the dry lakebed of Iriqui, Tata's saffron country, and Taroudant.",
+  "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
+  "heroAlt": "Remote golden Sahara desert dunes of southern Morocco at sunset with luxury Berber camp",
+  "highlights": [
+    "Dedicated Toyota Land Cruiser Prado 4x4 built for off-road Saharan tracks",
+    "Two nights deep in the palm-lined Draa Valley and remote Erg Chigaga",
+    "40 km of open dunes far from crowded coach-tour camps",
+    "Off-road crossing of Lake Iriqui, Foum Zguid & saffron capital Taliouine",
+    "Return via Taroudant's earthen ramparts and the Tizi n'Test or Agadir road"
+  ],
+  "routeStops": [
+    "Marrakech",
+    "Ouarzazate & Agdz",
+    "Draa Valley & Tamgroute",
+    "M'Hamid El Ghizlane",
+    "Erg Chigaga Wild Dunes",
+    "Lake Iriqui & Taroudant"
+  ],
+  "touristTypes": [
+    "Off-Road Explorers",
+    "Luxury Privacy Seekers",
+    "Photographers"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private 4x4)",
+      "boutiqueEur": 1180,
+      "luxuryEur": 1690
+    },
+    {
+      "travelers": "3 to 4 travelers (private 4x4)",
+      "boutiqueEur": 980,
+      "luxuryEur": 1390
+    },
+    {
+      "travelers": "5 to 6 travelers (two 4x4s)",
+      "boutiqueEur": 920,
+      "luxuryEur": 1310
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech → High Atlas → Agdz & Draa Valley Palms",
+      "driveTime": "4h 45m",
+      "overnight": "Historic Earthen Kasbah in Agdz",
+      "description": "Cross the High Atlas into the Draa Valley, Morocco's longest river oasis lined with earthen ksars and date palms."
+    },
+    {
+      "day": 2,
+      "title": "Draa Valley → Tamgroute Green Pottery → Erg Chigaga",
+      "driveTime": "3h 30m tarmac + 2h 00m 4x4 desert track",
+      "overnight": "Remote Luxury Desert Camp, Erg Chigaga",
+      "description": "Visit the old Koranic library and green pottery kilns of Tamgroute, then leave the paved road at M'Hamid for a two-hour 4x4 drive across gravel plains and dunes into Erg Chigaga."
+    },
+    {
+      "day": 3,
+      "title": "Full Day in Erg Chigaga",
+      "driveTime": "Local dune walks & camel trek",
+      "overnight": "Remote Luxury Desert Camp, Erg Chigaga",
+      "description": "Climb the 300-meter Abidlia dune at sunrise, have lunch in the shade, bake sand bread with Berber hosts, and watch the night sky far from city lights."
+    },
+    {
+      "day": 4,
+      "title": "Erg Chigaga → Dry Lake Iriqui → Taliouine Saffron → Taroudant",
+      "driveTime": "5h 45m (track + highway)",
+      "overnight": "Palace Garden Riad in Taroudant",
+      "description": "Drive across the dry lakebed of Iriqui National Park to Foum Zguid, taste local saffron in Taliouine, and stay inside the walled town of Taroudant."
+    },
+    {
+      "day": 5,
+      "title": "Taroudant Medina Ramparts → Return to Marrakech",
+      "driveTime": "3h 45m",
+      "overnight": "Drop-off at Marrakech riad or RAK Airport",
+      "description": "Walk or take a carriage around Taroudant's souks in the morning before returning to Marrakech."
+    }
+  ],
+  "included": [
+    "Private Toyota Land Cruiser Prado 4x4 with desert-certified driver",
+    "4 nights selected kasbahs, remote Erg Chigaga desert camp & Taroudant garden riad",
+    "Daily breakfast and 4 Moroccan dinners",
+    "Sunset camel trek, Berber sand-bread workshop & Tamgroute library visit"
+  ],
+  "excluded": ["Lunches, personal drinks & gratuities"],
+  "accommodationTiers": [
+    {
+      "tier": "Boutique Riads (4-Star)",
+      "examples": "Kasbah Tamnougalt, Erg Chigaga Luxury Camp, Riad Maryam Taroudant",
+      "notes": "Earthen kasbah architecture and quiet off-grid en-suite desert tents."
+    },
+    {
+      "tier": "Signature Luxury (5-Star)",
+      "examples": "Dar Qamar, Azalai Desert Camp, Palais Claudio Bravo / Dar Al Hossoun",
+      "notes": "Five-star desert lodges and private courtyard estates."
+    }
+  ],
+  "overview": [
+    "For travelers who want wide-open desert dunes well beyond coach-tour stops, Erg Chigaga pairs off-road 4x4 Saharan driving with quiet garden stays in the Draa Valley and Taroudant."
+  ]
+}

@@ -26,8 +26,7 @@ import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
-import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
+import { SITE_NAME } from "@/consts.ts";
 import {
   formatMessage,
   formatPlural,
@@ -70,8 +69,12 @@ const gatewayImages = {
   },
 } as const;
 
-const rawDestinations = await getCollection("destinations");
+const [rawDestinations, gatewayEntries] = await Promise.all([
+  getCollection("destinations"),
+  getCollection("gateways"),
+]);
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
+const gateways = gatewayEntries.map((entry) => entry.data);
 
 const homeSchema = [
   {
@@ -155,28 +158,11 @@ const homeSchema = [
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <Grid
-      data-stagger="step-unfold"
-      variant="golden-root"
-    >
-      <ChecklistCard
-        heading={t.home.responsibleHeading}
-        headingTag="h3"
-        items={t.home.responsibleItems}
-      />
-      <ChecklistCard
-        heading={t.home.licensingHeading}
-        headingTag="h3"
-        items={[
-          `${t.home.licensingLabels.legalEntity}: ${BUSINESS_INFO.legalName}`,
-          `${t.home.licensingLabels.ministry}: ${BUSINESS_INFO.regulatory.ministryLicense}`,
-          `${t.home.licensingLabels.activityClass}: ${BUSINESS_INFO.regulatory.category}`,
-          `${t.home.licensingLabels.registry}: ${BUSINESS_INFO.regulatory.rcNumber}, ${BUSINESS_INFO.regulatory.iceNumber}`,
-          `${t.home.licensingLabels.dataProtection}: ${BUSINESS_INFO.regulatory.cndpReceipt}`,
-        ]}
-        variant="dot"
-      />
-    </Grid>
+    <ChecklistCard
+      heading={t.home.responsibleHeading}
+      headingTag="h3"
+      items={t.home.responsibleItems}
+    />
   </Section>
 
   <!-- Six Moroccan Regions -->
@@ -259,7 +245,7 @@ const homeSchema = [
       medium={2}
       xlarge={4}
     >
-      {DEPARTURE_GATEWAYS.map((gw) => {
+      {gateways.map((gw) => {
         const asset = gatewayImages[gw.slug];
         return (
           <GatewayCard

@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
@@ -52,7 +52,6 @@ interface Props {
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 const { destination, serializedTours } = Astro.props;
-const { Content } = await render(destination);
 
 const destPath = localizePath(`/destinations/${destination.id}`, locale);
 const breadcrumbs = [
@@ -91,7 +90,7 @@ const quickFacts = [
   image={destination.data.heroImage.src}
   {locale}
   {schema}
-  title={`${destination.data.regionKey} — ${t.nav.destinations}`}
+  title={`${destination.data.regionKey} | ${t.nav.destinations}`}
 >
   <PageHero
     {breadcrumbs}
@@ -129,11 +128,13 @@ const quickFacts = [
           {destination.data.name}
         </Heading>
         <RichText>
-          <Content />
+          {destination.data.overview.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </RichText>
       </ContentWrapper>
       <ChecklistCard
-        heading={`Unmissable Highlights in ${destination.data.name}`}
+        heading={`Highlights in ${destination.data.name}`}
         items={destination.data.highlights}
       />
     </Grid>

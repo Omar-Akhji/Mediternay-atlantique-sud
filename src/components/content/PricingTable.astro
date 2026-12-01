@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import { formatPrice } from "@/data/morocco.ts";
+import { formatLocalePrice, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface PricingRow {
   readonly boutiqueEur: number;
@@ -16,15 +16,20 @@ interface Props extends HTMLAttributes<"div"> {
   rows: readonly PricingRow[];
   /** Optional explanatory note below the table. */
   note?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
 
 const {
   render = true,
   rows,
-  note = "Rates are per person in EUR for a 100% private journey, including vehicle, licensed driver, and selected accommodations. Local Taxe de Séjour is itemized transparently in your written email quote.",
+  note = "Rates are per person in EUR for a private trip, including vehicle, licensed driver, and selected stays. Local Taxe de Séjour is listed separately in your written email quote.",
+  locale: localeProp,
   class: className,
   ...rest
 } = Astro.props;
+
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 ---
 
 {render && rows.length > 0 && (
@@ -41,7 +46,7 @@ const {
         <thead>
           <tr>
             <th scope="col">Group Size</th>
-            <th scope="col">Boutique Handpicked</th>
+            <th scope="col">Boutique Riads (4-Star)</th>
             <th scope="col">Signature Luxury (5-Star)</th>
           </tr>
         </thead>
@@ -51,12 +56,12 @@ const {
               <th scope="row">{row.travelers}</th>
               <td>
                 <strong class="pricing-table_amount">
-                  <data value={row.boutiqueEur}>{formatPrice(row.boutiqueEur)}</data>
+                  <data value={row.boutiqueEur}>{formatLocalePrice(row.boutiqueEur, locale)}</data>
                 </strong>
               </td>
               <td>
                 <strong class="pricing-table_amount">
-                  <data value={row.luxuryEur}>{formatPrice(row.luxuryEur)}</data>
+                  <data value={row.luxuryEur}>{formatLocalePrice(row.luxuryEur, locale)}</data>
                 </strong>
               </td>
             </tr>

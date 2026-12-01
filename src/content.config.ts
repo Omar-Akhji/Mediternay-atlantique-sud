@@ -1,7 +1,12 @@
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
 import type { SchemaContext } from "astro:content";
+
+import { translationDictionarySchema } from "./i18n/schema.ts";
+
+const stringList = z.array(z.string());
+const overviewList = z.array(z.string().min(1)).min(1);
 
 const regionEnum = z.enum([
   "Mediterranean North",
@@ -48,14 +53,55 @@ const seasonalGuideItemSchema = z.object({
   bestFor: z.string(),
 });
 
+const drivingBenchmarkSchema = z.object({ destination: z.string(), duration: z.string() });
+
+const faqItemSchema = z.object({ question: z.string(), answer: z.string() });
+
+const gatewaySchema = z.object({
+  id: departureCityEnum,
+  slug: departureCityEnum,
+  city: z.string(),
+  airportCode: z.string(),
+  arrivalHub: z.string(),
+  headline: z.string(),
+  intro: z.string(),
+  logisticsNote: z.string(),
+  bestRoutes: stringList,
+  drivingBenchmarks: z.array(drivingBenchmarkSchema),
+  faqs: z.array(faqItemSchema),
+});
+
+const transferSchema = z.object({
+  id: z.string(),
+  route: z.string(),
+  duration: z.string(),
+  distance: z.string(),
+  sedanEur: z.number().int().min(1),
+  minivanEur: z.number().int().min(1),
+  highlights: z.string(),
+});
+
+const fleetVehicleSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  capacity: z.string(),
+  bestFor: z.string(),
+  features: stringList,
+});
+
+const i18n = defineCollection({
+  loader: glob({ base: "./src/content/i18n", pattern: "**/*.json" }),
+  schema: translationDictionarySchema,
+});
+
 const tours = defineCollection({
-  loader: glob({ base: "./src/content/tours", pattern: "**/*.md" }),
+  loader: glob({ base: "./src/content/tours", pattern: "**/*.json" }),
   schema: ({ image }: SchemaContext) =>
     z.object({
       title: z.string(),
       shortTitle: z.string(),
       region: regionEnum,
-      regionsCovered: z.array(z.string()),
+      regionsCovered: stringList,
       style: styleEnum,
       departureCity: departureCityEnum,
       startCityLabel: z.string(),
@@ -67,19 +113,20 @@ const tours = defineCollection({
       summary: z.string(),
       heroImage: image(),
       heroAlt: z.string().min(10).max(125),
-      highlights: z.array(z.string()).min(3),
-      routeStops: z.array(z.string()).min(2),
-      touristTypes: z.array(z.string()),
+      highlights: stringList.min(3),
+      routeStops: stringList.min(2),
+      touristTypes: stringList,
       groupPricing: z.array(groupPricingItemSchema),
       itinerary: z.array(itineraryDaySchema),
-      included: z.array(z.string()),
-      excluded: z.array(z.string()),
+      included: stringList,
+      excluded: stringList,
       accommodationTiers: z.array(accommodationTierSchema),
+      overview: overviewList,
     }),
 });
 
 const destinations = defineCollection({
-  loader: glob({ base: "./src/content/destinations", pattern: "**/*.md" }),
+  loader: glob({ base: "./src/content/destinations", pattern: "**/*.json" }),
   schema: ({ image }: SchemaContext) =>
     z.object({
       name: z.string(),
@@ -91,16 +138,17 @@ const destinations = defineCollection({
       nearestAirports: z.string(),
       heroImage: image(),
       heroAlt: z.string().min(10).max(125),
-      highlights: z.array(z.string()).min(3),
-      touristTypes: z.array(z.string()),
+      highlights: stringList.min(3),
+      touristTypes: stringList,
       seasonalGuide: z.array(seasonalGuideItemSchema),
-      localTips: z.array(z.string()),
+      localTips: stringList,
       order: z.number().int().min(1),
+      overview: overviewList,
     }),
 });
 
 const excursions = defineCollection({
-  loader: glob({ base: "./src/content/excursions", pattern: "**/*.md" }),
+  loader: glob({ base: "./src/content/excursions", pattern: "**/*.json" }),
   schema: ({ image }: SchemaContext) =>
     z.object({
       title: z.string(),
@@ -111,9 +159,25 @@ const excursions = defineCollection({
       summary: z.string(),
       heroImage: image(),
       heroAlt: z.string().min(10).max(125),
-      highlights: z.array(z.string()),
+      highlights: stringList,
       order: z.number().int().min(1),
+      overview: overviewList,
     }),
 });
 
-export const collections = { tours, destinations, excursions };
+const gateways = defineCollection({
+  loader: file("src/content/data/gateways.json"),
+  schema: gatewaySchema,
+});
+
+const transfers = defineCollection({
+  loader: file("src/content/data/transfers.json"),
+  schema: transferSchema,
+});
+
+const fleet = defineCollection({
+  loader: file("src/content/data/fleet.json"),
+  schema: fleetVehicleSchema,
+});
+
+export const collections = { i18n, tours, destinations, excursions, gateways, transfers, fleet };

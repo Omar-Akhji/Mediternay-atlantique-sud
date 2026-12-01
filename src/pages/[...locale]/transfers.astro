@@ -1,4 +1,6 @@
 ---
+import { getCollection } from "astro:content";
+
 import fleetFront from "@/assets/images/fleet-ford-front.webp";
 import fleetInterior from "@/assets/images/fleet-ford-interior.webp";
 import fleetSide from "@/assets/images/fleet-ford-side.webp";
@@ -19,7 +21,6 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { FLEET_VEHICLES, TRANSFER_ROUTES } from "@/data/morocco.ts";
 import {
   formatLocalePrice,
   getLocaleStaticPaths,
@@ -41,6 +42,13 @@ interface Props {
 
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
+
+const [transferEntries, fleetEntries] = await Promise.all([
+  getCollection("transfers"),
+  getCollection("fleet"),
+]);
+const transferRoutes = transferEntries.map((entry) => entry.data);
+const fleetVehicles = fleetEntries.map((entry) => entry.data);
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },
@@ -96,7 +104,7 @@ const schema = [
         "Mercedes V-Class (4–6 pax)",
         "Highlights",
       ]}
-      rows={TRANSFER_ROUTES.map((r) => [
+      rows={transferRoutes.map((r) => [
         r.route,
         `${r.duration} (${r.distance})`,
         formatLocalePrice(r.sedanEur, locale),
@@ -131,7 +139,7 @@ const schema = [
       large={3}
       medium={2}
     >
-      {FLEET_VEHICLES.map((v) => (
+      {fleetVehicles.map((v) => (
         <ChecklistCard
           heading={`${v.name} (${v.capacity})`}
           items={[`Best for: ${v.bestFor}`, ...v.features]}
@@ -187,7 +195,7 @@ const schema = [
           />
           <Select
             label="Preferred Corridor"
-            options={[...TRANSFER_ROUTES.map((r) => r.route), "Other Custom Route"]}
+            options={[...transferRoutes.map((r) => r.route), "Other Custom Route"]}
             required
           />
           <Input

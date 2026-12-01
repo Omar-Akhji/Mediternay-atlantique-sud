@@ -1,0 +1,50 @@
+{
+  "name": "Imperial Cities (Fes, Meknes & Rabat)",
+  "regionKey": "Imperial Cities",
+  "tagline": "Twelve centuries of living craft, scholars, gardens & royal dynasties",
+  "summary": "Fes is home to Al-Qarawiyyin, the world's oldest continuously operating university, alongside Meknes's royal gates, Roman mosaics at Volubilis, and Rabat's oceanfront Kasbah of the Udayas.",
+  "bestSeason": "March to May & September to November",
+  "idealDuration": "3 to 4 days",
+  "nearestAirports": "Fes-Saïss (FEZ), Rabat-Salé (RBA) & Casablanca (CMN)",
+  "heroImage": "../../assets/images/dest-fes-imperial.webp",
+  "heroAlt": "Golden-hour panoramic view of Fes El Bali medina rooftops and green-tiled minaret",
+  "highlights": [
+    "Fes El Bali UNESCO medina with a state-certified cultural historian",
+    "Al-Qarawiyyin quarter, Bou Inania Madrasa & Chouara tanneries",
+    "Volubilis UNESCO Roman archaeological site & hilltop Moulay Idriss Zerhoun",
+    "Rabat Kasbah of the Udayas, Hassan Tower & Chellah gardens",
+    "Private master-artisan visits: zellige mosaic cutters, brass engravers & potters"
+  ],
+  "touristTypes": [
+    "History & Architecture Lovers",
+    "Culinary & Artisan Enthusiasts",
+    "Luxury Cultural Travelers"
+  ],
+  "seasonalGuide": [
+    {
+      "season": "Spring (Mar to May)",
+      "weather": "20 to 26°C, citrus blossom in courtyard gardens, mild evenings",
+      "bestFor": "Full-day walking tours in Fes El Bali and outdoor Roman ruins at Volubilis"
+    },
+    {
+      "season": "Autumn (Sep to Nov)",
+      "weather": "21 to 28°C, clear light, olive harvest season",
+      "bestFor": "Artisan visits, Meknes vineyard tastings & Fes-to-Sahara routes"
+    },
+    {
+      "season": "Winter (Dec to Feb)",
+      "weather": "14 to 18°C daytime, cool 6 to 9°C nights",
+      "bestFor": "Quiet riad stays, traditional hammams & uncrowded monuments"
+    }
+  ],
+  "localTips": [
+    "Explore Fes El Bali with a licensed national guide. The car-free medina holds over 9,000 alleys and unmarked historic foundouks.",
+    "Leave half a day for Rabat's coastal Kasbah of the Udayas, which is easy to walk at a slow pace.",
+    "Book a restored riad inside Fes's Batha or Ziat quarters for easier vehicle drop-off access."
+  ],
+  "order": 3,
+  "overview": [
+    "In Fes El Bali, medieval craft trades still run daily. Inside the earthen ramparts, donkeys carry cedar planks past zellige mosaic workshops, brass foundries, and fourteenth-century madrasas carved in stucco and Atlas cedar.",
+    "An hour west, the Roman mosaics of Volubilis sit among olive groves outside Meknes. On the Atlantic coast, Rabat pairs modern museums and tree-lined boulevards with the blue-and-white alleys of the Kasbah of the Udayas, giving you a strong grounding in Moroccan history before heading south to the Sahara."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "3-Day Private Sahara Desert Expedition from Marrakech to Merzouga",
+  "shortTitle": "Sahara Erg Chebbi Private Expedition",
+  "region": "Sahara Desert",
+  "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
+  "style": "Desert Expedition",
+  "departureCity": "marrakech",
+  "startCityLabel": "Marrakech",
+  "endCityLabel": "Marrakech (or Fes drop-off)",
+  "durationDays": 3,
+  "durationLabel": "3 Days / 2 Nights",
+  "priceEur": 490,
+  "featured": true,
+  "summary": "Cross the Tizi n'Tichka High Atlas pass, visit UNESCO Ait Benhaddou and Todra Gorges, and spend the night beneath the stars in an en-suite Erg Chebbi desert camp.",
+  "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
+  "heroAlt": "Golden sunset over Erg Chebbi Sahara dunes with camel caravan and Berber tented camp",
+  "highlights": [
+    "Private Toyota Land Cruiser 4x4 or Mercedes V-Class with bilingual Moroccan driver-concierge",
+    "Guided walk through UNESCO Ksar Ait Benhaddou and Dades Valley kasbahs",
+    "Sunset camel trek or 4x4 dune transfer into Erg Chebbi's 150-meter golden dunes",
+    "Private en-suite luxury desert tent with candlelit Amazigh dinner and stargazing",
+    "Optional direct one-way drop-off in Fes on Day 3 instead of returning to Marrakech"
+  ],
+  "routeStops": [
+    "Marrakech",
+    "Tizi n'Tichka High Atlas Pass",
+    "Ait Benhaddou UNESCO Ksar",
+    "Dades Valley",
+    "Todra Gorges",
+    "Erg Chebbi Dunes, Merzouga"
+  ],
+  "touristTypes": [
+    "Couples & Honeymooners",
+    "Adventure & Luxury Travelers",
+    "Families"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 590,
+      "luxuryEur": 840
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 490,
+      "luxuryEur": 710
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 430,
+      "luxuryEur": 620
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech → High Atlas Pass → Ait Benhaddou → Dades Valley",
+      "driveTime": "5h 30m (with scenic stops)",
+      "overnight": "Boutique Kasbah Lodge in Dades Valley",
+      "description": "Depart Marrakech at 08:00 across the Tizi n'Tichka pass (2,260 m). Walk the earthen UNESCO fortress of Ait Benhaddou with a local guide, have lunch overlooking the Ounila Valley, and continue through Skoura's palm oasis and the Valley of Roses to your kasbah in Dades."
+    },
+    {
+      "day": 2,
+      "title": "Dades Valley → Todra Gorges → Merzouga (Erg Chebbi Sahara)",
+      "driveTime": "4h 30m",
+      "overnight": "Luxury En-Suite Berber Camp, Erg Chebbi",
+      "description": "Walk beneath the 300-meter limestone walls of Todra Gorges and pass the old underground irrigation channels near Erfoud. Reach Erg Chebbi in late afternoon for a sunset camel ride or private 4x4 transfer to your desert camp, followed by tagine dinner and Amazigh drums by the fire."
+    },
+    {
+      "day": 3,
+      "title": "Erg Chebbi Sunrise → Draa Valley → Marrakech (or Ziz Valley → Fes)",
+      "driveTime": "7h 30m to 8h 30m",
+      "overnight": "Drop-off at your Marrakech or Fes riad",
+      "description": "Wake early for sunrise over the dunes and breakfast at camp. Return to Marrakech through the Draa Valley and Ouarzazate, or take a one-way route north through the Ziz Valley and Middle Atlas cedar forests straight to Fes."
+    }
+  ],
+  "included": [
+    "Private Ministry-licensed air-conditioned 4x4 or Mercedes van with fuel & tolls",
+    "Dedicated English/French-speaking Moroccan driver",
+    "2 nights selected accommodation (1 kasbah lodge and 1 en-suite desert camp)",
+    "Daily breakfast and 2 three-course Moroccan dinners",
+    "Sunset camel trek (or private 4x4 camp transfer) & sandboarding in Erg Chebbi",
+    "24/7 WhatsApp support throughout the trip"
+  ],
+  "excluded": [
+    "International flights and travel insurance",
+    "Midday lunches and personal beverages",
+    "Monument entry tickets (approx. €10 total) and customary gratuities"
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "Boutique Riads (4-Star)",
+      "examples": "Ksar Sultan Dades · Erg Chebbi Comfort Luxury Camp (private bath)",
+      "notes": "Family-run kasbahs with canyon views and private en-suite desert tents."
+    },
+    {
+      "tier": "Signature Luxury (5-Star)",
+      "examples": "Xaluca Dades / Dar Ahlam Skoura · Merzouga Luxury Desert Camp (king bed & AC/heating)",
+      "notes": "Larger suites, heated pools, private desert dining, and sunset drinks on the dunes."
+    }
+  ],
+  "overview": [
+    "This private 3-day route covers the Marrakech-to-Merzouga crossing over the High Atlas, Ait Benhaddou, and Todra Gorges, with an overnight stay in an en-suite camp at Erg Chebbi and an optional one-way finish in Fes."
+  ]
+}

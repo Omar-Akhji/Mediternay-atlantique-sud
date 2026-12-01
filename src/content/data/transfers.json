@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cmn-marrakech",
+    "route": "Casablanca Airport (CMN) ↔ Marrakech",
+    "duration": "2h 45m",
+    "distance": "225 km",
+    "sedanEur": 145,
+    "minivanEur": 195,
+    "highlights": "Direct toll-highway transfer with flight tracking and bottled water."
+  },
+  {
+    "id": "marrakech-essaouira",
+    "route": "Marrakech ↔ Essaouira",
+    "duration": "2h 45m",
+    "distance": "190 km",
+    "sedanEur": 120,
+    "minivanEur": 165,
+    "highlights": "Optional stop at a women's argan oil cooperative along the Haouz plains."
+  },
+  {
+    "id": "tangier-chefchaouen",
+    "route": "Tangier Airport / Port ↔ Chefchaouen",
+    "duration": "2h 15m",
+    "distance": "115 km",
+    "sedanEur": 115,
+    "minivanEur": 155,
+    "highlights": "Rif foothill scenic ascent with ferry-terminal meet-and-greet."
+  },
+  {
+    "id": "marrakech-taghazout",
+    "route": "Marrakech ↔ Agadir / Taghazout",
+    "duration": "3h 15m",
+    "distance": "255 km",
+    "sedanEur": 165,
+    "minivanEur": 215,
+    "highlights": "Boardbag-friendly roof racks available on request for surfers."
+  },
+  {
+    "id": "fes-chefchaouen",
+    "route": "Fes ↔ Chefchaouen",
+    "duration": "3h 30m",
+    "distance": "200 km",
+    "sedanEur": 155,
+    "minivanEur": 205,
+    "highlights": "Optional detour to Roman Volubilis ruins and Meknes."
+  },
+  {
+    "id": "agadir-mirleft",
+    "route": "Agadir Airport (AGA) ↔ Mirleft / Legzira",
+    "duration": "2h 15m",
+    "distance": "135 km",
+    "sedanEur": 110,
+    "minivanEur": 150,
+    "highlights": "Southern Atlantic coastal highway toward Tiznit and Sidi Ifni."
+  }
+]

@@ -1,8 +1,9 @@
 ---
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
-import TripAdvisorSealIcon from "@/components/icons/TripAdvisorSealIcon.astro";
+import CompassIcon from "@/components/icons/CompassIcon.astro";
 import BookingModal from "@/components/islands/BookingModal.vue";
+import { BUSINESS_INFO } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
@@ -19,9 +20,9 @@ const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
 const perks = [
-  "Licensed drivers & certified city guides",
-  "Flexible daily departures & custom pickup from riads",
-  "Direct 24/7 on-trip assistance & transparent pricing",
+  "Ministry-licensed drivers and certified city historians",
+  "Flexible daily departure times with riad or airport pickup",
+  "Itemized EUR quotes and 24/7 WhatsApp support on the road",
 ] as const;
 ---
 
@@ -45,25 +46,27 @@ const perks = [
               class="text-style-h4"
               id="booking-aside-title"
             >
-              Find Us on TripAdvisor
+              Direct Morocco Desk
             </h3>
           </div>
 
           <div class="booking-section_seal">
-            <TripAdvisorSealIcon />
+            <CompassIcon />
           </div>
 
           <div class="booking-section_rating">
-            <div class="booking-section_score">5.0</div>
+            <div class="booking-section_score">&lt;12h</div>
             <div class="text-style-small booking-section_score-label">
-              Average guest rating
-              <span class="booking-section_score-sub">Based on 180+ travellers</span>
+              Written quote reply
+              <span class="booking-section_score-sub">
+                {BUSINESS_INFO.regulatory.ministryLicense}
+              </span>
             </div>
           </div>
 
           <p class="booking-section_copy text-style-small">
-            Read honest reviews and, if you prefer, request your reservation directly through our
-            TripAdvisor listing.
+            Every inquiry goes straight to our Marrakech and Tangier offices. We send a written
+            day-by-day plan and itemized EUR quote before you pay a deposit.
           </p>
 
           <ol

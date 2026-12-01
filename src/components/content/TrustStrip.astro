@@ -6,10 +6,10 @@ interface TrustItem {
   readonly label: string;
 }
 
-interface Props extends HTMLAttributes<"ul"> {
+interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Trust pillar items displayed across the strip. */
+  /** Trust pillar items displayed across the open hairline ledger. */
   items: readonly TrustItem[];
 }
 
@@ -17,78 +17,127 @@ const { render = true, items, class: className, ...rest } = Astro.props;
 ---
 
 {render && items.length > 0 && (
-  <ul
+  <div
     class:list={["trust-strip_wrap", className]}
-    data-stagger="step-unfold"
-    role="list"
     {...rest}
   >
-    {items.map((item, idx) => (
-      <li class="trust-strip_item">
-        <span
-          aria-hidden="true"
-          class="trust-strip_index"
-        >
-          0{idx + 1}
-        </span>
-        <strong class="trust-strip_label text-style-h6">{item.label}</strong>
-        <p class="trust-strip_detail text-style-small">{item.detail}</p>
-      </li>
-    ))}
-  </ul>
+    <dl
+      class="trust-strip_grid"
+      data-stagger="step-unfold"
+    >
+      {items.map((item, idx) => (
+        <div class="trust-strip_cell">
+          <dt class="trust-strip_label">
+            <span
+              aria-hidden="true"
+              class="trust-strip_index"
+            >
+              {String(idx + 1).padStart(2, "0")}
+            </span>
+            <span>{item.label}</span>
+          </dt>
+          <dd class="trust-strip_detail">{item.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
 )}
 
 <style is:global>
   @layer components {
     .trust-strip_wrap {
-      width: 100%;
+      inline-size: 100%;
+      border-block: var(--border-width) solid var(--border);
+    }
+
+    .trust-strip_grid {
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--site-gutter);
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: 1fr;
 
       @media (width >= 36rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      @media (width >= 80rem) {
+      @media (width >= 64rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    .trust-strip_item {
+    .trust-strip_cell {
+      min-inline-size: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      min-width: 0;
-      height: 100%;
-      padding: var(--card-padding);
-      background-color: var(--background-2);
-      border: var(--card-border);
-      border-radius: var(--card-radius);
-      transition: border-color var(--hover-duration) var(--ease-snappy);
+      gap: var(--fib-xs);
+      padding-block: var(--fib-sm);
+      padding-inline: 0;
+      border-block-end: var(--border-width) solid var(--border);
 
-      @media (hover: hover) {
-        &:hover {
-          border-color: var(--card-border-hover);
+      &:last-child {
+        border-block-end: 0;
+      }
+
+      @media (width >= 36rem) {
+        padding-block: var(--fib-md);
+        padding-inline-end: var(--fib-md);
+
+        &:nth-child(2n) {
+          padding-inline: var(--fib-md) 0;
+          border-inline-start: var(--border-width) solid var(--border);
+        }
+
+        &:nth-last-child(-n + 2) {
+          border-block-end: 0;
+        }
+      }
+
+      @media (width >= 64rem) {
+        padding-block: var(--fib-md);
+        padding-inline: var(--fib-md);
+        border-block-end: 0;
+        border-inline-start: var(--border-width) solid var(--border);
+
+        &:first-child {
+          padding-inline-start: 0;
+          border-inline-start: 0;
+        }
+
+        &:nth-child(2n) {
+          padding-inline-end: var(--fib-md);
+        }
+
+        &:last-child {
+          padding-inline-end: 0;
         }
       }
     }
 
-    .trust-strip_index {
-      font-family: var(--mono-family);
+    .trust-strip_label {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4375rem;
+      font-family: var(--primary-family);
       font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      letter-spacing: 0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+      line-height: 1.35;
     }
 
-    .trust-strip_label {
-      color: var(--text);
+    .trust-strip_index {
+      flex: none;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--primary-semibold);
     }
 
     .trust-strip_detail {
+      margin: 0;
+      font-size: var(--text-small);
       color: var(--text-2);
+      line-height: 1.55;
+      overflow-wrap: break-word;
     }
   }
 </style>

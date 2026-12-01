@@ -4,9 +4,10 @@ import {
   formatLocalePrice,
   formatMessage,
   formatPlural,
+  getTranslations,
   localizePath,
   type Locale,
-} from "@/i18n/config.ts";
+} from "@/i18n/index.ts";
 import type { SerializedTour } from "@/types.ts";
 
 interface InitialFilter {
@@ -35,145 +36,7 @@ const props = withDefaults(defineProps<Props>(), {
   showControls: true,
 });
 
-const FILTER_UI: Record<
-  Locale,
-  {
-    readonly all: string;
-    readonly ariaFilter: string;
-    readonly ariaGroup: string;
-    readonly ariaStatus: string;
-    readonly buildCustom: string;
-    readonly days: { readonly one: string; readonly other: string };
-    readonly defaultCta: string;
-    readonly defaultFootnote: string;
-    readonly departureLabel: string;
-    readonly durationLabel: string;
-    readonly emptyText: string;
-    readonly fromGuest: string;
-    readonly nights: { readonly one: string; readonly other: string };
-    readonly regions: Record<string, string>;
-    readonly resetFilters: string;
-    readonly showingRoutes: { readonly one: string; readonly other: string };
-  }
-> = {
-  en: {
-    all: "All",
-    ariaFilter: "Filter private Morocco tours",
-    ariaGroup: "Filter Morocco tours by region",
-    ariaStatus: "Matching private tours count",
-    buildCustom: "Build a Custom Route",
-    days: { one: "{count} day", other: "{count} days" },
-    defaultCta: "View Itinerary",
-    defaultFootnote: "100% private route",
-    departureLabel: "departure",
-    durationLabel: "Duration",
-    emptyText: "No preset circuit matches that exact combination. Every route can be built custom.",
-    fromGuest: "from / guest",
-    nights: { one: "{count} night", other: "{count} nights" },
-    regions: {
-      "Mediterranean North": "Mediterranean North",
-      "Chefchaouen & Rif": "Chefchaouen & Rif",
-      "Imperial Cities": "Imperial Cities",
-      "Marrakech & High Atlas": "Marrakech & High Atlas",
-      "Sahara Desert": "Sahara Desert",
-      "Atlantic South": "Atlantic South",
-    },
-    resetFilters: "Reset Filters",
-    showingRoutes: {
-      one: "Showing {count} private route",
-      other: "Showing {count} private routes",
-    },
-  },
-  fr: {
-    all: "Tous",
-    ariaFilter: "Filtrer les circuits privés au Maroc",
-    ariaGroup: "Filtrer les circuits par région",
-    ariaStatus: "Nombre de circuits correspondants",
-    buildCustom: "Créer un itinéraire sur-mesure",
-    days: { one: "{count} jour", other: "{count} jours" },
-    defaultCta: "Voir l’itinéraire",
-    defaultFootnote: "Circuit 100 % privé",
-    departureLabel: "départ",
-    durationLabel: "Durée",
-    emptyText:
-      "Aucun circuit prédéfini ne correspond à cette combinaison. Chaque itinéraire peut être conçu sur-mesure.",
-    fromGuest: "dès / pers.",
-    nights: { one: "{count} nuit", other: "{count} nuits" },
-    regions: {
-      "Mediterranean North": "Nord Méditerranéen",
-      "Chefchaouen & Rif": "Chefchaouen & Rif",
-      "Imperial Cities": "Villes Impériales",
-      "Marrakech & High Atlas": "Marrakech & Haut Atlas",
-      "Sahara Desert": "Désert du Sahara",
-      "Atlantic South": "Sud Atlantique",
-    },
-    resetFilters: "Réinitialiser les filtres",
-    showingRoutes: {
-      one: "{count} circuit privé affiché",
-      other: "{count} circuits privés affichés",
-    },
-  },
-  es: {
-    all: "Todos",
-    ariaFilter: "Filtrar circuitos privados en Marruecos",
-    ariaGroup: "Filtrar circuitos por región",
-    ariaStatus: "Número de circuitos coincidentes",
-    buildCustom: "Diseñar ruta a medida",
-    days: { one: "{count} día", other: "{count} días" },
-    defaultCta: "Ver itinerario",
-    defaultFootnote: "Ruta 100 % privada",
-    departureLabel: "salida",
-    durationLabel: "Duración",
-    emptyText:
-      "Ningún circuito predefinido coincide con esa combinación. Cada ruta puede diseñarse a medida.",
-    fromGuest: "desde / pers.",
-    nights: { one: "{count} noche", other: "{count} noches" },
-    regions: {
-      "Mediterranean North": "Norte Mediterráneo",
-      "Chefchaouen & Rif": "Chefchaouen y Rif",
-      "Imperial Cities": "Ciudades Imperiales",
-      "Marrakech & High Atlas": "Marrakech y Alto Atlas",
-      "Sahara Desert": "Desierto del Sáhara",
-      "Atlantic South": "Sur Atlántico",
-    },
-    resetFilters: "Restablecer filtros",
-    showingRoutes: {
-      one: "Mostrando {count} ruta privada",
-      other: "Mostrando {count} rutas privadas",
-    },
-  },
-  de: {
-    all: "Alle",
-    ariaFilter: "Private Marokko-Rundreisen filtern",
-    ariaGroup: "Rundreisen nach Region filtern",
-    ariaStatus: "Anzahl passender Privatrundreisen",
-    buildCustom: "Wunschroute gestalten",
-    days: { one: "{count} Tag", other: "{count} Tage" },
-    defaultCta: "Route ansehen",
-    defaultFootnote: "100 % private Route",
-    departureLabel: "Start",
-    durationLabel: "Dauer",
-    emptyText:
-      "Keine Standardroute entspricht genau dieser Auswahl. Jede Reise kann individuell geplant werden.",
-    fromGuest: "ab / Gast",
-    nights: { one: "{count} Nacht", other: "{count} Nächte" },
-    regions: {
-      "Mediterranean North": "Mittelmeer-Norden",
-      "Chefchaouen & Rif": "Chefchaouen & Rif",
-      "Imperial Cities": "Königsstädte",
-      "Marrakech & High Atlas": "Marrakesch & Hoher Atlas",
-      "Sahara Desert": "Sahara-Wüste",
-      "Atlantic South": "Atlantik-Süden",
-    },
-    resetFilters: "Filter zurücksetzen",
-    showingRoutes: {
-      one: "{count} private Route angezeigt",
-      other: "{count} private Routen angezeigt",
-    },
-  },
-};
-
-const ui = computed(() => FILTER_UI[props.locale]);
+const ui = computed(() => getTranslations(props.locale).tourFilter);
 const resolvedCtaLabel = computed(() => props.ctaLabel || ui.value.defaultCta);
 const resolvedFootnote = computed(() => props.footnote || ui.value.defaultFootnote);
 const customTripHref = computed(() => localizePath("/custom-trip", props.locale));

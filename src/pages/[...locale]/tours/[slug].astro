@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
@@ -52,7 +52,6 @@ interface Props {
 const { tour, relatedTours } = Astro.props;
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
-const { Content } = await render(tour);
 
 const tourPath = localizePath(`/tours/${tour.id}`, locale);
 const breadcrumbs = [
@@ -151,7 +150,9 @@ const goodToKnowItems = [
         </div>
 
         <RichText maxWidth={78}>
-          <Content />
+          {tour.data.overview.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </RichText>
 
         {tour.data.touristTypes.length > 0 && (

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "toyota-land-cruiser-prado-4x4",
+    "name": "Toyota Land Cruiser Prado 4x4",
+    "capacity": "1 to 4 travelers",
+    "bestFor": "Sahara tracks, Erg Chigaga, High Atlas passes, and off-road kasbah valleys",
+    "features": [
+      "Dual-zone climate control",
+      "Off-road suspension",
+      "On-board cooler and USB-C"
+    ]
+  },
+  {
+    "id": "mercedes-benz-v-class-van",
+    "name": "Mercedes-Benz V-Class Van",
+    "capacity": "2 to 6 travelers",
+    "bestFor": "Imperial cities, Mediterranean and Atlantic coastal road trips, and families",
+    "features": [
+      "Leather captain seats",
+      "Panoramic tinted glass",
+      "Large luggage and surfboard bay"
+    ]
+  },
+  {
+    "id": "mercedes-benz-sprinter",
+    "name": "Mercedes-Benz Sprinter",
+    "capacity": "7 to 14 travelers",
+    "bestFor": "Small private groups, retreats, photography trips, and family reunions",
+    "features": [
+      "High-roof standing cabin",
+      "Microphone for licensed guides",
+      "Wi-Fi hotspot on board"
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 
 import destFes from "@/assets/images/dest-fes-imperial.webp";
 import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
@@ -17,8 +18,6 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
-import type { DepartureGateway } from "@/data/morocco.ts";
 import {
   DEFAULT_LOCALE,
   SUPPORTED_LOCALES,
@@ -32,18 +31,19 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
 import { serializeTour } from "@/utils/tours.ts";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const gatewayEntries = await getCollection("gateways");
   return SUPPORTED_LOCALES.flatMap((locale) =>
-    DEPARTURE_GATEWAYS.map((gateway) => ({
-      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, city: gateway.slug },
-      props: { locale, gateway },
+    gatewayEntries.map((entry) => ({
+      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, city: entry.data.slug },
+      props: { locale, gateway: entry.data },
     })),
   );
 }
 
 interface Props {
   locale?: Locale;
-  gateway: DepartureGateway;
+  gateway: CollectionEntry<"gateways">["data"];
 }
 
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);

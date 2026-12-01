@@ -26,10 +26,10 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "SAHARA",
     subtitle: "ERG CHEBBI & ERG CHIGAGA DUNES",
     description:
-      "Cross the High Atlas passes by private 4x4, dine beneath star-filled skies in en-suite Berber desert camps, and wake to rose-gold sunrise ridges.",
+      "Cross the High Atlas passes by private 4x4, eat dinner at an en-suite Berber desert camp, and watch sunrise over the dunes.",
     destination: "Sahara Desert, Merzouga",
     imageKey: "sahara",
-    alt: "Sunset over golden Erg Chebbi Sahara sand dunes with camel caravan and luxury camp",
+    alt: "Sunset over Erg Chebbi Sahara sand dunes with camel caravan and desert camp",
     href: "/tours/sahara-erg-chebbi-3-days-marrakech",
     ctaLabel: "Plan Sahara Route",
   },
@@ -41,7 +41,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "COVES",
     subtitle: "TANGIER, TETOUAN & AL HOCEIMA",
     description:
-      "Follow cliff-hugging Mediterranean roads from the Strait of Gibraltar to quiet Rif coves, Andalusian medinas, and coastal stays.",
+      "Drive the northern Mediterranean coast from the Strait of Gibraltar to quiet Rif coves, Andalusian medinas, and seaside towns.",
     destination: "Mediterranean North, Tangier",
     imageKey: "mediterranean",
     alt: "Turquoise Mediterranean cove and limestone cliffs along northern Morocco coast",
@@ -56,10 +56,10 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "MOROCCO",
     subtitle: "MARRAKECH, FES & HIGH ATLAS",
     description:
-      "Stay in restored cedar-and-zellige riads, walk historic medinas with state-licensed cultural historians, and sample seasonal Moroccan dishes.",
+      "Stay in restored cedar and zellige riads, walk historic medinas with state-licensed local historians, and eat seasonal Moroccan food.",
     destination: "Marrakech & High Atlas",
     imageKey: "marrakech",
-    alt: "Sunlit Marrakech luxury riad terrace overlooking terracotta roofs and High Atlas peaks",
+    alt: "Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks",
     href: "/tours/imperial-cities-chefchaouen-8-days",
     ctaLabel: "Plan Imperial Route",
   },
@@ -71,7 +71,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "SOUTH",
     subtitle: "ESSAOUIRA, LEGZIRA & DAKHLA",
     description:
-      "Drive south along wind-carved sea arches, Taghazout surf breaks, Essaouira ramparts, and the turquoise lagoon where the Sahara meets the ocean.",
+      "Drive south past Essaouira's ramparts, Taghazout's surf breaks, Legzira's red sandstone arches, and the Dakhla lagoon.",
     destination: "Atlantic South, Legzira & Dakhla",
     imageKey: "atlantic",
     alt: "Red sandstone natural sea arch at Legzira Beach along Morocco southern Atlantic coast",
@@ -101,7 +101,7 @@ export const DEPARTURE_GATEWAYS: readonly DepartureGateway[] = [
     arrivalHub: "Marrakech Menara Airport (RAK) & Medina Riad Pickups",
     headline: "Private Tours from Marrakech",
     intro:
-      "Marrakech is Morocco's premier southern gateway for High Atlas crossings, 3-to-5 day Erg Chebbi and Erg Chigaga Sahara loops, and Atlantic coastal extensions to Essaouira, Taghazout, and Mirleft.",
+      "Marrakech is the main southern starting point for High Atlas crossings, 3- to 5-day Erg Chebbi and Erg Chigaga Sahara loops, and Atlantic coast trips to Essaouira, Taghazout, and Mirleft.",
     logisticsNote:
       "Because traditional medina riads sit inside pedestrian alleys, our drivers meet you directly at Marrakech Menara Airport or the closest vehicular bab (gate) to your riad with luggage assistance.",
     bestRoutes: [
@@ -169,9 +169,9 @@ export const DEPARTURE_GATEWAYS: readonly DepartureGateway[] = [
     arrivalHub: "Tangier Ibn Battouta Airport (TNG), Tangier Ville Ferry & Tanger Med Port",
     headline: "Private Tours from Tangier",
     intro:
-      "Perched where the Mediterranean meets the Atlantic at Cap Spartel, Tangier is the practical launchpad for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south crossings all the way to the Sahara and Marrakech.",
+      "Tangier sits where the Mediterranean meets the Atlantic at Cap Spartel. It is a practical base for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south trips down to the Sahara and Marrakech.",
     logisticsNote:
-      "Arriving by fast ferry from Tarifa or Algeciras? Your private driver waits directly outside customs at Tangier Ville Port or Tanger Med with name signage, plus we can link Al Boraq high-speed rail segments when preferred.",
+      "If you arrive by fast ferry from Tarifa or Algeciras, your private driver waits outside customs at Tangier Ville Port or Tanger Med with your name sign. We can also pair road segments with the Al Boraq high-speed train.",
     bestRoutes: [
       "6-Day Mediterranean North & Rif Coast: Tangier, Chefchaouen & Al Hoceima",
       "12-Day Full North-to-South Morocco Crossing (Tangier to Dakhla / Marrakech)",
@@ -203,7 +203,7 @@ export const DEPARTURE_GATEWAYS: readonly DepartureGateway[] = [
     arrivalHub: "Fes-Saïss Airport (FEZ) & Fes El Bali Medina Gates",
     headline: "Private Tours from Fes",
     intro:
-      "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Oasis palm canyons, and the towering Erg Chebbi Sahara dunes, creating Morocco's direct desert-to-Marrakech traverse.",
+      "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Valley palm groves, and the Erg Chebbi Sahara dunes, making it the shortest route into the desert before continuing west to Marrakech.",
     logisticsNote:
       "Our licensed Fes city historians meet you at Bab Bou Jeloud or your riad before your private 4x4 departs south through Ifrane and Midelt toward Merzouga.",
     bestRoutes: [
@@ -309,24 +309,24 @@ export interface FleetVehicle {
 export const FLEET_VEHICLES: readonly FleetVehicle[] = [
   {
     name: "Toyota Land Cruiser Prado 4x4",
-    capacity: "1 – 4 Travelers",
-    bestFor: "Sahara tracks, Erg Chigaga, High Atlas passes & off-road kasbah valleys",
-    features: ["Dual-zone climate control", "Off-road suspension", "On-board cooler & USB-C"],
+    capacity: "1 to 4 travelers",
+    bestFor: "Sahara tracks, Erg Chigaga, High Atlas passes, and off-road kasbah valleys",
+    features: ["Dual-zone climate control", "Off-road suspension", "On-board cooler and USB-C"],
   },
   {
-    name: "Mercedes-Benz V-Class Luxury Van",
-    capacity: "2 – 6 Travelers",
-    bestFor: "Imperial cities, Mediterranean & Atlantic coastal road trips, families",
+    name: "Mercedes-Benz V-Class Van",
+    capacity: "2 to 6 travelers",
+    bestFor: "Imperial cities, Mediterranean and Atlantic coastal road trips, and families",
     features: [
       "Leather captain seats",
       "Panoramic tinted glass",
-      "Generous luggage & surfboard bay",
+      "Large luggage and surfboard bay",
     ],
   },
   {
-    name: "Mercedes-Benz Sprinter Executive",
-    capacity: "7 – 14 Travelers",
-    bestFor: "Small private groups, retreats, photography workshops & family reunions",
+    name: "Mercedes-Benz Sprinter",
+    capacity: "7 to 14 travelers",
+    bestFor: "Small private groups, retreats, photography trips, and family reunions",
     features: [
       "High-roof standing cabin",
       "Microphone for licensed guides",
@@ -381,7 +381,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
       {
         question: "Are all Mediterany Atlantic Sud tours private and customizable?",
         answer:
-          "Yes. Every published circuit serves as a field-tested blueprint that we adapt around your arrival city, preferred pace, accommodation tier (boutique riads to 5-star palaces), dietary needs, and coastal or desert priorities.",
+          "Yes. We treat every published route as a starting point and adapt it around your arrival city, daily pace, riad tier (4-star boutique riads to 5-star palaces), dietary needs, and coastal or desert stops.",
       },
       {
         question: "Why are prices listed in EUR?",
@@ -391,7 +391,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
       {
         question: "What is your deposit and cancellation policy?",
         answer:
-          "We request a 25% deposit to lock in boutique riads, luxury desert camps, and licensed transport, with the balance due 30 days prior to arrival. Cancellations made 30+ days before departure receive a full refund minus bank transfer fees; see our Terms & Conditions (CGV) for full timelines.",
+          "We request a 25% deposit to hold boutique riads, desert camps, and licensed transport, with the balance due 30 days before arrival. Cancellations made 30 or more days before departure receive a full refund minus bank transfer fees. Check our Terms & Conditions (CGV) for the full schedule.",
       },
     ],
   },
@@ -402,17 +402,17 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
       {
         question: "When is the best season to visit Morocco's coasts and Sahara?",
         answer:
-          "Spring (March–May) and Autumn (September–November) deliver the ideal balance across the Imperial Cities, High Atlas, and Sahara Desert. Summer (June–August) is prime for the Mediterranean North (Tangier, Tamuda Bay, Al Hoceima) and breezy Atlantic South (Essaouira, Taghazout, Dakhla), while Winter (December–February) brings crisp sunny days in Marrakech and the deep South.",
+          "Spring (March to May) and Autumn (September to November) have mild weather across the Imperial Cities, High Atlas, and Sahara Desert. Summer (June to August) suits the Mediterranean North (Tangier, Tamuda Bay, Al Hoceima) and breezy Atlantic South (Essaouira, Taghazout, Dakhla), while Winter (December to February) brings sunny days in Marrakech and the deep South.",
       },
       {
         question: "Are your vehicles and guides officially licensed in Morocco?",
         answer:
-          "Yes. Under Moroccan Law No. 11-16, all transport is operated with green-plated Ministry-licensed Tourist Transport vehicles carrying full passenger insurance, and city cultural tours are led exclusively by state-certified Guides Touristiques Nationaux.",
+          "Yes. Under Moroccan Law No. 11-16, all transport runs in green-plated Ministry-licensed Tourist Transport vehicles with full passenger insurance, and city tours are led by state-certified Guides Touristiques Nationaux.",
       },
       {
         question: "Is Morocco safe for solo travelers, couples, and families?",
         answer:
-          "Morocco is one of North Africa's most welcoming and well-traveled destinations. Traveling with a dedicated local driver-concierge and vetted medina riads removes navigation stress, ensures transparent fair pricing, and gives you 24/7 WhatsApp assistance on the ground.",
+          "Morocco hosts solo travelers, couples, and families year-round. Traveling with a private local driver, pre-vetted medina riads, written euro quotes, and 24/7 WhatsApp support takes the stress out of navigating on your own.",
       },
     ],
   },
@@ -441,20 +441,22 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
 
 export const TRUST_PILLARS = [
   {
-    label: "100% Direct Local DMC",
-    detail: "Zero OTA middleman fees. Speak directly with Marrakech and Tangier route designers.",
+    label: "100% direct local operator",
+    detail:
+      "You book directly with our Marrakech and Tangier planners with no agency middleman fees.",
   },
   {
-    label: "Licensed Transport & Guides",
-    detail: "Ministry-approved tourist 4x4/Mercedes fleet and state-certified medina historians.",
+    label: "Licensed transport & guides",
+    detail:
+      "Ministry-approved tourist 4x4 and Mercedes vehicles with state-certified medina historians.",
   },
   {
     label: "Mediterranean to Atlantic South",
-    detail: "Rare dual-coast expertise spanning Rif coves, Sahara dunes, and southern surf cliffs.",
+    detail: "We run routes across Rif coves, Sahara dunes, and southern surf cliffs.",
   },
   {
-    label: "24/7 WhatsApp Concierge",
-    detail: "Live bilingual on-the-ground care from airport touchdown to final departure gate.",
+    label: "24/7 WhatsApp support",
+    detail: "Bilingual local support on the ground from airport arrival to departure.",
   },
 ] as const;
 

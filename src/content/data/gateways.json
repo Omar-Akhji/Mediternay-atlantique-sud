@@ -1,0 +1,132 @@
+[
+  {
+    "id": "marrakech",
+    "slug": "marrakech",
+    "city": "Marrakech",
+    "airportCode": "RAK",
+    "arrivalHub": "Marrakech Menara Airport (RAK) & Medina Riad Pickups",
+    "headline": "Private Tours from Marrakech",
+    "intro": "Marrakech is the main southern starting point for High Atlas crossings, 3- to 5-day Erg Chebbi and Erg Chigaga Sahara loops, and Atlantic coast trips to Essaouira, Taghazout, and Mirleft.",
+    "logisticsNote": "Because traditional medina riads sit inside pedestrian alleys, our drivers meet you directly at Marrakech Menara Airport or the closest vehicular bab (gate) to your riad with luggage assistance.",
+    "bestRoutes": [
+      "3-Day Marrakech to Merzouga via Ait Benhaddou & Dades Valley",
+      "5-Day Deep South Loop: High Atlas, Draa Valley & Erg Chigaga",
+      "7-Day Atlantic South Road Trip via Essaouira, Taghazout & Legzira"
+    ],
+    "drivingBenchmarks": [
+      { "destination": "Essaouira (Atlantic Coast)", "duration": "2h 45m" },
+      { "destination": "Ait Benhaddou & Ouarzazate", "duration": "3h 45m" },
+      { "destination": "Agadir / Taghazout", "duration": "3h 15m" },
+      {
+        "destination": "Merzouga (Erg Chebbi)",
+        "duration": "8h 45m (split over 2 days)"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a Marrakech desert tour end in Fes instead of returning to Marrakech?",
+        "answer": "Yes. One-way Marrakech-to-Fes Sahara circuits are our most popular option because they avoid backtracking across the High Atlas and link southern desert dunes straight into Morocco's cultural capital."
+      },
+      {
+        "question": "What time do private departures leave Marrakech?",
+        "answer": "Private tours depart between 07:30 and 08:30 to clear the Tizi n'Tichka mountain pass in crisp morning light and allow unhurried photo stops along the High Atlas."
+      }
+    ]
+  },
+  {
+    "id": "casablanca",
+    "slug": "casablanca",
+    "city": "Casablanca",
+    "airportCode": "CMN",
+    "arrivalHub": "Mohammed V International Airport (CMN) & Cruise Port",
+    "headline": "Private Tours from Casablanca",
+    "intro": "Most long-haul flights from North America, Europe, and the Gulf land at Casablanca Mohammed V (CMN). Starting here lets you visit the Hassan II Mosque before looping north through Rabat, Chefchaouen, and Fes toward the Sahara and Marrakech.",
+    "logisticsNote": "We coordinate directly with your inbound flight number, monitoring delays and offering optional coastal lunch stops in Rabat or El Jadida on arrival day so you ease into local time.",
+    "bestRoutes": [
+      "8-Day Imperial Cities & Chefchaouen Grand Cultural Circuit",
+      "12-Day Grand Morocco Crossing: Mediterranean, Sahara & Atlantic South",
+      "6-Day Casablanca, Rabat, Fes & Marrakech Express"
+    ],
+    "drivingBenchmarks": [
+      { "destination": "Rabat (Capital)", "duration": "1h 15m" },
+      { "destination": "Marrakech", "duration": "2h 45m (highway)" },
+      { "destination": "Fes", "duration": "3h 30m (highway)" },
+      { "destination": "Chefchaouen", "duration": "4h 45m" }
+    ],
+    "faqs": [
+      {
+        "question": "Should we stay overnight in Casablanca or transfer straight to Rabat?",
+        "answer": "For morning arrivals before 11:00, we recommend visiting the Hassan II Mosque interior and continuing 75 minutes north to sleep in a quiet Rabat medina riad."
+      },
+      {
+        "question": "Do Casablanca round-trip tours include return airport drop-off at CMN?",
+        "answer": "Every round-trip circuit starting in Casablanca includes a synchronized private highway transfer back to Mohammed V Airport timed three hours before international check-in."
+      }
+    ]
+  },
+  {
+    "id": "tangier",
+    "slug": "tangier",
+    "city": "Tangier",
+    "airportCode": "TNG",
+    "arrivalHub": "Tangier Ibn Battouta Airport (TNG), Tangier Ville Ferry & Tanger Med Port",
+    "headline": "Private Tours from Tangier",
+    "intro": "Tangier sits where the Mediterranean meets the Atlantic at Cap Spartel. It is a practical base for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south trips down to the Sahara and Marrakech.",
+    "logisticsNote": "If you arrive by fast ferry from Tarifa or Algeciras, your private driver waits outside customs at Tangier Ville Port or Tanger Med with your name sign. We can also pair road segments with the Al Boraq high-speed train.",
+    "bestRoutes": [
+      "6-Day Mediterranean North & Rif Coast: Tangier, Chefchaouen & Al Hoceima",
+      "12-Day Full North-to-South Morocco Crossing (Tangier to Dakhla / Marrakech)",
+      "7-Day Tangier, Chefchaouen, Fes & Erg Chebbi Sahara"
+    ],
+    "drivingBenchmarks": [
+      { "destination": "Asilah", "duration": "50 min" },
+      { "destination": "Tetouan & Tamuda Bay", "duration": "1h 15m" },
+      { "destination": "Chefchaouen", "duration": "2h 15m" },
+      { "destination": "Fes", "duration": "4h 15m" }
+    ],
+    "faqs": [
+      {
+        "question": "Which Spain-to-Morocco ferry port is best for starting a Tangier tour?",
+        "answer": "The Tarifa to Tangier Ville fast ferry (1 hour) drops you directly at the edge of Tangier's medina, making it the smoothest option for foot passengers meeting our private vehicle."
+      },
+      {
+        "question": "Can we combine the Mediterranean coast with the Sahara from Tangier?",
+        "answer": "Yes. Allow at least 8 to 10 days to enjoy Tangier, Tetouan/Al Hoceima coves, Chefchaouen, Fes, and two nights in the Merzouga Sahara without rushing."
+      }
+    ]
+  },
+  {
+    "id": "fes",
+    "slug": "fes",
+    "city": "Fes",
+    "airportCode": "FEZ",
+    "arrivalHub": "Fes-Saïss Airport (FEZ) & Fes El Bali Medina Gates",
+    "headline": "Private Tours from Fes",
+    "intro": "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Valley palm groves, and the Erg Chebbi Sahara dunes, making it the shortest route into the desert before continuing west to Marrakech.",
+    "logisticsNote": "Our licensed Fes city historians meet you at Bab Bou Jeloud or your riad before your private 4x4 departs south through Ifrane and Midelt toward Merzouga.",
+    "bestRoutes": [
+      "4-Day Fes to Marrakech via Merzouga Sahara & Todra Gorges",
+      "3-Day Fes, Volubilis, Meknes & Chefchaouen Northern Loop",
+      "8-Day Imperial Heritage & Sahara Luxury Circuit"
+    ],
+    "drivingBenchmarks": [
+      { "destination": "Meknes & Volubilis", "duration": "1h 15m" },
+      { "destination": "Chefchaouen", "duration": "3h 30m" },
+      {
+        "destination": "Merzouga (Erg Chebbi)",
+        "duration": "7h 15m (direct scenic route)"
+      },
+      { "destination": "Tangier", "duration": "4h 15m" }
+    ],
+    "faqs": [
+      {
+        "question": "Is it shorter to reach the Sahara Desert from Fes than from Marrakech?",
+        "answer": "Yes. Fes to Merzouga takes roughly 7 hours via the Middle Atlas cedar forests and Ziz Valley, allowing you to reach the dunes in a single scenic day or split gently in Midelt."
+      },
+      {
+        "question": "Do Fes tours include an official local medina guide?",
+        "answer": "Yes. Fes El Bali has over 9,000 labyrinthine alleys, so we always pair you with a Ministry-certified Fes historian to walk Bou Inania, the tanneries, and working artisan foundouks with local historical context."
+      }
+    ]
+  }
+]

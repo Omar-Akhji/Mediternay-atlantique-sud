@@ -1,0 +1,105 @@
+{
+  "title": "4-Day Fes to Marrakech Private Sahara & Todra Gorges Traverse",
+  "shortTitle": "Fes to Marrakech Sahara Traverse",
+  "region": "Sahara Desert",
+  "regionsCovered": [
+    "Imperial Cities",
+    "Sahara Desert",
+    "Marrakech & High Atlas"
+  ],
+  "style": "Desert Expedition",
+  "departureCity": "fes",
+  "startCityLabel": "Fes",
+  "endCityLabel": "Marrakech",
+  "durationDays": 4,
+  "durationLabel": "4 Days / 3 Nights",
+  "priceEur": 690,
+  "featured": false,
+  "summary": "One-way desert traverse linking Fes and Marrakech, descending from Middle Atlas cedar forests and Ziz palm oases to two evenings in Erg Chebbi, Todra Gorges, and UNESCO Ait Benhaddou.",
+  "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
+  "heroAlt": "Golden Erg Chebbi dunes at dusk along the classic Fes to Marrakech Sahara route",
+  "highlights": [
+    "One-way private route from Fes through the Sahara to Marrakech with no backtracking",
+    "Middle Atlas cedar forests of Azrou & Ziz Valley date-palm canyon",
+    "Full day in Merzouga: Khamlia Gnawa musicians, nomadic tea & dune sunset",
+    "Todra Gorges canyon walk, Dades Valley kasbahs & UNESCO Ait Benhaddou"
+  ],
+  "routeStops": [
+    "Fes",
+    "Ifrane & Azrou Cedar Forest",
+    "Ziz Valley Oasis",
+    "Merzouga (Erg Chebbi)",
+    "Todra & Dades Gorges",
+    "Ait Benhaddou & Marrakech"
+  ],
+  "touristTypes": ["Couples & Small Families", "Culture & Desert Explorers"],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 790,
+      "luxuryEur": 1120
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 690,
+      "luxuryEur": 960
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 590,
+      "luxuryEur": 840
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Fes → Ifrane → Azrou Cedar Forest → Ziz Oasis → Merzouga",
+      "driveTime": "7h 15m (scenic breaks)",
+      "overnight": "Boutique Kasbah on the Edge of Erg Chebbi",
+      "description": "Leave Fes south through Ifrane and the Barbary macaque cedar forests near Azrou. Drop down through the Ziz palm gorge to reach Merzouga's dunes in time for sunset."
+    },
+    {
+      "day": 2,
+      "title": "Full Erg Chebbi Day: Nomads, Khamlia & Desert Camp",
+      "driveTime": "4x4 Desert Loop",
+      "overnight": "Luxury En-Suite Berber Camp, Erg Chebbi",
+      "description": "Visit Khamlia village for live Gnawa music, share mint tea with a nomadic family, try Berber stuffed flatbread (medfouna) for lunch, and ride camels into Erg Chebbi for your night at camp."
+    },
+    {
+      "day": 3,
+      "title": "Merzouga Sunrise → Rissani Market → Todra Gorges → Dades Valley",
+      "driveTime": "4h 30m",
+      "overnight": "Boutique Kasbah Lodge, Dades Valley",
+      "description": "Watch sunrise over the dunes, walk Rissani's date market, stroll beneath the red rock walls of Todra Gorges, and spend the night in Dades Valley."
+    },
+    {
+      "day": 4,
+      "title": "Dades Valley → Skoura Oasis → Ait Benhaddou → High Atlas → Marrakech",
+      "driveTime": "5h 45m",
+      "overnight": "Drop-off at your Marrakech riad",
+      "description": "Tour Amridil Kasbah in Skoura and UNESCO Ait Benhaddou before crossing the Tizi n'Tichka High Atlas pass into Marrakech by early evening."
+    }
+  ],
+  "included": [
+    "Private Toyota Land Cruiser 4x4 or Mercedes V-Class with driver",
+    "3 nights selected desert kasbah, en-suite camp & valley lodge with daily breakfast",
+    "3 Moroccan dinners including Erg Chebbi camp dining",
+    "4x4 desert oasis loop + sunset camel ride"
+  ],
+  "excluded": ["Lunches, drinks, monument entries & gratuities"],
+  "accommodationTiers": [
+    {
+      "tier": "Boutique Riads (4-Star)",
+      "examples": "Riad Madu Merzouga · Erg Chebbi Luxury Camp · Chez Pierre Dades",
+      "notes": "Family-run kasbahs and private en-suite desert tents."
+    },
+    {
+      "tier": "Signature Luxury (5-Star)",
+      "examples": "Dar Azawad / Merzouga Luxury Desert Camp · Eden Boutique Dades",
+      "notes": "Larger desert suites and multi-course valley dinners."
+    }
+  ],
+  "overview": [
+    "Adding a fourth day to the Fes-to-Marrakech crossing cuts down long driving hours and gives you a full day in Merzouga with local families, desert oases, and 150-meter sand dunes."
+  ]
+}

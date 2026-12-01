@@ -15,7 +15,6 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { DEPARTURE_GATEWAYS } from "@/data/morocco.ts";
 import {
   formatMessage,
   formatPlural,
@@ -59,9 +58,13 @@ const gatewayImages = {
   },
 } as const;
 
-const allTours = await getCollection("tours");
+const [allTours, gatewayEntries] = await Promise.all([
+  getCollection("tours"),
+  getCollection("gateways"),
+]);
 const sortedTours = allTours.toSorted((a, b) => a.data.durationDays - b.data.durationDays);
 const serializedTours = sortedTours.map((tour) => serializeTour(tour));
+const gateways = gatewayEntries.map((entry) => entry.data);
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },
@@ -130,7 +133,7 @@ const schema = [
       medium={2}
       xlarge={4}
     >
-      {DEPARTURE_GATEWAYS.map((gw) => {
+      {gateways.map((gw) => {
         const asset = gatewayImages[gw.slug];
         return (
           <GatewayCard

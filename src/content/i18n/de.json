@@ -1,0 +1,300 @@
+{
+  "site": {
+    "defaultDescription": "Private Marokko-Rundreisen vom Mittelmeer im Norden über die Sahara bis an den Atlantik im Süden, direkt geplant mit lizenzierten lokalen Teams.",
+    "tagline": "Vom Mittelmeer im Norden über die Sahara bis zum Atlantik im Süden",
+    "hoursDisplay": "Täglich, 08:00 bis 20:00 Uhr (GMT+1)"
+  },
+  "nav": {
+    "ariaMain": "Hauptnavigation",
+    "ariaMobile": "Mobile Navigation",
+    "ariaLanguageHeader": "Sprachauswahl in der Kopfzeile",
+    "ariaLanguageHero": "Sprachauswahl im Kopfbereich",
+    "ariaLanguageFooter": "Sprachauswahl in der Fußzeile",
+    "skipToContent": "Zum Hauptinhalt springen",
+    "home": "Start",
+    "tours": "Rundreisen",
+    "destinations": "Regionen",
+    "excursions": "Ausflüge",
+    "customTrip": "Wunschreise",
+    "transfers": "Transfers",
+    "contact": "Kontakt"
+  },
+  "footer": {
+    "taglinePrefix": "Private Marokko-Routen direkt vor Ort geplant, mit lizenzierten Fahrzeugen und staatlich geprüften Kulturführern.",
+    "ariaChannels": "Direkte Kontaktkanäle",
+    "ariaLegal": "Rechtliches und Navigation",
+    "columnJourneys": "Reisen",
+    "columnRegions": "Regionen",
+    "columnAgency": "Agentur & Rechtliches",
+    "columnContact": "Büro Marrakesch",
+    "allTours": "Alle Marokko-Rundreisen",
+    "fromMarrakech": "Rundreisen ab Marrakesch",
+    "fromCasablanca": "Rundreisen ab Casablanca",
+    "fromTangier": "Rundreisen ab Tanger",
+    "fromFes": "Rundreisen ab Fès",
+    "dayTrips": "Tagesausflüge",
+    "transfersFleet": "Privattransfers & Flotte",
+    "allDestinations": "Alle Regionen",
+    "regionMedNorth": "Mittelmeer-Norden",
+    "regionChefchaouen": "Chefchaouen & Rif",
+    "regionImperial": "Königsstädte",
+    "regionMarrakechAtlas": "Marrakesch & Hoher Atlas",
+    "regionSahara": "Sahara-Wüste",
+    "regionAtlanticSouth": "Atlantik-Süden",
+    "planCustomTrip": "Individuelle Reise planen",
+    "privacyPolicy": "Datenschutz (CNDP)",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "termsOfUse": "AGB & Nutzungsbedingungen",
+    "cookiePreferences": "Cookie-Einstellungen",
+    "whatsappLabel": "WhatsApp"
+  },
+  "whatsapp": {
+    "floatLabel": "WhatsApp-Beratung",
+    "floatAria": "Mit Mediterany Atlantic Sud über WhatsApp chatten",
+    "defaultMessage": "Hallo Mediterany Atlantic Sud, ich möchte gerne eine private Rundreise durch Marokko planen."
+  },
+  "cookie": {
+    "bannerAria": "Cookie-Einwilligung",
+    "bannerTitle": "Cookie- und Datenschutzeinstellungen",
+    "bannerText": "Wir verwenden technisch notwendige Cookies für Anfragen sowie optionale Cookies ausschließlich mit Ihrer ausdrücklichen Einwilligung nach marokkanischem Gesetz Nr. 09-08.",
+    "acceptAll": "Alle akzeptieren",
+    "necessaryOnly": "Nur notwendige",
+    "customize": "Anpassen",
+    "dialogTitle": "Cookie-Einstellungen verwalten",
+    "dialogIntro": "Wählen Sie aus, welche optionalen Speicherkategorien Sie erlauben möchten. Technisch notwendige Speicher bleiben aktiv, damit Formulare und Navigation zuverlässig funktionieren.",
+    "closeAria": "Cookie-Einstellungen schließen",
+    "strictlyNecessary": "Technisch notwendig",
+    "strictlyNecessaryDesc": "Erforderlich für Navigation, Formularstatus und das Speichern Ihrer Einwilligung.",
+    "alwaysActive": "Immer aktiv",
+    "preferences": "Präferenzen",
+    "preferencesDesc": "Merkt sich Ihre gewählte Sprache und Routenfilter zwischen Besuchen.",
+    "analytics": "Reichweitenmessung",
+    "analyticsDesc": "Hilft uns zu verstehen, welche marokkanischen Routen und Regionen Besucher am häufigsten ansehen.",
+    "savePreferences": "Auswahl speichern",
+    "readPolicy": "Cookie-Richtlinie lesen"
+  },
+  "tourFilter": {
+    "all": "Alle",
+    "ariaFilter": "Private Marokko-Rundreisen filtern",
+    "ariaGroup": "Rundreisen nach Region filtern",
+    "ariaStatus": "Anzahl passender Privatrundreisen",
+    "buildCustom": "Wunschroute gestalten",
+    "days": { "one": "{count} Tag", "other": "{count} Tage" },
+    "defaultCta": "Route ansehen",
+    "defaultFootnote": "100 % private Route",
+    "departureLabel": "Start",
+    "durationLabel": "Dauer",
+    "emptyText": "Keine Standardroute entspricht genau dieser Auswahl. Jede Reise kann individuell geplant werden.",
+    "fromGuest": "ab / Gast",
+    "nights": { "one": "{count} Nacht", "other": "{count} Nächte" },
+    "regions": {
+      "Mediterranean North": "Mittelmeer-Norden",
+      "Chefchaouen & Rif": "Chefchaouen & Rif",
+      "Imperial Cities": "Königsstädte",
+      "Marrakech & High Atlas": "Marrakesch & Hoher Atlas",
+      "Sahara Desert": "Sahara-Wüste",
+      "Atlantic South": "Atlantik-Süden"
+    },
+    "resetFilters": "Filter zurücksetzen",
+    "showingRoutes": {
+      "one": "{count} private Route angezeigt",
+      "other": "{count} private Routen angezeigt"
+    }
+  },
+  "hero": {
+    "ariaSection": "Ausgewählte Regionen in Marokko",
+    "ariaControls": "Diashow-Steuerung",
+    "ariaSlides": "Startseiten-Folien",
+    "pauseLabel": "Diashow pausieren",
+    "playLabel": "Diashow fortsetzen",
+    "nextSlideAria": "Nächstes Reiseziel",
+    "exploreTours": "Private Rundreisen ansehen",
+    "scrollDown": "Zum Entdecken scrollen",
+    "slides": [
+      {
+        "eyebrow": "Sahara-Wüste",
+        "titleLeft": "GOLDENE",
+        "titleRight": "SAHARA",
+        "subtitle": "Dünen von Erg Chebbi & Erg Chigaga",
+        "description": "Überqueren Sie die Pässe des Hohen Atlas im privaten 4x4, essen Sie im Wüstencamp mit eigenem Bad zu Abend und erleben Sie den Sonnenaufgang über den Dünen.",
+        "destination": "Sahara-Wüste, Merzouga",
+        "alt": "Sonnenuntergang über den Erg-Chebbi-Dünen in der Sahara mit Kamelkarawane und Camp",
+        "ctaLabel": "Sahara-Route planen"
+      },
+      {
+        "eyebrow": "Mittelmeer-Norden",
+        "titleLeft": "AZUR",
+        "titleRight": "BUCHTEN",
+        "subtitle": "Tanger, Tétouan & Al Hoceïma",
+        "description": "Fahren Sie entlang der Mittelmeerküste von der Straße von Gibraltar zu ruhigen Rif-Buchten, andalusischen Medinas und kleinen Küstenorten.",
+        "destination": "Mittelmeer-Norden, Tanger",
+        "alt": "Türkisfarbene Mittelmeerbucht und Kalksteinklippen an der Nordküste Marokkos",
+        "ctaLabel": "Nordküste planen"
+      },
+      {
+        "eyebrow": "Königsstädte",
+        "titleLeft": "KÖNIGLICHES",
+        "titleRight": "MAROKKO",
+        "subtitle": "Marrakesch, Fès & Hoher Atlas",
+        "description": "Übernachten Sie in restaurierten Zedernholz- und Zellige-Riads, erkunden Sie historische Medinas mit lizenzierten Kulturführern und probieren Sie saisonale marokkanische Küche.",
+        "destination": "Marrakesch & Hoher Atlas",
+        "alt": "Sonnige Riad-Dachterrasse in Marrakesch mit Blick über Terrakottadächer auf den Hohen Atlas",
+        "ctaLabel": "Königsstädte-Route planen"
+      },
+      {
+        "eyebrow": "Atlantik-Süden",
+        "titleLeft": "WILDER",
+        "titleRight": "SÜDEN",
+        "subtitle": "Essaouira, Legzira & Dakhla",
+        "description": "Fahren Sie südwärts vorbei an den Festungsmauern von Essaouira, den Surfspots in Taghazout, den roten Sandsteinbögen von Legzira und der Lagune von Dakhla.",
+        "destination": "Atlantik-Süden, Legzira & Dakhla",
+        "alt": "Roter Sandstein-Felsbogen am Strand von Legzira an Marokkos südlicher Atlantikküste",
+        "ctaLabel": "Atlantik-Süden planen"
+      }
+    ]
+  },
+  "home": {
+    "metaTitle": "Private Marokko-Rundreisen: Norden, Sahara & Süden",
+    "metaDescription": "Private Marokko-Rundreisen von Tangers Mittelmeerbuchten über Fès, Marrakesch und Erg Chebbi bis nach Essaouira, Legzira und Dakhla.",
+    "trustPillars": [
+      {
+        "label": "Direktbuchung vor Ort",
+        "detail": "Wir planen und betreuen jede Reise aus unseren Büros in Marokko, ohne internationale Vermittlergebühren."
+      },
+      {
+        "label": "Komplette Nord-Süd-Abdeckung",
+        "detail": "Wir organisieren Reisen vom Mittelmeer-Norden und dem Rif über Königsstädte, Hohen Atlas und Sahara bis in den Atlantik-Süden."
+      },
+      {
+        "label": "Lizenzierte Flotte & geprüfte Guides",
+        "detail": "Jede Tour nutzt staatlich lizenzierte Mercedes-Vans, 4x4-Geländewagen und geprüfte lokale Kulturführer."
+      },
+      {
+        "label": "Privates Tempo & flexible Zeiten",
+        "detail": "Sie bestimmen Ihre Abfahrtszeiten selbst und übernachten in ausgewählten Boutique-Riads statt nach einem Gruppenbus-Plan."
+      }
+    ],
+    "aboutHeading": "Zwei Küsten, Sahara-Dünen und zwölf Jahrhunderte marokkanischer Städte",
+    "aboutLead": "Wir planen private Routen durch ganz Marokko, von den Mittelmeerbuchten bei Tanger und Al Hoceïma über Fès und die Dünen der Sahara bis nach Essaouira, Legzira und Dakhla.",
+    "aboutBody": "Sie reisen in staatlich lizenzierten 4x4- oder Mercedes-Fahrzeugen mit geprüften Kulturführern und übernachten in restaurierten Riads. Da Sie direkt bei unseren Teams in Marrakesch und Tanger buchen, erhalten Sie jedes Angebot klar aufgeschlüsselt in Euro.",
+    "explorePrivateTours": "Private Rundreisen entdecken",
+    "contactOurDesk": "Unser Büro kontaktieren",
+    "responsibleHeading": "Unsere Standards für verantwortungsvolles Reisen",
+    "responsibleItems": [
+      "Wir arbeiten direkt mit familiengeführten Riads, Amazigh-Berglodges sowie Argan- und Webereikooperativen von Frauen zusammen.",
+      "Wir verzichten auf Provisions-Souvenirstopps. Jeder Halt richtet sich nach Geschichte, Architektur und den Werkstätten, die Sie sehen möchten.",
+      "Unsere Partnercamps in Erg Chebbi und Erg Chigaga nutzen Solarenergie und achten auf artgerechten Umgang mit Kamelen.",
+      "Unsere Fahrer, staatlich geprüften Guides und Gastgeber in der Wüste erhalten faire Bezahlung und volle soziale Absicherung."
+    ],
+    "regionsHeading": "Sechs Regionen Marokkos, von der Küste bis in die Wüste",
+    "regionsLead": "Vergleichen Sie Mikroklimata, beste Reisemonate und private Routen zwischen Marokkos Küsten, Gebirgen, historischen Medinas und Sahara-Dünen.",
+    "allDestinationGuides": "Alle Regionalguides",
+    "corridorHeading": "Von der Straße von Gibraltar bis zum Atlantik-Süden",
+    "corridorLead": "Die Fahrstrecken in Marokko summieren sich schnell. Nutzen Sie unsere realen Fahrzeiten zwischen Tanger, Chefchaouen, Fès, Merzouga, Marrakesch, Essaouira und Dakhla für entspannte Tagesetappen.",
+    "gatewaysHeading": "Vier marokkanische Ankunftsorte",
+    "gatewaysLead": "Vergleichen Sie Flughafen- und Fähr-Abholungen sowie direkte Privatrundreisen ab Marrakesch, Casablanca, Tanger und Fès.",
+    "viewFleetTransfers": "Flotte & Transfers ansehen",
+    "directPickupTag": "Direktabholung",
+    "circuitsCount": { "one": "{count} Route", "other": "{count} Routen" },
+    "fromCityTemplate": "Ab {city}",
+    "cityRoutesTemplate": "{city}-Routen"
+  },
+  "pages": {
+    "tours": {
+      "metaTitle": "Private Marokko-Rundreisen & individuelle Routen (3 bis 12 Tage)",
+      "metaDescription": "Entdecken Sie private Marokko-Rundreisen von 3-tägigen Sahara-Touren bis zu 12-tägigen Nord-Süd-Routen. Direkte Euro-Preise, lizenzierte 4x4 und Boutique-Riads.",
+      "heroKicker": "Private Rundreisen von der Küste bis in die Sahara",
+      "heroTitle": "Private Marokko-Rundreisen",
+      "heroDescription": "Filtern Sie unsere 3- bis 12-tägigen Privatrundreisen nach Abfahrtsort oder Region. Jede Route ist privat für Ihre Gruppe und passt sich Ihren Daten an.",
+      "heroCta": "Wunschroute gestalten",
+      "gatewaysEyebrow": "Starten Sie direkt nach der Landung",
+      "gatewaysHeading": "Rundreisen nach marokkanischem Startpunkt",
+      "gatewaysLead": "Starten Sie direkt ab Ihrem Ankunftsflughafen oder dem Fährhafen von Spanien nach Tanger, mit Abholung passend zu Ihrer Ankunftszeit.",
+      "fromCityTemplate": "Ab {city}",
+      "toursFromCityTemplate": "Rundreisen ab {city}"
+    },
+    "destinations": {
+      "metaTitle": "Regionen & Reiseziele Marokkos: Nordküste, Atlas, Sahara & Süden",
+      "metaDescription": "Entdecken Sie sechs marokkanische Regionen: Mittelmeer-Norden, Chefchaouen & Rif, Königsstädte, Marrakesch & Hoher Atlas, Sahara und Atlantik-Süden.",
+      "heroKicker": "Vom Mittelmeer-Norden bis zum Atlantik-Süden",
+      "heroTitle": "Sechs Regionen Marokkos",
+      "heroDescription": "Vergleichen Sie die Buchten der Mittelmeerküste, die blauen Gassen von Chefchaouen, die Medinas von Fès und Meknès, die Dünen von Erg Chebbi und die südliche Atlantikküste.",
+      "heroCta": "Alle Rundreisen ansehen",
+      "readRegionalGuide": "Regionalguide lesen",
+      "mapEyebrow": "Orientierung & Entfernungen",
+      "mapHeading": "Wie Marokkos Regionen verbunden sind"
+    },
+    "excursions": {
+      "metaTitle": "Private Marokko-Tagesausflüge: Marrakesch, Tanger & Küste",
+      "metaDescription": "Private Tagesausflüge in Marokko: Ourika-Tal im Hohen Atlas, Essaouira, UNESCO-Aït-Benhaddou, Chefchaouen ab Tanger, Rabat ab Casablanca und Legzira.",
+      "heroKicker": "Tagesausflüge ab Marrakesch, Tanger und der Küste",
+      "heroTitle": "Private Tagesausflüge in Marokko",
+      "heroDescription": "Wenn Sie in einer Stadt bleiben, starten unsere Tagesausflüge im Privatfahrzeug zu Ihrer Wunschzeit und bringen Sie am Abend wieder zurück zum Riad.",
+      "heroCta": "Individuelle Route",
+      "listEyebrow": "Private Eintagesrouten",
+      "listHeading": "Sechs private Tagesausflüge in Marokko",
+      "listLead": "Wählen Sie einen Ausflug aus, um reale Fahrzeiten, Stopps, eingeschlossene Leistungen und Gruppenpreise in Euro einzusehen.",
+      "ctaLabel": "Ausflugsdetails ansehen",
+      "footnote": "Privater Tagesausflug"
+    },
+    "transfers": {
+      "metaTitle": "Private Flughafentransfers & Chauffeur-Flotte in Marokko",
+      "metaDescription": "Private Flughafentransfers zum Festpreis und Überlandfahrten mit Chauffeur zwischen Marrakesch, Casablanca, Tanger, Fès, Essaouira und Agadir.",
+      "heroKicker": "Private Chauffeur-Flotte von Tür zu Tür",
+      "heroTitle": "Privattransfers & Reiseflotte",
+      "heroDescription": "Lizenzierte zweisprachige Fahrer erwarten Sie bei Ankunft in Marrakesch, Casablanca, Tanger, Fès und Agadir in klimatisierten Mercedes- und Ford-Tourneo-Fahrzeugen.",
+      "heroCta": "Transfer-Angebot anfragen",
+      "tariffsEyebrow": "Festpreise pro Fahrzeug",
+      "tariffsHeading": "Beliebte Flughafen- und Städteverbindungen",
+      "tariffsLead": "Alle genannten Preise gelten pro Privatfahrzeug (nicht pro Person) inklusive Autobahngebühren, Kraftstoff, Insassenversicherung sowie Flughafen- oder Hafenempfang.",
+      "fleetEyebrow": "Unsere Fahrzeuge",
+      "fleetHeading": "Komplette marokkanische Reiseflotte",
+      "quoteEyebrow": "Fahrer reservieren",
+      "quoteHeading": "Privates Transfer-Angebot anfragen"
+    },
+    "customTrip": {
+      "metaTitle": "Individuelle private Marokko-Reise planen",
+      "metaDescription": "Stellen Sie Ihre persönliche Marokko-Route Schritt für Schritt zusammen: Regionen, Reisetempo, Riad-Kategorie und Gruppengröße mit sofortiger Euro-Schätzung.",
+      "heroKicker": "Interaktiver Routenplaner",
+      "heroTitle": "Ihre private Marokko-Reise planen",
+      "heroDescription": "Wählen Sie Regionen, Reisedauer und Unterkunftskategorie für Ihre Gruppe und erhalten Sie einen klaren Tages-Routenentwurf.",
+      "heroCta": "Fertige Rundreisen ansehen"
+    },
+    "contact": {
+      "metaTitle": "Kontakt zu unserem Reisebüro in Marrakesch & Tanger",
+      "metaDescription": "Sprechen Sie direkt mit unseren lokalen Beratern in Marrakesch und Tanger für Privatrundreisen, Tagesausflüge und Flughafentransfers.",
+      "heroKicker": "Direkte Berater vor Ort",
+      "heroTitle": "Kontakt zu unserem Marokko-Büro",
+      "heroDescription": "Senden Sie uns Ihre Reisedaten, Ihren Ankunftsort und Ihre Routenwünsche. Unser Team in Marrakesch und Tanger antwortet innerhalb von 12 Stunden mit einem schriftlichen Vorschlag.",
+      "heroCta": "Wunschreise planen",
+      "formTitle": "Private Anfrage senden",
+      "directTitle": "Direkt mit uns sprechen"
+    },
+    "detail": {
+      "routeIndex": "Routenindex",
+      "excursionIndex": "Ausflugsindex",
+      "overview": "Überblick",
+      "highlights": "Höhepunkte",
+      "roadLog": "Etappenplan",
+      "schedule": "Tagesablauf",
+      "coverage": "Leistungen",
+      "tariffs": "Preise",
+      "bookRoute": "Route anfragen",
+      "bookDayTrip": "Ausflug anfragen",
+      "routeMap": "Routenkarte",
+      "moreDayTrips": "Weitere Ausflüge",
+      "inspectRoadLog": "Etappenplan ansehen",
+      "inspectSchedule": "Tagesablauf ansehen",
+      "relatedRoutesEyebrow": "Ähnliche Routen",
+      "relatedRoutesHeading": "Weitere private Marokko-Rundreisen",
+      "moreEscapesEyebrow": "Weitere Tagesausflüge",
+      "moreEscapesHeading": "Weitere private Ausflüge in Marokko"
+    },
+    "notFound": {
+      "metaTitle": "Seite nicht gefunden",
+      "heading": "Diese Seite existiert nicht",
+      "body": "Die gesuchte Seite wurde möglicherweise verschoben oder der verwendete Link ist nicht mehr aktuell.",
+      "backHome": "Zurück zur Startseite"
+    }
+  }
+}

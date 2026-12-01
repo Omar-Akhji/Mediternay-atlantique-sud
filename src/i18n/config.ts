@@ -128,7 +128,7 @@ export function formatMessage(template: string, params: Record<string, string | 
 export interface PluralForms {
   readonly one: string;
   readonly other: string;
-  readonly zero?: string;
+  readonly zero?: string | undefined;
 }
 
 /** Select and format a CLDR plural template using `Intl.PluralRules` and `Intl.NumberFormat`. */
