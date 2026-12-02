@@ -1,0 +1,6 @@
+{
+  "files": ["src/layouts/BaseLayout.astro", "src/layouts/LandingLayout.astro"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}
