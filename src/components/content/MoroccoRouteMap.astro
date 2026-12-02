@@ -1292,5 +1292,53 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         transition: none;
       }
     }
+
+    @supports (corner-shape: scoop) {
+      .route-map_panel {
+        --_notch-r: 0.5rem;
+      }
+
+      .route-map_details {
+        border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
+          calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r) var(--_notch-r);
+        corner-shape: round round scoop scoop;
+
+        &::before,
+        &::after {
+          display: none;
+        }
+
+        @media (width >= 48rem) {
+          border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
+            var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
+          corner-shape: round scoop scoop round;
+
+          [dir="rtl"] & {
+            border-radius: var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width))
+              calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r);
+            corner-shape: scoop round round scoop;
+          }
+        }
+      }
+
+      .route-map_media {
+        border-radius: var(--_notch-r) var(--_notch-r)
+          calc(var(--_inner-radius) - var(--_frame-border-width))
+          calc(var(--_inner-radius) - var(--_frame-border-width));
+        corner-shape: scoop scoop round round;
+
+        @media (width >= 48rem) {
+          border-radius: var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width))
+            calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r);
+          corner-shape: scoop round round scoop;
+
+          [dir="rtl"] & {
+            border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
+              var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
+            corner-shape: round scoop scoop round;
+          }
+        }
+      }
+    }
   }
 </style>

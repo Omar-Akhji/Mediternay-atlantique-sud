@@ -85,10 +85,6 @@ const filteredTours = computed<SerializedTour[]>(() =>
   }),
 );
 
-const statusText = computed(() =>
-  formatPlural(filteredTours.value.length, ui.value.showingRoutes, props.locale),
-);
-
 function resetFilters() {
   selectedRegion.value = "All";
   selectedDeparture.value = "All";
@@ -119,13 +115,6 @@ function resetFilters() {
           {{ getRegionLabel(region) }}
         </button>
       </div>
-
-      <output
-        class="tour-filter_status text-style-small"
-        :aria-label="ui.ariaStatus"
-      >
-        {{ statusText }}
-      </output>
     </search>
 
     <div
@@ -399,10 +388,6 @@ function resetFilters() {
       border-color: var(--dark-900);
       color: var(--light-100);
     }
-  }
-
-  .tour-filter_status {
-    color: var(--text-2);
   }
 
   .tour-filter_empty {

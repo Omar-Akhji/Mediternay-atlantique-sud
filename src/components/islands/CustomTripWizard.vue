@@ -2387,5 +2387,50 @@ async function copyBlueprint() {
       }
     }
   }
+
+  @supports (corner-shape: scoop) {
+    .trip-wizard_wrap {
+      --_notch-r: 0.625rem;
+
+      @media (width >= 30rem) {
+        --_notch-r: 0.875rem;
+      }
+    }
+
+    .trip-wizard_main {
+      border-radius: var(--_inner-radius) var(--_inner-radius) var(--_notch-r) var(--_notch-r);
+      corner-shape: round round scoop scoop;
+
+      @media (width >= 64rem) {
+        border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+        corner-shape: round scoop scoop round;
+
+        [dir="rtl"] & {
+          border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+          corner-shape: scoop round round scoop;
+        }
+      }
+    }
+
+    .trip-wizard_summary {
+      border-radius: var(--_notch-r) var(--_notch-r) var(--_inner-radius) var(--_inner-radius);
+      corner-shape: scoop scoop round round;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+
+      @media (width >= 64rem) {
+        border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+        corner-shape: scoop round round scoop;
+
+        [dir="rtl"] & {
+          border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+          corner-shape: round scoop scoop round;
+        }
+      }
+    }
+  }
 }
 </style>

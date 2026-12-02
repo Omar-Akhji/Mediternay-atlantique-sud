@@ -372,5 +372,50 @@ const perks = [
       min-inline-size: 0;
       font-size: clamp(0.8125rem, calc(0.78rem + 0.25vw), 0.9375rem);
     }
+
+    @supports (corner-shape: scoop) {
+      .booking-section_grid {
+        --_notch-r: 0.625rem;
+
+        @media (width >= 30rem) {
+          --_notch-r: 0.875rem;
+        }
+      }
+
+      .booking-section_grid .booking-modal_card {
+        border-radius: var(--_inner-radius) var(--_inner-radius) var(--_notch-r) var(--_notch-r);
+        corner-shape: round round scoop scoop;
+
+        @media (width >= 64rem) {
+          border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+          corner-shape: round scoop scoop round;
+
+          [dir="rtl"] & {
+            border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+            corner-shape: scoop round round scoop;
+          }
+        }
+      }
+
+      .booking-section_aside {
+        border-radius: var(--_notch-r) var(--_notch-r) var(--_inner-radius) var(--_inner-radius);
+        corner-shape: scoop scoop round round;
+
+        &::before,
+        &::after {
+          display: none;
+        }
+
+        @media (width >= 64rem) {
+          border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+          corner-shape: scoop round round scoop;
+
+          [dir="rtl"] & {
+            border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+            corner-shape: round scoop scoop round;
+          }
+        }
+      }
+    }
   }
 </style>

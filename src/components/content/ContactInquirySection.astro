@@ -8,7 +8,6 @@ import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
 import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
 import LetterIcon from "@/components/icons/LetterIcon.astro";
-import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
 import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
@@ -35,8 +34,6 @@ const inquiryTopics = [
   "Private Airport / Inter-City Transfer",
   "Group / Retreat / Partnership Inquiry",
 ] as const;
-
-const officeAddress = `${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.postalCode} ${BUSINESS_INFO.city}, ${BUSINESS_INFO.countryName}`;
 ---
 
 {render && (
@@ -258,13 +255,6 @@ const officeAddress = `${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.postalCod
             </a>
 
             <div class="contact-section_office">
-              <div class="contact-section_office-row">
-                <PointOnMapIcon class="contact-section_office-icon" />
-                <div class="contact-section_office-body">
-                  <span class="contact-section_tile-label">Address</span>
-                  <span class="contact-section_office-value">{officeAddress}</span>
-                </div>
-              </div>
               <div class="contact-section_office-row">
                 <ClockCircleIcon class="contact-section_office-icon" />
                 <div class="contact-section_office-body">
@@ -942,6 +932,51 @@ const officeAddress = `${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.postalCod
       flex-direction: column;
       gap: clamp(0.625rem, calc(0.5rem + 0.5vw), 0.875rem);
       margin-block-start: auto;
+    }
+
+    @supports (corner-shape: scoop) {
+      .contact-section_grid {
+        --_notch-r: 0.625rem;
+
+        @media (width >= 30rem) {
+          --_notch-r: 0.875rem;
+        }
+      }
+
+      .contact-section_main {
+        border-radius: var(--_inner-radius) var(--_inner-radius) var(--_notch-r) var(--_notch-r);
+        corner-shape: round round scoop scoop;
+
+        @media (width >= 64rem) {
+          border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+          corner-shape: round scoop scoop round;
+
+          [dir="rtl"] & {
+            border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+            corner-shape: scoop round round scoop;
+          }
+        }
+      }
+
+      .contact-section_aside {
+        border-radius: var(--_notch-r) var(--_notch-r) var(--_inner-radius) var(--_inner-radius);
+        corner-shape: scoop scoop round round;
+
+        &::before,
+        &::after {
+          display: none;
+        }
+
+        @media (width >= 64rem) {
+          border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
+          corner-shape: scoop round round scoop;
+
+          [dir="rtl"] & {
+            border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
+            corner-shape: round scoop scoop round;
+          }
+        }
+      }
     }
   }
 </style>
