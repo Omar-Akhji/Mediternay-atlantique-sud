@@ -163,6 +163,12 @@ const goodToKnowItems = [
   {schema}
   title={`${excursion.data.title}: ${excursion.data.departureCity}`}
 >
+  <link
+    href="https://maps.google.com"
+    rel="dns-prefetch"
+    slot="head"
+  />
+
   <PageHero
     {breadcrumbs}
     ctaHref="#day-plan"

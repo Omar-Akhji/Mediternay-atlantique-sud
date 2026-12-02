@@ -93,6 +93,20 @@ const homeSchema = [
   schema={homeSchema}
   title={t.home.metaTitle}
 >
+  <Fragment slot="head">
+    <link
+      as="image"
+      fetchpriority="high"
+      href={heroSahara.src}
+      rel="preload"
+      type="image/webp"
+    />
+    <link
+      href="https://maps.google.com"
+      rel="dns-prefetch"
+    />
+  </Fragment>
+
   <!-- Hero -->
   <HeroStage
     client:load

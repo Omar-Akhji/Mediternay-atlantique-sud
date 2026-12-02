@@ -129,7 +129,6 @@ const topNavLinks = computed(() => [
   { label: t.value.nav.tours, href: localizePath("/tours", props.locale) },
   { label: t.value.nav.destinations, href: localizePath("/destinations", props.locale) },
   { label: t.value.nav.excursions, href: localizePath("/excursions", props.locale) },
-  { label: t.value.nav.customTrip, href: localizePath("/custom-trip", props.locale) },
   { label: t.value.nav.contact, href: localizePath("/contact", props.locale) },
 ]);
 </script>
@@ -490,8 +489,8 @@ const topNavLinks = computed(() => [
           </svg>
         </a>
         <a
-          :href="localizePath('/custom-trip', props.locale)"
-          :aria-label="t.nav.customTrip"
+          :href="`${localizePath('/contact', props.locale)}#custom-trip-planner`"
+          :aria-label="t.footer.planCustomTrip"
           class="travel-hero_social-link"
         >
           <svg

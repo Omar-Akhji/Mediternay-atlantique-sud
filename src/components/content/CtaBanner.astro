@@ -19,7 +19,7 @@ interface Props extends HTMLAttributes<"div"> {
   text: string;
   /** Primary button label. Defaults to `Plan Your Custom Trip`. */
   primaryLabel?: string;
-  /** Primary button destination. Defaults to `/custom-trip`. */
+  /** Primary button destination. Defaults to `/contact#custom-trip-planner`. */
   primaryHref?: string;
   /** Prefilled WhatsApp concierge inquiry text. */
   whatsappText?: string;
@@ -31,7 +31,7 @@ const {
   heading,
   text,
   primaryLabel = "Plan Your Custom Trip",
-  primaryHref = "/custom-trip",
+  primaryHref = "/contact#custom-trip-planner",
   whatsappText = "Hello Mediterany Atlantic Sud, I would like help designing a custom Morocco journey.",
   class: className,
   ...rest

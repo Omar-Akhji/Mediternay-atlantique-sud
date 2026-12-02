@@ -2,6 +2,12 @@
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import ContactInquirySection from "@/components/content/ContactInquirySection.astro";
 import PageHero from "@/components/content/PageHero.astro";
+import TrustStrip from "@/components/content/TrustStrip.astro";
+import CustomTripWizard from "@/components/islands/CustomTripWizard.vue";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
 import {
   getLocaleStaticPaths,
@@ -44,22 +50,51 @@ const schema = [
 >
   <PageHero
     {breadcrumbs}
-    ctaHref={localizePath("/custom-trip", locale)}
+    ctaHref="#custom-trip-planner"
     ctaLabel={t.pages.contact.heroCta}
     description={t.pages.contact.heroDescription}
     image={heroMarrakech}
     imageAlt="Marrakech skyline and High Atlas mountain range at golden hour"
     kicker={t.pages.contact.heroKicker}
-    pageNumber="11"
+    pageNumber="06"
     title={t.pages.contact.heroTitle}
     variant="editorial"
   />
 
   <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TrustStrip items={t.home.trustPillars} />
+  </Section>
+
+  <Section
+    id="contact-desk"
     paddingBottom="medium"
     paddingTop="medium"
     theme="light"
   >
     <ContactInquirySection {locale} />
+  </Section>
+
+  <Section
+    id="custom-trip-planner"
+    paddingBottom="medium"
+    paddingTop="none"
+    theme="light"
+  >
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{t.pages.customTrip.heroKicker}</Eyebrow>
+      <Heading
+        maxWidth={26}
+        tag="h2"
+        variant="h3"
+      >
+        {t.pages.customTrip.heroTitle}
+      </Heading>
+      <Paragraph maxWidth={64}>{t.pages.customTrip.heroDescription}</Paragraph>
+    </ContentWrapper>
+    <CustomTripWizard client:visible={{ rootMargin: "200px" }} />
   </Section>
 </BaseLayout>

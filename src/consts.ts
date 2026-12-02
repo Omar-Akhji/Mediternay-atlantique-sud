@@ -97,7 +97,7 @@ export const FOOTER_COLUMNS = [
   {
     heading: "Agency & Legal",
     links: [
-      { label: "Plan a Custom Trip", href: "/custom-trip" },
+      { label: "Plan a Custom Trip", href: "/contact#custom-trip-planner" },
       { label: "Privacy Policy (CNDP)", href: "/privacy-policy" },
       { label: "Cookie Policy", href: "/cookie-policy" },
       { label: "Terms of Use & CGV", href: "/terms-and-conditions" },

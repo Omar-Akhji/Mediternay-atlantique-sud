@@ -39,7 +39,9 @@ const props = withDefaults(defineProps<Props>(), {
 const ui = computed(() => getTranslations(props.locale).tourFilter);
 const resolvedCtaLabel = computed(() => props.ctaLabel || ui.value.defaultCta);
 const resolvedFootnote = computed(() => props.footnote || ui.value.defaultFootnote);
-const customTripHref = computed(() => localizePath("/custom-trip", props.locale));
+const customTripHref = computed(
+  () => `${localizePath("/contact", props.locale)}#custom-trip-planner`,
+);
 const showDuration = computed(() => !props.basePath.endsWith("/excursions"));
 
 const regions = [

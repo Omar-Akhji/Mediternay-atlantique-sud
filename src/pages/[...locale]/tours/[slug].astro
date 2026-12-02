@@ -108,6 +108,12 @@ const goodToKnowItems = [
   {schema}
   title={`${tour.data.durationDays}-Day ${tour.data.shortTitle}`}
 >
+  <link
+    href="https://maps.google.com"
+    rel="dns-prefetch"
+    slot="head"
+  />
+
   <PageHero
     {breadcrumbs}
     ctaHref="#itinerary"
