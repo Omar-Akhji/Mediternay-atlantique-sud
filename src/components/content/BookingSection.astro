@@ -132,12 +132,11 @@ const perks = [
     }
 
     .booking-section_grid {
-      --_seam-width: 0.125rem;
+      --_seam-width: var(--border-width);
       --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
-      --_frame-border-width: var(--border-width);
-      --_frame-border: var(--_frame-border-width) solid
-        color-mix(in oklch, var(--dark-900) 16%, transparent);
-      --_inner-radius: calc(var(--card-inner-radius) - var(--_frame-border-width));
+      --_frame-border-width: 0rem;
+      --_frame-border: 0;
+      --_inner-radius: var(--card-inner-radius);
 
       position: relative;
       display: grid;
@@ -145,7 +144,6 @@ const perks = [
       gap: 0;
       inline-size: 100%;
       align-items: stretch;
-      border: var(--_frame-border);
       border-radius: var(--card-inner-radius);
       background-color: transparent;
       background-clip: padding-box;
@@ -181,9 +179,12 @@ const perks = [
       padding: clamp(1.125rem, calc(0.85rem + 1.8vw), 2rem);
       min-inline-size: 0;
       border: 0;
-      border-block-start: var(--_seam-width) dashed var(--_seam-color);
       border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
       background-color: var(--background-3);
+      background-image: linear-gradient(to right, var(--_seam-color) 0 50%, transparent 50% 100%);
+      background-size: 0.75rem var(--_seam-width);
+      background-position: top;
+      background-repeat: repeat-x;
       color: var(--text);
 
       /* Sub-pixel-immune semicircular notches along the dashed tear line */
@@ -220,9 +221,19 @@ const perks = [
       }
 
       @media (width >= 64rem) {
-        border-block-start: 0;
-        border-inline-start: var(--_seam-width) dashed var(--_seam-color);
         border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
+        background-image: linear-gradient(
+          to bottom,
+          var(--_seam-color) 0 50%,
+          transparent 50% 100%
+        );
+        background-size: var(--_seam-width) 0.75rem;
+        background-position: left top;
+        background-repeat: repeat-y;
+
+        [dir="rtl"] & {
+          background-position: right top;
+        }
 
         &::before,
         &::after {
@@ -286,7 +297,7 @@ const perks = [
       font-family: var(--mono-family);
       font-size: clamp(0.6875rem, calc(0.65rem + 0.15vw), 0.75rem);
       font-weight: var(--primary-semibold);
-      color: var(--gold);
+      color: var(--sahara-100);
     }
 
     .booking-section_top {
@@ -333,9 +344,7 @@ const perks = [
       gap: clamp(0.5rem, calc(0.4rem + 0.4vw), 0.75rem);
       padding: clamp(0.5rem, calc(0.4rem + 0.35vw), 0.625rem)
         clamp(0.75rem, calc(0.6rem + 0.6vw), 1rem);
-      border: var(--card-border);
-      border-radius: var(--radius-small);
-      background-color: var(--background);
+      border-block: var(--card-border);
     }
 
     .booking-section_score {
@@ -354,7 +363,7 @@ const perks = [
 
     .booking-section_score-sub {
       display: block;
-      color: var(--gold);
+      color: var(--sahara-100);
       font-weight: var(--primary-medium);
     }
 

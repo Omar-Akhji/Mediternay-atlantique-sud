@@ -168,8 +168,8 @@ const {
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        color-mix(in oklch, var(--dark-950) 56%, transparent) 0%,
-        color-mix(in oklch, var(--dark-900) 14%, transparent) 36%,
+        color-mix(in oklch, var(--dark-950) 68%, transparent) 0%,
+        color-mix(in oklch, var(--dark-900) 16%, transparent) 38%,
         color-mix(in oklch, var(--dark-900) 42%, transparent) 60%,
         color-mix(in oklch, var(--dark-950) 92%, transparent) 100%
       );
@@ -207,8 +207,14 @@ const {
     }
 
     .gateway-card_code {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-round);
+      background-color: color-mix(in oklch, var(--dark-950) 76%, transparent);
+      border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 24%, transparent);
       font-family: var(--mono-family);
-      font-size: 1.125rem;
+      font-size: 1rem;
       font-weight: var(--primary-semibold);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;

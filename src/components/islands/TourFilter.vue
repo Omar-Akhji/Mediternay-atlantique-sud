@@ -516,7 +516,6 @@ function resetFilters() {
     flex-direction: column;
     flex: 1;
     border-radius: var(--_inner-radius);
-    border: var(--card-border);
     background-color: var(--background-2);
   }
 

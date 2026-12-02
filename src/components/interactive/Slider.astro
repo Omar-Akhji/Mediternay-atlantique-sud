@@ -294,6 +294,8 @@ const slides = await slotContent(Astro.slots);
 
     list.addEventListener("pointerup", release);
     list.addEventListener("pointercancel", release);
+    list.addEventListener("lostpointercapture", release);
+    window.addEventListener("blur", release);
     list.addEventListener("dragstart", (event) => event.preventDefault());
 
     list.addEventListener(

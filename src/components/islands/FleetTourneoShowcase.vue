@@ -664,7 +664,7 @@ onBeforeUnmount(() => {
 
     &.is-active {
       background: linear-gradient(135deg, var(--sahara-350) 0%, var(--sahara-400) 100%);
-      color: var(--dark-900);
+      color: var(--dark-950);
     }
 
     @media (hover: hover) {
@@ -675,7 +675,6 @@ onBeforeUnmount(() => {
   }
 
   .tourneo-stack_tab-code {
-    opacity: 0.78;
     font-variant-numeric: tabular-nums;
   }
 
@@ -791,7 +790,6 @@ onBeforeUnmount(() => {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    will-change: transform, opacity;
     backface-visibility: hidden;
   }
 
@@ -811,7 +809,6 @@ onBeforeUnmount(() => {
     z-index: 3;
     pointer-events: none;
     background: linear-gradient(105deg, transparent 28%, var(--sahara-sheen) 50%, transparent 72%);
-    will-change: transform, opacity;
   }
 
   .tourneo-stack_img.is-interior {
@@ -829,7 +826,6 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 0.5rem;
     pointer-events: none;
-    will-change: transform, opacity;
 
     @media (width >= 48rem) {
       display: flex;
@@ -877,7 +873,6 @@ onBeforeUnmount(() => {
       opacity: var(--split);
       transform: translate3d(calc((1 - var(--split)) * 2.5rem), 0, 0);
       pointer-events: none;
-      will-change: transform, opacity;
 
       &.is-interactive {
         pointer-events: auto;
@@ -905,7 +900,6 @@ onBeforeUnmount(() => {
     border-radius: var(--card-radius);
     border: var(--card-border);
     background-color: var(--background);
-    will-change: transform, opacity;
   }
 
   .tourneo-stack_card-head {

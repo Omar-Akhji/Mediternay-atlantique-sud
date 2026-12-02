@@ -697,6 +697,11 @@ onBeforeUnmount(() => {
     font-size: 1rem;
     font-weight: var(--primary-regular);
 
+    &::placeholder {
+      color: var(--text-2);
+      opacity: 1;
+    }
+
     @media (width >= 48rem) {
       font-size: 0.875rem;
     }

@@ -78,18 +78,26 @@ function setupScrollProgress(): void {
       { signal },
     );
 
-    const stopDragging = (event: PointerEvent) => {
+    const stopDragging = (event?: PointerEvent) => {
       if (!dragging) {
         return;
       }
       dragging = false;
-      if (track.hasPointerCapture(event.pointerId)) {
+      if (event && track.hasPointerCapture(event.pointerId)) {
         track.releasePointerCapture(event.pointerId);
       }
     };
 
     track.addEventListener("pointerup", stopDragging, { signal });
     track.addEventListener("pointercancel", stopDragging, { signal });
+    track.addEventListener("lostpointercapture", stopDragging, { signal });
+    window.addEventListener(
+      "blur",
+      () => {
+        stopDragging();
+      },
+      { signal },
+    );
   }
 
   if (SUPPORTS_SCROLL_TIMELINE) {

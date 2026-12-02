@@ -830,7 +830,6 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       border-radius: var(--_inner-radius);
-      border: var(--_frame-border);
       background-color: var(--background-2);
 
       @media (width >= 48rem) {
@@ -851,10 +850,13 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       flex-direction: column;
       min-inline-size: 0;
       background-color: var(--light-100);
+      background-image: linear-gradient(to right, var(--border) 0 50%, transparent 50% 100%);
+      background-size: 0.75rem var(--border-width);
+      background-position: bottom;
+      background-repeat: repeat-x;
       color: var(--dark-900);
       border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
         calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0;
-      border-block-end: var(--border-width) dashed var(--border);
 
       /* Sub-pixel-immune semicircular notches along the dashed tear line */
       &::before,
@@ -887,8 +889,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       @media (width >= 48rem) {
         border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0
           calc(var(--_inner-radius) - var(--_frame-border-width));
-        border-block-end: 0;
-        border-inline-end: var(--border-width) dashed var(--border);
+        background-image: linear-gradient(to bottom, var(--border) 0 50%, transparent 50% 100%);
+        background-size: var(--border-width) 0.75rem;
+        background-position: right top;
+        background-repeat: repeat-y;
+
+        [dir="rtl"] & {
+          background-position: left top;
+        }
 
         &::before,
         &::after {

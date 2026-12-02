@@ -1213,9 +1213,9 @@ async function copyBlueprint() {
     --_notch-bg: var(--background);
     --_seam-width: var(--border-width);
     --_seam-color: color-mix(in oklch, var(--light-100) 44%, transparent);
-    --_frame-border-width: var(--border-width);
-    --_frame-border: var(--card-border);
-    --_inner-radius: calc(var(--card-inner-radius) - var(--_frame-border-width));
+    --_frame-border-width: 0rem;
+    --_frame-border: 0;
+    --_inner-radius: var(--card-inner-radius);
 
     position: relative;
     inline-size: 100%;
@@ -1223,7 +1223,6 @@ async function copyBlueprint() {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     align-items: stretch;
-    border: var(--_frame-border);
     border-radius: var(--card-inner-radius);
     background-color: transparent;
     background-clip: padding-box;
@@ -2105,9 +2104,16 @@ async function copyBlueprint() {
     min-inline-size: 0;
     padding: clamp(1.125rem, calc(0.85rem + 1.1vw), 1.5rem);
     border: 0;
-    border-block-start: var(--_seam-width) dashed var(--_seam-color);
     border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
     background-color: var(--dark-900);
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--_seam-color) 0 0.375rem,
+      transparent 0.375rem 0.75rem
+    );
+    background-size: 100% var(--_seam-width);
+    background-position: top;
+    background-repeat: no-repeat;
     color: var(--light-100);
     display: flex;
     flex-direction: column;
@@ -2146,9 +2152,18 @@ async function copyBlueprint() {
     }
 
     @media (width >= 64rem) {
-      border-block-start: 0;
-      border-inline-start: var(--_seam-width) dashed var(--_seam-color);
       border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--_seam-color) 0 0.375rem,
+        transparent 0.375rem 0.75rem
+      );
+      background-size: var(--_seam-width) 100%;
+      background-position: left top;
+
+      [dir="rtl"] & {
+        background-position: right top;
+      }
 
       &::before,
       &::after {
@@ -2247,10 +2262,7 @@ async function copyBlueprint() {
   .trip-wizard_telemetry {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border: var(--border-width) solid color-mix(in oklch, var(--light-100) 16%, transparent);
-    border-radius: var(--radius-small);
-    background-color: var(--dark-800);
-    overflow: hidden;
+    border-block: var(--border-width) solid color-mix(in oklch, var(--light-100) 16%, transparent);
   }
 
   .trip-wizard_telemetry-cell {
