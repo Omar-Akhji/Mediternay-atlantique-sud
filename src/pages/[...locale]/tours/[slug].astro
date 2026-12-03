@@ -9,7 +9,6 @@ import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourItineraryTracker from "@/components/content/TourItineraryTracker.astro";
 import TourPricingFormats from "@/components/content/TourPricingFormats.astro";
-import TourRouteSequence from "@/components/content/TourRouteSequence.astro";
 import TripDossier from "@/components/content/TripDossier.astro";
 import TripInfoCards from "@/components/content/TripInfoCards.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
@@ -273,7 +272,6 @@ const goodToKnowItems = [
       >
         Key stops along this itinerary
       </Heading>
-      <TourRouteSequence stops={tour.data.routeStops} />
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}

@@ -1,14 +1,11 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-
 import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
 import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
-import CompassIcon from "@/components/icons/CompassIcon.astro";
+import TripAdvisorSealIcon from "@/components/icons/TripAdvisorSealIcon.astro";
 import BookingModal from "@/components/islands/BookingModal.vue";
-import { BUSINESS_INFO } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
-interface Props extends HTMLAttributes<"div"> {
+interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Destination or route name preselected in the booking inquiry form. */
@@ -17,22 +14,19 @@ interface Props extends HTMLAttributes<"div"> {
   locale?: Locale;
 }
 
-const { render = true, destination, locale: localeProp, class: className, ...rest } = Astro.props;
+const { render = true, destination, locale: localeProp } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
 const perks = [
-  "Ministry-licensed drivers and certified city historians",
-  "Flexible daily departure times with riad or airport pickup",
-  "Itemized EUR quotes and 24/7 WhatsApp support on the road",
+  "Licensed drivers & certified city guides",
+  "Flexible daily departures & custom pickup from riads",
+  "Direct 24/7 on-trip assistance & transparent pricing",
 ] as const;
 ---
 
 {render && (
-  <div
-    class:list={["booking-section_wrap", className]}
-    {...rest}
-  >
+  <div class="booking-section_shell">
     <div class="booking-section_grid">
       <BookingModal
         client:visible={{ rootMargin: "200px" }}
@@ -51,27 +45,25 @@ const perks = [
               class="text-style-h4"
               id="booking-aside-title"
             >
-              Direct Morocco Desk
+              Find Us on TripAdvisor
             </h3>
           </div>
 
           <div class="booking-section_seal">
-            <CompassIcon />
+            <TripAdvisorSealIcon />
           </div>
 
           <div class="booking-section_rating">
-            <div class="booking-section_score">&lt;12h</div>
+            <div class="booking-section_score">5.0</div>
             <div class="text-style-small booking-section_score-label">
-              Written quote reply
-              <span class="booking-section_score-sub">
-                {BUSINESS_INFO.regulatory.ministryLicense}
-              </span>
+              Average guest rating
+              <span class="booking-section_score-sub">Based on 180+ travellers</span>
             </div>
           </div>
 
           <p class="booking-section_copy text-style-small">
-            Every inquiry goes straight to our Marrakech and Tangier offices. We send a written
-            day-by-day plan and itemized EUR quote before you pay a deposit.
+            Read honest reviews and, if you prefer, request your reservation directly through our
+            TripAdvisor listing.
           </p>
 
           <ol
@@ -112,9 +104,9 @@ const perks = [
   </div>
 )}
 
-<style is:global>
+<style>
   @layer components {
-    .booking-section_wrap {
+    .booking-section_shell {
       --_shell-bg: var(--light-300);
 
       inline-size: 100%;
@@ -132,11 +124,12 @@ const perks = [
     }
 
     .booking-section_grid {
-      --_seam-width: var(--border-width);
+      --_seam-width: 2px;
       --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
-      --_frame-border-width: 0rem;
-      --_frame-border: 0;
-      --_inner-radius: var(--card-inner-radius);
+      --_frame-border-width: var(--border-width);
+      --_frame-border: var(--_frame-border-width) solid
+        color-mix(in oklch, var(--dark-900) 16%, transparent);
+      --_inner-radius: calc(var(--card-inner-radius) - var(--_frame-border-width));
 
       position: relative;
       display: grid;
@@ -144,6 +137,7 @@ const perks = [
       gap: 0;
       inline-size: 100%;
       align-items: stretch;
+      border: var(--_frame-border);
       border-radius: var(--card-inner-radius);
       background-color: transparent;
       background-clip: padding-box;
@@ -153,13 +147,14 @@ const perks = [
       }
     }
 
-    .booking-section_grid .booking-modal_wrap.is-inline {
+    .booking-section_grid :global(.booking-modal_wrap.is-inline) {
       z-index: 1;
       block-size: 100%;
     }
 
-    .booking-section_grid .booking-modal_card {
+    .booking-section_grid :global(.booking-modal_wrap.is-inline .booking-modal_card) {
       max-width: none;
+      margin-inline: 0;
       block-size: 100%;
       border: 0;
       box-shadow: none;
@@ -179,12 +174,9 @@ const perks = [
       padding: clamp(1.125rem, calc(0.85rem + 1.8vw), 2rem);
       min-inline-size: 0;
       border: 0;
+      border-block-start: var(--_seam-width) dashed var(--_seam-color);
       border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
       background-color: var(--background-3);
-      background-image: linear-gradient(to right, var(--_seam-color) 0 50%, transparent 50% 100%);
-      background-size: 0.75rem var(--_seam-width);
-      background-position: top;
-      background-repeat: repeat-x;
       color: var(--text);
 
       /* Sub-pixel-immune semicircular notches along the dashed tear line */
@@ -221,19 +213,9 @@ const perks = [
       }
 
       @media (width >= 64rem) {
+        border-block-start: 0;
+        border-inline-start: var(--_seam-width) dashed var(--_seam-color);
         border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
-        background-image: linear-gradient(
-          to bottom,
-          var(--_seam-color) 0 50%,
-          transparent 50% 100%
-        );
-        background-size: var(--_seam-width) 0.75rem;
-        background-position: left top;
-        background-repeat: repeat-y;
-
-        [dir="rtl"] & {
-          background-position: right top;
-        }
 
         &::before,
         &::after {
@@ -297,7 +279,7 @@ const perks = [
       font-family: var(--mono-family);
       font-size: clamp(0.6875rem, calc(0.65rem + 0.15vw), 0.75rem);
       font-weight: var(--primary-semibold);
-      color: var(--sahara-100);
+      color: var(--gold);
     }
 
     .booking-section_top {
@@ -344,7 +326,9 @@ const perks = [
       gap: clamp(0.5rem, calc(0.4rem + 0.4vw), 0.75rem);
       padding: clamp(0.5rem, calc(0.4rem + 0.35vw), 0.625rem)
         clamp(0.75rem, calc(0.6rem + 0.6vw), 1rem);
-      border-block: var(--card-border);
+      border: var(--card-border);
+      border-radius: var(--radius-small);
+      background-color: var(--background);
     }
 
     .booking-section_score {
@@ -363,7 +347,7 @@ const perks = [
 
     .booking-section_score-sub {
       display: block;
-      color: var(--sahara-100);
+      color: var(--gold);
       font-weight: var(--primary-medium);
     }
 
@@ -371,51 +355,6 @@ const perks = [
       margin-block-start: auto;
       min-inline-size: 0;
       font-size: clamp(0.8125rem, calc(0.78rem + 0.25vw), 0.9375rem);
-    }
-
-    @supports (corner-shape: scoop) {
-      .booking-section_grid {
-        --_notch-r: 0.625rem;
-
-        @media (width >= 30rem) {
-          --_notch-r: 0.875rem;
-        }
-      }
-
-      .booking-section_grid .booking-modal_card {
-        border-radius: var(--_inner-radius) var(--_inner-radius) var(--_notch-r) var(--_notch-r);
-        corner-shape: round round scoop scoop;
-
-        @media (width >= 64rem) {
-          border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
-          corner-shape: round scoop scoop round;
-
-          [dir="rtl"] & {
-            border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
-            corner-shape: scoop round round scoop;
-          }
-        }
-      }
-
-      .booking-section_aside {
-        border-radius: var(--_notch-r) var(--_notch-r) var(--_inner-radius) var(--_inner-radius);
-        corner-shape: scoop scoop round round;
-
-        &::before,
-        &::after {
-          display: none;
-        }
-
-        @media (width >= 64rem) {
-          border-radius: var(--_notch-r) var(--_inner-radius) var(--_inner-radius) var(--_notch-r);
-          corner-shape: scoop round round scoop;
-
-          [dir="rtl"] & {
-            border-radius: var(--_inner-radius) var(--_notch-r) var(--_notch-r) var(--_inner-radius);
-            corner-shape: round scoop scoop round;
-          }
-        }
-      }
     }
   }
 </style>
