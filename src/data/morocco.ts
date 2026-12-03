@@ -60,7 +60,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     destination: "Marrakech & High Atlas",
     imageKey: "marrakech",
     alt: "Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks",
-    href: "/tours/imperial-cities-chefchaouen-8-days",
+    href: "/tours/casablanca-to-marrakech-sahara-6-days",
     ctaLabel: "Plan Imperial Route",
   },
   {
@@ -75,7 +75,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     destination: "Atlantic South, Legzira & Dakhla",
     imageKey: "atlantic",
     alt: "Red sandstone natural sea arch at Legzira Beach along Morocco southern Atlantic coast",
-    href: "/tours/atlantic-south-coast-dakhla-7-days",
+    href: "/tours/agadir-to-marrakech-sahara-4-days",
     ctaLabel: "Plan Atlantic South",
   },
 ];

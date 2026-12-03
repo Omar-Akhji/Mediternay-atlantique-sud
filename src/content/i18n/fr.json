@@ -225,17 +225,17 @@
       "mapHeading": "Comment se relient les régions du Maroc"
     },
     "excursions": {
-      "metaTitle": "Excursions privées à la journée au Maroc : Marrakech, Tanger et Côte",
-      "metaDescription": "Excursions privées d’une journée au Maroc : vallée de l’Ourika, Essaouira, Aït Benhaddou UNESCO, Chefchaouen depuis Tanger, Rabat et arches de Legzira.",
-      "heroKicker": "Départs à la journée depuis Marrakech, Tanger et la côte",
-      "heroTitle": "Excursions privées à la journée",
-      "heroDescription": "Si vous séjournez dans une seule ville, nos excursions à la journée se font en véhicule privé avec horaire flexible et retour à votre riad en fin d’après-midi.",
+      "metaTitle": "Excursions à la journée depuis Marrakech : Ouzoud, Essaouira, Atlas et Agafay",
+      "metaDescription": "Six excursions à la journée au départ de Marrakech : cascades d’Ouzoud, port d’Essaouira, randonnée à Imlil, vallée de l’Ourika, coucher de soleil à Agafay et montgolfière à l’aube.",
+      "heroKicker": "Sorties à la journée au départ de Marrakech",
+      "heroTitle": "Excursions depuis Marrakech",
+      "heroDescription": "Basé à Marrakech ? Partez voir les cascades d’Ouzoud, le port d’Essaouira, les sentiers d’Imlil et de l’Ourika, le désert d’Agafay ou un vol en montgolfière au lever du jour avec retour le soir même.",
       "heroCta": "Itinéraire personnalisé",
-      "listEyebrow": "Sorties privées d’une journée",
-      "listHeading": "Six excursions privées au Maroc",
-      "listLead": "Choisissez une sortie ci-dessous pour consulter les temps de trajet réels, les arrêts, ce qui est inclus et le tarif privé en euros.",
+      "listEyebrow": "Six sorties d’une journée",
+      "listHeading": "Six excursions depuis Marrakech",
+      "listLead": "Choisissez une excursion ci-dessous pour consulter les temps de trajet réels, le programme horaire, ce qui est inclus, les questions fréquentes et le tarif en euros.",
       "ctaLabel": "Voir le détail de l’excursion",
-      "footnote": "Excursion privée à la journée"
+      "footnote": "Excursion depuis Marrakech"
     },
     "transfers": {
       "metaTitle": "Transferts aéroport privés et flotte avec chauffeur au Maroc",
@@ -279,6 +279,7 @@
       "schedule": "Programme",
       "coverage": "Inclus & Exclus",
       "tariffs": "Tarifs",
+      "faq": "FAQ",
       "bookRoute": "Réserver ce circuit",
       "bookDayTrip": "Réserver l’excursion",
       "routeMap": "Carte du parcours",

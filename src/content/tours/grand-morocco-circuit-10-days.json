@@ -1,0 +1,195 @@
+{
+  "title": "10-Day Grand Morocco Loop: Marrakech, Sahara, Fes, Chefchaouen and Casablanca",
+  "shortTitle": "Grand Morocco 10-Day Complete Loop",
+  "region": "Sahara Desert",
+  "regionsCovered": [
+    "Marrakech & High Atlas",
+    "Sahara Desert",
+    "Imperial Cities",
+    "Chefchaouen & Rif"
+  ],
+  "style": "Grand Crossing",
+  "departureCity": "marrakech",
+  "startCityLabel": "Marrakech",
+  "endCityLabel": "Casablanca (or Marrakech)",
+  "durationDays": 10,
+  "durationLabel": "10 Days / 9 Nights",
+  "priceEur": 980,
+  "priceNote": "Includes private A/C vehicle, dedicated bilingual driver, 9 nights in vetted riads, hotels, and a Merzouga desert camp, daily breakfasts from Day 2, desert and Dades dinners, licensed city guides in Marrakech and Fes, and sunset/sunrise camel rides.",
+  "featured": true,
+  "summary": "Trace a full ten-day counterclockwise loop from Marrakech through Ait Benhaddou, Erg Chebbi dunes, Fes, Volubilis, two nights in Chefchaouen, Rabat, and Casablanca with zero backtracking.",
+  "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
+  "heroAlt": "Marrakech medina rooftops facing the High Atlas peaks on a ten-day Morocco circuit",
+  "highlights": [
+    "Full counterclockwise sweep across all four imperial cities, High Atlas, Sahara, and Rif Mountains",
+    "Dedicated guided days on foot in both Marrakech and Fes El Bali with licensed historians",
+    "High Atlas crossing over Tizi n'Tichka, Ait Benhaddou, Dades Valley, and Todra Gorge",
+    "Sunset camel trek and starry overnight camp in Merzouga's Erg Chebbi dunes",
+    "Two full nights in Chefchaouen with an open free day to rest and walk the Rif hills",
+    "Finish cleanly at Casablanca CMN via Rabat and the oceanfront Hassan II Mosque"
+  ],
+  "routeStops": [
+    "Marrakech",
+    "Ait Benhaddou",
+    "Dades Valley",
+    "Todra Gorges",
+    "Merzouga (Erg Chebbi)",
+    "Midelt & Ziz Valley",
+    "Fes",
+    "Meknes & Volubilis",
+    "Chefchaouen",
+    "Rabat",
+    "Casablanca"
+  ],
+  "touristTypes": [
+    "First-Time Complete Morocco Visitors",
+    "Couples & Honeymooners",
+    "Families & Private Groups"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 1140,
+      "luxuryEur": 1620
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 980,
+      "luxuryEur": 1390
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 870,
+      "luxuryEur": 1240
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Arrival in Marrakech",
+      "driveTime": "20 min (RAK airport transfer)",
+      "overnight": "Medina riad in Marrakech",
+      "description": "Meet your driver at Marrakech Menara Airport (RAK) and transfer straight to your medina riad. Shake off the flight with mint tea on the rooftop and an easy evening walk toward Jemaa el-Fna square."
+    },
+    {
+      "day": 2,
+      "title": "Marrakech Guided Medina & Palaces Day",
+      "driveTime": "Walking day (no highway driving)",
+      "overnight": "Medina riad in Marrakech",
+      "description": "Explore historic Marrakech with a certified local guide: Koutoubia Mosque, Bahia Palace, Saadian Tombs, Ben Youssef Madrasa, and the labyrinth of leather, brass, and spice souks. Optional afternoon visit to Majorelle Garden."
+    },
+    {
+      "day": 3,
+      "title": "Marrakech → Tizi n'Tichka → Ait Benhaddou → Dades Valley",
+      "driveTime": "5h 30m (approx. 315 km)",
+      "overnight": "Kasbah guesthouse in Dades Valley",
+      "description": "Leave Marrakech at 08:00 across the Tizi n'Tichka mountain pass (2,260 m). Walk the earthen ksar of Ait Benhaddou, stop in Ouarzazate, and follow Skoura's palm oasis and Kalaat M'Gouna into Dades Valley before dusk."
+    },
+    {
+      "day": 4,
+      "title": "Dades Valley → Todra Gorges → Erfoud → Merzouga",
+      "driveTime": "4h 30m (approx. 255 km)",
+      "overnight": "Sahara camp in Erg Chebbi",
+      "description": "Walk the cool limestone riverbed of Todra Gorge in the morning, then roll east past Erfoud until the tall orange dunes of Erg Chebbi rise out of the desert plain. Ride camels into the sand for sunset and spend the night at camp with dinner and Amazigh music."
+    },
+    {
+      "day": 5,
+      "title": "Merzouga → Ziz Valley → Midelt → Azrou → Fes",
+      "driveTime": "7h 15m (approx. 465 km)",
+      "overnight": "Medina riad in Fes",
+      "description": "Catch dawn over the sand ridges, eat breakfast, and turn north up the Ziz date-palm valley. Stop for lunch in Midelt, pass wild Barbary macaques in the Azrou cedar forest and Ifrane, and check into your Fes riad in early evening."
+    },
+    {
+      "day": 6,
+      "title": "Fes El Bali Full-Day Guided Walk",
+      "driveTime": "Walking day (no highway driving)",
+      "overnight": "Medina riad in Fes",
+      "description": "Dive into Fes El Bali with a licensed historian: Bab Bou Jeloud, Bou Inania Madrasa, Al-Qarawiyyin exterior, Seffarine copper smiths, the Chaouwara leather tanneries, and a ceramic cooperative overlooking the walled city."
+    },
+    {
+      "day": 7,
+      "title": "Fes → Meknes → Volubilis → Chefchaouen",
+      "driveTime": "4h 15m (approx. 240 km)",
+      "overnight": "Riad or hotel in Chefchaouen",
+      "description": "Drive west to see Meknes' monumental Bab Mansour gate and royal granaries, then spend two hours walking the Roman mosaics of Volubilis. Climb into the Rif foothills in the afternoon to settle into blue-washed Chefchaouen."
+    },
+    {
+      "day": 8,
+      "title": "Chefchaouen Free Day in the Rif Mountains",
+      "driveTime": "Zero driving (rest and walking day)",
+      "overnight": "Riad or hotel in Chefchaouen",
+      "description": "A deliberate pause in the trip with no scheduled road hours. Wander the blue alleys at your own pace, drink fresh orange juice on Outa El Hammam square, visit the Ras El Maa spring, or walk 40 minutes up to the Spanish Mosque for sunset."
+    },
+    {
+      "day": 9,
+      "title": "Chefchaouen → Rabat → Casablanca",
+      "driveTime": "5h 00m (approx. 345 km)",
+      "overnight": "Hotel in Casablanca",
+      "description": "Descend toward the Atlantic coast to spend midday in Rabat walking Hassan Tower, the Mausoleum of Mohammed V, and the blue-and-white lanes of the Kasbah of the Udayas. Continue south one hour into Casablanca for your final night."
+    },
+    {
+      "day": 10,
+      "title": "Casablanca Hassan II Mosque & Departure Transfer",
+      "driveTime": "45 min to CMN Airport",
+      "overnight": "Drop-off at Casablanca Mohammed V Airport (CMN)",
+      "description": "Morning visit to the oceanfront Hassan II Mosque (timed around your outbound flight) followed by private airport drop-off at Casablanca CMN, or an optional 2h 45m highway return to Marrakech."
+    }
+  ],
+  "included": [
+    "Private air-conditioned 4x4, SUV, or Mercedes V-Class for all ten days with fuel and tolls",
+    "Dedicated bilingual Moroccan driver throughout the circuit",
+    "9 nights accommodation (2 Marrakech, 1 Dades, 1 Merzouga camp, 2 Fes, 2 Chefchaouen, 1 Casablanca)",
+    "Daily breakfasts from Day 2 plus dinners in Dades Valley (Night 3) and Merzouga (Night 4)",
+    "Full-day official licensed local guides in both Marrakech and Fes",
+    "Sunset and sunrise camel rides in Erg Chebbi",
+    "Airport arrival pickup in Marrakech and departure transfer in Casablanca"
+  ],
+  "excluded": [
+    "Lunches, city dinners, and personal drinks",
+    "Monument tickets (Bahia Palace, Volubilis, Hassan II Mosque, Fes madrasas)",
+    "International flights, travel insurance, and gratuities"
+  ],
+  "goodToKnow": [
+    "Three of the ten days (Marrakech, Fes, and Chefchaouen) have zero highway driving so the route stays restful over a long distance.",
+    "We can start and finish at Casablanca CMN instead of open-jaw Marrakech/Casablanca by looping down to Marrakech on Day 1.",
+    "Standard trunk capacity easily carries one large checked suitcase plus one carry-on per guest in a 4x4 or Mercedes V-Class."
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "4-Star Boutique Riads & En-Suite Camp",
+      "examples": "Marrakech Riad · Dades Kasbah · Erg Chebbi En-Suite Camp · Fes Riad · Chefchaouen Riad",
+      "notes": "Restored family-run courtyard riads in every medina paired with private en-suite desert tents."
+    },
+    {
+      "tier": "5-Star Luxury Riads & Palaces",
+      "examples": "La Sultana Marrakech · Xaluca Dades · Luxury Sahara Camp · Palais Faraj Fes · Lina Ryad",
+      "notes": "Flagship Moroccan luxury properties with heated pools, hammam spas, and private suites."
+    }
+  ],
+  "overview": [
+    "Ten days is the sweet spot for seeing Morocco's major geographic zones in one continuous counterclockwise sweep: Marrakech's terracotta medina, the High Atlas pass, Erg Chebbi's Sahara dunes, the medieval alleys of Fes, Roman Volubilis, Chefchaouen's blue Rif slopes, and the Atlantic capitals of Rabat and Casablanca.",
+    "Built around three zero-highway days (guided city walks in Marrakech and Fes plus a free mountain day in Chefchaouen), the pace balances road mileage with real breathing room. Starting in Marrakech and flying out of Casablanca eliminates backtracking; if your flights both use Casablanca CMN, we close the loop cleanly in either direction."
+  ],
+  "faqs": [
+    {
+      "question": "Why does the circuit begin in Marrakech and finish in Casablanca?",
+      "answer": "An open-jaw route lets you travel counterclockwise from the High Atlas and Sahara up to Fes, Chefchaouen, Rabat, and Casablanca without repeating roads. If your round-trip ticket uses Casablanca CMN or Marrakech RAK, we easily add the short 2h 45m highway link."
+    },
+    {
+      "question": "Are certified city guides included in Marrakech and Fes?",
+      "answer": "Yes. Both Marrakech (Day 2) and Fes (Day 6) include full-day state-licensed guides who cover the palaces, madrasas, tanneries, and artisan alleys."
+    },
+    {
+      "question": "Does ten days of overland driving feel exhausting?",
+      "answer": "No. Three full days have no highway driving at all, and only Day 5 (Merzouga to Fes, 465 km) exceeds six hours on the road. The two-night stay in Chefchaouen on Days 7 and 8 is built specifically to let you slow down."
+    },
+    {
+      "question": "Can we pick our own hotel category or mix boutique riads with a luxury camp?",
+      "answer": "Yes. Many guests pair 4-star medina riads with an upgraded en-suite luxury desert camp, or go 5-star throughout. We quote exact properties before you confirm."
+    },
+    {
+      "question": "How much luggage fits in the private vehicle?",
+      "answer": "Each traveler can comfortably bring one standard large suitcase plus one carry-on bag. Let us know if you travel with oversized gear so we assign a Mercedes V-Class or Sprinter."
+    }
+  ]
+}

@@ -10,8 +10,9 @@
     "logisticsNote": "Because traditional medina riads sit inside pedestrian alleys, our drivers meet you directly at Marrakech Menara Airport or the closest vehicular bab (gate) to your riad with luggage assistance.",
     "bestRoutes": [
       "3-Day Marrakech to Merzouga via Ait Benhaddou & Dades Valley",
-      "5-Day Deep South Loop: High Atlas, Draa Valley & Erg Chigaga",
-      "7-Day Atlantic South Road Trip via Essaouira, Taghazout & Legzira"
+      "4-Day Atlas & Merzouga Slow Loop via Ouarzazate",
+      "3-Day Wild Erg Chigaga 4x4 Expedition via Zagora & Lake Iriqui",
+      "10-Day Grand Morocco Loop: Marrakech, Sahara, Fes, Chefchaouen & Casablanca"
     ],
     "drivingBenchmarks": [
       { "destination": "Essaouira (Atlantic Coast)", "duration": "2h 45m" },
@@ -43,9 +44,9 @@
     "intro": "Most long-haul flights from North America, Europe, and the Gulf land at Casablanca Mohammed V (CMN). Starting here lets you visit the Hassan II Mosque before looping north through Rabat, Chefchaouen, and Fes toward the Sahara and Marrakech.",
     "logisticsNote": "We coordinate directly with your inbound flight number, monitoring delays and offering optional coastal lunch stops in Rabat or El Jadida on arrival day so you ease into local time.",
     "bestRoutes": [
-      "8-Day Imperial Cities & Chefchaouen Grand Cultural Circuit",
-      "12-Day Grand Morocco Crossing: Mediterranean, Sahara & Atlantic South",
-      "6-Day Casablanca, Rabat, Fes & Marrakech Express"
+      "5-Day Imperial Cities & Chefchaouen Circuit (Casablanca to Fes)",
+      "6-Day Casablanca to Marrakech via Chefchaouen, Fes & Sahara",
+      "10-Day Grand Morocco Loop linking Casablanca, Sahara & Marrakech"
     ],
     "drivingBenchmarks": [
       { "destination": "Rabat (Capital)", "duration": "1h 15m" },
@@ -74,9 +75,9 @@
     "intro": "Tangier sits where the Mediterranean meets the Atlantic at Cap Spartel. It is a practical base for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south trips down to the Sahara and Marrakech.",
     "logisticsNote": "If you arrive by fast ferry from Tarifa or Algeciras, your private driver waits outside customs at Tangier Ville Port or Tanger Med with your name sign. We can also pair road segments with the Al Boraq high-speed train.",
     "bestRoutes": [
-      "6-Day Mediterranean North & Rif Coast: Tangier, Chefchaouen & Al Hoceima",
-      "12-Day Full North-to-South Morocco Crossing (Tangier to Dakhla / Marrakech)",
-      "7-Day Tangier, Chefchaouen, Fes & Erg Chebbi Sahara"
+      "7-Day Tangier to Marrakech North Trail via Tetouan, Chefchaouen & Fes",
+      "9-Day Custom Tangier to Marrakech Crossing with Erg Chebbi Sahara",
+      "5-Day Northern Rif & Imperial Cities (Tangier, Chefchaouen & Fes)"
     ],
     "drivingBenchmarks": [
       { "destination": "Asilah", "duration": "50 min" },
@@ -105,9 +106,9 @@
     "intro": "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Valley palm groves, and the Erg Chebbi Sahara dunes, making it the shortest route into the desert before continuing west to Marrakech.",
     "logisticsNote": "Our licensed Fes city historians meet you at Bab Bou Jeloud or your riad before your private 4x4 departs south through Ifrane and Midelt toward Merzouga.",
     "bestRoutes": [
-      "4-Day Fes to Marrakech via Merzouga Sahara & Todra Gorges",
-      "3-Day Fes, Volubilis, Meknes & Chefchaouen Northern Loop",
-      "8-Day Imperial Heritage & Sahara Luxury Circuit"
+      "3-Day Fes to Marrakech One-Way Sahara Traverse via Merzouga & Todra Gorge",
+      "5-Day Imperial Cities & Chefchaouen Loop (Fes, Volubilis & Rif)",
+      "6-Day North-to-South Crossing via Fes, Sahara & High Atlas"
     ],
     "drivingBenchmarks": [
       { "destination": "Meknes & Volubilis", "duration": "1h 15m" },

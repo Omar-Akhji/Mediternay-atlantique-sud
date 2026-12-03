@@ -1,0 +1,171 @@
+{
+  "title": "7-Day Northern Morocco Heritage Route from Tangier to Marrakech",
+  "shortTitle": "Tangier to Marrakech North Trail",
+  "region": "Mediterranean North",
+  "regionsCovered": [
+    "Mediterranean North",
+    "Chefchaouen & Rif",
+    "Imperial Cities",
+    "Marrakech & High Atlas"
+  ],
+  "style": "Cultural & Heritage",
+  "departureCity": "tangier",
+  "startCityLabel": "Tangier (Airport or Ferry)",
+  "endCityLabel": "Marrakech",
+  "durationDays": 7,
+  "durationLabel": "7 Days / 6 Nights",
+  "priceEur": 690,
+  "priceNote": "Includes Tangier airport or ferry-port pickup, private A/C vehicle, licensed bilingual driver, 6 nights accommodation (Tangier, Chefchaouen, 2 nights Fes, 2 nights Marrakech), daily breakfasts from Day 2, and official licensed guides in Fes and Marrakech.",
+  "featured": true,
+  "summary": "Start where the Mediterranean meets the Atlantic in Tangier and travel south through Tetouan, Chefchaouen, Volubilis, Fes, the Middle Atlas cedar woods, and Marrakech over seven balanced days.",
+  "heroImage": "../../assets/images/hero-mediterranean-tangier.webp",
+  "heroAlt": "Northern Moroccan Mediterranean coastline and whitewashed hills near Tangier and the Rif",
+  "highlights": [
+    "Meet-and-greet at Tangier Ville Ferry Port, Tanger Med, or Tangier Ibn Battouta Airport (TNG)",
+    "Walk Cap Spartel lighthouse, the Caves of Hercules, and Tangier's whitewashed Kasbah",
+    "Cross Andalusian-influenced Tetouan into the blue mountain alleys of Chefchaouen",
+    "Stop at Roman Volubilis and Meknes on the approach to Fes",
+    "Full guided days with licensed local historians in both Fes El Bali and Marrakech",
+    "Scenic Middle Atlas crossing through Ifrane, Azrou cedar forests, and Beni Mellal olive groves"
+  ],
+  "routeStops": [
+    "Tangier",
+    "Tetouan",
+    "Chefchaouen",
+    "Volubilis",
+    "Meknes",
+    "Fes",
+    "Ifrane & Azrou",
+    "Beni Mellal",
+    "Marrakech"
+  ],
+  "touristTypes": [
+    "Ferry Travelers from Southern Spain",
+    "Cultural & Heritage Travelers",
+    "Families & Couples"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 795,
+      "luxuryEur": 1120
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 690,
+      "luxuryEur": 965
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 610,
+      "luxuryEur": 850
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Tangier Arrival → Cap Spartel → Caves of Hercules → Kasbah",
+      "driveTime": "Local Tangier transfers (45 min total)",
+      "overnight": "Hotel or medina riad in Tangier",
+      "description": "Your driver meets you outside customs at Tangier Ville Ferry Port (one hour across from Tarifa), Tanger Med, or Tangier Airport (TNG). Drive out to Cap Spartel where the Atlantic meets the Mediterranean, step inside the Caves of Hercules, and spend the afternoon walking Tangier's hilltop Kasbah and Petit Socco cafes."
+    },
+    {
+      "day": 2,
+      "title": "Tangier → Tetouan → Chefchaouen",
+      "driveTime": "2h 30m (approx. 125 km)",
+      "overnight": "Riad or hotel in Chefchaouen",
+      "description": "Head east along the northern Rif ridge to Tetouan for a walk through its crisp white UNESCO medina built by Andalusian exiles. Continue south through pine hills into Chefchaouen, arriving early enough to wander the blue staircases and climb to the Spanish Mosque viewpoint before dusk."
+    },
+    {
+      "day": 3,
+      "title": "Chefchaouen → Volubilis → Meknes → Fes",
+      "driveTime": "4h 15m (approx. 240 km)",
+      "overnight": "Medina riad in Fes",
+      "description": "Leave Chefchaouen after breakfast and descend out of the Rif Mountains toward the fertile Saiss plain. Tour the open-air Roman city of Volubilis and pause in Meknes to inspect Bab Mansour and Lahdim Square before checking into your Fes medina riad."
+    },
+    {
+      "day": 4,
+      "title": "Fes El Bali Full-Day Guided Medina Exploration",
+      "driveTime": "Walking day (local transfers only)",
+      "overnight": "Medina riad in Fes",
+      "description": "Spend a full day on foot with a certified Fes historian covering Bou Inania Madrasa, the exterior of Al-Qarawiyyin Mosque, brass-working Seffarine Square, the Chaouwara tanneries, the Mellah Jewish quarter, and traditional zellige tile workshops."
+    },
+    {
+      "day": 5,
+      "title": "Fes → Ifrane → Azrou Cedar Forest → Beni Mellal → Marrakech",
+      "driveTime": "6h 45m (approx. 495 km)",
+      "overnight": "Medina riad in Marrakech",
+      "description": "Head southwest across the Middle Atlas through alpine-styled Ifrane and the giant Atlas cedars of Azrou where Barbary macaques live wild. Roll past Khenifra and the orange and olive plains of Beni Mellal, arriving in Marrakech by early evening."
+    },
+    {
+      "day": 6,
+      "title": "Marrakech Full-Day Guided City Tour",
+      "driveTime": "Walking day (local transfers only)",
+      "overnight": "Medina riad in Marrakech",
+      "description": "Meet your licensed Marrakech guide to explore the Koutoubia Mosque gardens, Bahia Palace's cedarwood ceilings, the Saadian Tombs, Ben Youssef Madrasa, and the winding dyers' and metalworkers' souks, finishing around Jemaa el-Fna square as the evening food stalls fire up."
+    },
+    {
+      "day": 7,
+      "title": "Marrakech Departure Transfer",
+      "driveTime": "20 min to RAK Airport",
+      "overnight": "Drop-off at Marrakech Menara Airport (RAK)",
+      "description": "Free morning for last souk shopping or rooftop coffee before your private driver takes you to Marrakech Menara Airport (RAK) or the train station."
+    }
+  ],
+  "included": [
+    "Private air-conditioned vehicle for all seven days with fuel and highway tolls",
+    "Licensed bilingual Moroccan driver (English, French, or Spanish)",
+    "6 nights accommodation (1 Tangier, 1 Chefchaouen, 2 Fes, 2 Marrakech) with breakfast from Day 2",
+    "Full-day official licensed local guides in both Fes and Marrakech",
+    "Pickup at Tangier ferry port or airport and departure transfer in Marrakech"
+  ],
+  "excluded": [
+    "Lunches, dinners, and drinks",
+    "Entrance tickets to palaces, madrasas, and archaeological sites",
+    "Optional Sahara detour if extending to 9 or 10 days",
+    "Tips for driver and city guides"
+  ],
+  "goodToKnow": [
+    "The fast ferry from Tarifa, Spain docks at Tangier Ville right beside the medina (about 1 hour crossing), making it the easiest sea arrival for foot passengers.",
+    "Day 5 from Fes to Marrakech (495 km) is the single longer road leg; every other driving day stays under 4.25 hours.",
+    "If you want to add Erg Chebbi Sahara dunes between Fes and Marrakech, we expand this itinerary cleanly to 9 days."
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "4-Star Heritage Riads & Boutique Hotels",
+      "examples": "Tangier Kasbah Riad · Chefchaouen Riad · Fes Medina Riad · Marrakech Courtyard Riad",
+      "notes": "Quiet, characterful courtyard properties close to each historic medina."
+    },
+    {
+      "tier": "5-Star Luxury Riads & Palaces",
+      "examples": "Fairmont Tazi Palace Tangier · Lina Ryad · Riad Fes · La Sultana Marrakech",
+      "notes": "Flagship Moroccan luxury properties with heated pools, hammams, and private terraces."
+    }
+  ],
+  "overview": [
+    "Crossing the Strait of Gibraltar by fast ferry from Tarifa or flying straight into Tangier gives you an easy entry into northern Morocco. Over seven days this route moves steadily south from the whitewashed Strait through Andalusian Tetouan, blue-walled Chefchaouen, Roman Volubilis, Fes, and across the Middle Atlas into Marrakech.",
+    "With two full guided days on foot in Fes and Marrakech and no rushed desert sprints, the schedule keeps road hours sensible while showing how sharply architecture, food, and terrain shift between the Rif Mountains and the southern plains."
+  ],
+  "faqs": [
+    {
+      "question": "Do you meet travelers directly outside the Tangier ferry terminal?",
+      "answer": "Yes. Whether you dock at Tangier Ville (Tarifa fast ferry) or Tanger Med (Algeciras car ferries), your driver waits outside customs holding your name sign."
+    },
+    {
+      "question": "Does this route work well for travelers coming over from Andalusia in Spain?",
+      "answer": "Yes. It is built specifically for travelers linking southern Spain with Morocco, starting in Tangier and ending at Marrakech Menara Airport (RAK) for direct flights back across Europe."
+    },
+    {
+      "question": "How long are the driving stretches across the seven days?",
+      "answer": "Days 1, 4, 6, and 7 involve only short local transfers. Day 2 is 2.5 hours, Day 3 is 4.25 hours, and Day 5 across the Middle Atlas from Fes to Marrakech takes about 6.75 hours with forest and lunch stops."
+    },
+    {
+      "question": "Are certified city guides included in both Fes and Marrakech?",
+      "answer": "Yes. Both Fes (Day 4) and Marrakech (Day 6) include full-day licensed local historians who lead you through the historic monuments and craft quarters."
+    },
+    {
+      "question": "Can we add a Sahara Desert night between Fes and Marrakech?",
+      "answer": "Yes. Adding two extra nights (turning this into a 9-day route) takes you south from Fes through the Ziz Valley to Erg Chebbi and back to Marrakech via Todra Gorge and Ait Benhaddou."
+    }
+  ]
+}

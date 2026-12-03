@@ -1,0 +1,109 @@
+{
+  "title": "Agafay Stone Desert Sunset Camel Ride & Campfire Dinner",
+  "departureCity": "Marrakech",
+  "location": "Agafay Desert Plateau (40 km southwest of Marrakech)",
+  "durationLabel": "About 6 hours",
+  "driveTime": "45 min each way",
+  "distanceLabel": "~40 km southwest of Marrakech",
+  "pickupLabel": "15:00 to 17:00 (by sunset season)",
+  "elevationLabel": "Rocky hamada plateau (~550 m)",
+  "priceEur": 55,
+  "priceNote": "Includes Marrakech hotel pickup and drop-off, round-trip A/C vehicle, arrival mint tea, a 1-hour sunset camel ride with scarf/robe loan, a three-course Moroccan camp dinner, live fire-side music, and bottled water.",
+  "summary": "Escape Marrakech in the late afternoon to the pale rocky hills of Agafay, ride camels facing the High Atlas at dusk, and eat a three-course Moroccan dinner beside a camp fire under clear skies.",
+  "heroImage": "../../assets/images/excursions/agafay-desert.webp",
+  "heroAlt": "Pale rocky hills and desert camp tents of the Agafay plateau at sunset facing the High Atlas",
+  "highlights": [
+    "Reach quiet stone-desert hills just 45 minutes southwest of Marrakech",
+    "One-hour sunset camel ride across pale ridges with snow-dusted Atlas views in winter/spring",
+    "Welcome mint tea under canvas tents before dusk light drops over the plateau",
+    "Three-course dinner of harira soup, Moroccan salads, tagine, and seasonal fruit",
+    "Live Amazigh and Gnawa percussion around the camp fire after dark",
+    "Optional 1-hour quad bike or buggy run across the rocky tracks before sunset"
+  ],
+  "routeStops": ["Marrakech", "Lalla Takerkoust", "Agafay Desert"],
+  "order": 5,
+  "overview": [
+    "Forty kilometers southwest of Marrakech, the greenery stops and rolls into pale, dry stone hills stretching toward the High Atlas wall. Agafay has no Saharan sand dunes; it is an arid rocky hamada whose chalky crests catch pink and gold light cleanly at dusk without needing three days on the highway.",
+    "Pickup timing shifts across the calendar (earlier in winter, later in summer) so you pull into camp roughly an hour before sunset. After mint tea, mount a camel for an easy loop along the ridge line to watch the light drop behind the mountains.",
+    "Back at the candlelit camp, dinner arrives in three unhurried courses (harira soup, cooked salads, chicken or vegetable tagine, and fruit) followed by local musicians around the brazier before the short 45-minute ride back to Marrakech."
+  ],
+  "program": [
+    {
+      "time": "15:00 to 17:00",
+      "location": "Marrakech hotel or riad gate",
+      "title": "Season-timed afternoon pickup",
+      "description": "Your driver meets you at your hotel or nearest gate and heads southwest past olive farms and the Lalla Takerkoust road into the Agafay hills."
+    },
+    {
+      "time": "Arrival",
+      "location": "Agafay desert camp",
+      "title": "Mint tea under camp tents",
+      "description": "Arrive after about 45 minutes on the road for sweet mint tea and optional scarf and robe loan before stepping out onto the plateau."
+    },
+    {
+      "time": "1 hour before dusk",
+      "location": "Agafay stone ridges",
+      "title": "Sunset camel ride (or optional quad run)",
+      "description": "Ride across the pale hills for roughly one hour, pausing on an open crest to watch sunset colors spread across the High Atlas silhouette. Quad biking can be added ahead of sunset for an extra fee."
+    },
+    {
+      "time": "After dark",
+      "location": "Camp dining tent & terrace",
+      "title": "Three-course Moroccan dinner",
+      "description": "Sit down by lantern light for harira soup, fresh Moroccan salads, slow-cooked tagine (vegetarian options on request), and seasonal fruit."
+    },
+    {
+      "time": "Evening",
+      "location": "Camp fire pit",
+      "title": "Amazigh and Gnawa fire-side music",
+      "description": "Gather around the open brazier as local drummers and musicians play traditional southern rhythms beneath the stars."
+    },
+    {
+      "time": "21:30 to 22:30",
+      "location": "Agafay to Marrakech",
+      "title": "Return transfer to Marrakech",
+      "description": "Smooth 45-minute drive back to your Marrakech accommodation."
+    }
+  ],
+  "included": [
+    "Door-to-door pickup and return at your Marrakech hotel or riad gate",
+    "Round-trip transport in an air-conditioned vehicle",
+    "Welcome mint tea on arrival at camp",
+    "One-hour sunset camel ride with traditional scarf and robe on loan",
+    "Three-course Moroccan camp dinner and bottled water",
+    "Live Amazigh and Gnawa music around the camp fire"
+  ],
+  "excluded": [
+    "Optional quad bike or buggy session before sunset (extra fee)",
+    "Soft drinks, wine, or alcoholic beverages",
+    "Tips for driver, camel handlers, and camp crew"
+  ],
+  "goodToKnow": [
+    "Agafay is a stone desert, so expect pale rocky hills and zero sand dunes. For 150-meter orange dunes, look at our 3-day Merzouga Sahara tour.",
+    "Temperatures drop quickly once the sun disappears; bring a warm sweater or light jacket from October to April.",
+    "Wear closed shoes for walking across stony ground around the camp and camel station.",
+    "Exact pickup time is confirmed by WhatsApp the afternoon before based on that week's sunset hour."
+  ],
+  "faqs": [
+    {
+      "question": "How far is the Agafay Desert from central Marrakech?",
+      "answer": "It lies about 40 km southwest of town, around 45 minutes each way depending on Marrakech evening traffic. The complete outing runs about 6 hours."
+    },
+    {
+      "question": "Are there sand dunes in Agafay?",
+      "answer": "No. Agafay is a dry stone plateau of pale ridges and open horizons. Morocco's true sand dunes sit 9 to 10 hours away in Merzouga or Erg Chigaga. Agafay is built for travelers who want desert quiet, camels, and starry camp dinner in one evening."
+    },
+    {
+      "question": "What time do we leave and get back?",
+      "answer": "Pickup runs around 15:00 in December and as late as 17:00 in June so you always arrive an hour before sunset. Return drop-off in Marrakech falls between 21:30 and 22:30."
+    },
+    {
+      "question": "Can we add quad biking before dinner?",
+      "answer": "Yes. You can add a 1-hour guided quad bike or buggy loop over the rocky tracks before sunset for a supplement. Mention it when inquiring so we schedule pickup slightly earlier."
+    },
+    {
+      "question": "Does this evening work well for families with children?",
+      "answer": "Yes. Children can ride camels alongside an adult, kitchens adjust dishes easily for kids, and the short 45-minute drive back keeps bedtime manageable."
+    }
+  ]
+}

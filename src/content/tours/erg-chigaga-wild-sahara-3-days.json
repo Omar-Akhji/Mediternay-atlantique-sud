@@ -1,0 +1,138 @@
+{
+  "title": "3-Day Wild Erg Chigaga 4x4 Desert Expedition from Marrakech",
+  "shortTitle": "Wild Erg Chigaga 4x4 Expedition",
+  "region": "Sahara Desert",
+  "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
+  "style": "Desert Expedition",
+  "departureCity": "marrakech",
+  "startCityLabel": "Marrakech",
+  "endCityLabel": "Marrakech",
+  "durationDays": 3,
+  "durationLabel": "3 Days / 2 Nights",
+  "priceEur": 340,
+  "priceNote": "Includes dedicated 4x4 Toyota Land Cruiser (mandatory for off-road tracks), experienced desert driver, 1 night in Zagora, 1 night in an Erg Chigaga desert camp, dinners, breakfasts, and camel ride.",
+  "featured": false,
+  "summary": "Leave paved highways behind past M'Hamid El Ghizlane and cross 60 km of sand tracks by 4x4 into Erg Chigaga, returning across dry Lake Iriqui and saffron-growing Taznakht.",
+  "heroImage": "../../assets/images/excursions/agafay-desert.webp",
+  "heroAlt": "Remote Sahara desert horizon and 4x4 wilderness tracks approaching Erg Chigaga",
+  "highlights": [
+    "Guaranteed 4x4 vehicle (Toyota Land Cruiser) built for 150 km of off-road Sahara pistes",
+    "Follow the length of the Draa Valley date palms past Agdz and Zagora",
+    "Stop at Tamegroute's historic Koranic library and green-glaze pottery kilns",
+    "Cross 60 km of stony hamada and sand flats from M'Hamid to Erg Chigaga's 300-meter dunes",
+    "Spend an isolated desert night with far fewer camps and zero town lights on the horizon",
+    "Exit across the cracked salt floor of dry Lake Iriqui toward Foum Zguid and Taznakht"
+  ],
+  "routeStops": [
+    "Marrakech",
+    "Ait Benhaddou",
+    "Ouarzazate",
+    "Zagora",
+    "M'Hamid El Ghizlane",
+    "Erg Chigaga",
+    "Foum Zguid",
+    "Taznakht",
+    "Marrakech"
+  ],
+  "touristTypes": [
+    "Off-Road & 4x4 Travelers",
+    "Travelers Seeking Remote Dunes",
+    "Small Private Groups"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private 4x4)",
+      "boutiqueEur": 420,
+      "luxuryEur": 540
+    },
+    {
+      "travelers": "3 to 4 travelers (private 4x4)",
+      "boutiqueEur": 340,
+      "luxuryEur": 445
+    },
+    {
+      "travelers": "5 to 6 travelers (two 4x4s)",
+      "boutiqueEur": 360,
+      "luxuryEur": 460
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech → Tizi n'Tichka → Ait Benhaddou → Draa Valley → Zagora",
+      "driveTime": "6h 15m (approx. 360 km)",
+      "overnight": "Palm-grove riad or hotel in Zagora",
+      "description": "Pickup at 07:30 in a 4x4 Land Cruiser. After clearing Tizi n'Tichka and walking Ait Benhaddou, turn south past Ouarzazate over the Anti-Atlas pass of Tizi n'Tinififft into Agdz. From there the road hugs the Draa River for 90 km of adobe villages and date palms into Zagora."
+    },
+    {
+      "day": 2,
+      "title": "Zagora → Tamegroute → M'Hamid → Erg Chigaga Off-Road",
+      "driveTime": "3h 30m (95 km paved + 60 km desert piste)",
+      "overnight": "Remote desert camp in Erg Chigaga",
+      "description": "Stop 20 km south of Zagora in Tamegroute to see the subterranean pottery workshops and ancient manuscript library. At M'Hamid El Ghizlane the asphalt ends. Your driver drops tire pressure and steers two hours off-road past the Sacred Oasis to Erg Chigaga, where dunes stretch 40 km wide with no village visible. Ride camels at dusk and eat dinner beside the camp fire."
+    },
+    {
+      "day": 3,
+      "title": "Erg Chigaga → Lake Iriqui → Foum Zguid → Taznakht → Marrakech",
+      "driveTime": "7h 45m (90 km off-road + 350 km paved)",
+      "overnight": "Drop-off at your Marrakech accommodation",
+      "description": "After sunrise on the dunes and breakfast, drive 90 km west across the flat expanse of dry Lake Iriqui (a former Dakar Rally stage) until pavement resumes at Foum Zguid. Continue north through the carpet-weaving town of Taznakht and rejoin the High Atlas road back to Marrakech by early evening."
+    }
+  ],
+  "included": [
+    "Dedicated private A/C 4x4 Land Cruiser with off-road fuel and tolls",
+    "Licensed Moroccan desert driver experienced on Chigaga and Lake Iriqui tracks",
+    "1 night in a Zagora riad or hotel (dinner and breakfast)",
+    "1 night in an Erg Chigaga camp (dinner and breakfast)",
+    "Sunset camel ride into the dunes",
+    "Marrakech hotel or riad pickup and drop-off"
+  ],
+  "excluded": [
+    "Lunches and drinks during driving days",
+    "Small local tips at Tamegroute library or Ait Benhaddou",
+    "Personal expenses and gratuities"
+  ],
+  "goodToKnow": [
+    "A 4x4 vehicle is mandatory; standard minivans cannot enter the 150 km sand and gravel circuit around Erg Chigaga.",
+    "Best months for Erg Chigaga are October through April. Between late June and August daytime desert heat often passes 45 C, and many remote camps close.",
+    "Phone reception disappears once you leave M'Hamid and returns near Foum Zguid on Day 3."
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "Oasis Riad & Classic Nomad Camp",
+      "examples": "Zagora Palm Riad · Erg Chigaga private tented camp",
+      "notes": "Quiet Zagora garden rooms and private Erg Chigaga tents with real beds and clean camp washrooms."
+    },
+    {
+      "tier": "Boutique Oasis & En-Suite Chigaga Camp",
+      "examples": "Kasbah Sirocco Zagora · Erg Chigaga en-suite camp",
+      "notes": "Upgraded courtyard suites in Zagora and private en-suite desert tents with solar lighting and hot showers."
+    }
+  ],
+  "overview": [
+    "Asphalt ends abruptly at M'Hamid El Ghizlane. Beyond that last Draa Valley outpost lie 60 km of gravel plains, tamarisk beds, and shifting sand tracks leading into Erg Chigaga, Morocco's largest and most isolated dune sea.",
+    "Where Merzouga sits directly beside a paved highway and town lights, Chigaga requires a 4x4 and rewards the extra effort with 40 km of open sand ridges and almost empty horizons. On Day 3 you exit west across the dried floor of Lake Iriqui toward Foum Zguid and Taznakht, completing a true southern loop back to Marrakech."
+  ],
+  "faqs": [
+    {
+      "question": "How does Erg Chigaga compare with Merzouga (Erg Chebbi)?",
+      "answer": "Merzouga is reachable on paved road by regular van and has taller individual dunes right next to the village. Erg Chigaga takes two hours of off-road 4x4 driving past the last town, covers a wider area, has far fewer camps, and feels genuinely remote."
+    },
+    {
+      "question": "Is a 4x4 vehicle guaranteed on this route?",
+      "answer": "Yes. Standard vans cannot cross the tracks between M'Hamid, Erg Chigaga, and Foum Zguid, so every departure runs in a Toyota Land Cruiser 4x4 or equivalent."
+    },
+    {
+      "question": "What is the Day 3 exit via Lake Iriqui like?",
+      "answer": "You drive roughly 90 km off-road across stony desert and the wide, flat salt pan of dry Lake Iriqui before hitting asphalt in Foum Zguid. From there the road runs smoothly north through Taznakht and over the Atlas to Marrakech."
+    },
+    {
+      "question": "What facilities exist at the remote Chigaga camps?",
+      "answer": "Camps use solar power for evening lighting and offer private tents with proper beds and blankets. Both standard (shared bath) and upgraded en-suite tents with hot water are available."
+    },
+    {
+      "question": "Which months work best for visiting Erg Chigaga?",
+      "answer": "October to April brings comfortable daytime temperatures and crisp starry nights. Mid-summer (July and August) is extremely hot in the deep south, so we advise Merzouga or coastal routes during peak summer."
+    }
+  ]
+}

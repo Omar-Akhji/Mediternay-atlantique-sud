@@ -228,17 +228,17 @@
       "mapHeading": "Cómo se conectan las regiones de Marruecos"
     },
     "excursions": {
-      "metaTitle": "Excursiones privadas de un día en Marruecos: Marrakech, Tánger y Costa",
-      "metaDescription": "Excursiones privadas de jornada completa en Marruecos: valle de Ourika, Esauira, Aït Benhaddou UNESCO, Chefchaouen desde Tánger, Rabat y arcos de Legzira.",
-      "heroKicker": "Salidas de un día desde Marrakech, Tánger y la costa",
-      "heroTitle": "Excursiones privadas en Marruecos",
-      "heroDescription": "Si te alojas en una sola ciudad, nuestras excursiones de un día funcionan con vehículo privado y horario flexible, regresando a tu riad al atardecer.",
+      "metaTitle": "Excursiones de un día desde Marrakech: Ouzoud, Esauira, Atlas y Agafay",
+      "metaDescription": "Seis excursiones de un día desde Marrakech: cascadas de Ouzoud, puerto de Esauira, caminata en Imlil, valle de Ourika, cena en Agafay y vuelo en globo al amanecer.",
+      "heroKicker": "Salidas de un día desde Marrakech",
+      "heroTitle": "Excursiones desde Marrakech",
+      "heroDescription": "¿Alojado en Marrakech? Sal a conocer las cascadas de Ouzoud, el puerto de Esauira, los senderos de Imlil y Ourika, el desierto de piedra de Agafay o un vuelo en globo al alba volviendo a tu riad el mismo día.",
       "heroCta": "Itinerario a medida",
-      "listEyebrow": "Salidas privadas de un día",
-      "listHeading": "Seis excursiones privadas por Marruecos",
-      "listLead": "Elige cualquier excursión para ver tiempos reales de carretera, paradas, servicios incluidos y precios privados en euros.",
+      "listEyebrow": "Seis salidas de un día",
+      "listHeading": "Seis excursiones desde Marrakech",
+      "listLead": "Elige cualquier excursión para ver tiempos reales de carretera, programa por horas, servicios incluidos, preguntas frecuentes y tarifas en euros.",
       "ctaLabel": "Ver detalles de la excursión",
-      "footnote": "Excursión privada de un día"
+      "footnote": "Excursión desde Marrakech"
     },
     "transfers": {
       "metaTitle": "Traslados privados al aeropuerto y flota con chófer en Marruecos",
@@ -282,6 +282,7 @@
       "schedule": "Programa",
       "coverage": "Incluye / No incluye",
       "tariffs": "Tarifas",
+      "faq": "FAQ",
       "bookRoute": "Reservar ruta",
       "bookDayTrip": "Reservar excursión",
       "routeMap": "Mapa del recorrido",

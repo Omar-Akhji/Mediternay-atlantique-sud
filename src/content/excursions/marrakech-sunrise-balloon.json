@@ -1,0 +1,102 @@
+{
+  "title": "Marrakech Sunrise Hot Air Balloon Flight & Village Breakfast",
+  "departureCity": "Marrakech",
+  "location": "Palmeraie & Jbilet Foothills (North of Marrakech)",
+  "durationLabel": "About 5 hours",
+  "driveTime": "30 to 40 min each way",
+  "distanceLabel": "~25 km north of Marrakech",
+  "pickupLabel": "05:00 to 06:30 (by sunrise season)",
+  "elevationLabel": "Flight altitude up to ~1,000 m",
+  "priceEur": 160,
+  "priceNote": "Includes pre-dawn 4x4 hotel pickup in Marrakech, morning coffee/tea at the launch field, a 45- to 60-minute sunrise balloon flight with a licensed pilot, a fresh Amazigh breakfast after landing, flight certificate, and return transfer.",
+  "summary": "Lift off north of Marrakech at first light for an hour drifting over earthen villages, dry riverbeds, and palm groves facing the High Atlas, followed by fresh village bread and mint tea after landing.",
+  "heroImage": "../../assets/images/excursions/sunrise-balloon.webp",
+  "heroAlt": "Hot air balloons drifting above desert foothills near Marrakech at sunrise",
+  "highlights": [
+    "Pre-dawn 4x4 pickup from your Marrakech hotel timed to seasonal sunrise",
+    "Watch burners inflate the envelopes in blue twilight over hot tea and pastries",
+    "45 to 60 minutes airborne climbing up to 1,000 meters above the Jbilet hills and palm groves",
+    "Clear morning views toward the snow-capped High Atlas range in winter and spring",
+    "Traditional Amazigh breakfast of warm msemen flatbread, honey, olive oil, and mint tea after landing",
+    "Return to your Marrakech riad by 10:00 to 11:00 with the entire day still open"
+  ],
+  "routeStops": ["Marrakech", "Palmeraie North"],
+  "order": 6,
+  "overview": [
+    "The morning starts in the dark, with a 4x4 collecting you from your riad between 05:00 and 06:30 depending on the month. Half an hour north of the city walls, launch crews spread vast nylon envelopes across the dry Jbilet plains while you drink hot mint tea and coffee.",
+    "As the burners roar and the basket lifts smoothly off the dust, the morning silence settles in fast. For 45 to 60 minutes the wind carries you smoothly above mud-brick douars, dry wadis, olive orchards, and date palms while first sunlight hits the High Atlas ridge to the south.",
+    "Ground chase vehicles track your drift and meet you right at touchdown, driving you a few minutes to a village tent for freshly baked flatbread, local honey, olive oil, and eggs. You are back in central Marrakech before 11:00 with the rest of the day wide open."
+  ],
+  "program": [
+    {
+      "time": "05:00 to 06:30",
+      "location": "Marrakech hotel or riad gate",
+      "title": "Pre-dawn 4x4 pickup",
+      "description": "Early transfer north of Marrakech toward the Palmeraie and Jbilet launch plains, timed directly to that day's sunrise."
+    },
+    {
+      "time": "Before sunrise",
+      "location": "Launch field north of Marrakech",
+      "title": "Tea, safety briefing & balloon inflation",
+      "description": "Drink hot tea, coffee, and light pastries while pilots check wind drift and crews fire the burners to stand the balloons upright."
+    },
+    {
+      "time": "Sunrise (~1 hour)",
+      "location": "Above the Jbilet plains & villages",
+      "title": "Sunrise hot air balloon flight",
+      "description": "Climb gently up to 1,000 meters and drift with the morning breeze over rural villages, rocky ridges, and dry riverbeds facing the High Atlas."
+    },
+    {
+      "time": "After landing",
+      "location": "Village tent near landing zone",
+      "title": "Fresh Amazigh breakfast & flight certificate",
+      "description": "Transfer a short distance by 4x4 to a caidal tent for freshly griddled msemen, warm bread, local honey, olive oil, fruit, and mint tea."
+    },
+    {
+      "time": "09:30 to 11:00",
+      "location": "Launch area to Marrakech",
+      "title": "Mid-morning drop-off in Marrakech",
+      "description": "Return straight to your riad or hotel with the afternoon completely free for souks, gardens, or a hammam."
+    }
+  ],
+  "included": [
+    "Pre-dawn round-trip 4x4 pickup and return from Marrakech",
+    "Welcome tea, coffee, and pastries at the launch site",
+    "45- to 60-minute sunrise hot air balloon flight with certified pilot",
+    "Freshly prepared Amazigh breakfast after touchdown",
+    "Printed flight certificate and civil aviation passenger insurance"
+  ],
+  "excluded": [
+    "Private basket upgrade (available on request for couples or small families)",
+    "Optional in-flight drone or GoPro photo package offered at the field",
+    "Tips for ground crew and driver"
+  ],
+  "goodToKnow": [
+    "Flights depend strictly on safe morning wind speeds; if weather forces a cancellation, you receive either a free reschedule to the next morning or a full refund.",
+    "Schedule your balloon flight early in your Marrakech stay so you have backup mornings in case of wind.",
+    "Wear comfortable trousers, closed flat shoes, and a warm jacket; dawn air on the plain is cool, though the burner warms the basket overhead.",
+    "Standard baskets carry shared small groups (usually 12 to 16 guests divided into four compartments); private VIP baskets can be booked on request."
+  ],
+  "faqs": [
+    {
+      "question": "What time does pickup happen for the sunrise flight?",
+      "answer": "Pickup falls around 05:00 in summer (June to August) and closer to 06:15 to 06:30 in winter (December and January). We message your exact pickup window the afternoon prior."
+    },
+    {
+      "question": "How long are we actually in the air?",
+      "answer": "Plan on 45 to 60 minutes airborne depending on wind speed and landing-field alignment. The entire experience from hotel pickup to return takes about 5 hours."
+    },
+    {
+      "question": "What happens if wind or rain cancels the flight?",
+      "answer": "Safety decisions rest strictly with the chief pilot. If high winds prevent takeoff, we either move your booking to the following morning free of charge or issue a full refund."
+    },
+    {
+      "question": "Is the balloon basket shared or private?",
+      "answer": "The listed EUR 160 rate is for a shared compartment basket (with dedicated pilot and morning breakfast). Fully private baskets for couples or families are available at an additional charter rate."
+    },
+    {
+      "question": "Are the flights licensed and safe for first-time flyers?",
+      "answer": "Yes. Partner operators hold full Moroccan Civil Aviation Authority certification, carry passenger insurance, and fly exclusively at dawn when thermal winds are calmest. Passengers need to be able to climb into the basket and stand for one hour."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "title": "3-Day Private Sahara Desert Expedition from Marrakech to Merzouga",
-  "shortTitle": "Sahara Erg Chebbi Private Expedition",
+  "title": "3-Day Marrakech to Merzouga Sahara Road Trip via Dades and Todra",
+  "shortTitle": "Merzouga Dunes & Atlas Crossing",
   "region": "Sahara Desert",
   "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
   "style": "Desert Expedition",
@@ -9,97 +9,129 @@
   "endCityLabel": "Marrakech (or Fes drop-off)",
   "durationDays": 3,
   "durationLabel": "3 Days / 2 Nights",
-  "priceEur": 490,
+  "priceEur": 295,
+  "priceNote": "Covers private air-conditioned transport, a bilingual Moroccan driver, one night in a Dades Valley riad or hotel, one night in a Merzouga desert camp, dinners, breakfasts from Day 2, and sunset/sunrise camel rides. Private en-suite desert tents are available as an upgrade.",
   "featured": true,
-  "summary": "Cross the Tizi n'Tichka High Atlas pass, visit UNESCO Ait Benhaddou and Todra Gorges, and spend the night beneath the stars in an en-suite Erg Chebbi desert camp.",
+  "summary": "Climb the Tizi n'Tichka pass at 2,260 meters, walk the clay lanes of Ait Benhaddou and Todra Gorge, and sleep beside the orange sand ridges of Erg Chebbi.",
   "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
-  "heroAlt": "Golden sunset over Erg Chebbi Sahara dunes with camel caravan and Berber tented camp",
+  "heroAlt": "Camel caravan crossing orange Erg Chebbi sand ridges at dusk near Merzouga",
   "highlights": [
-    "Private Toyota Land Cruiser 4x4 or Mercedes V-Class with bilingual Moroccan driver-concierge",
-    "Guided walk through UNESCO Ksar Ait Benhaddou and Dades Valley kasbahs",
-    "Sunset camel trek or 4x4 dune transfer into Erg Chebbi's 150-meter golden dunes",
-    "Private en-suite luxury desert tent with candlelit Amazigh dinner and stargazing",
-    "Optional direct one-way drop-off in Fes on Day 3 instead of returning to Marrakech"
+    "Drive the switchbacks of the Tizi n'Tichka mountain pass (2,260 m) above red Atlas villages",
+    "Walk through the fortified earthen granaries of UNESCO-listed Ait Benhaddou",
+    "Follow the 300-meter limestone canyon floor inside Todra Gorge",
+    "Ride camels across Erg Chebbi for sunset and climb a high ridge at first light",
+    "Eat dinner by the fire at a Sahara camp under open desert skies",
+    "Option to finish Day 3 in Fes via the Ziz Valley and Azrou cedar woods"
   ],
   "routeStops": [
     "Marrakech",
-    "Tizi n'Tichka High Atlas Pass",
-    "Ait Benhaddou UNESCO Ksar",
+    "Tizi n'Tichka Pass",
+    "Ait Benhaddou",
+    "Ouarzazate",
     "Dades Valley",
     "Todra Gorges",
-    "Erg Chebbi Dunes, Merzouga"
+    "Merzouga (Erg Chebbi)"
   ],
   "touristTypes": [
-    "Couples & Honeymooners",
-    "Adventure & Luxury Travelers",
-    "Families"
+    "Couples",
+    "Small Private Groups",
+    "First-Time Sahara Travelers"
   ],
   "groupPricing": [
     {
       "travelers": "2 travelers (private)",
-      "boutiqueEur": 590,
-      "luxuryEur": 840
+      "boutiqueEur": 345,
+      "luxuryEur": 465
     },
     {
       "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 490,
-      "luxuryEur": 710
+      "boutiqueEur": 295,
+      "luxuryEur": 395
     },
     {
       "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 430,
-      "luxuryEur": 620
+      "boutiqueEur": 265,
+      "luxuryEur": 355
     }
   ],
   "itinerary": [
     {
       "day": 1,
-      "title": "Marrakech → High Atlas Pass → Ait Benhaddou → Dades Valley",
-      "driveTime": "5h 30m (with scenic stops)",
-      "overnight": "Boutique Kasbah Lodge in Dades Valley",
-      "description": "Depart Marrakech at 08:00 across the Tizi n'Tichka pass (2,260 m). Walk the earthen UNESCO fortress of Ait Benhaddou with a local guide, have lunch overlooking the Ounila Valley, and continue through Skoura's palm oasis and the Valley of Roses to your kasbah in Dades."
+      "title": "Marrakech → Tizi n'Tichka → Ait Benhaddou → Dades Valley",
+      "driveTime": "5h 30m (approx. 315 km with stops)",
+      "overnight": "Riad or kasbah hotel in Dades Valley",
+      "description": "Pickup from your Marrakech hotel or nearest medina gate happens around 08:00. Within an hour the olive plains give way to the hairpins of Tizi n'Tichka at 2,260 meters. You drop down the dry southern slope to Ait Benhaddou for a walk across the river into the mud-brick ksar, stop briefly in Ouarzazate, and follow the Skoura palm groves and Rose Valley into Dades before dark."
     },
     {
       "day": 2,
-      "title": "Dades Valley → Todra Gorges → Merzouga (Erg Chebbi Sahara)",
-      "driveTime": "4h 30m",
-      "overnight": "Luxury En-Suite Berber Camp, Erg Chebbi",
-      "description": "Walk beneath the 300-meter limestone walls of Todra Gorges and pass the old underground irrigation channels near Erfoud. Reach Erg Chebbi in late afternoon for a sunset camel ride or private 4x4 transfer to your desert camp, followed by tagine dinner and Amazigh drums by the fire."
+      "title": "Dades Valley → Todra Gorges → Erfoud → Merzouga",
+      "driveTime": "4h 30m (approx. 255 km)",
+      "overnight": "Sahara camp in Erg Chebbi (standard or en-suite)",
+      "description": "After breakfast in the canyon, the road heads east through Tinghir to Todra Gorge, where vertical limestone cliffs pinch the riverbed to twenty meters wide. Past Tinejdad and Erfoud the gravel hamada flattens out until the tall orange wall of Erg Chebbi appears on the horizon. You switch to camels (or a 4x4 transfer) an hour before dusk, watch sunset from the crest, and sit down for tagine and fire-side drums at camp."
     },
     {
       "day": 3,
-      "title": "Erg Chebbi Sunrise → Draa Valley → Marrakech (or Ziz Valley → Fes)",
-      "driveTime": "7h 30m to 8h 30m",
-      "overnight": "Drop-off at your Marrakech or Fes riad",
-      "description": "Wake early for sunrise over the dunes and breakfast at camp. Return to Marrakech through the Draa Valley and Ouarzazate, or take a one-way route north through the Ziz Valley and Middle Atlas cedar forests straight to Fes."
+      "title": "Merzouga → Alnif → Draa Valley → Ouarzazate → Marrakech",
+      "driveTime": "8h 30m (approx. 550 km)",
+      "overnight": "Drop-off at your Marrakech riad (or optional Fes finish)",
+      "description": "Camp hosts wake you before dawn for sunrise light on the dunes, followed by breakfast and showers at the village edge. The return runs along the acacia plains past Alnif and Tazarine into the long date-palm corridor of the Draa Valley, rejoining Ouarzazate and the High Atlas pass for an early-evening arrival in Marrakech. Travelers heading north can branch toward the Ziz Valley and Fes instead."
     }
   ],
   "included": [
-    "Private Ministry-licensed air-conditioned 4x4 or Mercedes van with fuel & tolls",
-    "Dedicated English/French-speaking Moroccan driver",
-    "2 nights selected accommodation (1 kasbah lodge and 1 en-suite desert camp)",
-    "Daily breakfast and 2 three-course Moroccan dinners",
-    "Sunset camel trek (or private 4x4 camp transfer) & sandboarding in Erg Chebbi",
-    "24/7 WhatsApp support throughout the trip"
+    "Private air-conditioned 4x4 or tourist minivan with fuel and highway tolls",
+    "Licensed English- and French-speaking Moroccan driver",
+    "1 night in a Dades Valley kasbah hotel or riad with dinner and breakfast",
+    "1 night in a Merzouga desert camp with dinner and morning breakfast",
+    "Sunset and sunrise camel ride (or private 4x4 luggage and guest transfer to camp)",
+    "Door-to-door pickup and drop-off at your Marrakech accommodation"
   ],
   "excluded": [
-    "International flights and travel insurance",
-    "Midday lunches and personal beverages",
-    "Monument entry tickets (approx. €10 total) and customary gratuities"
+    "Midday lunches and drinks along the road",
+    "Optional local guide fees inside Ait Benhaddou and monument tickets",
+    "Personal expenses and discretionary tips for driver and camp staff"
+  ],
+  "goodToKnow": [
+    "Total round-trip distance is roughly 1,120 km; Day 3 is the longest driving stretch (around 8.5 hours with coffee and lunch breaks).",
+    "Main suitcases stay safely locked in the vehicle at the dune edge while you carry an overnight pack to camp.",
+    "Desert nights drop sharply in temperature between November and March; bring a warm fleece or light down jacket.",
+    "Vegetarian, vegan, and gluten-free meals are prepared on advance notice at both the Dades guesthouse and desert camp."
   ],
   "accommodationTiers": [
     {
-      "tier": "Boutique Riads (4-Star)",
-      "examples": "Ksar Sultan Dades · Erg Chebbi Comfort Luxury Camp (private bath)",
-      "notes": "Family-run kasbahs with canyon views and private en-suite desert tents."
+      "tier": "Comfort & Standard Camp",
+      "examples": "Dades Valley Kasbah Riad · Private Erg Chebbi tent with shared bath",
+      "notes": "Clean private kasbah rooms in Dades and private wool tents with real mattresses and shared hot-water facilities in the dunes."
     },
     {
-      "tier": "Signature Luxury (5-Star)",
-      "examples": "Xaluca Dades / Dar Ahlam Skoura · Merzouga Luxury Desert Camp (king bed & AC/heating)",
-      "notes": "Larger suites, heated pools, private desert dining, and sunset drinks on the dunes."
+      "tier": "Boutique & En-Suite Camp",
+      "examples": "Canyon-view Dades Riad · En-suite Erg Chebbi camp with hot shower",
+      "notes": "Upgraded riad terrace rooms and spacious en-suite desert tents with private flush toilet, hot shower, and bedside charging."
     }
   ],
   "overview": [
-    "This private 3-day route covers the Marrakech-to-Merzouga crossing over the High Atlas, Ait Benhaddou, and Todra Gorges, with an overnight stay in an en-suite camp at Erg Chebbi and an optional one-way finish in Fes."
+    "The N9 highway climbs straight out of Marrakech's red walls and tops out at 2,260 meters before dropping into Morocco's dry pre-Saharan valleys. Over three days this loop reaches the 150-meter sand ridges of Erg Chebbi outside Merzouga, threading past mud-brick kasbahs in Ait Benhaddou, the Skoura palm oasis, and the sheer rock corridor of Todra Gorge.",
+    "Day 1 covers 315 km to Dades Valley so you cross the High Atlas in morning light, while Day 2 trims the drive to 255 km and puts you at the dune line with time to ride in before sunset. On Day 3 you return along the southern acacia road through Alnif and the Draa Valley, or split north through the Ziz Gorge to end the trip directly in Fes."
+  ],
+  "faqs": [
+    {
+      "question": "Can we book this as a private trip or join a small group?",
+      "answer": "Most travelers reserve a private vehicle so departure times, photo stops, and lunch breaks stay flexible. Small-group departures also run on selected dates; ask our Marrakech desk for upcoming shared seats."
+    },
+    {
+      "question": "How long are the actual drives each day?",
+      "answer": "Expect roughly 5.5 hours of road time on Day 1 (315 km), 4.5 hours on Day 2 (255 km), and 8.5 hours on Day 3 (550 km) including rest stops and lunch. If you prefer shorter return days, look at the 4-day version that breaks the drive in Ouarzazate."
+    },
+    {
+      "question": "What is the practical difference between standard and en-suite camps?",
+      "answer": "Standard camps provide private tents with real beds and clean shared bathrooms a few steps away. En-suite camps offer larger tents with a private hot shower, flush toilet, and electrical outlets inside. Both serve dinner, breakfast, and evening music by the fire."
+    },
+    {
+      "question": "Can the trip finish in Fes on Day 3 instead of looping back to Marrakech?",
+      "answer": "Yes. Days 1 and 2 follow the exact same road to Merzouga. On Day 3 your driver turns north up the Ziz Valley, pauses for lunch in Midelt, crosses the Azrou cedar forest, and drops you at your Fes riad around 18:00."
+    },
+    {
+      "question": "Do camp and riad kitchens handle vegetarian or vegan diets?",
+      "answer": "Yes. Vegetable tagines, lentil harira, couscous, and seasonal salads are standard across southern Morocco. Tell us when inquiring so we alert the Dades and Merzouga kitchens before you leave Marrakech."
+    }
   ]
 }

@@ -1,0 +1,106 @@
+{
+  "title": "Ourika Valley, Berber Villages & Setti Fatma Waterfalls Day Trip",
+  "departureCity": "Marrakech",
+  "location": "Ourika Valley & Setti Fatma (High Atlas)",
+  "durationLabel": "About 8 hours",
+  "driveTime": "1h 15m each way",
+  "distanceLabel": "~65 km southeast of Marrakech",
+  "pickupLabel": "09:00 to 09:30",
+  "elevationLabel": "Setti Fatma (~1,500 m)",
+  "priceEur": 30,
+  "priceNote": "Includes Marrakech hotel pickup, round-trip A/C transport, and valley stops. Optional local waterfall guide in Setti Fatma (~30 MAD pp) and riverside tagine lunch are paid directly on site.",
+  "summary": "Follow the green Ourika River valley into the Atlas foothills, pause at a women's argan house or Monday rural souk, climb to the first Setti Fatma cascade, and eat lunch right beside the rushing stream.",
+  "heroImage": "../../assets/images/excursions/ourika-valley.webp",
+  "heroAlt": "Green river valley and stone hillside houses of Ourika ascending toward Setti Fatma",
+  "highlights": [
+    "Shortest High Atlas escape from Marrakech (just over one hour into cooler valley air)",
+    "Follow the Ourika River past red-clay hillside villages and terraced gardens",
+    "Optional visit to Tnine Ourika's Monday rural market or a lower-valley argan cooperative",
+    "Guided walk up rocky creek paths to the lower Setti Fatma waterfalls (1,500 m)",
+    "Relaxed lunch on wooden riverside platforms with feet right next to cold mountain water",
+    "Back at your Marrakech riad by 16:30 with your evening completely free"
+  ],
+  "routeStops": ["Marrakech", "Ourika Valley", "Setti Fatma"],
+  "order": 4,
+  "overview": [
+    "If you want Atlas mountain air without an early alarm or long highway miles, Ourika Valley is Marrakech's easiest escape. The road leaves town at 09:00 and enters a narrow green river corridor lined with walnut trees, roadside pottery stalls, and red-earth villages clinging to the slopes.",
+    "At the road's end sits Setti Fatma (1,500 m), where a local mountain guide can walk you up boulder-lined trails to the first waterfall in about thirty minutes (stronger hikers can scramble higher toward additional cascades). Afterward, the afternoon belongs to lunch on shaded tables perched right over the flowing river.",
+    "Because total driving stays around two and a half hours round trip, you return to Marrakech by late afternoon with plenty of energy left for dinner in the medina."
+  ],
+  "program": [
+    {
+      "time": "09:00 to 09:30",
+      "location": "Marrakech hotel or riad gate",
+      "title": "Relaxed morning departure",
+      "description": "Pickup after breakfast with no pre-dawn rush, heading southeast across the plain toward the Atlas foothills."
+    },
+    {
+      "time": "10:00 to 10:40",
+      "location": "Lower Ourika Valley & Tnine Ourika",
+      "title": "Argan cooperative or Monday rural souk",
+      "description": "Pause briefly at a women's argan house for mint tea and warm bread, or walk Tnine Ourika's crowded weekly market if traveling on a Monday."
+    },
+    {
+      "time": "10:40 to 11:30",
+      "location": "Upper Ourika River road",
+      "title": "Valley drive with village viewpoints",
+      "description": "Wind alongside the clear river past clay-terraced Amazigh hamlets and roadside orchards climbing toward 1,500 meters."
+    },
+    {
+      "time": "11:30 to 13:00",
+      "location": "Setti Fatma waterfalls (~1,500 m)",
+      "title": "Walk to the Setti Fatma cascades",
+      "description": "Cross narrow wooden footbridges over the river and walk up the rocky trail with a local guide to the first main waterfall (about 45 minutes up and back, longer if continuing higher)."
+    },
+    {
+      "time": "13:00 to 14:30",
+      "location": "Setti Fatma riverbank",
+      "title": "Lunch beside the mountain river",
+      "description": "Sit at a shaded riverside cafe serving fresh salads, grilled brochettes, and tagine while the cold stream rushes past."
+    },
+    {
+      "time": "15:00 to 16:30",
+      "location": "Setti Fatma to Marrakech",
+      "title": "Late-afternoon return to Marrakech",
+      "description": "Descend back onto the Marrakech plain and reach your riad around 16:30."
+    }
+  ],
+  "included": [
+    "Round-trip transport in an air-conditioned vehicle",
+    "Licensed English- or French-speaking Moroccan driver",
+    "Hotel or nearest medina-gate pickup and drop-off in Marrakech",
+    "Scenic village stops along the Ourika River road"
+  ],
+  "excluded": [
+    "Riverside lunch and beverages in Setti Fatma",
+    "Optional local waterfall trail guide (approx. 30 MAD per person)",
+    "Personal expenses and tips"
+  ],
+  "goodToKnow": [
+    "Good grip shoes are essential for the waterfall scramble; flip-flops slip easily on wet boulders.",
+    "In July and August, local Marrakech families flock to the river on Sundays; weekdays stay noticeably quieter.",
+    "Comparing Ourika vs. Imlil: Ourika is easier, shorter, and centered on riverside cafes and short waterfall steps; Imlil goes higher (1,900 m) with real mountain trail hiking."
+  ],
+  "faqs": [
+    {
+      "question": "How far is Ourika Valley from Marrakech?",
+      "answer": "Setti Fatma at the head of the valley sits about 65 km southeast of Marrakech, roughly 1 hour 15 minutes each way by car."
+    },
+    {
+      "question": "How demanding is the hike to the Setti Fatma waterfalls?",
+      "answer": "Reaching the first waterfall takes about 25 to 30 minutes uphill over uneven stones and steps. Trails above the first fall turn steeper and require scrambling, so most visitors stop at the first cascade."
+    },
+    {
+      "question": "Which day does the traditional Ourika valley souk happen?",
+      "answer": "Tnine Ourika holds its main rural market every Monday morning, drawing farmers and craftspeople from surrounding mountain villages."
+    },
+    {
+      "question": "Is Ourika Valley a good choice for families with young kids?",
+      "answer": "Yes. The short drive, later 09:00 pickup, and shallow riverside lunch terraces work smoothly for families; simply skip the steeper upper waterfall rocks with small children."
+    },
+    {
+      "question": "Should we pick Ourika Valley or Imlil?",
+      "answer": "Pick Ourika for a shorter, relaxed day with riverside dining and light walking. Pick Imlil if you want higher mountain altitude, quieter trails, included village lunch, and views toward Mount Toubkal."
+    }
+  ]
+}

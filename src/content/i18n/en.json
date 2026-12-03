@@ -225,17 +225,17 @@
       "mapHeading": "How Morocco’s regions connect"
     },
     "excursions": {
-      "metaTitle": "Private Morocco Day Trips & Excursions: Marrakech, Tangier & Coast",
-      "metaDescription": "Private single-day Moroccan excursions: Ourika High Atlas, Essaouira ramparts, UNESCO Ait Benhaddou, Chefchaouen from Tangier, Rabat from Casablanca, and Legzira sea arches.",
-      "heroKicker": "Single-day departures from Marrakech, Tangier, and the coast",
-      "heroTitle": "Private Morocco day trips",
-      "heroDescription": "If you are based in one city, our day trips run in a private vehicle with flexible departure times and get you back to your riad by evening.",
+      "metaTitle": "Day Trips & Excursions from Marrakech: Ouzoud, Essaouira, Atlas & Agafay",
+      "metaDescription": "Six single-day excursions from Marrakech: Ouzoud Waterfalls, Essaouira Atlantic harbor, Imlil Toubkal hike, Ourika Valley, Agafay Desert sunset dinner, and sunrise hot air balloon.",
+      "heroKicker": "Single-day departures from Marrakech",
+      "heroTitle": "Marrakech day trips & excursions",
+      "heroDescription": "Based in Marrakech? Escape to Ouzoud's 110-meter falls, Essaouira's port, High Atlas trails in Imlil and Ourika, Agafay's stone plateau, or a dawn balloon flight and sleep back at your riad the same night.",
       "heroCta": "Custom Itinerary",
-      "listEyebrow": "Private single-day routes",
-      "listHeading": "Six private Moroccan day trips",
-      "listLead": "Pick any day trip below to check real driving times, stops, what is included, and group pricing in EUR.",
+      "listEyebrow": "Six single-day routes",
+      "listHeading": "Six day trips from Marrakech",
+      "listLead": "Select any excursion below to check realistic drive times, timed stop-by-stop schedules, what is included, FAQs, and EUR tariffs.",
       "ctaLabel": "View Day Trip Details",
-      "footnote": "Private day trip"
+      "footnote": "Marrakech day trip"
     },
     "transfers": {
       "metaTitle": "Private Morocco Airport Transfers & Chauffeur Fleet",
@@ -279,6 +279,7 @@
       "schedule": "Schedule",
       "coverage": "Coverage",
       "tariffs": "Tariffs",
+      "faq": "FAQ",
       "bookRoute": "Book Route",
       "bookDayTrip": "Book Day Trip",
       "routeMap": "Route Map",

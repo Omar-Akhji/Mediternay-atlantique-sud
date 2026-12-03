@@ -241,6 +241,7 @@ const detailPageSchema = z.object({
   schedule: nonEmpty,
   coverage: nonEmpty,
   tariffs: nonEmpty,
+  faq: nonEmpty,
   bookRoute: nonEmpty,
   bookDayTrip: nonEmpty,
   routeMap: nonEmpty,

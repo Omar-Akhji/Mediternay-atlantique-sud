@@ -1,0 +1,145 @@
+{
+  "title": "4-Day Agadir to Marrakech Desert Tour via Taroudant and Merzouga",
+  "shortTitle": "Agadir to Marrakech Sahara Link",
+  "region": "Atlantic South",
+  "regionsCovered": [
+    "Atlantic South",
+    "Sahara Desert",
+    "Marrakech & High Atlas"
+  ],
+  "style": "Desert Expedition",
+  "departureCity": "agadir",
+  "startCityLabel": "Agadir / Taghazout",
+  "endCityLabel": "Marrakech",
+  "durationDays": 4,
+  "durationLabel": "4 Days / 3 Nights",
+  "priceEur": 395,
+  "priceNote": "Includes pickup from Agadir or Taghazout, private A/C vehicle, licensed driver, nights in Dades Valley, Merzouga desert camp, and Ouarzazate, three dinners, daily breakfasts, camel rides, and Marrakech drop-off.",
+  "featured": false,
+  "summary": "Move inland from Agadir or Taghazout through Taroudant's ramparts and Taliouine saffron country to Erg Chebbi's dunes, returning through the Draa Valley and Ait Benhaddou to Marrakech.",
+  "heroImage": "../../assets/images/hero-atlantic-south-legzira.webp",
+  "heroAlt": "Southern Atlantic Moroccan coastline leading inland toward the Anti-Atlas and Sahara",
+  "highlights": [
+    "Direct pickup from hotels in Agadir or surf camps in Taghazout and Tamraght",
+    "Walk the ochre clay ramparts of Taroudant and pause in Morocco's saffron hub, Taliouine",
+    "Night 1 in Dades Valley followed by Todra Gorge's 300-meter canyon walls",
+    "Sunset camel ride and overnight Sahara camp in Merzouga's Erg Chebbi dunes",
+    "Return through Alnif, Nkob, and the Draa Valley palms for Night 3 in Ouarzazate",
+    "Final-day visit to Ait Benhaddou and High Atlas crossing into Marrakech"
+  ],
+  "routeStops": [
+    "Agadir",
+    "Taroudant",
+    "Ouarzazate",
+    "Dades Valley",
+    "Todra Gorges",
+    "Merzouga (Erg Chebbi)",
+    "Draa Valley",
+    "Ait Benhaddou",
+    "Marrakech"
+  ],
+  "touristTypes": [
+    "Surfers Finishing in Taghazout",
+    "Couples & Friends",
+    "Coast-to-Desert Travelers"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 465,
+      "luxuryEur": 610
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 395,
+      "luxuryEur": 520
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 350,
+      "luxuryEur": 465
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Agadir / Taghazout → Taroudant → Taliouine → Dades Valley",
+      "driveTime": "6h 30m (approx. 440 km)",
+      "overnight": "Kasbah hotel or riad in Dades Valley",
+      "description": "Pickup from your Agadir hotel or Taghazout surf lodge at 07:30. Head inland up the Souss Valley past citrus orchards and argan trees to walled Taroudant for coffee inside the ramparts. Continue east through Taliouine (Morocco's saffron cooperative hub) and Taznakht, passing Ouarzazate and Skoura to reach Dades Valley by early evening."
+    },
+    {
+      "day": 2,
+      "title": "Dades Valley → Todra Gorges → Erfoud → Merzouga",
+      "driveTime": "4h 30m (approx. 255 km)",
+      "overnight": "Sahara camp in Erg Chebbi",
+      "description": "Morning drive to Tinghir and Todra Gorge for a walk along the shaded canyon riverbed. Continue across the eastern pre-Saharan plains past Tinejdad and Erfoud until the tall dunes of Erg Chebbi rise ahead. Ride camels out into the sand for sunset, followed by tagine dinner and campfire music at camp."
+    },
+    {
+      "day": 3,
+      "title": "Merzouga → Alnif → Draa Valley → Ouarzazate",
+      "driveTime": "5h 15m (approx. 365 km)",
+      "overnight": "Hotel or riad in Ouarzazate",
+      "description": "Catch first light over the dunes and eat breakfast before driving west via Alnif and Tazarine. Follow the dense date groves of the Draa Valley past Nkob and Agdz, climbing the low rocky pass into Ouarzazate with an unhurried evening."
+    },
+    {
+      "day": 4,
+      "title": "Ouarzazate → Ait Benhaddou → Tizi n'Tichka → Marrakech",
+      "driveTime": "4h 00m (approx. 205 km)",
+      "overnight": "Drop-off at your Marrakech riad or hotel",
+      "description": "Leave Ouarzazate after breakfast for a morning walk through UNESCO-listed Ait Benhaddou while temperatures stay cool. Cross the High Atlas over Tizi n'Tichka (2,260 m) and descend into Marrakech for mid-afternoon drop-off."
+    }
+  ],
+  "included": [
+    "Pickup in Agadir, Taghazout, or Tamraght and drop-off in Marrakech",
+    "Private air-conditioned 4x4 or tourist van with fuel and tolls",
+    "Licensed bilingual Moroccan driver",
+    "3 nights accommodation: Dades Valley, Merzouga desert camp, and Ouarzazate",
+    "Three dinners and daily breakfasts from Day 2",
+    "Sunset and sunrise camel rides at Erg Chebbi"
+  ],
+  "excluded": [
+    "Midday lunches and personal drinks",
+    "Monument tickets and optional local guides",
+    "Gratuities and personal purchases"
+  ],
+  "goodToKnow": [
+    "Surfboards and boardbags fit cleanly on our roof racks or inside the Mercedes V-Class cargo bay if you tell us when booking.",
+    "Day 1 from Agadir to Dades is the longest leg (440 km on good paved roads); the following three days are shorter and gentler.",
+    "We can also return you to Agadir Airport on Day 4 instead of ending in Marrakech if your outbound flight leaves from AGA."
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "Valley Kasbahs & Standard/Comfort Camp",
+      "examples": "Dades Valley Kasbah · Erg Chebbi Camp · Ouarzazate Boutique Hotel",
+      "notes": "Clean private kasbah rooms in the valleys and comfortable desert tents in Merzouga."
+    },
+    {
+      "tier": "Upgraded Kasbahs & En-Suite Camp",
+      "examples": "Xaluca Dades · Erg Chebbi En-Suite Camp · Dar Kamar Ouarzazate",
+      "notes": "Pool-equipped valley stays plus large en-suite desert tents with private showers."
+    }
+  ],
+  "overview": [
+    "Travelers wrapping up a surf week in Taghazout or a winter beach stay in Agadir often want to see the Sahara before flying out of Marrakech. This four-day route saves a double transfer by cutting straight east across the Souss Valley and Anti-Atlas from the coast.",
+    "Day 1 traces a quieter southern corridor past Taroudant's earthen walls and Taliouine's saffron fields to Dades Valley. Days 2 through 4 link Todra Gorge, an overnight camp in Erg Chebbi, the Draa palm oasis, Ouarzazate, and Ait Benhaddou before dropping you at your Marrakech riad."
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect us directly from a surf camp in Taghazout or Tamraght?",
+      "answer": "Yes. Pickup from Taghazout, Tamraght, Banana Village, or any Agadir hotel is included, and we carry surfboards if you let us know bag dimensions ahead of time."
+    },
+    {
+      "question": "Are the roads between Agadir, Taroudant, and Merzouga fully paved?",
+      "answer": "Yes. The entire N10 corridor from Agadir through Taroudant, Taliouine, Ouarzazate, and east to Merzouga is paved asphalt in good condition."
+    },
+    {
+      "question": "Can this tour finish back in Agadir instead of Marrakech?",
+      "answer": "Yes. On Day 4 we can drive west from Ouarzazate back down the Souss Valley to Agadir (about 4.5 hours) instead of crossing the High Atlas to Marrakech."
+    },
+    {
+      "question": "Where do you drop us off in Marrakech on Day 4?",
+      "answer": "We drop you right at your hotel door, or at the nearest car-accessible medina gate with luggage coordination if you stay inside pedestrian alleys, or directly at Marrakech Menara Airport (RAK)."
+    }
+  ]
+}

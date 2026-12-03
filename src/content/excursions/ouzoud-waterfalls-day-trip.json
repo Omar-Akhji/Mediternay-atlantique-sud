@@ -1,0 +1,107 @@
+{
+  "title": "Ouzoud Waterfalls Guided Gorge Walk & River Boat Day Trip",
+  "departureCity": "Marrakech",
+  "location": "Tanaghmeilt, Azilal Province (Middle Atlas Foothills)",
+  "durationLabel": "About 10 hours",
+  "driveTime": "2h 30m each way",
+  "distanceLabel": "~150 km northeast of Marrakech",
+  "pickupLabel": "08:00 to 08:30",
+  "elevationLabel": "Middle Atlas foothills (~1,060 m)",
+  "priceEur": 35,
+  "priceNote": "Covers hotel or medina-gate pickup in Marrakech, round-trip air-conditioned transport, and a local walking guide around the falls. River raft crossing (~20 MAD) and terrace lunch are paid on site.",
+  "summary": "Head northeast into Azilal province to see 110-meter multi-tier cascades dropping through olive groves, walk down to the spray basin, spot wild Barbary macaques, and eat lunch facing the falls.",
+  "heroImage": "../../assets/images/excursions/ouzoud-waterfalls.webp",
+  "heroAlt": "Tall multi-tier Ouzoud Waterfalls plunging down red rock into an olive-lined gorge",
+  "highlights": [
+    "View Morocco's highest waterfalls dropping 110 meters over terracotta ledges",
+    "Follow shaded olive-grove footpaths from the upper rim down to the lower plunge pool",
+    "Cross the misty basin on a small hand-poled wooden boat close to the main cascade",
+    "Watch wild Barbary macaques moving through the carob and fig trees along the upper path",
+    "Eat slow-cooked tagine on a canyon terrace directly across from the waterfall wall",
+    "Door-to-door transport from your Marrakech riad with flexible morning coffee stops"
+  ],
+  "routeStops": ["Marrakech", "Ouzoud Waterfalls"],
+  "order": 1,
+  "overview": [
+    "Two and a half hours northeast of Marrakech, the dry red plains give way to olive terraces around Tanaghmeilt village, where the El-Abid river drops 110 meters in three stepped tiers into a green canyon. Spray hangs in the air all morning, often catching low rainbows across the red sandstone wall.",
+    "Once you arrive, a local village guide leads you along stone footpaths through ancient olive and fig trees down to the water level. You can step onto a small wooden boat to get within meters of the roaring base before climbing the opposite rim for lunch on a shaded terrace facing the full drop.",
+    "Wild Barbary macaques live in the trees near the upper balconies. Keep snacks tucked away inside your bag, watch them from a comfortable distance, and expect to be back at your Marrakech riad around 18:30."
+  ],
+  "program": [
+    {
+      "time": "08:00 to 08:30",
+      "location": "Marrakech riad or hotel",
+      "title": "Morning collection in Marrakech",
+      "description": "Your driver picks you up from your hotel or nearest vehicle gate and leaves the city northeast on the N8 across the Haouz agricultural plain."
+    },
+    {
+      "time": "09:45 to 10:05",
+      "location": "Roadside cafe en route",
+      "title": "Short coffee and restroom pause",
+      "description": "Break the 150 km drive halfway for mint tea, espresso, and leg stretching before turning up toward the Azilal foothills."
+    },
+    {
+      "time": "10:45 to 12:30",
+      "location": "Tanaghmeilt rim & olive trails",
+      "title": "Guided loop down to the gorge floor",
+      "description": "Meet your local guide at the top of the cascades and descend shaded dirt and stone steps past small grain mills and viewpoints to the bottom pool."
+    },
+    {
+      "time": "12:30 to 13:15",
+      "location": "Lower waterfall basin",
+      "title": "Optional wooden boat crossing & mist viewpoint",
+      "description": "Board one of the brightly decorated wooden rafts (about 20 MAD per person) to drift right into the spray zone at the base of the main drop."
+    },
+    {
+      "time": "13:15 to 14:45",
+      "location": "Gorge terrace restaurant",
+      "title": "Lunch facing the cascades",
+      "description": "Climb back halfway up the canyon wall to a shaded terrace serving salads, grilled skewers, and tagine while looking directly across at the water."
+    },
+    {
+      "time": "15:30 to 18:30",
+      "location": "Ouzoud to Marrakech",
+      "title": "Afternoon drive back to Marrakech",
+      "description": "Regroup at the upper village parking area and roll back across the plains, dropping you at your accommodation around early evening."
+    }
+  ],
+  "included": [
+    "Round-trip transport in an air-conditioned vehicle from Marrakech",
+    "Licensed Moroccan driver (English or French speaking)",
+    "Local village guide for the waterfall walking circuit",
+    "Pickup and return at your Marrakech hotel or nearest medina gate"
+  ],
+  "excluded": [
+    "Lunch and drinks on the canyon terrace",
+    "Small river boat crossing (approx. 20 MAD, payable in cash on site)",
+    "Personal spending and tips for driver and walking guide"
+  ],
+  "goodToKnow": [
+    "Wear trainers or sandals with solid grip; mist near the lower steps makes smooth stones slick.",
+    "Wild Barbary macaques grab loose food or sunglasses quickly; keep pockets zipped and avoid feeding them.",
+    "Bring swimwear and a quick-dry towel between May and September if you want to wade in the lower river pools.",
+    "Carry small Moroccan Dirham notes (20 to 100 MAD) for the boatman, tea stalls, and lunch."
+  ],
+  "faqs": [
+    {
+      "question": "How far is Ouzoud from Marrakech and how long is the drive?",
+      "answer": "Ouzoud sits roughly 150 km northeast of Marrakech. Plan on about 2.5 hours of driving each way with one coffee pause, making a full day of around 10 hours door to door."
+    },
+    {
+      "question": "How steep is the walking trail down to the falls?",
+      "answer": "The loop involves roughly 200 to 300 uneven stone steps down to the riverbed and back up the paved cafe path. Anyone comfortable with stairs manages it easily at a relaxed pace; it is unsuitable for wheelchairs or strollers."
+    },
+    {
+      "question": "Are wild monkeys really there year-round?",
+      "answer": "Yes. Troops of wild Barbary macaques live permanently in the olive and carob trees above the upper canyon ledges and appear almost every day."
+    },
+    {
+      "question": "Can you swim in the water at Ouzoud?",
+      "answer": "Swimming is possible in calm downstream pools during warm months (May to September). The water comes straight off the Atlas snowmelt and stays brisk even in August."
+    },
+    {
+      "question": "Which season shows the waterfalls at full flow?",
+      "answer": "Spring (March to June) has strong snowmelt flow and green hillsides. Autumn and winter remain scenic with thinner crowds, while summer brings cool spray relief from Marrakech's heat."
+    }
+  ]
+}

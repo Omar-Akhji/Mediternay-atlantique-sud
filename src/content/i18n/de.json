@@ -225,17 +225,17 @@
       "mapHeading": "Wie Marokkos Regionen verbunden sind"
     },
     "excursions": {
-      "metaTitle": "Private Marokko-Tagesausflüge: Marrakesch, Tanger & Küste",
-      "metaDescription": "Private Tagesausflüge in Marokko: Ourika-Tal im Hohen Atlas, Essaouira, UNESCO-Aït-Benhaddou, Chefchaouen ab Tanger, Rabat ab Casablanca und Legzira.",
-      "heroKicker": "Tagesausflüge ab Marrakesch, Tanger und der Küste",
-      "heroTitle": "Private Tagesausflüge in Marokko",
-      "heroDescription": "Wenn Sie in einer Stadt bleiben, starten unsere Tagesausflüge im Privatfahrzeug zu Ihrer Wunschzeit und bringen Sie am Abend wieder zurück zum Riad.",
+      "metaTitle": "Tagesausflüge ab Marrakesch: Ouzoud, Essaouira, Atlas & Agafay",
+      "metaDescription": "Sechs Tagesausflüge ab Marrakesch: Ouzoud-Wasserfälle, Hafen von Essaouira, Imlil-Wanderung, Ourika-Tal, Agafay-Wüstendinner und Heißluftballon bei Sonnenaufgang.",
+      "heroKicker": "Tagesausflüge ab Marrakesch",
+      "heroTitle": "Tagesausflüge ab Marrakesch",
+      "heroDescription": "Unterwegs ab Marrakesch? Besuchen Sie die Ouzoud-Fälle, den Hafen von Essaouira, Bergpfade in Imlil und Ourika, die Steinwüste Agafay oder einen Ballonflug zum Sonnenaufgang mit Rückkehr am selben Tag.",
       "heroCta": "Individuelle Route",
-      "listEyebrow": "Private Eintagesrouten",
-      "listHeading": "Sechs private Tagesausflüge in Marokko",
-      "listLead": "Wählen Sie einen Ausflug aus, um reale Fahrzeiten, Stopps, eingeschlossene Leistungen und Gruppenpreise in Euro einzusehen.",
+      "listEyebrow": "Sechs Eintagesrouten",
+      "listHeading": "Sechs Tagesausflüge ab Marrakesch",
+      "listLead": "Wählen Sie einen Ausflug aus, um reale Fahrzeiten, den zeitlichen Ablauf, Leistungen, häufige Fragen und Preise in Euro einzusehen.",
       "ctaLabel": "Ausflugsdetails ansehen",
-      "footnote": "Privater Tagesausflug"
+      "footnote": "Ausflug ab Marrakesch"
     },
     "transfers": {
       "metaTitle": "Private Flughafentransfers & Chauffeur-Flotte in Marokko",
@@ -279,6 +279,7 @@
       "schedule": "Tagesablauf",
       "coverage": "Leistungen",
       "tariffs": "Preise",
+      "faq": "FAQ",
       "bookRoute": "Route anfragen",
       "bookDayTrip": "Ausflug anfragen",
       "routeMap": "Routenkarte",

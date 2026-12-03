@@ -158,6 +158,20 @@ export function buildTouristDestinationSchema(
   };
 }
 
+/** FAQPage JSON-LD matching visible FAQ accordion entries on tour and excursion pages. */
+export function buildFaqPageSchema(
+  faqs: readonly { question: string; answer: string }[],
+): Record<string, unknown> {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
 /** BlogPosting JSON-LD with named local author and publish/updated dates. */
 export function buildBlogPostingSchema(
   post: {

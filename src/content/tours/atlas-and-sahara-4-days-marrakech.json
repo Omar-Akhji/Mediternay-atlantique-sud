@@ -1,0 +1,140 @@
+{
+  "title": "4-Day Marrakech to Merzouga Sahara Loop via Dades and Ouarzazate",
+  "shortTitle": "Atlas & Merzouga 4-Day Slow Loop",
+  "region": "Sahara Desert",
+  "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
+  "style": "Desert Expedition",
+  "departureCity": "marrakech",
+  "startCityLabel": "Marrakech",
+  "endCityLabel": "Marrakech",
+  "durationDays": 4,
+  "durationLabel": "4 Days / 3 Nights",
+  "priceEur": 360,
+  "priceNote": "Includes private A/C vehicle, licensed driver, nights in Dades Valley, Erg Chebbi desert camp, and Ouarzazate, three dinners, daily breakfasts from Day 2, and camel rides at Merzouga.",
+  "featured": false,
+  "summary": "Take four days for the Marrakech-to-Merzouga circuit so the long southern return splits cleanly at Ouarzazate, leaving daylight for the Draa palm valley and Kasbah Taourirt.",
+  "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
+  "heroAlt": "High Atlas foothill ridges and earthen southern Moroccan kasbahs in afternoon light",
+  "highlights": [
+    "Unrushed four-day schedule that breaks the 1,100 km Sahara loop into lighter daily drives",
+    "Guided walk through Ait Benhaddou and evening stay in the red canyon of Dades Valley",
+    "Walk beneath the 300-meter limestone walls of Todra Gorge near Tinghir",
+    "Sunset camel ride into Erg Chebbi with overnight Sahara camp dinner and stargazing",
+    "Full afternoon along the Draa Valley oasis road between Nkob and Agdz",
+    "Overnight in Ouarzazate with time for Kasbah Taourirt or Fint Oasis before crossing Tichka"
+  ],
+  "routeStops": [
+    "Marrakech",
+    "Ait Benhaddou",
+    "Dades Valley",
+    "Todra Gorges",
+    "Merzouga (Erg Chebbi)",
+    "Draa Valley",
+    "Ouarzazate",
+    "Marrakech"
+  ],
+  "touristTypes": [
+    "Families with Children",
+    "Couples Seeking a Calmer Pace",
+    "Photography Travelers"
+  ],
+  "groupPricing": [
+    {
+      "travelers": "2 travelers (private)",
+      "boutiqueEur": 420,
+      "luxuryEur": 575
+    },
+    {
+      "travelers": "3 to 4 travelers (private)",
+      "boutiqueEur": 360,
+      "luxuryEur": 490
+    },
+    {
+      "travelers": "5 to 6 travelers (private)",
+      "boutiqueEur": 320,
+      "luxuryEur": 435
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech → Tizi n'Tichka → Ait Benhaddou → Dades Valley",
+      "driveTime": "5h 30m (approx. 315 km)",
+      "overnight": "Kasbah guesthouse in Dades Valley",
+      "description": "Leave Marrakech at 08:00 and climb the Tizi n'Tichka pass into the dry southern valleys. Stop for a walk through Ait Benhaddou's hillside granaries and lunch facing the riverbed, then roll past Ouarzazate, Skoura's mud-brick palms, and Kalaat M'Gouna before checking into your Dades terrace before sunset."
+    },
+    {
+      "day": 2,
+      "title": "Dades Valley → Todra Gorges → Merzouga (Erg Chebbi)",
+      "driveTime": "4h 30m (approx. 255 km)",
+      "overnight": "Sahara camp in Erg Chebbi",
+      "description": "Morning departure heads into the narrow limestone corridor of Todra Gorge for an easy walk along the cold spring water. From Tinghir the road runs east across arid plains past Tinejdad and fossil workshops in Erfoud. Arrive in Merzouga with enough afternoon light to mount camels and cross the tall sand ridges to camp."
+    },
+    {
+      "day": 3,
+      "title": "Merzouga → Alnif → Nkob → Draa Valley → Ouarzazate",
+      "driveTime": "5h 15m (approx. 365 km)",
+      "overnight": "Riad or hotel in Ouarzazate",
+      "description": "Watch dawn break over Erg Chebbi, eat breakfast, and head west along the quiet N12 road past Alnif and Tazarine. Instead of rushing all the way to Marrakech, you linger in Nkob (known for its 45 adobe kasbahs) and follow the dense date groves of the Draa Valley up to Agdz, reaching Ouarzazate with free evening time."
+    },
+    {
+      "day": 4,
+      "title": "Ouarzazate → Kasbah Taourirt → High Atlas → Marrakech",
+      "driveTime": "3h 45m (approx. 200 km)",
+      "overnight": "Drop-off at your Marrakech accommodation",
+      "description": "After a relaxed morning breakfast, visit the maze-like rooms of Kasbah Taourirt or the nearby Atlas film studios before starting the final climb over Tizi n'Tichka. You arrive back in Marrakech by mid-afternoon, well ahead of dinner."
+    }
+  ],
+  "included": [
+    "Private air-conditioned 4x4 or tourist van for all four days with fuel and tolls",
+    "Bilingual Moroccan driver (English, French, or Spanish on request)",
+    "3 nights accommodation: Dades Valley, Erg Chebbi desert camp, and Ouarzazate",
+    "Daily breakfasts from Day 2 and dinners on Nights 1, 2, and 3",
+    "Sunset and sunrise camel rides (or 4x4 transfer to camp)",
+    "Hotel or medina-gate pickup and drop-off in Marrakech"
+  ],
+  "excluded": [
+    "Midday lunches and extra drinks",
+    "Entrance tickets to Kasbah Taourirt, film studios, or local guides",
+    "Personal spending and tips"
+  ],
+  "goodToKnow": [
+    "Adding a fourth day cuts Day 3's marathon 8.5-hour drive down to two easy legs of 5 hours and 3.75 hours.",
+    "Day 4 gets you back to Marrakech around 15:00 to 16:00, leaving time for an evening flight or hammam booking.",
+    "If you want a second night in Merzouga instead of stopping in Ouarzazate, we can shift Night 3 to a desert lodge with a pool."
+  ],
+  "accommodationTiers": [
+    {
+      "tier": "Boutique Kasbahs & Comfort Camp",
+      "examples": "Dades Canyon Riad · Erg Chebbi En-Suite Camp · Ouarzazate Garden Hotel",
+      "notes": "Family-run southern kasbahs with courtyards and comfortable private tents."
+    },
+    {
+      "tier": "5-Star Desert & Oasis Stays",
+      "examples": "Xaluca Dades · Merzouga Luxury Camp · Dar Kamar or Berbere Palace Ouarzazate",
+      "notes": "Heated pools in the valleys and spacious king-bed desert suites."
+    }
+  ],
+  "overview": [
+    "The single biggest complaint on a three-day Marrakech-to-Merzouga trip is the final 550 km haul back across the mountains in one sitting. Adding a fourth day solves that cleanly by placing your third night in Ouarzazate.",
+    "You still cross Tizi n'Tichka, walk Ait Benhaddou and Todra Gorge, and sleep in Erg Chebbi, yet the extra day gives you real stops in Nkob's kasbah cluster and along the Draa palm valley. On the final morning you have time for Kasbah Taourirt before a straightforward four-hour run back to Marrakech."
+  ],
+  "faqs": [
+    {
+      "question": "Why pick the four-day loop over the three-day Merzouga tour?",
+      "answer": "The three-day route puts roughly 8.5 hours of driving into Day 3. Splitting that return at Ouarzazate keeps every driving leg under 5.5 hours, gives you real stops in the Draa Valley, and brings you back into Marrakech by mid-afternoon on Day 4."
+    },
+    {
+      "question": "Which meals are covered in the tariff?",
+      "answer": "Dinner is included on Nights 1, 2, and 3 (Dades Valley, desert camp, and Ouarzazate), and breakfast is included on Days 2, 3, and 4. Midday lunches are left open so you can choose local terraces along the route."
+    },
+    {
+      "question": "Can we spend two nights in Merzouga instead of sleeping in Ouarzazate?",
+      "answer": "Yes. Because this runs privately, we can move Night 3 to a kasbah near the dunes so you have a full day to visit Khamlia Gnawa musicians and nomad families, then return directly to Marrakech on Day 4."
+    },
+    {
+      "question": "Is a one-way finish in Fes possible on the four-day route?",
+      "answer": "Yes. We adjust Days 3 and 4 to head north from Merzouga through the Ziz Valley with a slow break in Midelt or Ifrane before arriving in Fes."
+    }
+  ]
+}

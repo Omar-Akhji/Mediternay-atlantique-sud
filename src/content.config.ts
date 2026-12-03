@@ -25,7 +25,8 @@ const styleEnum = z.enum([
   "Grand Crossing",
 ]);
 
-const departureCityEnum = z.enum(["marrakech", "casablanca", "tangier", "fes"]);
+const gatewayCityEnum = z.enum(["marrakech", "casablanca", "tangier", "fes"]);
+const tourDepartureCityEnum = z.enum(["marrakech", "casablanca", "tangier", "fes", "agadir"]);
 
 const groupPricingItemSchema = z.object({
   travelers: z.string(),
@@ -38,6 +39,13 @@ const itineraryDaySchema = z.object({
   title: z.string(),
   driveTime: z.string(),
   overnight: z.string(),
+  description: z.string(),
+});
+
+const programStageSchema = z.object({
+  time: z.string(),
+  location: z.string(),
+  title: z.string(),
   description: z.string(),
 });
 
@@ -58,8 +66,8 @@ const drivingBenchmarkSchema = z.object({ destination: z.string(), duration: z.s
 const faqItemSchema = z.object({ question: z.string(), answer: z.string() });
 
 const gatewaySchema = z.object({
-  id: departureCityEnum,
-  slug: departureCityEnum,
+  id: gatewayCityEnum,
+  slug: gatewayCityEnum,
   city: z.string(),
   airportCode: z.string(),
   arrivalHub: z.string(),
@@ -103,12 +111,13 @@ const tours = defineCollection({
       region: regionEnum,
       regionsCovered: stringList,
       style: styleEnum,
-      departureCity: departureCityEnum,
+      departureCity: tourDepartureCityEnum,
       startCityLabel: z.string(),
       endCityLabel: z.string(),
       durationDays: z.number().int().min(1),
       durationLabel: z.string(),
       priceEur: z.number().int().min(100),
+      priceNote: z.string(),
       featured: z.boolean().default(false),
       summary: z.string(),
       heroImage: image(),
@@ -120,8 +129,10 @@ const tours = defineCollection({
       itinerary: z.array(itineraryDaySchema),
       included: stringList,
       excluded: stringList,
+      goodToKnow: stringList.min(1),
       accommodationTiers: z.array(accommodationTierSchema),
       overview: overviewList,
+      faqs: z.array(faqItemSchema).min(1),
     }),
 });
 
@@ -153,15 +164,26 @@ const excursions = defineCollection({
     z.object({
       title: z.string(),
       departureCity: z.enum(["Marrakech", "Tangier", "Casablanca", "Essaouira & Agadir"]),
+      location: z.string(),
       durationLabel: z.string(),
       driveTime: z.string(),
-      priceEur: z.number().int().min(40),
+      distanceLabel: z.string(),
+      pickupLabel: z.string(),
+      elevationLabel: z.string(),
+      priceEur: z.number().int().min(20),
+      priceNote: z.string(),
       summary: z.string(),
       heroImage: image(),
       heroAlt: z.string().min(10).max(125),
-      highlights: stringList,
+      highlights: stringList.min(3),
+      routeStops: stringList.min(2),
       order: z.number().int().min(1),
       overview: overviewList,
+      program: z.array(programStageSchema).min(1),
+      included: stringList.min(1),
+      excluded: stringList.min(1),
+      goodToKnow: stringList.min(1),
+      faqs: z.array(faqItemSchema).min(1),
     }),
 });
 
