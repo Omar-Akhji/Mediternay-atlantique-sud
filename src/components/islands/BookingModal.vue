@@ -1,21 +1,171 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
+import type { Locale } from "@/i18n/index.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 
 interface Props {
   initialDestination?: string;
   inline?: boolean;
+  locale?: Locale;
   open?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   initialDestination: "Sahara Erg Chebbi Private Expedition",
   inline: false,
+  locale: "en",
   open: false,
 });
 
 const emit = defineEmits<{ close: [] }>();
+
+const COPY = {
+  en: {
+    closeAria: "Close inquiry dialog",
+    copied: "Summary Copied",
+    copyBrief: "Copy Brief Text",
+    datesLabel: "Preferred dates",
+    editDetails: "Edit details",
+    emailLabel: "Email",
+    emailPlaceholder: "name@domain.com",
+    errDate: "Select a preferred start date.",
+    errEmail: "Enter a valid email address so we can reply.",
+    errName: "Enter your full name.",
+    fullNameLabel: "Full name",
+    fullNamePlaceholder: "Your full name",
+    headerTitle: "Request Private Itinerary",
+    notesLabel: "Message (optional)",
+    notesPlaceholder: "Dietary preferences, pacing, comfort level, special requests…",
+    openEmail: "Open in Email Client",
+    orWhatsapp: "Or Chat via WhatsApp",
+    personalLegend: "Personal details",
+    phoneLabel: "Phone / WhatsApp",
+    readyDescEnd: "directly to our Marrakech desk via WhatsApp, Email, or Copy below:",
+    readyDescStart: "Your private route brief for",
+    readyTitle: "Route Brief Ready to Send",
+    requiredTitle: "required",
+    sendWhatsapp: "Send via WhatsApp",
+    submitLabel: "Prepare Private Request",
+    travelerPlural: "travelers",
+    travelerSingular: "traveler",
+    travelersLabel: "Number of travelers",
+    tripLegend: "Trip details",
+  },
+  fr: {
+    closeAria: "Fermer la fenêtre de demande",
+    copied: "Récapitulatif copié",
+    copyBrief: "Copier le récapitulatif",
+    datesLabel: "Dates souhaitées",
+    editDetails: "Modifier les détails",
+    emailLabel: "E-mail",
+    emailPlaceholder: "nom@domaine.com",
+    errDate: "Sélectionnez une date de départ souhaitée.",
+    errEmail: "Saisissez une adresse e-mail valide pour recevoir notre réponse.",
+    errName: "Saisissez votre nom complet.",
+    fullNameLabel: "Nom complet",
+    fullNamePlaceholder: "Votre nom complet",
+    headerTitle: "Demander un itinéraire privé",
+    notesLabel: "Message (optionnel)",
+    notesPlaceholder: "Préférences alimentaires, rythme, confort, demandes particulières…",
+    openEmail: "Ouvrir dans votre messagerie",
+    orWhatsapp: "Ou écrire sur WhatsApp",
+    personalLegend: "Vos coordonnées",
+    phoneLabel: "Téléphone / WhatsApp",
+    readyDescEnd:
+      "directement à notre bureau de Marrakech par WhatsApp, e-mail ou copie ci-dessous :",
+    readyDescStart: "Votre demande privée pour",
+    readyTitle: "Demande prête à envoyer",
+    requiredTitle: "obligatoire",
+    sendWhatsapp: "Envoyer sur WhatsApp",
+    submitLabel: "Préparer ma demande privée",
+    travelerPlural: "voyageurs",
+    travelerSingular: "voyageur",
+    travelersLabel: "Nombre de voyageurs",
+    tripLegend: "Détails du voyage",
+  },
+  es: {
+    closeAria: "Cerrar ventana de consulta",
+    copied: "Resumen copiado",
+    copyBrief: "Copiar resumen",
+    datesLabel: "Fechas preferidas",
+    editDetails: "Editar detalles",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "nombre@dominio.com",
+    errDate: "Seleccione una fecha de inicio preferida.",
+    errEmail: "Introduzca un correo electrónico válido para responderle.",
+    errName: "Introduzca su nombre completo.",
+    fullNameLabel: "Nombre completo",
+    fullNamePlaceholder: "Su nombre completo",
+    headerTitle: "Solicitar itinerario privado",
+    notesLabel: "Mensaje (opcional)",
+    notesPlaceholder: "Preferencias alimentarias, ritmo, categoría de alojamiento…",
+    openEmail: "Abrir en cliente de correo",
+    orWhatsapp: "O escribir por WhatsApp",
+    personalLegend: "Datos personales",
+    phoneLabel: "Teléfono / WhatsApp",
+    readyDescEnd: "directamente a nuestra oficina en Marrakech por WhatsApp, correo o copia:",
+    readyDescStart: "Su consulta privada para",
+    readyTitle: "Resumen listo para enviar",
+    requiredTitle: "obligatorio",
+    sendWhatsapp: "Enviar por WhatsApp",
+    submitLabel: "Preparar solicitud privada",
+    travelerPlural: "viajeros",
+    travelerSingular: "viajero",
+    travelersLabel: "Número de viajeros",
+    tripLegend: "Detalles del viaje",
+  },
+  de: {
+    closeAria: "Anfragefenster schließen",
+    copied: "Text kopiert",
+    copyBrief: "Anfrage kopieren",
+    datesLabel: "Wunschdaten",
+    editDetails: "Angaben bearbeiten",
+    emailLabel: "E-Mail",
+    emailPlaceholder: "name@domain.de",
+    errDate: "Bitte wählen Sie ein gewünschtes Startdatum.",
+    errEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    errName: "Bitte geben Sie Ihren vollständigen Namen ein.",
+    fullNameLabel: "Vollständiger Name",
+    fullNamePlaceholder: "Ihr vollständiger Name",
+    headerTitle: "Private Route anfragen",
+    notesLabel: "Nachricht (optional)",
+    notesPlaceholder: "Ernährungswünsche, Reisetempo, Hotelkategorie, besondere Wünsche…",
+    openEmail: "Im E-Mail-Programm öffnen",
+    orWhatsapp: "Oder per WhatsApp schreiben",
+    personalLegend: "Kontaktdaten",
+    phoneLabel: "Telefon / WhatsApp",
+    readyDescEnd: "direkt per WhatsApp, E-Mail oder Kopie an unser Büro in Marrakesch senden:",
+    readyDescStart: "Ihre private Routenanfrage für",
+    readyTitle: "Anfrage bereit zum Versand",
+    requiredTitle: "erforderlich",
+    sendWhatsapp: "Per WhatsApp senden",
+    submitLabel: "Private Anfrage vorbereiten",
+    travelerPlural: "Reisende",
+    travelerSingular: "Reisender",
+    travelersLabel: "Anzahl der Reisenden",
+    tripLegend: "Reisedetails",
+  },
+} as const;
+
+const copy = computed(() => COPY[props.locale]);
+
+function isValidEmail(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed || /\s/u.test(trimmed)) {
+    return false;
+  }
+  const parts = trimmed.split("@");
+  if (parts.length !== 2) {
+    return false;
+  }
+  const [local, domain] = parts;
+  if (!local || !domain?.includes(".")) {
+    return false;
+  }
+  const tld = domain.slice(domain.lastIndexOf(".") + 1);
+  return tld.length >= 2 && !domain.startsWith(".");
+}
 
 type InvalidField = "fullName" | "email" | "date" | null;
 
@@ -111,19 +261,19 @@ async function handleSubmit() {
   invalidField.value = null;
   if (!fullName.value.trim()) {
     invalidField.value = "fullName";
-    validationError.value = "Enter your full name.";
+    validationError.value = copy.value.errName;
     fullNameRef.value?.focus();
     return;
   }
-  if (!email.value.trim() || !email.value.includes("@")) {
+  if (!isValidEmail(email.value)) {
     invalidField.value = "email";
-    validationError.value = "Enter a valid email address so we can reply.";
+    validationError.value = copy.value.errEmail;
     emailRef.value?.focus();
     return;
   }
   if (!date.value) {
     invalidField.value = "date";
-    validationError.value = "Select a preferred start date.";
+    validationError.value = copy.value.errDate;
     dateTriggerRef.value?.focus();
     return;
   }
@@ -174,14 +324,14 @@ onBeforeUnmount(() => {
           id="booking-modal-title"
           class="text-style-h4"
         >
-          Request Private Itinerary
+          {{ copy.headerTitle }}
         </h2>
         <button
           v-if="!inline"
           ref="closeBtnRef"
           type="button"
           class="booking-modal_close"
-          aria-label="Close inquiry dialog"
+          :aria-label="copy.closeAria"
           @click="emit('close')"
         >
           <svg
@@ -213,12 +363,12 @@ onBeforeUnmount(() => {
         tabindex="-1"
         class="booking-modal_success"
       >
-        <p class="text-style-h5">Route Summary Ready to Send</p>
+        <p class="text-style-h5">{{ copy.readyTitle }}</p>
         <p class="text-style-small">
-          This static site does not auto-send emails in the background. Send your prepared brief for
+          {{ copy.readyDescStart }}
           <strong>{{ destination }}</strong> ({{ travelers }}
-          {{ travelers === 1 ? "traveler" : "travelers" }}) directly to our desk via WhatsApp or
-          Email below:
+          {{ travelers === 1 ? copy.travelerSingular : copy.travelerPlural }})
+          {{ copy.readyDescEnd }}
         </p>
         <div class="booking-modal_actions">
           <a
@@ -227,7 +377,7 @@ onBeforeUnmount(() => {
             rel="noopener noreferrer"
             class="button_wrap is-full"
           >
-            <span class="button_text text-style-trim">Send via WhatsApp</span>
+            <span class="button_text text-style-trim">{{ copy.sendWhatsapp }}</span>
             <span
               class="button_badge"
               aria-hidden="true"
@@ -264,7 +414,7 @@ onBeforeUnmount(() => {
             :href="mailtoHref"
             class="button_wrap secondary is-full"
           >
-            <span class="button_text text-style-trim">Open in Email Client</span>
+            <span class="button_text text-style-trim">{{ copy.openEmail }}</span>
             <span
               class="button_badge"
               aria-hidden="true"
@@ -303,7 +453,7 @@ onBeforeUnmount(() => {
             @click="copySummary"
           >
             <span class="button_text text-style-trim">
-              {{ copied ? "Summary Copied" : "Copy Brief Text" }}
+              {{ copied ? copy.copied : copy.copyBrief }}
             </span>
             <span
               class="button_badge"
@@ -357,16 +507,16 @@ onBeforeUnmount(() => {
         </div>
 
         <fieldset class="booking-modal_group">
-          <legend class="booking-modal_legend">Personal details</legend>
+          <legend class="booking-modal_legend">{{ copy.personalLegend }}</legend>
           <label class="booking-modal_field">
-            <span>Full name <abbr title="required">*</abbr></span>
+            <span>{{ copy.fullNameLabel }} <abbr :title="copy.requiredTitle">*</abbr></span>
             <input
               ref="fullNameRef"
               v-model="fullName"
               type="text"
               name="fullName"
               autocomplete="name"
-              placeholder="Your full name"
+              :placeholder="copy.fullNamePlaceholder"
               :aria-invalid="invalidField === 'fullName' ? 'true' : undefined"
               :aria-describedby="invalidField === 'fullName' ? 'booking-modal-error' : undefined"
               required
@@ -375,7 +525,7 @@ onBeforeUnmount(() => {
           </label>
           <div class="booking-modal_row">
             <label class="booking-modal_field">
-              <span>Email <abbr title="required">*</abbr></span>
+              <span>{{ copy.emailLabel }} <abbr :title="copy.requiredTitle">*</abbr></span>
               <input
                 ref="emailRef"
                 v-model="email"
@@ -383,7 +533,7 @@ onBeforeUnmount(() => {
                 name="email"
                 autocomplete="email"
                 inputmode="email"
-                placeholder="name@domain.com"
+                :placeholder="copy.emailPlaceholder"
                 :aria-invalid="invalidField === 'email' ? 'true' : undefined"
                 :aria-describedby="invalidField === 'email' ? 'booking-modal-error' : undefined"
                 required
@@ -391,7 +541,7 @@ onBeforeUnmount(() => {
               />
             </label>
             <label class="booking-modal_field">
-              <span>Phone / WhatsApp</span>
+              <span>{{ copy.phoneLabel }}</span>
               <input
                 v-model="phone"
                 type="tel"
@@ -405,10 +555,10 @@ onBeforeUnmount(() => {
         </fieldset>
 
         <fieldset class="booking-modal_group">
-          <legend class="booking-modal_legend">Trip details</legend>
+          <legend class="booking-modal_legend">{{ copy.tripLegend }}</legend>
           <div class="booking-modal_trip-grid">
             <label class="booking-modal_field">
-              <span>Number of travelers <abbr title="required">*</abbr></span>
+              <span>{{ copy.travelersLabel }} <abbr :title="copy.requiredTitle">*</abbr></span>
               <input
                 v-model.number="travelers"
                 type="number"
@@ -420,7 +570,9 @@ onBeforeUnmount(() => {
               />
             </label>
             <div class="booking-modal_field booking-modal_date">
-              <span :id="dateLabelId">Preferred dates <abbr title="required">*</abbr></span>
+              <span :id="dateLabelId"
+                >{{ copy.datesLabel }} <abbr :title="copy.requiredTitle">*</abbr></span
+              >
               <BookingDateRangePicker
                 ref="dateTriggerRef"
                 v-model:start-date="date"
@@ -434,12 +586,12 @@ onBeforeUnmount(() => {
             </div>
           </div>
           <label class="booking-modal_field">
-            <span>Message (optional)</span>
+            <span>{{ copy.notesLabel }}</span>
             <textarea
               v-model="notes"
               name="message"
               rows="3"
-              placeholder="Dietary preferences, pacing, comfort level, special requests…"
+              :placeholder="copy.notesPlaceholder"
             ></textarea>
           </label>
         </fieldset>
@@ -449,7 +601,7 @@ onBeforeUnmount(() => {
             type="submit"
             class="button_wrap is-full"
           >
-            <span class="button_text text-style-trim">Send Private Request</span>
+            <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
             <span
               class="button_badge"
               aria-hidden="true"
@@ -488,7 +640,7 @@ onBeforeUnmount(() => {
             rel="noopener noreferrer"
             class="button_wrap secondary is-full"
           >
-            <span class="button_text text-style-trim">Or Chat via WhatsApp</span>
+            <span class="button_text text-style-trim">{{ copy.orWhatsapp }}</span>
             <span
               class="button_badge"
               aria-hidden="true"
@@ -727,14 +879,19 @@ onBeforeUnmount(() => {
     flex-direction: column;
     gap: clamp(0.625rem, calc(0.5rem + 0.5vw), 0.875rem);
     margin: 0;
-    padding: clamp(0.75rem, calc(0.55rem + 1.2vw), 1.25rem);
-    min-width: 0;
-    border: var(--border-width) solid var(--light-300);
-    border-radius: var(--radius-small);
+    padding: 0;
+    min-inline-size: 0;
+    border: 0;
+
+    & + .booking-modal_group {
+      padding-block-start: clamp(0.875rem, calc(0.7rem + 0.8vw), 1.25rem);
+      border-block-start: var(--border-width) solid var(--light-300);
+    }
   }
 
   .booking-modal_legend {
-    padding-inline: 0.375rem;
+    padding: 0;
+    margin-block-end: 0.25rem;
     font-family: var(--primary-family);
     font-size: clamp(0.6875rem, calc(0.65rem + 0.2vw), 0.75rem);
     font-weight: var(--primary-semibold);

@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 import CheckIcon from "@/components/icons/CheckIcon.astro";
+import { resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -16,7 +17,36 @@ interface Props extends HTMLAttributes<"div"> {
   goodToKnow?: readonly string[];
   /** Optional ID prefix for accessible headings. */
   idPrefix?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
+
+const COPY = {
+  en: {
+    excludedTitle: "Not included",
+    goodToKnowTitle: "Good to know",
+    heading: "Service coverage and field notes",
+    includedTitle: "Included in your private rate",
+  },
+  fr: {
+    excludedTitle: "Non inclus",
+    goodToKnowTitle: "Bon à savoir",
+    heading: "Prestations incluses et conseils pratiques",
+    includedTitle: "Inclus dans votre tarif privé",
+  },
+  es: {
+    excludedTitle: "No incluido",
+    goodToKnowTitle: "Conviene saber",
+    heading: "Servicios incluidos y notas prácticas",
+    includedTitle: "Incluido en su tarifa privada",
+  },
+  de: {
+    excludedTitle: "Nicht enthalten",
+    goodToKnowTitle: "Gut zu wissen",
+    heading: "Leistungen und praktische Hinweise",
+    includedTitle: "Im Privatpreis enthalten",
+  },
+} as const;
 
 const {
   render = true,
@@ -25,9 +55,13 @@ const {
   excluded,
   goodToKnow = [],
   idPrefix = "trip",
+  locale: localeProp,
   class: className,
   ...rest
 } = Astro.props;
+
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const copy = COPY[locale];
 ---
 
 {render && (included.length > 0 || excluded.length > 0 || goodToKnow.length > 0) && (
@@ -41,7 +75,7 @@ const {
         class="trip-folio_title text-style-h4"
         id={`${idPrefix}-coverage-heading`}
       >
-        Service coverage and field notes
+        {copy.heading}
       </h3>
     </div>
 
@@ -56,7 +90,7 @@ const {
               class="trip-folio_col-title text-style-h4"
               id={`${idPrefix}-included-heading`}
             >
-              Included in your private rate
+              {copy.includedTitle}
             </h4>
           </div>
           <ul
@@ -83,7 +117,7 @@ const {
               class="trip-folio_sub-title text-style-h5"
               id={`${idPrefix}-excluded-heading`}
             >
-              Not included
+              {copy.excludedTitle}
             </h4>
             <ul
               class="trip-folio_list"
@@ -111,7 +145,7 @@ const {
               class="trip-folio_sub-title text-style-h5"
               id={`${idPrefix}-advisories-heading`}
             >
-              Good to know
+              {copy.goodToKnowTitle}
             </h4>
             <ul
               class="trip-folio_list"

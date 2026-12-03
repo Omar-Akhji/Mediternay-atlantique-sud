@@ -126,10 +126,9 @@ const perks = [
     .booking-section_grid {
       --_seam-width: 2px;
       --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
-      --_frame-border-width: var(--border-width);
-      --_frame-border: var(--_frame-border-width) solid
-        color-mix(in oklch, var(--dark-900) 16%, transparent);
-      --_inner-radius: calc(var(--card-inner-radius) - var(--_frame-border-width));
+      --_frame-border-width: 0rem;
+      --_frame-border: 0;
+      --_inner-radius: var(--card-inner-radius);
 
       position: relative;
       display: grid;
@@ -137,7 +136,6 @@ const perks = [
       gap: 0;
       inline-size: 100%;
       align-items: stretch;
-      border: var(--_frame-border);
       border-radius: var(--card-inner-radius);
       background-color: transparent;
       background-clip: padding-box;

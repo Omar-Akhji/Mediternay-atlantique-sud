@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 import { BUSINESS_INFO } from "@/consts.ts";
+import { resolveLocale, type Locale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 interface Props extends HTMLAttributes<"form"> {
@@ -9,39 +10,95 @@ interface Props extends HTMLAttributes<"form"> {
   render?: boolean;
   /** Form name. */
   name?: string;
-  /** Form endpoint. Omit to compose a direct email draft. */
+  /** Form endpoint. Omit to compose a direct email/WhatsApp brief. */
   action?: string;
   /** Message shown after submission. */
   successMessage?: string;
   /** Message shown after an error. */
   errorMessage?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
 }
+
+const UI_COPY = {
+  en: {
+    copied: "Brief copied",
+    copyBrief: "Copy Brief Text",
+    editDetails: "Edit details",
+    errorFallback: "Could not prepare your request. Please check the fields and try again.",
+    openEmail: "Open in Email Client",
+    openWhatsapp: "Send via WhatsApp",
+    successFallback:
+      "Your inquiry brief is ready. Send it to our Marrakech desk via Email or WhatsApp, or copy the text below.",
+  },
+  fr: {
+    copied: "Message copié",
+    copyBrief: "Copier le récapitulatif",
+    editDetails: "Modifier les détails",
+    errorFallback: "Impossible de préparer la demande. Veuillez vérifier les champs.",
+    openEmail: "Ouvrir dans votre messagerie",
+    openWhatsapp: "Envoyer sur WhatsApp",
+    successFallback:
+      "Votre demande est prête. Envoyez-la directement à notre bureau de Marrakech par e-mail ou WhatsApp.",
+  },
+  es: {
+    copied: "Resumen copiado",
+    copyBrief: "Copiar resumen",
+    editDetails: "Editar detalles",
+    errorFallback: "No se pudo preparar la consulta. Revise los campos e inténtelo de nuevo.",
+    openEmail: "Abrir en cliente de correo",
+    openWhatsapp: "Enviar por WhatsApp",
+    successFallback:
+      "Su consulta está lista. Envíela directamente a nuestra oficina en Marrakech por correo o WhatsApp.",
+  },
+  de: {
+    copied: "Text kopiert",
+    copyBrief: "Anfrage kopieren",
+    editDetails: "Angaben bearbeiten",
+    errorFallback: "Die Anfrage konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
+    openEmail: "Im E-Mail-Programm öffnen",
+    openWhatsapp: "Per WhatsApp senden",
+    successFallback:
+      "Ihre Anfrage ist bereit. Senden Sie sie direkt per E-Mail oder WhatsApp an unser Büro in Marrakesch.",
+  },
+} as const;
 
 const {
   render = true,
   name,
   action,
-  successMessage = "Your inquiry draft is ready. Open it in your email client below or reach us on WhatsApp.",
-  errorMessage = "That did not send. Please try again.",
+  successMessage,
+  errorMessage,
+  locale: localeProp,
   method = "post",
   class: className,
   ...rest
 } = Astro.props;
 
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const ui = UI_COPY[locale];
+const resolvedSuccess = successMessage ?? ui.successFallback;
+const resolvedError = errorMessage ?? ui.errorFallback;
+const resolvedAction = action ?? `mailto:${BUSINESS_INFO.email}`;
+const resolvedEnctype = action ? undefined : "text/plain";
 const content = await slotContent(Astro.slots);
 ---
 
 {render && name && content && (
   <div
     class:list={["form_wrap", className]}
+    data-copied-label={ui.copied}
+    data-copy-label={ui.copyBrief}
     data-endpoint={action}
     data-fallback-email={BUSINESS_INFO.email}
+    data-fallback-whatsapp={BUSINESS_INFO.whatsappNumber}
     data-state="idle"
   >
     <form
-      {action}
+      action={resolvedAction}
       aria-label={rest["aria-label"] ?? (rest["aria-labelledby"] ? undefined : name)}
       class="form_fields"
+      enctype={resolvedEnctype}
       {method}
       {name}
       {...rest}
@@ -52,21 +109,46 @@ const content = await slotContent(Astro.slots);
     <div
       class="form_note form_note-sent text-style-main"
       role="status"
+      tabindex="-1"
     >
-      <p>{successMessage}</p>
-      <a
-        class="form_mailto-link"
-        hidden
-        href={`mailto:${BUSINESS_INFO.email}`}
-      >
-        Open Inquiry in Email Client
-      </a>
+      <p>{resolvedSuccess}</p>
+      <div class="form_note-actions">
+        <a
+          class="form_action-link is-primary form_mailto-link"
+          hidden
+          href={`mailto:${BUSINESS_INFO.email}`}
+        >
+          {ui.openEmail}
+        </a>
+        <a
+          class="form_action-link form_whatsapp-link"
+          hidden
+          href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {ui.openWhatsapp}
+        </a>
+        <button
+          class="form_action-link form_copy-btn"
+          hidden
+          type="button"
+        >
+          {ui.copyBrief}
+        </button>
+        <button
+          class="form_action-link form_edit-btn"
+          type="button"
+        >
+          {ui.editDetails}
+        </button>
+      </div>
     </div>
     <p
       class="form_note form_note-failed text-style-main"
       role="alert"
     >
-      {errorMessage}
+      {resolvedError}
     </p>
   </div>
 )}
@@ -81,12 +163,40 @@ const content = await slotContent(Astro.slots);
     const submit = fields.querySelector<HTMLButtonElement | HTMLInputElement>(
       'button:not([type]), button[type="submit"], input[type="submit"]',
     );
+    const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
     const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
+    const whatsappLink = form.querySelector<HTMLAnchorElement>(".form_whatsapp-link");
+    const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
+    const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
+
+    let lastBriefText = "";
+
+    copyBtn?.addEventListener("click", async () => {
+      if (!lastBriefText) {
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(lastBriefText);
+        copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
+      } catch {
+        // Clipboard API may be unavailable in insecure contexts.
+      }
+    });
+
+    editBtn?.addEventListener("click", () => {
+      form.dataset["state"] = "idle";
+      if (submit) {
+        submit.disabled = false;
+      }
+      const firstInput = fields.querySelector<HTMLElement>("input, select, textarea");
+      firstInput?.focus();
+    });
 
     fields.addEventListener("submit", async (event) => {
       const endpoint = form.dataset["endpoint"];
 
       if (!fields.checkValidity()) {
+        fields.reportValidity();
         return;
       }
 
@@ -106,18 +216,35 @@ const content = await slotContent(Astro.slots);
           if (!answer.ok) {
             throw new Error(String(answer.status));
           }
-        } else if (mailtoLink) {
+          fields.reset();
+        } else {
           const entries = [...new FormData(fields)]
             .filter(([, val]) => String(val).trim().length > 0)
             .map(([key, val]) => `${key}: ${String(val)}`);
-          const recipient = form.dataset["fallbackEmail"] || "";
+          lastBriefText = entries.join("\n");
+          const recipient = form.dataset["fallbackEmail"] ?? "";
+          const whatsappNumber = form.dataset["fallbackWhatsapp"] ?? "";
           const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
-          const body = encodeURIComponent(entries.join("\n"));
-          mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-          mailtoLink.hidden = false;
+          const body = encodeURIComponent(lastBriefText);
+
+          if (mailtoLink) {
+            mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            mailtoLink.hidden = false;
+          }
+          if (whatsappLink && whatsappNumber) {
+            whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${body}`;
+            whatsappLink.hidden = false;
+          }
+          if (copyBtn) {
+            copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";
+            copyBtn.hidden = false;
+          }
         }
         form.dataset["state"] = "sent";
-        fields.reset();
+        if (submit) {
+          submit.disabled = false;
+        }
+        statusBox?.focus();
       } catch {
         form.dataset["state"] = "failed";
         if (submit) {
@@ -147,18 +274,54 @@ const content = await slotContent(Astro.slots);
 
     .form_note {
       display: none;
-      padding: clamp(0.875rem, calc(0.7rem + 0.7vw), 1.25rem);
+      padding: clamp(1rem, calc(0.8rem + 0.7vw), 1.375rem);
       border: var(--border-width) solid var(--border);
-      border-radius: var(--radius-small);
+      border-radius: var(--radius-main);
+      background-color: var(--background-2);
     }
 
-    .form_mailto-link {
+    .form_note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+      margin-block-start: var(--space-4);
+    }
+
+    .form_action-link {
       display: inline-flex;
       align-items: center;
-      margin-top: var(--space-3);
+      justify-content: center;
+      min-block-size: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border);
+      background-color: var(--background);
+      color: var(--text);
+      font-family: var(--primary-family);
+      font-size: 0.875rem;
       font-weight: var(--primary-semibold);
-      text-decoration: underline;
-      text-underline-offset: 0.25em;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color var(--hover-duration) var(--ease-snappy),
+        border-color var(--hover-duration) var(--ease-snappy);
+
+      &[hidden] {
+        display: none;
+      }
+
+      &.is-primary {
+        background-color: var(--dark-900);
+        border-color: var(--dark-900);
+        color: var(--light-100);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--gold);
+        }
+      }
     }
 
     .form_wrap[data-state="sent"] {

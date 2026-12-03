@@ -20,20 +20,159 @@ interface Props extends HTMLAttributes<"div"> {
   locale?: Locale;
 }
 
+const COPY = {
+  en: {
+    asideCopy:
+      "From the Strait of Gibraltar to the Sahara dunes, every call and message goes straight to our local planners in Marrakech. Ask about real driving hours, seasonal passes, or custom routes.",
+    callDesk: "Call Our Desk",
+    deskHours: "Desk Hours",
+    emailLabel: "Email",
+    emailPlaceholder: "name@domain.com",
+    fullNameLabel: "Full name",
+    fullNamePlaceholder: "Your full name",
+    inquiryLegend: "Inquiry details",
+    messageLabel: "Tell us about your trip",
+    messagePlaceholder:
+      "Share your approximate travel dates, group size, arrival city, and any must-see regions…",
+    officeDetails: "Office & Contact Details",
+    openWhatsapp: "Open WhatsApp Chat",
+    orWhatsapp: "Or Chat via WhatsApp",
+    personalLegend: "Personal details",
+    phoneLabel: "Phone",
+    phoneWhatsappLabel: "Phone / WhatsApp",
+    requiredTitle: "required",
+    responseLabel: "Response Desk",
+    responseValue: "<12h · Email & WhatsApp",
+    routesLabel: "Routes Covered",
+    routesValue: "Tangier to Dakhla",
+    selectTopic: "Select a topic…",
+    submitLabel: "Prepare Inquiry Brief",
+    topicLabel: "Topic",
+    topics: [
+      "Custom Multi-Day Morocco Tour",
+      "Sahara Desert Expedition",
+      "Mediterranean North or Atlantic South Route",
+      "Day Trips & Excursions",
+      "Private Airport / Inter-City Transfer",
+      "Group / Retreat / Partnership Inquiry",
+    ],
+  },
+  fr: {
+    asideCopy:
+      "Du détroit de Gibraltar aux dunes du Sahara, chaque appel et message arrive directement à nos conseillers à Marrakech. Demandez les temps de route réels, cols saisonniers ou circuits sur mesure.",
+    callDesk: "Appeler notre bureau",
+    deskHours: "Horaires du bureau",
+    emailLabel: "E-mail",
+    emailPlaceholder: "nom@domaine.com",
+    fullNameLabel: "Nom complet",
+    fullNamePlaceholder: "Votre nom complet",
+    inquiryLegend: "Votre demande",
+    messageLabel: "Parlez-nous de votre voyage",
+    messagePlaceholder:
+      "Partagez vos dates approximatives, le nombre de voyageurs, votre ville d'arrivée et vos régions souhaitées…",
+    officeDetails: "Bureau & Coordonnées",
+    openWhatsapp: "Ouvrir WhatsApp",
+    orWhatsapp: "Ou écrire sur WhatsApp",
+    personalLegend: "Vos coordonnées",
+    phoneLabel: "Téléphone",
+    phoneWhatsappLabel: "Téléphone / WhatsApp",
+    requiredTitle: "obligatoire",
+    responseLabel: "Réponse",
+    responseValue: "<12h · E-mail & WhatsApp",
+    routesLabel: "Axes couverts",
+    routesValue: "Tanger à Dakhla",
+    selectTopic: "Sélectionner un sujet…",
+    submitLabel: "Préparer ma demande",
+    topicLabel: "Sujet",
+    topics: [
+      "Circuit privé sur mesure au Maroc",
+      "Expédition désert du Sahara",
+      "Nord Méditerranéen ou Sud Atlantique",
+      "Excursions à la journée",
+      "Transfert privé aéroport / inter-villes",
+      "Groupe / Retraite / Partenariat",
+    ],
+  },
+  es: {
+    asideCopy:
+      "Desde el estrecho de Gibraltar hasta las dunas del Sahara, cada llamada y mensaje llega directamente a nuestros planificadores en Marrakech. Consulte tiempos reales de ruta o circuitos a medida.",
+    callDesk: "Llamar a nuestra oficina",
+    deskHours: "Horario de oficina",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "nombre@dominio.com",
+    fullNameLabel: "Nombre completo",
+    fullNamePlaceholder: "Su nombre completo",
+    inquiryLegend: "Detalles de la consulta",
+    messageLabel: "Cuéntenos sobre su viaje",
+    messagePlaceholder:
+      "Indique fechas aproximadas, número de viajeros, ciudad de llegada y regiones de interés…",
+    officeDetails: "Oficina y Contacto",
+    openWhatsapp: "Abrir WhatsApp",
+    orWhatsapp: "O escribir por WhatsApp",
+    personalLegend: "Datos personales",
+    phoneLabel: "Teléfono",
+    phoneWhatsappLabel: "Teléfono / WhatsApp",
+    requiredTitle: "obligatorio",
+    responseLabel: "Respuesta",
+    responseValue: "<12h · Correo y WhatsApp",
+    routesLabel: "Rutas cubiertas",
+    routesValue: "Tánger a Dajla",
+    selectTopic: "Seleccionar un tema…",
+    submitLabel: "Preparar consulta",
+    topicLabel: "Asunto",
+    topics: [
+      "Circuito privado a medida por Marruecos",
+      "Expedición al desierto del Sahara",
+      "Ruta Norte Mediterráneo o Sur Atlántico",
+      "Excursiones de un día",
+      "Traslado privado aeropuerto / interurbano",
+      "Grupo / Retiro / Colaboración",
+    ],
+  },
+  de: {
+    asideCopy:
+      "Von der Straße von Gibraltar bis zu den Dünen der Sahara geht jede Anfrage direkt an unser Team in Marrakesch. Fragen Sie nach realistischen Fahrzeiten, Pässen oder Maßrouten.",
+    callDesk: "Unser Büro anrufen",
+    deskHours: "Bürozeiten",
+    emailLabel: "E-Mail",
+    emailPlaceholder: "name@domain.de",
+    fullNameLabel: "Vollständiger Name",
+    fullNamePlaceholder: "Ihr vollständiger Name",
+    inquiryLegend: "Angaben zur Anfrage",
+    messageLabel: "Erzählen Sie uns von Ihrer Reise",
+    messagePlaceholder:
+      "Nennen Sie ungefähre Reisedaten, Gruppengröße, Ankunftsstadt und gewünschte Regionen…",
+    officeDetails: "Büro & Kontaktdaten",
+    openWhatsapp: "WhatsApp öffnen",
+    orWhatsapp: "Oder per WhatsApp schreiben",
+    personalLegend: "Kontaktdaten",
+    phoneLabel: "Telefon",
+    phoneWhatsappLabel: "Telefon / WhatsApp",
+    requiredTitle: "erforderlich",
+    responseLabel: "Antwortzeit",
+    responseValue: "<12h · E-Mail & WhatsApp",
+    routesLabel: "Routengebiet",
+    routesValue: "Tanger bis Dakhla",
+    selectTopic: "Thema wählen…",
+    submitLabel: "Anfrage vorbereiten",
+    topicLabel: "Thema",
+    topics: [
+      "Individuelle Privatrundreise durch Marokko",
+      "Sahara-Wüstenexpedition",
+      "Mittelmeer-Norden oder Atlantik-Süden",
+      "Tagesausflüge",
+      "Privater Flughafen- / Städtetransfer",
+      "Gruppe / Retreat / Partnerschaft",
+    ],
+  },
+} as const;
+
 const { render = true, locale: localeProp, class: className, ...rest } = Astro.props;
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
+const copy = COPY[locale];
 const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
-
-const inquiryTopics = [
-  "Custom Multi-Day Morocco Tour",
-  "Sahara Desert Expedition",
-  "Mediterranean North or Atlantic South Route",
-  "Day Trips & Excursions",
-  "Private Airport / Inter-City Transfer",
-  "Group / Retreat / Partnership Inquiry",
-] as const;
 ---
 
 {render && (
@@ -45,7 +184,6 @@ const inquiryTopics = [
       <section
         aria-labelledby="contact-form-title"
         class="contact-section_main theme-light"
-        data-scroll-split="start"
       >
         <div class="contact-form_header">
           <h2
@@ -58,20 +196,20 @@ const inquiryTopics = [
 
         <Form
           aria-labelledby="contact-form-title"
+          {locale}
           name="contact-concierge"
-          successMessage="Your inquiry draft is ready. Click below to open it in your email client, or use WhatsApp for an immediate reply."
         >
           <div class="contact-form_fields">
             <fieldset class="contact-form_group">
-              <legend class="contact-form_legend">Personal details</legend>
+              <legend class="contact-form_legend">{copy.personalLegend}</legend>
               <label class="contact-form_field">
                 <span>
-                  Full name <abbr title="required">*</abbr>
+                  {copy.fullNameLabel} <abbr title={copy.requiredTitle}>*</abbr>
                 </span>
                 <input
                   autocomplete="name"
                   name="fullName"
-                  placeholder="Your full name"
+                  placeholder={copy.fullNamePlaceholder}
                   required
                   type="text"
                 />
@@ -79,19 +217,19 @@ const inquiryTopics = [
               <div class="contact-form_row">
                 <label class="contact-form_field">
                   <span>
-                    Email <abbr title="required">*</abbr>
+                    {copy.emailLabel} <abbr title={copy.requiredTitle}>*</abbr>
                   </span>
                   <input
                     autocomplete="email"
                     inputmode="email"
                     name="email"
-                    placeholder="name@domain.com"
+                    placeholder={copy.emailPlaceholder}
                     required
                     type="email"
                   />
                 </label>
                 <label class="contact-form_field">
-                  <span>Phone / WhatsApp</span>
+                  <span>{copy.phoneWhatsappLabel}</span>
                   <input
                     autocomplete="tel"
                     inputmode="tel"
@@ -104,10 +242,10 @@ const inquiryTopics = [
             </fieldset>
 
             <fieldset class="contact-form_group">
-              <legend class="contact-form_legend">Inquiry details</legend>
+              <legend class="contact-form_legend">{copy.inquiryLegend}</legend>
               <label class="contact-form_field">
                 <span>
-                  Topic <abbr title="required">*</abbr>
+                  {copy.topicLabel} <abbr title={copy.requiredTitle}>*</abbr>
                 </span>
                 <span class="contact-form_select-wrap">
                   <select
@@ -120,9 +258,9 @@ const inquiryTopics = [
                       selected
                       value=""
                     >
-                      Select a topic…
+                      {copy.selectTopic}
                     </option>
-                    {inquiryTopics.map((topic) => (
+                    {copy.topics.map((topic) => (
                       <option value={topic}>{topic}</option>
                     ))}
                   </select>
@@ -132,11 +270,11 @@ const inquiryTopics = [
               </label>
               <label class="contact-form_field">
                 <span>
-                  Tell us about your trip <abbr title="required">*</abbr>
+                  {copy.messageLabel} <abbr title={copy.requiredTitle}>*</abbr>
                 </span>
                 <textarea
                   name="message"
-                  placeholder="Share your approximate travel dates, group size, arrival city, and any must-see regions…"
+                  placeholder={copy.messagePlaceholder}
                   required
                   rows="4"
                 ></textarea>
@@ -149,7 +287,7 @@ const inquiryTopics = [
                 element="button"
                 type="submit"
               >
-                Send Inquiry
+                {copy.submitLabel}
               </Button>
               <Button
                 class="is-full"
@@ -158,7 +296,7 @@ const inquiryTopics = [
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Or Chat via WhatsApp
+                {copy.orWhatsapp}
               </Button>
             </div>
           </div>
@@ -168,7 +306,6 @@ const inquiryTopics = [
       <aside
         aria-labelledby="contact-aside-title"
         class="contact-section_aside theme-dark"
-        data-scroll-split="contact-aside"
       >
         <div class="contact-section_top">
           <div class="contact-section_header">
@@ -188,26 +325,22 @@ const inquiryTopics = [
             </div>
           </div>
 
-          <p class="contact-section_copy text-style-small">
-            From the Strait of Gibraltar to the Sahara dunes, every call and message goes straight
-            to our local planners in Marrakech. Ask about real driving hours, seasonal passes, or
-            custom routes.
-          </p>
+          <p class="contact-section_copy text-style-small">{copy.asideCopy}</p>
 
           <div class="contact-section_telemetry">
             <div class="contact-section_meta-cell">
-              <span class="contact-section_meta-label">Routes Covered</span>
-              <span class="contact-section_meta-value">Tangier to Dakhla</span>
+              <span class="contact-section_meta-label">{copy.routesLabel}</span>
+              <span class="contact-section_meta-value">{copy.routesValue}</span>
             </div>
             <div class="contact-section_meta-cell">
-              <span class="contact-section_meta-label">Response Desk</span>
-              <span class="contact-section_meta-value">&lt;12h · Live Chat</span>
+              <span class="contact-section_meta-label">{copy.responseLabel}</span>
+              <span class="contact-section_meta-value">{copy.responseValue}</span>
             </div>
           </div>
 
           <div class="contact-section_ledger">
             <div class="contact-section_subhead">
-              <h3 class="contact-section_subtitle">Office &amp; Contact Details</h3>
+              <h3 class="contact-section_subtitle">{copy.officeDetails}</h3>
               <span class="contact-section_coords">31.63°N · 8.01°W</span>
             </div>
 
@@ -218,7 +351,7 @@ const inquiryTopics = [
               >
                 <span class="contact-section_tile-head">
                   <SmartphoneIcon class="contact-section_tile-icon" />
-                  <span class="contact-section_tile-label">Phone</span>
+                  <span class="contact-section_tile-label">{copy.phoneLabel}</span>
                 </span>
                 <span class="contact-section_tile-value">
                   <bdi dir="ltr">{BUSINESS_INFO.phoneDisplay}</bdi>
@@ -247,7 +380,7 @@ const inquiryTopics = [
             >
               <span class="contact-section_tile-head">
                 <LetterIcon class="contact-section_tile-icon" />
-                <span class="contact-section_tile-label">Email</span>
+                <span class="contact-section_tile-label">{copy.emailLabel}</span>
               </span>
               <span class="contact-section_tile-value contact-section_tile-email">
                 <bdi dir="ltr">{BUSINESS_INFO.email}</bdi>
@@ -258,7 +391,7 @@ const inquiryTopics = [
               <div class="contact-section_office-row">
                 <ClockCircleIcon class="contact-section_office-icon" />
                 <div class="contact-section_office-body">
-                  <span class="contact-section_tile-label">Desk Hours</span>
+                  <span class="contact-section_tile-label">{copy.deskHours}</span>
                   <span class="contact-section_office-value">{t.site.hoursDisplay}</span>
                 </div>
               </div>
@@ -271,7 +404,7 @@ const inquiryTopics = [
             class="is-full"
             href={BUSINESS_INFO.phoneHref}
           >
-            Call Our Desk
+            {copy.callDesk}
           </Button>
           <Button
             class="is-full"
@@ -280,7 +413,7 @@ const inquiryTopics = [
             rel="noopener noreferrer"
             target="_blank"
           >
-            Open WhatsApp Chat
+            {copy.openWhatsapp}
           </Button>
         </div>
       </aside>

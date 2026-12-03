@@ -40,8 +40,108 @@ interface Props {
   locale?: Locale;
 }
 
+const TRANSFER_COPY = {
+  en: {
+    cardEyebrow: "Zero Hidden Fees",
+    cardHeading: "Flight Delay Protection Included",
+    cardText:
+      "We monitor real-time arrivals at CMN, RAK, TNG, FEZ, and AGA so your driver is waiting when you exit customs.",
+    corridorLabel: "Preferred Corridor",
+    dateLabel: "Pickup Date",
+    emailLabel: "Email Address",
+    headers: [
+      "Route",
+      "Duration / Distance",
+      "Executive Sedan / SUV (1–3 pax)",
+      "Mercedes V-Class (4–6 pax)",
+      "Highlights",
+    ],
+    nameLabel: "Full Name",
+    notesLabel: "Flight / Ferry Number, Passengers & Luggage Notes",
+    notesPlaceholder: "e.g., Flight AT201 arriving 14:30, 3 travelers, 2 surfboards…",
+    otherRoute: "Other Custom Route",
+    phoneLabel: "WhatsApp / Phone",
+    quoteIntro:
+      "Include your flight or ferry number and luggage/surfboard count. We confirm fixed pricing and driver WhatsApp details before you land.",
+    submitLabel: "Prepare Transfer Quote Request",
+  },
+  fr: {
+    cardEyebrow: "Sans frais cachés",
+    cardHeading: "Suivi des retards de vol inclus",
+    cardText:
+      "Nous suivons les arrivées en temps réel à CMN, RAK, TNG, FEZ et AGA afin que votre chauffeur vous attende à la sortie.",
+    corridorLabel: "Trajet souhaité",
+    dateLabel: "Date de prise en charge",
+    emailLabel: "Adresse e-mail",
+    headers: [
+      "Trajet",
+      "Durée / Distance",
+      "Berline / SUV (1–3 pers.)",
+      "Mercedes Classe V (4–6 pers.)",
+      "Points clés",
+    ],
+    nameLabel: "Nom complet",
+    notesLabel: "Numéro de vol / ferry, passagers et bagages",
+    notesPlaceholder: "ex. Vol AT201 arrivée 14h30, 3 voyageurs, 2 planches de surf…",
+    otherRoute: "Autre itinéraire sur mesure",
+    phoneLabel: "WhatsApp / Téléphone",
+    quoteIntro:
+      "Indiquez votre numéro de vol ou ferry ainsi que vos bagages. Nous confirmons le tarif fixe et les coordonnées WhatsApp du chauffeur avant votre arrivée.",
+    submitLabel: "Préparer la demande de transfert",
+  },
+  es: {
+    cardEyebrow: "Sin costes ocultos",
+    cardHeading: "Seguimiento de retrasos de vuelo incluido",
+    cardText:
+      "Seguimos en tiempo real las llegadas en CMN, RAK, TNG, FEZ y AGA para que su conductor le espere al salir.",
+    corridorLabel: "Ruta preferida",
+    dateLabel: "Fecha de recogida",
+    emailLabel: "Correo electrónico",
+    headers: [
+      "Ruta",
+      "Duración / Distancia",
+      "Sedán / SUV (1–3 pax)",
+      "Mercedes Clase V (4–6 pax)",
+      "Destacados",
+    ],
+    nameLabel: "Nombre completo",
+    notesLabel: "Número de vuelo / ferry, pasajeros y equipaje",
+    notesPlaceholder: "ej. Vuelo AT201 llegada 14:30, 3 viajeros, 2 tablas de surf…",
+    otherRoute: "Otra ruta personalizada",
+    phoneLabel: "WhatsApp / Teléfono",
+    quoteIntro:
+      "Incluya su número de vuelo o ferry y el equipaje. Confirmamos la tarifa fija y el WhatsApp de su conductor antes de aterrizar.",
+    submitLabel: "Preparar solicitud de traslado",
+  },
+  de: {
+    cardEyebrow: "Keine versteckten Gebühren",
+    cardHeading: "Flugverspätungsschutz inklusive",
+    cardText:
+      "Wir verfolgen Ankünfte in Echtzeit an CMN, RAK, TNG, FEZ und AGA, damit Ihr Fahrer pünktlich am Ausgang wartet.",
+    corridorLabel: "Gewünschte Strecke",
+    dateLabel: "Abholdatum",
+    emailLabel: "E-Mail-Adresse",
+    headers: [
+      "Strecke",
+      "Dauer / Distanz",
+      "Limousine / SUV (1–3 Pers.)",
+      "Mercedes V-Klasse (4–6 Pers.)",
+      "Hinweise",
+    ],
+    nameLabel: "Vollständiger Name",
+    notesLabel: "Flug- / Fährnummer, Personen & Gepäck",
+    notesPlaceholder: "z. B. Flug AT201 Ankunft 14:30, 3 Reisende, 2 Surfbretter…",
+    otherRoute: "Andere individuelle Strecke",
+    phoneLabel: "WhatsApp / Telefon",
+    quoteIntro:
+      "Nennen Sie Flug- oder Fährnummer und Gepäckumfang. Wir bestätigen den Festpreis und den Fahrer-Kontakt vor Ihrer Landung.",
+    submitLabel: "Transfer-Anfrage vorbereiten",
+  },
+} as const;
+
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
+const transferCopy = TRANSFER_COPY[locale];
 
 const [transferEntries, fleetEntries] = await Promise.all([
   getCollection("transfers"),
@@ -97,13 +197,7 @@ const schema = [
     </ContentWrapper>
     <InfoTable
       caption={t.pages.transfers.tariffsHeading}
-      headers={[
-        "Route",
-        "Duration / Distance",
-        "Executive Sedan / SUV (1–3 pax)",
-        "Mercedes V-Class (4–6 pax)",
-        "Highlights",
-      ]}
+      headers={transferCopy.headers}
       rows={transferRoutes.map((r) => [
         r.route,
         `${r.duration} (${r.distance})`,
@@ -163,55 +257,52 @@ const schema = [
         >
           {t.pages.transfers.quoteHeading}
         </Heading>
-        <Paragraph>
-          Include your flight or ferry number and luggage/surfboard count. We confirm fixed pricing
-          and driver WhatsApp details before you land.
-        </Paragraph>
+        <Paragraph>{transferCopy.quoteIntro}</Paragraph>
         <Card
-          eyebrow="Zero Hidden Fees"
-          heading="Flight Delay Protection Included"
-          text="We monitor real-time arrivals at CMN, RAK, TNG, FEZ, and AGA so your driver is waiting when you exit customs."
+          eyebrow={transferCopy.cardEyebrow}
+          heading={transferCopy.cardHeading}
+          text={transferCopy.cardText}
         />
       </ContentWrapper>
       <div slot="column2">
         <Form
+          {locale}
           name="transfer-inquiry"
-          successMessage="Your transfer request draft is ready. Click below to open it in your email client so our dispatch desk can confirm your fixed rate."
         >
           <Input
-            label="Full Name"
+            label={transferCopy.nameLabel}
             required
             variant="first-name"
           />
           <Input
-            label="Email Address"
+            label={transferCopy.emailLabel}
             required
             variant="email"
           />
           <Input
-            label="WhatsApp / Phone"
+            label={transferCopy.phoneLabel}
             required
             variant="phone"
           />
           <Select
-            label="Preferred Corridor"
-            options={[...transferRoutes.map((r) => r.route), "Other Custom Route"]}
+            label={transferCopy.corridorLabel}
+            options={[...transferRoutes.map((r) => r.route), transferCopy.otherRoute]}
             required
           />
           <Input
-            label="Pickup Date"
+            label={transferCopy.dateLabel}
             required
             variant="date"
           />
           <Textarea
-            label="Flight / Ferry Number, Passengers & Luggage Notes"
-            placeholder="e.g., Flight AT201 arriving 14:30, 3 travelers, 2 surfboards…"
+            label={transferCopy.notesLabel}
+            placeholder={transferCopy.notesPlaceholder}
           />
           <Button
             element="button"
             type="submit"
           >
-            Request Fixed Transfer Quote
+            {transferCopy.submitLabel}
           </Button>
         </Form>
       </div>

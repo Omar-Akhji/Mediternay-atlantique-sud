@@ -749,14 +749,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
 <style is:global>
   @layer components {
-    /* Exact Framed Shell + Hairline Inner Panel + Ticket Notches matching TourFilter.vue cards */
+    /* Framed Shell + Hairline Inner Panel + Ticket Notches matching BookingSection */
     .route-map_card {
       --_shell-pad: var(--card-shell-padding);
       --_radius: var(--card-radius);
       --_inner-radius: calc(var(--_radius) - var(--_shell-pad));
-      --_shell-bg: var(--background);
-      --_frame-border-width: var(--border-width);
-      --_frame-border: var(--_frame-border-width) solid var(--border);
+      --_shell-bg: var(--light-300);
+      --_frame-border-width: 0rem;
+      --_frame-border: 0;
 
       container-type: inline-size;
       container-name: route-map-card;
@@ -767,14 +767,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       min-inline-size: 0;
       padding: var(--_shell-pad);
       border-radius: var(--_radius);
-      background-color: var(--background);
-      color: var(--text);
-      border: var(--_frame-border);
+      background-color: var(--_shell-bg);
+      color: var(--dark-900);
+      border: 0.125rem solid var(--gold);
       transition: border-color var(--hover-duration) var(--ease-snappy);
 
       @media (hover: hover) {
         &:hover {
-          border-color: var(--card-border-hover);
+          border-color: var(--sahara-300);
         }
       }
     }
@@ -799,16 +799,16 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
     .route-map_region {
       font-weight: var(--primary-semibold);
-      color: var(--text);
+      color: var(--dark-900);
       white-space: nowrap;
     }
 
     .route-map_slash {
-      color: var(--border);
+      color: color-mix(in oklch, var(--dark-900) 28%, transparent);
     }
 
     .route-map_style {
-      color: var(--text-2);
+      color: color-mix(in oklch, var(--dark-900) 78%, transparent);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -820,7 +820,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       font-size: 0.75rem;
       font-weight: var(--primary-semibold);
       font-variant-numeric: tabular-nums;
-      color: var(--gold);
+      color: var(--sahara-600);
       white-space: nowrap;
     }
 
@@ -830,7 +830,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       border-radius: var(--_inner-radius);
-      background-color: var(--background-2);
+      background-color: transparent;
 
       @media (width >= 48rem) {
         grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
@@ -858,18 +858,23 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
         calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0;
 
-      /* Sub-pixel-immune semicircular notches along the dashed tear line */
+      /* Sub-pixel-immune semicircular notches along the dashed tear line (matching BookingSection) */
       &::before,
       &::after {
         content: "";
         position: absolute;
         inset-block-end: calc(var(--_frame-border-width) * -0.5);
-        inline-size: 0.5rem;
-        block-size: 1rem;
+        inline-size: 0.625rem;
+        block-size: 1.25rem;
         background-color: var(--_shell-bg);
         border: var(--_frame-border);
         transform: translateY(50%);
         pointer-events: none;
+
+        @media (width >= 30rem) {
+          inline-size: 0.875rem;
+          block-size: 1.75rem;
+        }
       }
 
       &::before {
@@ -900,9 +905,9 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
         &::before,
         &::after {
-          inline-size: 1rem;
-          block-size: 0.5rem;
-          inset-inline: auto calc(-0.5rem - var(--_frame-border-width) * 0.5);
+          inline-size: 1.75rem;
+          block-size: 0.875rem;
+          inset-inline: auto calc(-0.875rem - var(--_frame-border-width) * 0.5);
           transform: none;
         }
 
@@ -1295,7 +1300,11 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
     @supports (corner-shape: scoop) {
       .route-map_panel {
-        --_notch-r: 0.5rem;
+        --_notch-r: 0.625rem;
+
+        @media (width >= 30rem) {
+          --_notch-r: 0.875rem;
+        }
       }
 
       .route-map_details {
