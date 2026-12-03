@@ -6,6 +6,7 @@ import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import DesertComparisonSection from "@/components/content/DesertComparisonSection.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
@@ -116,6 +117,15 @@ const schema = [
       {locale}
       tours={serializedTours}
     />
+  </Section>
+
+  <Section
+    id="desert-comparison"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <DesertComparisonSection {locale} />
   </Section>
 
   <Section

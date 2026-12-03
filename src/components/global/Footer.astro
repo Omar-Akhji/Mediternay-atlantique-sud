@@ -24,6 +24,13 @@ const t = getTranslations(locale);
 
 const currentYear = new Date().getFullYear();
 const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
+const aboutLabels: Record<Locale, string> = {
+  en: "About",
+  fr: "À propos",
+  es: "Nosotros",
+  de: "Über uns",
+};
+const aboutLabel = aboutLabels[locale];
 
 const primaryFooterGroups = [
   {
@@ -254,6 +261,18 @@ const primaryFooterGroups = [
             aria-label={t.footer.ariaLegal}
             class="footer_bottom-links text-style-small"
           >
+            <a
+              class="footer_bottom-link"
+              href={localizePath("/about", locale)}
+            >
+              {aboutLabel}
+            </a>
+            <a
+              class="footer_bottom-link"
+              href={localizePath("/faq", locale)}
+            >
+              {t.pages.detail.faq}
+            </a>
             <a
               class="footer_bottom-link"
               href={localizePath("/contact", locale)}

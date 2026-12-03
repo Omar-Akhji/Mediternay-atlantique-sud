@@ -154,7 +154,7 @@
     ]
   },
   "home": {
-    "metaTitle": "Circuits privés au Maroc : Nord, Sahara et Sud",
+    "metaTitle": "Circuits Privés au Maroc & Sahara",
     "metaDescription": "Circuits privés au Maroc des criques méditerranéennes de Tanger à Fès, Marrakech et aux dunes d’Erg Chebbi jusqu’à Essaouira, Legzira et Dakhla.",
     "trustPillars": [
       {
@@ -174,7 +174,7 @@
         "detail": "Vous choisissez vos heures de départ et séjournez dans des riads sélectionnés, sans suivre les horaires d’un bus collectif."
       }
     ],
-    "aboutHeading": "Deux côtes, les dunes du Sahara et douze siècles de villes marocaines",
+    "aboutHeading": "Circuits privés au Maroc entre deux côtes, dunes du Sahara et douze siècles de villes",
     "aboutLead": "Nous préparons des itinéraires privés d’un bout à l’autre du Maroc, des criques de Tanger et d’Al Hoceïma jusqu’à Fès, aux dunes du Sahara et à la côte atlantique d’Essaouira, Legzira et Dakhla.",
     "aboutBody": "Vous voyagez en 4x4 ou en van Mercedes agréé par le Ministère du Tourisme avec des guides locaux diplômés d’État et des riads restaurés. En réservant directement auprès de nos bureaux de Marrakech et Tanger, vous recevez un devis détaillé en euros.",
     "explorePrivateTours": "Découvrir nos circuits privés",
@@ -201,7 +201,7 @@
   },
   "pages": {
     "tours": {
-      "metaTitle": "Circuits privés au Maroc et itinéraires personnalisés (3 à 12 jours)",
+      "metaTitle": "Circuits Privés au Maroc",
       "metaDescription": "Parcourez nos circuits privés au Maroc de 3 jours au Sahara jusqu’à 12 jours de la Méditerranée à l’Atlantique. Tarifs directs en euros, 4x4 agréés et riads.",
       "heroKicker": "Circuits privés de la côte au Sahara",
       "heroTitle": "Circuits privés au Maroc",
@@ -214,7 +214,7 @@
       "toursFromCityTemplate": "Circuits depuis {city}"
     },
     "destinations": {
-      "metaTitle": "Régions et destinations du Maroc : Nord, Atlas, Sahara et Sud",
+      "metaTitle": "Régions & Destinations du Maroc",
       "metaDescription": "Explorez six régions marocaines : Nord méditerranéen, Chefchaouen et Rif, Villes impériales, Marrakech et Haut Atlas, Sahara et Sud atlantique.",
       "heroKicker": "Du Nord méditerranéen au Sud atlantique",
       "heroTitle": "Six régions du Maroc",
@@ -225,8 +225,8 @@
       "mapHeading": "Comment se relient les régions du Maroc"
     },
     "excursions": {
-      "metaTitle": "Excursions à la journée depuis Marrakech : Ouzoud, Essaouira, Atlas et Agafay",
-      "metaDescription": "Six excursions à la journée au départ de Marrakech : cascades d’Ouzoud, port d’Essaouira, randonnée à Imlil, vallée de l’Ourika, coucher de soleil à Agafay et montgolfière à l’aube.",
+      "metaTitle": "Excursions à la Journée Marrakech",
+      "metaDescription": "Six excursions privées depuis Marrakech : cascades d’Ouzoud, Essaouira, randonnée à Imlil, vallée de l’Ourika, dîner à Agafay et vol en montgolfière.",
       "heroKicker": "Sorties à la journée au départ de Marrakech",
       "heroTitle": "Excursions depuis Marrakech",
       "heroDescription": "Basé à Marrakech ? Partez voir les cascades d’Ouzoud, le port d’Essaouira, les sentiers d’Imlil et de l’Ourika, le désert d’Agafay ou un vol en montgolfière au lever du jour avec retour le soir même.",
@@ -238,7 +238,7 @@
       "footnote": "Excursion depuis Marrakech"
     },
     "transfers": {
-      "metaTitle": "Transferts aéroport privés et flotte avec chauffeur au Maroc",
+      "metaTitle": "Transferts Aéroport Privés Maroc",
       "metaDescription": "Transferts aéroport à tarif fixe et liaisons privées avec chauffeur entre Marrakech, Casablanca, Tanger, Fès, Essaouira et Agadir.",
       "heroKicker": "Flotte privée avec chauffeur porte-à-porte",
       "heroTitle": "Transferts privés et flotte de tourisme",
@@ -253,7 +253,7 @@
       "quoteHeading": "Demander un devis de transfert privé"
     },
     "customTrip": {
-      "metaTitle": "Composer votre itinéraire privé au Maroc",
+      "metaTitle": "Composer un Voyage Privé au Maroc",
       "metaDescription": "Préparez étape par étape votre itinéraire privé au Maroc : régions, rythme, gamme de riads et nombre de voyageurs avec estimation immédiate en euros.",
       "heroKicker": "Planificateur d’itinéraire interactif",
       "heroTitle": "Composer votre voyage privé au Maroc",
@@ -261,7 +261,7 @@
       "heroCta": "Voir nos circuits prêts"
     },
     "contact": {
-      "metaTitle": "Contacter notre bureau de voyage à Marrakech et Tanger",
+      "metaTitle": "Contact & Devis Voyage au Maroc",
       "metaDescription": "Échangez directement avec nos conseillers locaux à Marrakech et Tanger pour vos circuits privés, excursions et transferts aéroport.",
       "heroKicker": "Conseillers locaux en direct",
       "heroTitle": "Contacter notre bureau au Maroc",

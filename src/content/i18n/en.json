@@ -154,7 +154,7 @@
     ]
   },
   "home": {
-    "metaTitle": "Private Morocco Tours: North to Sahara & South",
+    "metaTitle": "Private Morocco Tours & Sahara",
     "metaDescription": "Private Morocco tours from Tangier’s Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla.",
     "trustPillars": [
       {
@@ -174,7 +174,7 @@
         "detail": "You choose your daily departure times and stay in vetted boutique riads instead of following a group bus schedule."
       }
     ],
-    "aboutHeading": "Two coasts, Sahara dunes, and twelve centuries of Moroccan cities",
+    "aboutHeading": "Private Morocco tours across two coasts, Sahara dunes, and twelve centuries of cities",
     "aboutLead": "We plan private routes across the full length of Morocco, from the Mediterranean coves of Tangier and Al Hoceima through Fes and the Sahara dunes down to Essaouira, Legzira, and Dakhla.",
     "aboutBody": "You travel in Ministry-licensed 4x4s or Mercedes vans with state-certified local guides and stay in restored courtyard riads. Because you book directly with our Marrakech and Tangier teams, every quote is itemized in euros.",
     "explorePrivateTours": "Explore Private Tours",
@@ -201,7 +201,7 @@
   },
   "pages": {
     "tours": {
-      "metaTitle": "Private Morocco Tours & Custom Routes (3 to 12 Days)",
+      "metaTitle": "Private Morocco Tours (3-10 Days)",
       "metaDescription": "Browse private Morocco tours from 3-day Sahara loops to 12-day Mediterranean-to-Atlantic routes. Direct local EUR pricing, licensed 4x4s, and boutique riads.",
       "heroKicker": "Private routes from coast to Sahara",
       "heroTitle": "Private Morocco tours",
@@ -214,7 +214,7 @@
       "toursFromCityTemplate": "Tours from {city}"
     },
     "destinations": {
-      "metaTitle": "Morocco Regions & Destinations: North Coast, Atlas, Sahara & South",
+      "metaTitle": "Morocco Regions & Guides",
       "metaDescription": "Explore six Moroccan regions: Mediterranean North, Chefchaouen & Rif, Imperial Cities, Marrakech & High Atlas, Sahara Desert, and Atlantic South.",
       "heroKicker": "Mediterranean North to Atlantic South",
       "heroTitle": "Six regions of Morocco",
@@ -225,8 +225,8 @@
       "mapHeading": "How Morocco’s regions connect"
     },
     "excursions": {
-      "metaTitle": "Day Trips & Excursions from Marrakech: Ouzoud, Essaouira, Atlas & Agafay",
-      "metaDescription": "Six single-day excursions from Marrakech: Ouzoud Waterfalls, Essaouira Atlantic harbor, Imlil Toubkal hike, Ourika Valley, Agafay Desert sunset dinner, and sunrise hot air balloon.",
+      "metaTitle": "Marrakech Day Trips & Excursions",
+      "metaDescription": "Six private day trips from Marrakech: Ouzoud Waterfalls, Essaouira harbor, Imlil Atlas hikes, Ourika Valley, Agafay desert dinner, and sunrise ballooning.",
       "heroKicker": "Single-day departures from Marrakech",
       "heroTitle": "Marrakech day trips & excursions",
       "heroDescription": "Based in Marrakech? Escape to Ouzoud's 110-meter falls, Essaouira's port, High Atlas trails in Imlil and Ourika, Agafay's stone plateau, or a dawn balloon flight and sleep back at your riad the same night.",
@@ -238,7 +238,7 @@
       "footnote": "Marrakech day trip"
     },
     "transfers": {
-      "metaTitle": "Private Morocco Airport Transfers & Chauffeur Fleet",
+      "metaTitle": "Private Morocco Airport Transfers",
       "metaDescription": "Fixed-rate private airport transfers and inter-city chauffeur routes across Marrakech, Casablanca, Tangier, Fes, Essaouira, and Agadir.",
       "heroKicker": "Door-to-door chauffeur fleet",
       "heroTitle": "Private transfers & touring fleet",
@@ -253,7 +253,7 @@
       "quoteHeading": "Request a private transfer quote"
     },
     "customTrip": {
-      "metaTitle": "Design Your Custom Private Morocco Itinerary",
+      "metaTitle": "Plan a Custom Private Morocco Trip",
       "metaDescription": "Plan your private Morocco route step by step: choose regions, pace, riad tier, and group size for an instant EUR estimate.",
       "heroKicker": "Interactive route planner",
       "heroTitle": "Plan your private Morocco trip",
@@ -261,7 +261,7 @@
       "heroCta": "Browse Ready Circuits"
     },
     "contact": {
-      "metaTitle": "Contact Our Marrakech & Tangier Travel Desk",
+      "metaTitle": "Contact & Custom Trip Planner",
       "metaDescription": "Speak directly with our local Moroccan route planners in Marrakech and Tangier for private tours, excursions, and airport transfers.",
       "heroKicker": "Direct local planners",
       "heroTitle": "Contact our Morocco desk",

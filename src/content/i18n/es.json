@@ -154,7 +154,7 @@
     ]
   },
   "home": {
-    "metaTitle": "Circuitos privados por Marruecos: Norte, Sahara y Sur",
+    "metaTitle": "Circuitos Privados Marruecos",
     "metaDescription": "Circuitos privados por Marruecos desde las calas mediterráneas de Tánger por Fez, Marrakech y Erg Chebbi hasta Esauira, Legzira y Dajla.",
     "trustPillars": [
       {
@@ -174,7 +174,7 @@
         "detail": "Eliges tu hora de salida cada mañana y te alojas en riads seleccionados, sin depender de horarios de autobús turístico."
       }
     ],
-    "aboutHeading": "Dos costas, dunas del Sahara y doce siglos de ciudades marroquíes",
+    "aboutHeading": "Circuitos privados por Marruecos entre dos costas, dunas del Sáhara y doce siglos de historia",
     "aboutLead": "Planificamos rutas privadas de norte a sur de Marruecos, desde las calas de Tánger y Alhucemas pasando por Fez y las dunas del Sahara hasta Esauira, Legzira y Dajla.",
     "aboutBody": "Viajas en 4x4 o Mercedes autorizados por el Ministerio con guías locales oficiales y te alojas en riads con patio restaurados. Al reservar directamente con nuestros equipos en Marrakech y Tánger, cada presupuesto viene desglosado en euros.",
     "explorePrivateTours": "Explorar circuitos privados",
@@ -204,7 +204,7 @@
   },
   "pages": {
     "tours": {
-      "metaTitle": "Circuitos privados por Marruecos y rutas personalizadas (3 a 12 días)",
+      "metaTitle": "Circuitos Privados por Marruecos",
       "metaDescription": "Descubre circuitos privados por Marruecos desde escapadas de 3 días al Sahara hasta grandes rutas de 12 días del Mediterráneo al Atlántico.",
       "heroKicker": "Circuitos privados de la costa al Sahara",
       "heroTitle": "Circuitos privados por Marruecos",
@@ -217,7 +217,7 @@
       "toursFromCityTemplate": "Circuitos desde {city}"
     },
     "destinations": {
-      "metaTitle": "Regiones y destinos de Marruecos: Costa Norte, Atlas, Sahara y Sur",
+      "metaTitle": "Regiones y Destinos de Marruecos",
       "metaDescription": "Explora seis regiones marroquíes: Norte mediterráneo, Chefchaouen y Rif, Ciudades Imperiales, Marrakech y Alto Atlas, Sahara y Sur atlántico.",
       "heroKicker": "Del Norte mediterráneo al Sur atlántico",
       "heroTitle": "Seis regiones de Marruecos",
@@ -228,8 +228,8 @@
       "mapHeading": "Cómo se conectan las regiones de Marruecos"
     },
     "excursions": {
-      "metaTitle": "Excursiones de un día desde Marrakech: Ouzoud, Esauira, Atlas y Agafay",
-      "metaDescription": "Seis excursiones de un día desde Marrakech: cascadas de Ouzoud, puerto de Esauira, caminata en Imlil, valle de Ourika, cena en Agafay y vuelo en globo al amanecer.",
+      "metaTitle": "Excursiones de un Día en Marrakech",
+      "metaDescription": "Seis excursiones privadas desde Marrakech: cascadas de Ouzoud, Esauira, senderismo en Imlil, valle de Ourika, cena en Agafay y vuelo en globo.",
       "heroKicker": "Salidas de un día desde Marrakech",
       "heroTitle": "Excursiones desde Marrakech",
       "heroDescription": "¿Alojado en Marrakech? Sal a conocer las cascadas de Ouzoud, el puerto de Esauira, los senderos de Imlil y Ourika, el desierto de piedra de Agafay o un vuelo en globo al alba volviendo a tu riad el mismo día.",
@@ -241,7 +241,7 @@
       "footnote": "Excursión desde Marrakech"
     },
     "transfers": {
-      "metaTitle": "Traslados privados al aeropuerto y flota con chófer en Marruecos",
+      "metaTitle": "Traslados Privados en Marruecos",
       "metaDescription": "Traslados privados con tarifa fija y trayectos interurbanos con chófer entre Marrakech, Casablanca, Tánger, Fez, Esauira y Agadir.",
       "heroKicker": "Flota privada puerta a puerta",
       "heroTitle": "Traslados privados y flota turística",
@@ -256,7 +256,7 @@
       "quoteHeading": "Solicitar presupuesto de traslado privado"
     },
     "customTrip": {
-      "metaTitle": "Diseña tu itinerario privado por Marruecos",
+      "metaTitle": "Diseña tu Viaje Privado a Marruecos",
       "metaDescription": "Configura tu ruta privada por Marruecos paso a paso: elige regiones, ritmo, categoría de riads y viajeros para obtener una estimación inmediata en euros.",
       "heroKicker": "Planificador interactivo de rutas",
       "heroTitle": "Planifica tu viaje privado por Marruecos",
@@ -264,7 +264,7 @@
       "heroCta": "Ver circuitos listos"
     },
     "contact": {
-      "metaTitle": "Contacta con nuestra oficina de viajes en Marrakech y Tánger",
+      "metaTitle": "Contacto y Viajes Marruecos",
       "metaDescription": "Habla directamente con nuestros asesores locales en Marrakech y Tánger para circuitos privados, excursiones y traslados al aeropuerto.",
       "heroKicker": "Asesores locales directos",
       "heroTitle": "Contacta con nuestra oficina en Marruecos",

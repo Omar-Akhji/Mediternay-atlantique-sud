@@ -1,0 +1,212 @@
+---
+import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import Button from "@/components/Button.astro";
+import DesertComparisonSection from "@/components/content/DesertComparisonSection.astro";
+import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Accordion from "@/components/interactive/Accordion.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { FAQ_CATEGORIES } from "@/data/morocco.ts";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildFaqPageSchema } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
+interface FaqPageCopy {
+  readonly breadcrumb: string;
+  readonly ctaContact: string;
+  readonly ctaTours: string;
+  readonly description: string;
+  readonly kicker: string;
+  readonly metaDescription: string;
+  readonly metaTitle: string;
+  readonly nextHeading: string;
+  readonly nextLead: string;
+  readonly title: string;
+}
+
+const COPY: Record<Locale, FaqPageCopy> = {
+  en: {
+    breadcrumb: "FAQ",
+    metaTitle: "Morocco Private Tours FAQ",
+    metaDescription:
+      "Clear answers on booking private Morocco tours, EUR pricing, deposits, best seasons for the Sahara and coasts, licensed vehicles, visas, ATMs, and packing.",
+    kicker: "Traveler planning answers",
+    title: "Morocco travel & booking FAQ",
+    description:
+      "Direct answers on private route customization, EUR tariffs, cancellation rules, licensed transport, visas, local cash, and desert packing.",
+    nextHeading: "Still comparing dates or routes?",
+    nextLead:
+      "Send your arrival city, travel window, and group size to our Marrakech desk for a written day-by-day EUR estimate.",
+    ctaContact: "Ask Our Marrakech Desk",
+    ctaTours: "Browse All 9 Tours",
+  },
+  fr: {
+    breadcrumb: "FAQ",
+    metaTitle: "FAQ Circuits Privés au Maroc",
+    metaDescription:
+      "Réponses concrètes sur la réservation de circuits privés au Maroc, les tarifs en euros, les saisons idéales, les véhicules agréés, les visas et les bagages.",
+    kicker: "Questions pratiques des voyageurs",
+    title: "Questions fréquentes sur le Maroc",
+    description:
+      "Réponses claires sur la personnalisation d'itinéraires, les tarifs en euros, l'annulation, le transport agréé, les visas et l'équipement désert.",
+    nextHeading: "Vous hésitez entre deux itinéraires ?",
+    nextLead:
+      "Indiquez votre ville d'arrivée, vos dates et la taille de votre groupe pour recevoir un devis écrit en euros.",
+    ctaContact: "Contacter notre bureau",
+    ctaTours: "Voir nos 9 circuits",
+  },
+  es: {
+    breadcrumb: "Preguntas frecuentes",
+    metaTitle: "Preguntas Frecuentes Marruecos",
+    metaDescription:
+      "Respuestas claras sobre reservas privadas en Marruecos, precios en euros, mejores temporadas, transporte autorizado, visados, efectivo y equipaje.",
+    kicker: "Respuestas prácticas de viaje",
+    title: "Preguntas frecuentes sobre Marruecos",
+    description:
+      "Información directa sobre rutas privadas, tarifas en euros, cancelación, vehículos con licencia, visados, cajeros y qué llevar al desierto.",
+    nextHeading: "¿Aún comparando fechas o rutas?",
+    nextLead:
+      "Envía tu ciudad de llegada, fechas y número de viajeros a nuestro equipo en Marrakech para recibir una propuesta escrita en euros.",
+    ctaContact: "Escribir a nuestro equipo",
+    ctaTours: "Ver los 9 circuitos",
+  },
+  de: {
+    breadcrumb: "FAQ",
+    metaTitle: "Marokko-Privatrundreisen FAQ",
+    metaDescription:
+      "Klare Antworten zu privaten Marokko-Touren, Euro-Preisen, Anzahlung, bester Reisezeit für Sahara und Küste, lizenzierten Fahrzeugen, Visum und Gepäck.",
+    kicker: "Praktische Antworten zur Reiseplanung",
+    title: "Häufige Fragen zu Marokko-Reisen",
+    description:
+      "Direkte Antworten zu individueller Routenplanung, Euro-Preisen, Stornobedingungen, lizenziertem Transport, Visum, Bargeld und Wüstenpackliste.",
+    nextHeading: "Noch unsicher bei Route oder Reisedauer?",
+    nextLead:
+      "Senden Sie Ankunftsort, Reisedaten und Gruppengröße an unser Büro in Marrakesch für ein schriftliches Euro-Angebot.",
+    ctaContact: "Büro in Marrakesch fragen",
+    ctaTours: "Alle 9 Rundreisen ansehen",
+  },
+};
+
+const copy = COPY[locale];
+const faqPath = localizePath("/faq", locale);
+const allFaqItems = FAQ_CATEGORIES.flatMap((category) => category.items);
+
+const breadcrumbs = [
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: copy.breadcrumb, path: faqPath },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildFaqPageSchema(allFaqItems, locale),
+];
+---
+
+<BaseLayout
+  description={copy.metaDescription}
+  {locale}
+  {schema}
+  title={copy.metaTitle}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref={`${localizePath("/contact", locale)}#custom-trip-planner`}
+    ctaLabel={copy.ctaContact}
+    description={copy.description}
+    image={heroSahara}
+    imageAlt="Golden Erg Chebbi Sahara desert dunes at sunset near Merzouga"
+    kicker={copy.kicker}
+    pageNumber="07"
+    title={copy.title}
+    variant="editorial"
+  />
+
+  {FAQ_CATEGORIES.map((category, idx) => (
+    <Section
+      id={category.id}
+      paddingBottom="medium"
+      paddingTop={idx === 0 ? "medium" : "small"}
+      theme={idx % 2 === 0 ? "light" : "dark"}
+    >
+      <ContentWrapper data-stagger="creative-slide-right">
+        <Eyebrow>{`0${idx + 1}`}</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          {category.title}
+        </Heading>
+      </ContentWrapper>
+      <Accordion openFirst={idx === 0}>
+        {category.items.map((item) => (
+          <AccordionItem
+            heading={item.question}
+            headingTag="h3"
+          >
+            <Paragraph>{item.answer}</Paragraph>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Section>
+  ))}
+
+  <Section
+    id="desert-comparison"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <DesertComparisonSection {locale} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {copy.nextHeading}
+      </Heading>
+      <Paragraph maxWidth={60}>{copy.nextLead}</Paragraph>
+      <ButtonWrapper>
+        <Button href={`${localizePath("/contact", locale)}#custom-trip-planner`}>
+          {copy.ctaContact}
+        </Button>
+        <Button
+          emphasis="secondary"
+          href={localizePath("/tours", locale)}
+        >
+          {copy.ctaTours}
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+    <EditorialMetaStrip {locale} />
+  </Section>
+</BaseLayout>

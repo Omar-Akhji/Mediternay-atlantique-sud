@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
+import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import ExcursionProgram from "@/components/content/ExcursionProgram.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
@@ -83,11 +84,13 @@ const schema = [
       priceEur: excursion.data.priceEur,
       touristTypes: [...touristTypes],
       stops: excursion.data.routeStops,
+      inLanguage: locale,
+      durationIso: "P1D",
     },
     imageAbsoluteUrl,
     Astro.site,
   ),
-  buildFaqPageSchema(excursion.data.faqs),
+  buildFaqPageSchema(excursion.data.faqs, locale),
 ];
 
 const excursionMetrics = [
@@ -124,14 +127,43 @@ const serializedRelatedExcursions = relatedExcursions.map((rel) => ({
   imageSrc: rel.data.heroImage.src,
   imageAlt: rel.data.heroAlt,
 }));
+const EXCURSION_TAB_TITLES: Record<string, string> = {
+  "agafay-stone-desert-sunset": "Agafay Desert Sunset & Dinner",
+  "essaouira-coastal-day-trip": "Essaouira Coastal Day Trip",
+  "imlil-toubkal-day-hike": "Imlil & Aroumd Atlas Day Hike",
+  "marrakech-sunrise-balloon": "Marrakech Sunrise Balloon Flight",
+  "ourika-valley-setti-fatma": "Ourika Valley & Setti Fatma Trip",
+  "ouzoud-waterfalls-day-trip": "Ouzoud Waterfalls Day Trip",
+};
+
+const EXCURSION_META_DESCRIPTIONS: Record<string, string> = {
+  "agafay-stone-desert-sunset":
+    "Private late-afternoon Agafay stone desert excursion from Marrakech with camel ride facing the High Atlas and a three-course camp dinner. From EUR 65.",
+  "essaouira-coastal-day-trip":
+    "Private Essaouira day trip from Marrakech along the argan road: walk 18th-century Skala ramparts, blue fishing harbor, and UNESCO medina. From EUR 45.",
+  "imlil-toubkal-day-hike":
+    "Private Imlil and Aroumd High Atlas day hike from Marrakech into Toubkal National Park with a licensed mountain guide and valley lunch. From EUR 55.",
+  "marrakech-sunrise-balloon":
+    "Sunrise hot air balloon flight north of Marrakech over earthen villages and palm groves facing the High Atlas, with hotel pickup and breakfast. From EUR 175.",
+  "ourika-valley-setti-fatma":
+    "Private Ourika Valley day trip from Marrakech to High Atlas foothills, women's argan cooperative, Setti Fatma waterfalls, and riverside lunch. From EUR 35.",
+  "ouzoud-waterfalls-day-trip":
+    "Private Ouzoud Waterfalls day trip from Marrakech to 110-meter cascades in Azilal province, olive-grove trails, and wild Barbary macaques. From EUR 40.",
+};
+
+const pageTabTitle = EXCURSION_TAB_TITLES[excursion.id] ?? excursion.data.title;
+const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursion.data.summary;
 ---
 
 <BaseLayout
-  description={excursion.data.summary}
+  description={pageMetaDescription}
   image={excursion.data.heroImage.src}
+  imageAlt={excursion.data.heroAlt}
+  imageHeight={excursion.data.heroImage.height}
+  imageWidth={excursion.data.heroImage.width}
   {locale}
   {schema}
-  title={`${excursion.data.title} (${excursion.data.departureCity})`}
+  title={pageTabTitle}
 >
   <link
     href="https://maps.google.com"
@@ -331,5 +363,6 @@ const serializedRelatedExcursions = relatedExcursions.map((rel) => ({
       showControls={false}
       tours={serializedRelatedExcursions}
     />
+    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>

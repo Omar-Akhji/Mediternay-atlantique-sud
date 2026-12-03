@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
+import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
@@ -91,11 +92,13 @@ const schema = [
       priceEur: tour.data.priceEur,
       touristTypes: tour.data.touristTypes,
       stops: tour.data.routeStops,
+      inLanguage: locale,
+      durationIso: `P${tour.data.durationDays}D`,
     },
     imageAbsoluteUrl,
     Astro.site,
   ),
-  buildFaqPageSchema(tour.data.faqs),
+  buildFaqPageSchema(tour.data.faqs, locale),
 ];
 
 const tourMetrics = [
@@ -115,14 +118,53 @@ const dossierAnchors = [
   { id: "booking", label: t.pages.detail.bookRoute },
   { id: "corridor", label: t.pages.detail.routeMap },
 ];
+const TOUR_TAB_TITLES: Record<string, string> = {
+  "agadir-to-marrakech-sahara-4-days": "4-Day Agadir to Marrakech Tour",
+  "atlas-and-sahara-4-days-marrakech": "4-Day Atlas & Merzouga Tour",
+  "casablanca-to-marrakech-sahara-6-days": "6-Day Casablanca to Marrakech",
+  "erg-chigaga-wild-sahara-3-days": "3-Day Erg Chigaga 4x4 Tour",
+  "fes-to-marrakech-sahara-3-days": "3-Day Fes to Marrakech Sahara",
+  "grand-morocco-circuit-10-days": "10-Day Grand Morocco Circuit",
+  "imperial-cities-chefchaouen-5-days": "5-Day Imperial Cities & Rif",
+  "sahara-erg-chebbi-3-days-marrakech": "3-Day Merzouga Sahara Tour",
+  "tangier-to-marrakech-north-7-days": "7-Day Tangier to Marrakech",
+};
+
+const TOUR_META_DESCRIPTIONS: Record<string, string> = {
+  "agadir-to-marrakech-sahara-4-days":
+    "4-day private Morocco tour from Agadir to Marrakech via Taroudant, Taliouine saffron country, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 560.",
+  "atlas-and-sahara-4-days-marrakech":
+    "4-day private Marrakech to Merzouga desert tour via Ait Benhaddou, Todra Gorge, Erg Chebbi camp, and the Draa Valley with an unhurried return. From EUR 540.",
+  "casablanca-to-marrakech-sahara-6-days":
+    "6-day private Casablanca to Marrakech tour linking Rabat, Chefchaouen, Volubilis, guided Fes, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 780.",
+  "erg-chigaga-wild-sahara-3-days":
+    "3-day private 4x4 expedition from Marrakech to wild Erg Chigaga dunes via Draa Valley, M'Hamid off-road tracks, and dry Lake Iriqui. From EUR 520.",
+  "fes-to-marrakech-sahara-3-days":
+    "3-day private one-way Fes to Marrakech Sahara tour via Middle Atlas cedar woods, Ziz Valley, Erg Chebbi dunes, Todra Gorge, and Ait Benhaddou. From EUR 430.",
+  "grand-morocco-circuit-10-days":
+    "10-day private Morocco grand circuit from Marrakech through Erg Chebbi Sahara, Fes, Volubilis, Chefchaouen, Rabat, and Casablanca. From EUR 1,290.",
+  "imperial-cities-chefchaouen-5-days":
+    "5-day private Imperial Cities and Chefchaouen tour from Casablanca linking Hassan II Mosque, Rabat, Rif blue lanes, Volubilis, Meknes, and Fes. From EUR 640.",
+  "sahara-erg-chebbi-3-days-marrakech":
+    "3-day private Marrakech to Merzouga Sahara tour across Tizi n'Tichka pass, Ait Benhaddou, Dades Valley, and Erg Chebbi dunes with desert camp. From EUR 410.",
+  "tangier-to-marrakech-north-7-days":
+    "7-day private north-to-south Morocco tour from Tangier through Tetouan, Chefchaouen, Volubilis, Fes, Middle Atlas cedar woods, and Marrakech. From EUR 890.",
+};
+
+const pageTabTitle =
+  TOUR_TAB_TITLES[tour.id] ?? `${tour.data.durationDays}-Day ${tour.data.shortTitle}`;
+const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary;
 ---
 
 <BaseLayout
-  description={tour.data.summary}
+  description={pageMetaDescription}
   image={tour.data.heroImage.src}
+  imageAlt={tour.data.heroAlt}
+  imageHeight={tour.data.heroImage.height}
+  imageWidth={tour.data.heroImage.width}
   {locale}
   {schema}
-  title={`${tour.data.durationDays}-Day ${tour.data.shortTitle}`}
+  title={pageTabTitle}
 >
   <link
     href="https://maps.google.com"
@@ -347,5 +389,6 @@ const dossierAnchors = [
       showControls={false}
       tours={relatedTours.map((rel) => serializeTour(rel))}
     />
+    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>

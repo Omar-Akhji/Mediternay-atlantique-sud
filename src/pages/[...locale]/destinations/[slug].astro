@@ -2,7 +2,9 @@
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
+import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourSnapshot from "@/components/content/TourSnapshot.astro";
@@ -10,6 +12,7 @@ import TourFilter from "@/components/islands/TourFilter.vue";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import RichText from "@/components/typography/RichText.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
@@ -71,11 +74,43 @@ const schema = [
       path: destPath,
       highlights: destination.data.highlights,
       touristTypes: destination.data.touristTypes,
+      inLanguage: locale,
     },
     imageAbsoluteUrl,
     Astro.site,
   ),
 ];
+
+const DESTINATION_META_DESCRIPTIONS: Record<string, string> = {
+  "atlantic-south":
+    "Morocco Atlantic South travel guide covering Essaouira, Taghazout surf breaks, Mirleft cliffs, Legzira arches, and Dakhla lagoon with seasonal timing.",
+  "chefchaouen-rif":
+    "Chefchaouen and Rif Mountains travel guide: blue medina alleys, Talassemtane National Park hikes, Akchour waterfalls, best seasons, and local tips.",
+  "imperial-cities":
+    "Morocco Imperial Cities travel guide covering Fes El Bali, Meknes royal gates, Roman Volubilis, and Rabat with seasonal timing and private route tips.",
+  "marrakech-high-atlas":
+    "Marrakech and High Atlas travel guide pairing restored medina riads and gardens with Toubkal National Park valleys, seasonal weather, and route tips.",
+  "mediterranean-north":
+    "Morocco Mediterranean North guide from Tangier and Cap Spartel to Tetouan's UNESCO medina, Tamuda Bay, and Al Hoceima coves with best travel months.",
+  "sahara-desert":
+    "Morocco Sahara Desert travel guide comparing Erg Chebbi (Merzouga) and off-road Erg Chigaga, plus Ait Benhaddou, Todra Gorge, and best desert months.",
+};
+
+const DESTINATION_GATEWAY_LINK: Record<string, { label: string; slug: string }> = {
+  "atlantic-south": { label: "Private tours from Marrakech", slug: "marrakech" },
+  "chefchaouen-rif": { label: "Private tours from Tangier", slug: "tangier" },
+  "imperial-cities": { label: "Private tours from Fes", slug: "fes" },
+  "marrakech-high-atlas": { label: "Private tours from Marrakech", slug: "marrakech" },
+  "mediterranean-north": { label: "Private tours from Tangier", slug: "tangier" },
+  "sahara-desert": { label: "Private tours from Marrakech", slug: "marrakech" },
+};
+
+const pageMetaDescription =
+  DESTINATION_META_DESCRIPTIONS[destination.id] ?? destination.data.summary;
+const primaryGateway = DESTINATION_GATEWAY_LINK[destination.id] ?? {
+  label: "Private tours from Marrakech",
+  slug: "marrakech",
+};
 
 const quickFacts = [
   { label: "Best Season", value: destination.data.bestSeason },
@@ -86,11 +121,14 @@ const quickFacts = [
 ---
 
 <BaseLayout
-  description={destination.data.summary}
+  description={pageMetaDescription}
   image={destination.data.heroImage.src}
+  imageAlt={destination.data.heroAlt}
+  imageHeight={destination.data.heroImage.height}
+  imageWidth={destination.data.heroImage.width}
   {locale}
   {schema}
-  title={`${destination.data.regionKey} | ${t.nav.destinations}`}
+  title={`${destination.data.regionKey} Guide`}
 >
   <PageHero
     {breadcrumbs}
@@ -189,5 +227,23 @@ const quickFacts = [
       {locale}
       tours={serializedTours}
     />
+    <ButtonWrapper>
+      <Button href={localizePath(`/tours/from/${primaryGateway.slug}`, locale)}>
+        {primaryGateway.label}
+      </Button>
+      <Button
+        emphasis="secondary"
+        href={localizePath("/transfers", locale)}
+      >
+        {t.nav.transfers}
+      </Button>
+      <Button
+        emphasis="secondary"
+        href={localizePath("/faq", locale)}
+      >
+        {t.pages.detail.faq}
+      </Button>
+    </ButtonWrapper>
+    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>

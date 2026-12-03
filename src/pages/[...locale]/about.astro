@@ -1,0 +1,430 @@
+---
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import Button from "@/components/Button.astro";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TrustStrip from "@/components/content/TrustStrip.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
+import { REVIEW_STANDARDS } from "@/data/morocco.ts";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
+interface AboutCopy {
+  readonly breadcrumb: string;
+  readonly ctaContact: string;
+  readonly ctaFaq: string;
+  readonly ctaTours: string;
+  readonly description: string;
+  readonly howEyebrow: string;
+  readonly howHeading: string;
+  readonly howParagraphs: readonly string[];
+  readonly kicker: string;
+  readonly metaDescription: string;
+  readonly metaTitle: string;
+  readonly methodEyebrow: string;
+  readonly methodHeading: string;
+  readonly methodItems: readonly string[];
+  readonly methodParagraphs: readonly string[];
+  readonly operatorCaption: string;
+  readonly operatorEyebrow: string;
+  readonly operatorHeaders: readonly string[];
+  readonly operatorHeading: string;
+  readonly operatorLabels: {
+    readonly category: string;
+    readonly dataProtection: string;
+    readonly entity: string;
+    readonly headquarters: string;
+    readonly hours: string;
+    readonly languages: string;
+    readonly license: string;
+    readonly register: string;
+  };
+  readonly operatorValues: { readonly hours: string; readonly languages: string };
+  readonly standardsHeading: string;
+  readonly title: string;
+}
+
+const COPY: Record<Locale, AboutCopy> = {
+  en: {
+    breadcrumb: "About",
+    metaTitle: `About ${SITE_NAME} | Local Operator`,
+    metaDescription:
+      "Direct Moroccan ground operator in Marrakech planning private tours, day excursions, and licensed chauffeur transfers from Tangier to the Sahara.",
+    kicker: "Direct Moroccan ground operator",
+    title: `About ${SITE_NAME}`,
+    description:
+      "We plan and operate private overland routes directly from Marrakech with licensed vehicles, realistic driving schedules, and written EUR tariffs.",
+    howEyebrow: "Who we are",
+    howHeading: "One local planning desk from Tangier to the Sahara",
+    howParagraphs: [
+      `${BUSINESS_INFO.legalName} operates private road itineraries, single-day excursions, and inter-city transfers across Morocco with no overseas broker layer. When you send dates and your arrival city, the same Marrakech desk coordinates your vehicle, bilingual driver, medina riads, desert camp, and state-certified city guides.`,
+      "Every published route states realistic driving hours, mountain pass timings, and seasonal weather realities before you commit. You receive an itemized written EUR proposal showing transport, accommodations, included dinners, and local taxes up front.",
+    ],
+    standardsHeading: "Operating & evidence standards",
+    methodEyebrow: "How routes are verified",
+    methodHeading: "First-hand road logs, licensed fleet standards, and honest disclosures",
+    methodParagraphs: [
+      "Every driving estimate on this site reflects real Moroccan road conditions across the High Atlas Tizi n'Tichka pass, the Middle Atlas cedar corridor, and coastal highways rather than optimistic GPS times. We cap daily driving blocks so you reach medinas and desert camps before dark.",
+      "Before launch registration completes, our regulatory table below explicitly labels pending statutory numbers rather than printing placeholders as verified credentials. We publish zero invented testimonials or unverified star scores.",
+    ],
+    methodItems: [
+      "Road timings checked directly with local drivers across winter snow passes and summer heat",
+      "Ministry-licensed tourist vehicles with air conditioning, seatbelts, and child seats on request",
+      "State-certified local historians booked separately in Fes, Marrakech, Volubilis, and Tetouan",
+      "Written EUR quotes detailing private transport, lodging tier, half-board meals, and tourist tax",
+      "Zero forced commission stops at carpet or argan shops; artisan visits remain strictly optional",
+    ],
+    operatorEyebrow: "Operator profile",
+    operatorHeading: "Company facts & regulatory disclosure",
+    operatorCaption: "Mediterany Atlantic Sud legal and operational profile",
+    operatorHeaders: ["Detail", "Information"],
+    operatorLabels: {
+      entity: "Legal Entity",
+      headquarters: "Headquarters",
+      hours: "Operating Hours",
+      languages: "Languages",
+      category: "Category",
+      license: "Ministry License",
+      register: "Trade Register / ICE",
+      dataProtection: "Data Protection",
+    },
+    operatorValues: {
+      hours: "Daily, 08:00 to 20:00 (GMT+1)",
+      languages: "English, French, Spanish, German",
+    },
+    ctaTours: "Browse Private Tours",
+    ctaContact: "Plan a Custom Route",
+    ctaFaq: "Read Travel FAQ",
+  },
+  fr: {
+    breadcrumb: "À propos",
+    metaTitle: `À propos | ${SITE_NAME}`,
+    metaDescription:
+      "Agence locale basée à Marrakech organisant circuits privés, excursions et transferts agréés du Nord méditerranéen au Sahara et au Sud atlantique.",
+    kicker: "Opérateur local direct au Maroc",
+    title: `À propos de ${SITE_NAME}`,
+    description:
+      "Nous concevons et opérons vos itinéraires privés directement depuis Marrakech avec véhicules agréés, temps de route réalistes et devis écrits en euros.",
+    howEyebrow: "Qui nous sommes",
+    howHeading: "Un seul bureau local de Tanger au Sahara",
+    howParagraphs: [
+      `${BUSINESS_INFO.legalName} organise des circuits routiers privés, des excursions à la journée et des transferts inter-villes au Maroc sans intermédiaire étranger. Notre équipe basée à Marrakech coordonne directement votre véhicule, votre chauffeur bilingue, vos riads, votre bivouac et les guides officiels de médina.`,
+      "Chaque itinéraire publié indique les durées réelles de conduite, les cols de montagne et les réalités saisonnières avant confirmation. Vous recevez une proposition écrite détaillée en euros précisant transport, hébergements, repas inclus et taxes locales.",
+    ],
+    standardsHeading: "Engagements d'exploitation et transparence",
+    methodEyebrow: "Vérification des itinéraires",
+    methodHeading: "Temps de route vérifiés sur le terrain et transparence totale",
+    methodParagraphs: [
+      "Chaque durée indiquée sur ce site reflète les conditions routières réelles au Maroc, du col du Tizi n'Tichka aux routes du Moyen Atlas et de la côte, afin d'arriver dans vos riads et camps avant la nuit.",
+      "Les références réglementaires en cours d'enregistrement sont indiquées en toute transparence dans le tableau ci-dessous. Nous ne publions aucun faux avis ni note étoilée inventée.",
+    ],
+    methodItems: [
+      "Horaires de route contrôlés avec nos chauffeurs selon la saison et l'état des cols",
+      "Véhicules de transport touristique agréés, climatisés et équipés de sièges enfant sur demande",
+      "Guides officiels certifiés réservés pour Fès, Marrakech, Volubilis et Tétouan",
+      "Devis écrits en euros détaillant véhicule privé, catégorie de riad, dîners et taxes locales",
+      "Aucun arrêt commercial imposé : les visites d'ateliers restent entièrement libres",
+    ],
+    operatorEyebrow: "Fiche opérateur",
+    operatorHeading: "Informations légales et opérationnelles",
+    operatorCaption: "Profil légal et opérationnel de Mediterany Atlantic Sud",
+    operatorHeaders: ["Rubrique", "Information"],
+    operatorLabels: {
+      entity: "Raison sociale",
+      headquarters: "Siège opérationnel",
+      hours: "Horaires",
+      languages: "Langues",
+      category: "Catégorie",
+      license: "Agrément Ministère",
+      register: "RC / ICE",
+      dataProtection: "Protection des données",
+    },
+    operatorValues: {
+      hours: "Tous les jours, 08h00 à 20h00 (GMT+1)",
+      languages: "Français, anglais, espagnol, allemand",
+    },
+    ctaTours: "Voir les circuits privés",
+    ctaContact: "Composer un itinéraire",
+    ctaFaq: "Lire la FAQ Maroc",
+  },
+  es: {
+    breadcrumb: "Nosotros",
+    metaTitle: `Sobre nosotros | ${SITE_NAME}`,
+    metaDescription:
+      "Operador marroquí directo en Marrakech para circuitos privados, excursiones y traslados autorizados desde Tánger y el Rif hasta el Sáhara.",
+    kicker: "Operador local directo en Marruecos",
+    title: `Sobre ${SITE_NAME}`,
+    description:
+      "Diseñamos y operamos rutas privadas por carretera directamente desde Marrakech con vehículos autorizados, tiempos reales de conducción y presupuestos escritos en euros.",
+    howEyebrow: "Quiénes somos",
+    howHeading: "Un solo equipo local de Tánger al Sáhara",
+    howParagraphs: [
+      `${BUSINESS_INFO.legalName} opera circuitos privados, excursiones de un día y traslados entre ciudades en Marruecos sin intermediarios extranjeros. El mismo equipo en Marrakech coordina tu vehículo, conductor bilingüe, riads, campamento en el desierto y guías oficiales en las medinas.`,
+      "Cada ruta publicada muestra horas reales de carretera, puertos de montaña y recomendaciones de temporada antes de confirmar. Recibes una propuesta escrita detallada en euros con transporte, alojamientos, cenas incluidas e impuestos locales.",
+    ],
+    standardsHeading: "Estándares de operación y transparencia",
+    methodEyebrow: "Verificación de rutas",
+    methodHeading: "Tiempos reales en carretera, flota autorizada y datos transparentes",
+    methodParagraphs: [
+      "Cada estimación de viaje refleja las condiciones reales de las carreteras marroquíes en el puerto de Tizi n'Tichka, el Atlas Medio y las rutas costeras, evitando jornadas maratonianas y llegadas nocturnas.",
+      "Los números registrales pendientes de verificación figuran marcados claramente en la tabla inferior. Nunca publicamos reseñas ficticias ni puntuaciones inventadas.",
+    ],
+    methodItems: [
+      "Tiempos de conducción comprobados directamente con nuestros chóferes locales",
+      "Vehículos turísticos con licencia ministerial, climatización y sillas infantiles bajo petición",
+      "Guías oficiales certificados contratados en Fez, Marrakech, Volubilis y Tetuán",
+      "Presupuestos escritos en euros con transporte, riads, cenas y tasas detallados",
+      "Sin paradas comerciales obligatorias: cualquier visita artesanal es siempre opcional",
+    ],
+    operatorEyebrow: "Perfil del operador",
+    operatorHeading: "Datos de la empresa y marco regulatorio",
+    operatorCaption: "Perfil legal y operativo de Mediterany Atlantic Sud",
+    operatorHeaders: ["Dato", "Información"],
+    operatorLabels: {
+      entity: "Razón social",
+      headquarters: "Sede operativa",
+      hours: "Horario",
+      languages: "Idiomas",
+      category: "Categoría",
+      license: "Licencia ministerial",
+      register: "Registro mercantil / ICE",
+      dataProtection: "Protección de datos",
+    },
+    operatorValues: {
+      hours: "Todos los días, 08:00 a 20:00 (GMT+1)",
+      languages: "Español, inglés, francés, alemán",
+    },
+    ctaTours: "Ver circuitos privados",
+    ctaContact: "Diseñar ruta a medida",
+    ctaFaq: "Leer preguntas frecuentes",
+  },
+  de: {
+    breadcrumb: "Über uns",
+    metaTitle: `Über uns | ${SITE_NAME}`,
+    metaDescription:
+      "Direkter marokkanischer Veranstalter mit Sitz in Marrakesch für private Rundreisen, Tagesausflüge und lizenzierte Transfers von Tanger bis in die Sahara.",
+    kicker: "Direkter lokaler Veranstalter in Marokko",
+    title: `Über ${SITE_NAME}`,
+    description:
+      "Wir planen und fahren private Marokko-Routen direkt ab Marrakesch mit lizenzierten Fahrzeugen, realistischen Fahrzeiten und schriftlichen Euro-Angeboten.",
+    howEyebrow: "Wer wir sind",
+    howHeading: "Ein lokales Planungsbüro von Tanger bis in die Sahara",
+    howParagraphs: [
+      `${BUSINESS_INFO.legalName} führt private Überlandreisen, Tagesausflüge und Städte-Transfers in Marokko ohne ausländische Zwischenhändler durch. Unser Büro in Marrakesch koordiniert Fahrzeug, zweisprachigen Fahrer, Riads, Wüstencamp und staatlich geprüfte Stadtführer direkt aus einer Hand.`,
+      "Jede veröffentlichte Route nennt reale Fahrstunden, Bergpässe und saisonale Hinweise vorab. Sie erhalten ein schriftliches Euro-Angebot mit aufgeschlüsselten Leistungen für Transport, Unterkünfte, Mahlzeiten und lokale Kurtaxe.",
+    ],
+    standardsHeading: "Betriebs- und Transparenzstandards",
+    methodEyebrow: "Routenprüfung",
+    methodHeading: "Vor Ort geprüfte Fahrzeiten, lizenzierte Flotte und offene Angaben",
+    methodParagraphs: [
+      "Alle Fahrzeiten basieren auf realen marokkanischen Straßenbedingungen über den Tizi-n'Tichka-Pass, den Mittleren Atlas und Küstenstrecken statt auf theoretischen Navigationswerten.",
+      "Noch ausstehende Registernummern sind in der Tabelle unten offen als ausstehend gekennzeichnet. Wir veröffentlichen keine erfundenen Kundenbewertungen.",
+    ],
+    methodItems: [
+      "Realistische Etappenzeiten direkt mit unseren Fahrern für Sommer und Winter abgestimmt",
+      "Ministeriell lizenzierte Touristenfahrzeuge mit Klimaanlage und Kindersitzen auf Wunsch",
+      "Staatlich geprüfte lokale Stadtführer in Fès, Marrakesch, Volubilis und Tétouan",
+      "Schriftliche Euro-Angebote mit klarer Aufschlüsselung aller Leistungen und Steuern",
+      "Keine aufgezwungenen Verkaufsstopps: Werkstattbesuche bleiben stets freiwillig",
+    ],
+    operatorEyebrow: "Unternehmensprofil",
+    operatorHeading: "Unternehmensdaten & rechtliche Angaben",
+    operatorCaption: "Rechtliches und betriebliches Profil von Mediterany Atlantic Sud",
+    operatorHeaders: ["Angabe", "Details"],
+    operatorLabels: {
+      entity: "Rechtsform",
+      headquarters: "Bürostandort",
+      hours: "Öffnungszeiten",
+      languages: "Sprachen",
+      category: "Kategorie",
+      license: "Ministeriumslizenz",
+      register: "Handelsregister / ICE",
+      dataProtection: "Datenschutz",
+    },
+    operatorValues: {
+      hours: "Täglich, 08:00 bis 20:00 (GMT+1)",
+      languages: "Deutsch, Englisch, Französisch, Spanisch",
+    },
+    ctaTours: "Private Rundreisen ansehen",
+    ctaContact: "Individuelle Route planen",
+    ctaFaq: "Marokko-FAQ lesen",
+  },
+};
+
+const copy = COPY[locale];
+const aboutPath = localizePath("/about", locale);
+
+const breadcrumbs = [
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: copy.breadcrumb, path: aboutPath },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildTravelAgencySchema(Astro.site),
+];
+
+const operatorRows = [
+  [copy.operatorLabels.entity, BUSINESS_INFO.legalName],
+  [
+    copy.operatorLabels.headquarters,
+    `${BUSINESS_INFO.streetAddress}, ${BUSINESS_INFO.postalCode} ${BUSINESS_INFO.city}, ${BUSINESS_INFO.countryName}`,
+  ],
+  [copy.operatorLabels.hours, copy.operatorValues.hours],
+  [copy.operatorLabels.languages, copy.operatorValues.languages],
+  [copy.operatorLabels.category, BUSINESS_INFO.regulatory.category],
+  [copy.operatorLabels.license, BUSINESS_INFO.regulatory.ministryLicense],
+  [
+    copy.operatorLabels.register,
+    `${BUSINESS_INFO.regulatory.rcNumber} · ${BUSINESS_INFO.regulatory.iceNumber}`,
+  ],
+  [copy.operatorLabels.dataProtection, BUSINESS_INFO.regulatory.cndpReceipt],
+];
+---
+
+<BaseLayout
+  description={copy.metaDescription}
+  {locale}
+  {schema}
+  schemaType="AboutPage"
+  title={copy.metaTitle}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref={localizePath("/tours", locale)}
+    ctaLabel={copy.ctaTours}
+    description={copy.description}
+    image={heroMarrakech}
+    imageAlt="Marrakech medina rooftops overlooking the High Atlas Mountains"
+    kicker={copy.kicker}
+    pageNumber="06"
+    title={copy.title}
+    variant="editorial"
+  />
+
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TrustStrip items={t.home.trustPillars} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid variant="golden">
+      <ContentWrapper data-stagger="creative-slide-right">
+        <Eyebrow>{copy.howEyebrow}</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          {copy.howHeading}
+        </Heading>
+        {copy.howParagraphs.map((paragraph) => (
+          <Paragraph maxWidth={64}>{paragraph}</Paragraph>
+        ))}
+        <ButtonWrapper>
+          <Button href={localizePath("/tours", locale)}>{copy.ctaTours}</Button>
+          <Button
+            emphasis="secondary"
+            href={`${localizePath("/contact", locale)}#custom-trip-planner`}
+          >
+            {copy.ctaContact}
+          </Button>
+          <Button
+            emphasis="secondary"
+            href={localizePath("/faq", locale)}
+          >
+            {copy.ctaFaq}
+          </Button>
+        </ButtonWrapper>
+      </ContentWrapper>
+
+      <ChecklistCard
+        heading={copy.standardsHeading}
+        headingTag="h2"
+        items={REVIEW_STANDARDS.map((item) => `${item.title}: ${item.detail}`)}
+      />
+    </Grid>
+  </Section>
+
+  <Section
+    id="route-verification"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <Grid variant="golden">
+      <ContentWrapper data-stagger="creative-slide-right">
+        <Eyebrow>{copy.methodEyebrow}</Eyebrow>
+        <Heading
+          tag="h2"
+          variant="h3"
+        >
+          {copy.methodHeading}
+        </Heading>
+        {copy.methodParagraphs.map((paragraph) => (
+          <Paragraph maxWidth={64}>{paragraph}</Paragraph>
+        ))}
+      </ContentWrapper>
+      <ChecklistCard
+        heading={copy.methodEyebrow}
+        headingTag="h3"
+        items={[...copy.methodItems]}
+      />
+    </Grid>
+    <EditorialMetaStrip {locale} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{copy.operatorEyebrow}</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {copy.operatorHeading}
+      </Heading>
+    </ContentWrapper>
+    <InfoTable
+      caption={copy.operatorCaption}
+      headers={copy.operatorHeaders}
+      rows={operatorRows}
+    />
+  </Section>
+</BaseLayout>

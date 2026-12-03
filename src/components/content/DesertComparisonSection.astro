@@ -1,0 +1,261 @@
+---
+import Button from "@/components/Button.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import { localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
+}
+
+const { render = true, locale: localeProp } = Astro.props;
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+
+interface ComparisonCopy {
+  readonly caption: string;
+  readonly ctaAgafay: string;
+  readonly ctaChigaga: string;
+  readonly ctaMerzouga: string;
+  readonly eyebrow: string;
+  readonly headers: readonly string[];
+  readonly heading: string;
+  readonly lead: string;
+  readonly rows: readonly (readonly string[])[];
+}
+
+const COPY: Record<Locale, ComparisonCopy> = {
+  en: {
+    eyebrow: "Sahara & desert comparison",
+    heading:
+      "Erg Chebbi (Merzouga) vs. Erg Chigaga vs. Agafay: which Morocco desert fits your trip?",
+    lead: "Morocco has three distinct desert zones reached from Marrakech. Erg Chebbi offers 150-meter orange sand dunes beside paved roads (3 to 4 days), Erg Chigaga requires a 4x4 across 60 km of off-road sand tracks for empty horizons (3 days), and Agafay is a rocky stone plateau 40 km from Marrakech built for a 6-hour sunset evening with no sand dunes.",
+    caption: "Comparison of Morocco's three main desert regions from Marrakech",
+    headers: [
+      "Desert Zone",
+      "Distance & Drive",
+      "Terrain & Dunes",
+      "Vehicle",
+      "Ideal Length",
+      "From (EUR)",
+    ],
+    rows: [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8.5 to 9h (split over 2 days)",
+        "Tall orange Sahara sand dunes up to 150 m",
+        "Paved road: 4x4 or Mercedes van",
+        "3 to 4 days (or 3 days to Fes)",
+        "From €295 pp",
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km paved + 60 km off-road piste",
+        "40 km wide wild Sahara dunes up to 300 m, remote",
+        "4x4 Toyota Land Cruiser mandatory",
+        "3 days via Zagora & Lake Iriqui",
+        "From €340 pp",
+      ],
+      [
+        "Agafay Desert",
+        "40 km southwest · 45 min each way",
+        "Pale rocky hamada hills (no sand dunes), Atlas views",
+        "Any private A/C vehicle",
+        "6-hour afternoon & dinner escape",
+        "From €55 pp",
+      ],
+    ],
+    ctaMerzouga: "3-Day Merzouga Route",
+    ctaChigaga: "3-Day Wild Chigaga 4x4",
+    ctaAgafay: "Agafay Sunset Evening",
+  },
+  fr: {
+    eyebrow: "Comparatif déserts du Maroc",
+    heading: "Erg Chebbi (Merzouga), Erg Chigaga ou Agafay : quel désert marocain choisir ?",
+    lead: "Depuis Marrakech, trois zones désertiques très différentes sont accessibles. L'Erg Chebbi offre des dunes orangées de 150 m en bord de route goudronnée (3 à 4 jours), l'Erg Chigaga demande un 4x4 sur 60 km de piste pour des horizons sauvages (3 jours), et Agafay est un désert de pierre à 40 km idéal pour une soirée de 6 heures sans dunes de sable.",
+    caption: "Comparaison des trois principaux déserts du Maroc au départ de Marrakech",
+    headers: [
+      "Désert",
+      "Distance & Trajet",
+      "Relief & Dunes",
+      "Véhicule",
+      "Durée idéale",
+      "À partir de",
+    ],
+    rows: [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8 h 30 à 9 h (en 2 étapes)",
+        "Grandes dunes dorées du Sahara jusqu'à 150 m",
+        "Route goudronnée : 4x4 ou van Mercedes",
+        "3 à 4 jours (ou 3 jours vers Fès)",
+        "Dès 295 € / pers.",
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km route + 60 km de piste",
+        "Dunes sauvages sur 40 km jusqu'à 300 m, très isolé",
+        "4x4 Toyota Land Cruiser obligatoire",
+        "3 jours via Zagora et le lac Iriqui",
+        "Dès 340 € / pers.",
+      ],
+      [
+        "Désert d'Agafay",
+        "40 km au sud-ouest · 45 min",
+        "Collines pierreuses sans dunes, vue Haut Atlas",
+        "Tout véhicule climatisé privé",
+        "Soirée de 6 h (dromadaire + dîner)",
+        "Dès 55 € / pers.",
+      ],
+    ],
+    ctaMerzouga: "Circuit Merzouga 3 jours",
+    ctaChigaga: "Expédition 4x4 Chigaga",
+    ctaAgafay: "Soirée désert d'Agafay",
+  },
+  es: {
+    eyebrow: "Comparativa de desiertos",
+    heading: "Erg Chebbi (Merzouga), Erg Chigaga o Agafay: ¿qué desierto de Marruecos elegir?",
+    lead: "Desde Marrakech se accede a tres desiertos distintos. Erg Chebbi ofrece dunas anaranjadas de 150 m junto a carretera asfaltada (3 a 4 días), Erg Chigaga exige un 4x4 por 60 km de pista para horizontes aislados (3 días), y Agafay es una meseta rocosa a 40 km ideal para una salida de 6 horas sin dunas de arena.",
+    caption: "Comparativa de las tres principales zonas desérticas de Marruecos desde Marrakech",
+    headers: [
+      "Desierto",
+      "Distancia y ruta",
+      "Relieve y dunas",
+      "Vehículo",
+      "Duración ideal",
+      "Desde",
+    ],
+    rows: [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8,5 a 9 h (en 2 etapas)",
+        "Altas dunas del Sáhara de hasta 150 m",
+        "Asfalto: 4x4 o furgoneta Mercedes",
+        "3 a 4 días (o 3 días hacia Fez)",
+        "Desde 295 € / pers.",
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km asfalto + 60 km pista",
+        "Mar de dunas de 40 km hasta 300 m, muy remoto",
+        "4x4 Toyota Land Cruiser obligatorio",
+        "3 días vía Zagora y lago Iriqui",
+        "Desde 340 € / pers.",
+      ],
+      [
+        "Desierto de Agafay",
+        "40 km al suroeste · 45 min",
+        "Colinas de piedra sin dunas, vistas al Atlas",
+        "Cualquier vehículo privado con A/C",
+        "Tarde y cena de 6 h",
+        "Desde 55 € / pers.",
+      ],
+    ],
+    ctaMerzouga: "Ruta Merzouga 3 días",
+    ctaChigaga: "Expedición 4x4 Chigaga",
+    ctaAgafay: "Atardecer en Agafay",
+  },
+  de: {
+    eyebrow: "Wüsten-Vergleich Marokko",
+    heading: "Erg Chebbi (Merzouga), Erg Chigaga oder Agafay: Welche Wüste passt zu Ihrer Reise?",
+    lead: "Ab Marrakesch sind drei sehr unterschiedliche Wüstenregionen erreichbar. Erg Chebbi bietet bis zu 150 m hohe Sanddünen direkt an asphaltierten Straßen (3 bis 4 Tage), Erg Chigaga erfordert einen Geländewagen über 60 km Sandpiste für echte Abgeschiedenheit (3 Tage), und Agafay ist eine Steinwüste 40 km vor Marrakesch für einen 6-Stunden-Abend ohne Sanddünen.",
+    caption: "Vergleich der drei wichtigsten Wüstengebiete Marokkos ab Marrakesch",
+    headers: [
+      "Wüstengebiet",
+      "Distanz & Fahrzeit",
+      "Landschaft & Dünen",
+      "Fahrzeug",
+      "Ideale Dauer",
+      "Ab (EUR)",
+    ],
+    rows: [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8,5 bis 9 Std. (auf 2 Tage)",
+        "Hohe orange Sahara-Sanddünen bis 150 m",
+        "Asphalt: 4x4 oder Mercedes-Van",
+        "3 bis 4 Tage (oder 3 Tage nach Fès)",
+        "Ab 295 € p.P.",
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km Asphalt + 60 km Piste",
+        "40 km breites Dünenfeld bis 300 m, abgelegen",
+        "Toyota Land Cruiser 4x4 zwingend",
+        "3 Tage über Zagora & Lac Iriqui",
+        "Ab 340 € p.P.",
+      ],
+      [
+        "Steinwüste Agafay",
+        "40 km südwestlich · 45 Min.",
+        "Helle Steinhügel (keine Sanddünen), Atlasblick",
+        "Jedes klimatisierte Privatfahrzeug",
+        "6-Stunden-Ausflug mit Abendessen",
+        "Ab 55 € p.P.",
+      ],
+    ],
+    ctaMerzouga: "3 Tage Merzouga",
+    ctaChigaga: "3 Tage Erg Chigaga 4x4",
+    ctaAgafay: "Agafay-Abendausflug",
+  },
+};
+
+const copy = COPY[locale];
+---
+
+{render && (
+  <div class="desert-compare_wrap">
+    <ContentWrapper data-stagger="creative-slide-right">
+      <Eyebrow>{copy.eyebrow}</Eyebrow>
+      <Heading
+        maxWidth={34}
+        tag="h2"
+        variant="h3"
+      >
+        {copy.heading}
+      </Heading>
+      <Paragraph maxWidth={68}>{copy.lead}</Paragraph>
+    </ContentWrapper>
+
+    <InfoTable
+      caption={copy.caption}
+      headers={copy.headers}
+      rows={copy.rows}
+    />
+
+    <ButtonWrapper>
+      <Button href={localizePath("/tours/sahara-erg-chebbi-3-days-marrakech", locale)}>
+        {copy.ctaMerzouga}
+      </Button>
+      <Button
+        emphasis="secondary"
+        href={localizePath("/tours/erg-chigaga-wild-sahara-3-days", locale)}
+      >
+        {copy.ctaChigaga}
+      </Button>
+      <Button
+        emphasis="secondary"
+        href={localizePath("/excursions/agafay-stone-desert-sunset", locale)}
+      >
+        {copy.ctaAgafay}
+      </Button>
+    </ButtonWrapper>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .desert-compare_wrap {
+      inline-size: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--fib-lg);
+    }
+  }
+</style>

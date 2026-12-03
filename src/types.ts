@@ -14,6 +14,12 @@ export interface SeoProps {
   description?: string;
   /** Social image. Defaults to `/og-image.jpg`. */
   image?: string;
+  /** Accessible alt text for `og:image:alt` and `twitter:image:alt`. */
+  imageAlt?: string;
+  /** Social image intrinsic height in pixels (defaults to 630 for `/og-image.jpg`). */
+  imageHeight?: number;
+  /** Social image intrinsic width in pixels (defaults to 1200 for `/og-image.jpg`). */
+  imageWidth?: number;
   /** Override `NOINDEX_ROUTES` for this page's robots tag. */
   noindex?: boolean;
   /**

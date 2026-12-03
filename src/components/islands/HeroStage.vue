@@ -316,8 +316,8 @@ const topNavLinks = computed(() => [
         :key="activeSlide.id"
         class="travel-hero_content"
       >
-        <hgroup class="travel-hero_headline-group">
-          <h1 class="travel-hero_title">
+        <div class="travel-hero_headline-group">
+          <p class="travel-hero_title">
             <span class="travel-hero_title-left hero-anim_title-left">
               <svg
                 class="travel-hero_texture-defs"
@@ -360,10 +360,10 @@ const topNavLinks = computed(() => [
                 {{ activeSlide.titleRight }}
               </span>
             </span>
-          </h1>
+          </p>
           <p class="travel-hero_subtitle hero-anim_subtitle">{{ activeSlide.subtitle }}</p>
           <p class="travel-hero_desc hero-anim_desc">{{ activeSlide.description }}</p>
-        </hgroup>
+        </div>
 
         <button
           type="button"

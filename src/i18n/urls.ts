@@ -24,6 +24,14 @@ function normalizeRelativeUrl(url: string): string {
   return url.replace(/\/+$/u, "");
 }
 
+function normalizeAbsoluteUrl(href: string): string {
+  const url = new URL(href);
+  if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+    url.pathname = url.pathname.replace(/\/+$/u, "");
+  }
+  return url.href;
+}
+
 /**
  * Localize an internal path on the server using Astro's official `astro:i18n`
  * `getRelativeLocaleUrl` helper while preserving query strings and hashes.
@@ -54,12 +62,12 @@ export function buildAstroAlternates(pathname: string): AlternateLocale[] {
 
   const items: AlternateLocale[] = SUPPORTED_LOCALES.map((locale) => ({
     hreflang: locale,
-    href: normalizeRelativeUrl(getAbsoluteLocaleUrl(locale, relativeArg)),
+    href: normalizeAbsoluteUrl(getAbsoluteLocaleUrl(locale, relativeArg)),
   }));
 
   items.push({
     hreflang: "x-default",
-    href: normalizeRelativeUrl(getAbsoluteLocaleUrl(DEFAULT_LOCALE, relativeArg)),
+    href: normalizeAbsoluteUrl(getAbsoluteLocaleUrl(DEFAULT_LOCALE, relativeArg)),
   });
 
   return items;

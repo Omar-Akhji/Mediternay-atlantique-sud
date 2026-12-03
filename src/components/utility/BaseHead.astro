@@ -23,6 +23,9 @@ const {
   title,
   description: descriptionProp,
   image = "/og-image.jpg",
+  imageAlt: imageAltProp,
+  imageWidth: imageWidthProp,
+  imageHeight: imageHeightProp,
   type = "website",
   noindex,
   alternates: alternatesProp,
@@ -44,30 +47,61 @@ const ogAlternateLocales = SUPPORTED_LOCALES.filter((loc) => loc !== locale).map
 const pageTitle = formatPageTitle(title, SITE_NAME);
 const metaDescription = formatMetaDescription(description);
 const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
+const rootHomeUrl = absoluteUrl("/", Astro.site);
 const socialImage = new URL(image, Astro.site ?? SITE_URL).href;
+const socialImageAlt = imageAltProp ?? pageTitle;
+const isDefaultOg = image === "/og-image.jpg";
+const socialImageWidth = imageWidthProp ?? (isDefaultOg ? 1200 : undefined);
+const socialImageHeight = imageHeightProp ?? (isDefaultOg ? 630 : undefined);
+const socialImageType =
+  image.endsWith(".webp") ? "image/webp"
+  : image.endsWith(".png") ? "image/png"
+  : "image/jpeg";
 
 const isArticle = schemaType === "Article" || schemaType === "BlogPosting";
+const isOrgPage = schemaType === "AboutPage" || schemaType === "ContactPage";
 
 const defaultSchema = {
   "@context": "https://schema.org",
   "@type": schemaType,
+  "@id": `${canonical}#webpage`,
   name: title ?? SITE_NAME,
-  description,
+  description: metaDescription,
   inLanguage: locale,
   url: canonical,
   isPartOf: {
     "@type": "WebSite",
+    "@id": `${rootHomeUrl}#website`,
     name: SITE_NAME,
     inLanguage: locale,
     url: absoluteUrl(getLocalizedHref("/", locale), Astro.site),
   },
+  ...(isOrgPage && { mainEntity: { "@id": `${rootHomeUrl}#travel-agency` } }),
   ...(isArticle && { headline: title ?? SITE_NAME, image: socialImage }),
 };
-const schemaItems =
-  schema === false || isNoindex ? []
-  : Array.isArray(schema) ? schema.map((item) => ({ "@context": "https://schema.org", ...item }))
-  : [{ ...defaultSchema, ...schema }];
-const jsonLd = schemaItems.map((item) => JSON.stringify(item).replaceAll("<", String.raw`\u003c`));
+const buildSchemaPayload = (): Record<string, unknown> | null => {
+  if (schema === false || isNoindex) {
+    return null;
+  }
+  if (Array.isArray(schema)) {
+    const nodes: Record<string, unknown>[] = schema.map(({ "@context": _ctx, ...rest }) => rest);
+    const { "@context": _defaultCtx, ...defaultNode } = defaultSchema;
+    const needsPageNode =
+      schemaType !== "WebPage" && nodes.every((item) => item["@type"] !== schemaType);
+    const graph = needsPageNode ? [defaultNode, ...nodes] : nodes;
+    if (graph.length === 0) {
+      return null;
+    }
+    if (graph.length === 1) {
+      return { "@context": "https://schema.org", ...graph[0] };
+    }
+    return { "@context": "https://schema.org", "@graph": graph };
+  }
+  return { ...defaultSchema, ...schema };
+};
+const schemaPayload = buildSchemaPayload();
+const jsonLd =
+  schemaPayload ? [JSON.stringify(schemaPayload).replaceAll("<", String.raw`\u003c`)] : [];
 const speculationRules = JSON.stringify({
   prefetch: [
     {
@@ -136,12 +170,14 @@ const speculationRules = JSON.stringify({
   href={canonical}
   rel="canonical"
 />
-{isNoindex && (
-  <meta
-    content="noindex, nofollow"
-    name="robots"
-  />
-)}
+<meta
+  content={
+    isNoindex ? "noindex, nofollow" : (
+      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    )
+  }
+  name="robots"
+/>
 {!isNoindex
   && alternates?.map((alt) => (
     <link
@@ -185,6 +221,26 @@ const speculationRules = JSON.stringify({
   content={socialImage}
   property="og:image"
 />
+<meta
+  content={socialImageType}
+  property="og:image:type"
+/>
+{socialImageWidth && (
+  <meta
+    content={String(socialImageWidth)}
+    property="og:image:width"
+  />
+)}
+{socialImageHeight && (
+  <meta
+    content={String(socialImageHeight)}
+    property="og:image:height"
+  />
+)}
+<meta
+  content={socialImageAlt}
+  property="og:image:alt"
+/>
 
 <meta
   content="summary_large_image"
@@ -201,6 +257,10 @@ const speculationRules = JSON.stringify({
 <meta
   content={socialImage}
   name="twitter:image"
+/>
+<meta
+  content={socialImageAlt}
+  name="twitter:image:alt"
 />
 
 <link

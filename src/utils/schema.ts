@@ -15,7 +15,24 @@ export function absoluteUrl(path: string, site?: URL): string {
   return url.href;
 }
 
-/** TravelAgency (LocalBusiness subtype) JSON-LD with verified NAP & 5-decimal geo precision. */
+/** WebSite JSON-LD linked to the primary TravelAgency entity. */
+export function buildWebsiteSchema(
+  locale: string,
+  localizedHomePath: string,
+  site?: URL,
+): Record<string, unknown> {
+  const rootHomeUrl = absoluteUrl("/", site);
+  return {
+    "@type": "WebSite",
+    "@id": `${rootHomeUrl}#website`,
+    name: SITE_NAME,
+    url: absoluteUrl(localizedHomePath, site),
+    inLanguage: locale,
+    publisher: { "@id": `${rootHomeUrl}#travel-agency` },
+  };
+}
+
+/** TravelAgency (LocalBusiness subtype) JSON-LD with verified NAP, contact point & 5-decimal geo. */
 export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
   const homeUrl = absoluteUrl("/", site);
   return {
@@ -25,10 +42,26 @@ export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
     legalName: BUSINESS_INFO.legalName,
     description: BUSINESS_INFO.tagline,
     url: homeUrl,
-    image: absoluteUrl("/og-image.jpg", site),
+    logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg", site) },
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl("/og-image.jpg", site),
+      width: 1200,
+      height: 630,
+    },
     telephone: BUSINESS_INFO.phoneDisplay,
     email: BUSINESS_INFO.email,
     priceRange: BUSINESS_INFO.priceRange,
+    currenciesAccepted: "EUR, MAD",
+    knowsLanguage: ["en", "fr", "es", "de"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: BUSINESS_INFO.phoneDisplay,
+      email: BUSINESS_INFO.email,
+      areaServed: "MA",
+      availableLanguage: ["English", "French", "Spanish", "German"],
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS_INFO.streetAddress,
@@ -47,6 +80,42 @@ export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
       ...BUSINESS_INFO.openingHoursSpecification,
     },
     areaServed: BUSINESS_INFO.areaServed.map((city) => ({ "@type": "City", name: city })),
+  };
+}
+
+/** Private Transfer Service JSON-LD matching visible per-vehicle EUR tariffs on /transfers. */
+export function buildTransferServiceSchema(options: {
+  routes: readonly { route: string; distance: string; duration: string; sedanEur: number }[];
+  locale: string;
+  transfersPath: string;
+  site?: URL | undefined;
+}): Record<string, unknown> {
+  const { routes, locale, transfersPath, site } = options;
+  const homeUrl = absoluteUrl("/", site);
+  const serviceUrl = absoluteUrl(transfersPath, site);
+  return {
+    "@type": "Service",
+    name: "Private Morocco Airport & Inter-City Chauffeur Transfers",
+    serviceType: "Private Chauffeur Transfer",
+    url: serviceUrl,
+    inLanguage: locale,
+    provider: { "@id": `${homeUrl}#travel-agency` },
+    areaServed: { "@type": "Country", name: "Morocco" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Fixed-Rate Private Transfer Corridors (EUR per vehicle)",
+      itemListElement: routes.map((item) => ({
+        "@type": "Offer",
+        price: String(item.sedanEur),
+        priceCurrency: "EUR",
+        availability: "https://schema.org/InStock",
+        url: serviceUrl,
+        itemOffered: {
+          "@type": "Service",
+          name: `${item.route} (${item.distance}, ${item.duration})`,
+        },
+      })),
+    },
   };
 }
 
@@ -94,23 +163,28 @@ export function buildTouristTripSchema(
     priceEur: number;
     touristTypes: string[];
     stops: string[];
+    inLanguage?: string;
+    durationIso?: string;
   },
   imageUrl: string,
   site?: URL,
 ): Record<string, unknown> {
   const tripUrl = absoluteUrl(tour.path, site);
+  const homeUrl = absoluteUrl("/", site);
   return {
     "@type": "TouristTrip",
     name: tour.title,
     description: tour.summary,
     url: tripUrl,
     image: imageUrl,
+    ...(tour.inLanguage && { inLanguage: tour.inLanguage }),
+    ...(tour.durationIso && { duration: tour.durationIso }),
     touristType: tour.touristTypes,
     provider: {
       "@type": "TravelAgency",
-      "@id": `${absoluteUrl("/", site)}#travel-agency`,
+      "@id": `${homeUrl}#travel-agency`,
       name: SITE_NAME,
-      url: absoluteUrl("/", site),
+      url: homeUrl,
       telephone: BUSINESS_INFO.phoneDisplay,
     },
     itinerary: {
@@ -140,6 +214,7 @@ export function buildTouristDestinationSchema(
     path: string;
     highlights: string[];
     touristTypes: string[];
+    inLanguage?: string;
   },
   imageUrl: string,
   site?: URL,
@@ -150,6 +225,8 @@ export function buildTouristDestinationSchema(
     description: destination.summary,
     url: absoluteUrl(destination.path, site),
     image: imageUrl,
+    ...(destination.inLanguage && { inLanguage: destination.inLanguage }),
+    containedInPlace: { "@type": "Country", name: "Morocco" },
     touristType: destination.touristTypes,
     includesAttraction: destination.highlights.map((name) => ({
       "@type": "TouristAttraction",
@@ -161,9 +238,11 @@ export function buildTouristDestinationSchema(
 /** FAQPage JSON-LD matching visible FAQ accordion entries on tour and excursion pages. */
 export function buildFaqPageSchema(
   faqs: readonly { question: string; answer: string }[],
+  inLanguage?: string,
 ): Record<string, unknown> {
   return {
     "@type": "FAQPage",
+    ...(inLanguage && { inLanguage }),
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
       name: item.question,

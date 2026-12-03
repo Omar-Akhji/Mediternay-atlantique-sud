@@ -154,7 +154,7 @@
     ]
   },
   "home": {
-    "metaTitle": "Private Marokko-Rundreisen: Norden, Sahara & Süden",
+    "metaTitle": "Private Marokko-Touren & Sahara",
     "metaDescription": "Private Marokko-Rundreisen von Tangers Mittelmeerbuchten über Fès, Marrakesch und Erg Chebbi bis nach Essaouira, Legzira und Dakhla.",
     "trustPillars": [
       {
@@ -174,7 +174,7 @@
         "detail": "Sie bestimmen Ihre Abfahrtszeiten selbst und übernachten in ausgewählten Boutique-Riads statt nach einem Gruppenbus-Plan."
       }
     ],
-    "aboutHeading": "Zwei Küsten, Sahara-Dünen und zwölf Jahrhunderte marokkanischer Städte",
+    "aboutHeading": "Private Marokko-Rundreisen zwischen zwei Küsten, Sahara-Dünen und zwölf Jahrhunderten Geschichte",
     "aboutLead": "Wir planen private Routen durch ganz Marokko, von den Mittelmeerbuchten bei Tanger und Al Hoceïma über Fès und die Dünen der Sahara bis nach Essaouira, Legzira und Dakhla.",
     "aboutBody": "Sie reisen in staatlich lizenzierten 4x4- oder Mercedes-Fahrzeugen mit geprüften Kulturführern und übernachten in restaurierten Riads. Da Sie direkt bei unseren Teams in Marrakesch und Tanger buchen, erhalten Sie jedes Angebot klar aufgeschlüsselt in Euro.",
     "explorePrivateTours": "Private Rundreisen entdecken",
@@ -201,8 +201,8 @@
   },
   "pages": {
     "tours": {
-      "metaTitle": "Private Marokko-Rundreisen & individuelle Routen (3 bis 12 Tage)",
-      "metaDescription": "Entdecken Sie private Marokko-Rundreisen von 3-tägigen Sahara-Touren bis zu 12-tägigen Nord-Süd-Routen. Direkte Euro-Preise, lizenzierte 4x4 und Boutique-Riads.",
+      "metaTitle": "Private Marokko-Rundreisen",
+      "metaDescription": "Private Marokko-Rundreisen von 3-tägigen Sahara-Touren bis zu 10-tägigen Gesamtrundreisen ab Marrakesch, Fès, Casablanca, Tanger und Agadir.",
       "heroKicker": "Private Rundreisen von der Küste bis in die Sahara",
       "heroTitle": "Private Marokko-Rundreisen",
       "heroDescription": "Filtern Sie unsere 3- bis 12-tägigen Privatrundreisen nach Abfahrtsort oder Region. Jede Route ist privat für Ihre Gruppe und passt sich Ihren Daten an.",
@@ -214,7 +214,7 @@
       "toursFromCityTemplate": "Rundreisen ab {city}"
     },
     "destinations": {
-      "metaTitle": "Regionen & Reiseziele Marokkos: Nordküste, Atlas, Sahara & Süden",
+      "metaTitle": "Regionen & Reiseziele Marokkos",
       "metaDescription": "Entdecken Sie sechs marokkanische Regionen: Mittelmeer-Norden, Chefchaouen & Rif, Königsstädte, Marrakesch & Hoher Atlas, Sahara und Atlantik-Süden.",
       "heroKicker": "Vom Mittelmeer-Norden bis zum Atlantik-Süden",
       "heroTitle": "Sechs Regionen Marokkos",
@@ -225,8 +225,8 @@
       "mapHeading": "Wie Marokkos Regionen verbunden sind"
     },
     "excursions": {
-      "metaTitle": "Tagesausflüge ab Marrakesch: Ouzoud, Essaouira, Atlas & Agafay",
-      "metaDescription": "Sechs Tagesausflüge ab Marrakesch: Ouzoud-Wasserfälle, Hafen von Essaouira, Imlil-Wanderung, Ourika-Tal, Agafay-Wüstendinner und Heißluftballon bei Sonnenaufgang.",
+      "metaTitle": "Tagesausflüge ab Marrakesch",
+      "metaDescription": "Sechs private Tagesausflüge ab Marrakesch: Ouzoud-Wasserfälle, Essaouira, Imlil-Wanderung, Ourika-Tal, Agafay-Abendessen und Heißluftballonfahrt.",
       "heroKicker": "Tagesausflüge ab Marrakesch",
       "heroTitle": "Tagesausflüge ab Marrakesch",
       "heroDescription": "Unterwegs ab Marrakesch? Besuchen Sie die Ouzoud-Fälle, den Hafen von Essaouira, Bergpfade in Imlil und Ourika, die Steinwüste Agafay oder einen Ballonflug zum Sonnenaufgang mit Rückkehr am selben Tag.",
@@ -238,7 +238,7 @@
       "footnote": "Ausflug ab Marrakesch"
     },
     "transfers": {
-      "metaTitle": "Private Flughafentransfers & Chauffeur-Flotte in Marokko",
+      "metaTitle": "Private Flughafentransfers Marokko",
       "metaDescription": "Private Flughafentransfers zum Festpreis und Überlandfahrten mit Chauffeur zwischen Marrakesch, Casablanca, Tanger, Fès, Essaouira und Agadir.",
       "heroKicker": "Private Chauffeur-Flotte von Tür zu Tür",
       "heroTitle": "Privattransfers & Reiseflotte",
@@ -253,7 +253,7 @@
       "quoteHeading": "Privates Transfer-Angebot anfragen"
     },
     "customTrip": {
-      "metaTitle": "Individuelle private Marokko-Reise planen",
+      "metaTitle": "Individuelle Marokko-Reise planen",
       "metaDescription": "Stellen Sie Ihre persönliche Marokko-Route Schritt für Schritt zusammen: Regionen, Reisetempo, Riad-Kategorie und Gruppengröße mit sofortiger Euro-Schätzung.",
       "heroKicker": "Interaktiver Routenplaner",
       "heroTitle": "Ihre private Marokko-Reise planen",
@@ -261,7 +261,7 @@
       "heroCta": "Fertige Rundreisen ansehen"
     },
     "contact": {
-      "metaTitle": "Kontakt zu unserem Reisebüro in Marrakesch & Tanger",
+      "metaTitle": "Kontakt & Reiseberatung Marokko",
       "metaDescription": "Sprechen Sie direkt mit unseren lokalen Beratern in Marrakesch und Tanger für Privatrundreisen, Tagesausflüge und Flughafentransfers.",
       "heroKicker": "Direkte Berater vor Ort",
       "heroTitle": "Kontakt zu unserem Marokko-Büro",

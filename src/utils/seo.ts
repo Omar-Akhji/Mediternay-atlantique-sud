@@ -20,7 +20,10 @@ export function isNoindexRoute(pathname: string): boolean {
   return excluded.has(normalize(pathname));
 }
 
-/** Formats `<title>` within ~60 chars, appending the site name only when it fits cleanly. */
+/**
+ * Formats `<title>` cleanly within 60 chars, appending the site name whenever it fits without
+ * duplication.
+ */
 export function formatPageTitle(
   title: string | undefined,
   siteName: string,
@@ -31,6 +34,11 @@ export function formatPageTitle(
     return cleanSite;
   }
   const cleanTitle = title.replaceAll(/\s+/gu, " ").trim();
+  if (cleanTitle.toLowerCase().includes(cleanSite.toLowerCase())) {
+    return cleanTitle.length <= maxLength ?
+        cleanTitle
+      : truncateAtWordBoundary(cleanTitle, maxLength);
+  }
   const withBrand = `${cleanTitle} | ${cleanSite}`;
   if (withBrand.length <= maxLength) {
     return withBrand;
