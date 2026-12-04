@@ -256,7 +256,7 @@ function resetFilters() {
           <hgroup class="tour-filter_body">
             <component
               :is="props.headingTag"
-              class="tour-filter_heading text-style-h5"
+              class="tour-filter_heading text-style-h6"
             >
               {{ tour.shortTitle }}
             </component>
@@ -583,11 +583,13 @@ function resetFilters() {
 
   .tour-filter_heading {
     margin: 0;
+    font-size: clamp(0.9375rem, calc(0.88rem + 0.25vw), 1.125rem);
     color: var(--text);
-    line-height: 1.25;
+    line-height: 1.3;
   }
 
   .tour-filter_summary {
+    font-size: 0.8125rem;
     color: var(--text-2);
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -627,7 +629,7 @@ function resetFilters() {
   .tour-filter_metric-val {
     margin: 0;
     font-family: var(--mono-family);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: var(--primary-semibold);
     font-variant-numeric: tabular-nums;
     color: var(--text);
@@ -636,7 +638,7 @@ function resetFilters() {
     text-overflow: ellipsis;
 
     @container tour-card (width >= 21rem) {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
     }
 
     .tour-filter_metric.is-accent & {

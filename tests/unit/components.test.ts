@@ -4,7 +4,6 @@ import { loadRenderers } from "astro:container";
 import { describe, expect, it } from "vitest";
 
 import BookingSection from "@/components/content/BookingSection.astro";
-import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 
 describe("Astro Container API component rendering", () => {
@@ -20,21 +19,6 @@ describe("Astro Container API component rendering", () => {
 
     const hiddenHtml = await container.renderToString(SkipLink, { props: { render: false } });
     expect(hiddenHtml.trim()).toBe("");
-  });
-
-  it("renders EditorialMetaStrip with localized review date and respects render={false}", async () => {
-    const container = await AstroContainer.create();
-
-    const deHtml = await container.renderToString(EditorialMetaStrip, {
-      props: { locale: "de", reviewedDate: "2026-12-03" },
-    });
-    expect(deHtml).toContain("Betriebsbüro Mediterany Atlantic Sud, Marrakesch");
-    expect(deHtml).toContain('datetime="2026-12-03"');
-
-    const emptyHtml = await container.renderToString(EditorialMetaStrip, {
-      props: { locale: "de", render: false },
-    });
-    expect(emptyHtml.trim()).toBe("");
   });
 
   it("renders BookingSection + Vue BookingModal with propagated French locale", async () => {

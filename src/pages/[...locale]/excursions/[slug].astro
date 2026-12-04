@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
-import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import ExcursionProgram from "@/components/content/ExcursionProgram.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
@@ -326,7 +325,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
       <Eyebrow>Day Trip Route</Eyebrow>
       <Heading
         tag="h2"
-        variant="h3"
+        variant="h4"
       >
         Driving corridor from {excursion.data.departureCity}
       </Heading>
@@ -348,7 +347,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
       <Eyebrow>{t.pages.detail.moreEscapesEyebrow}</Eyebrow>
       <Heading
         tag="h2"
-        variant="h3"
+        variant="h4"
       >
         {t.pages.detail.moreEscapesHeading}
       </Heading>
@@ -362,6 +361,5 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
       showControls={false}
       tours={serializedRelatedExcursions}
     />
-    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>

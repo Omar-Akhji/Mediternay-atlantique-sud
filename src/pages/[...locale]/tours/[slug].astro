@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
-import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
 import LineSidebar from "@/components/content/LineSidebar.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
@@ -355,7 +354,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
       <Eyebrow>Geographic Corridor</Eyebrow>
       <Heading
         tag="h2"
-        variant="h3"
+        variant="h4"
       >
         Key stops along this itinerary
       </Heading>
@@ -376,7 +375,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
       <Eyebrow>{t.pages.detail.relatedRoutesEyebrow}</Eyebrow>
       <Heading
         tag="h2"
-        variant="h3"
+        variant="h4"
       >
         {t.pages.detail.relatedRoutesHeading}
       </Heading>
@@ -388,6 +387,5 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
       showControls={false}
       tours={relatedTours.map((rel) => serializeTour(rel))}
     />
-    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>

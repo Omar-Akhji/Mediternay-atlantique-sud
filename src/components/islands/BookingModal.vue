@@ -658,8 +658,8 @@ onBeforeUnmount(() => {
     }
 
     & h2 {
-      font-size: clamp(1.25rem, calc(1rem + 1.15vw), 1.75rem);
-      line-height: 1.2;
+      font-size: clamp(1.0625rem, calc(0.95rem + 0.5vw), 1.3125rem);
+      line-height: 1.25;
       text-wrap: balance;
       overflow-wrap: break-word;
     }
@@ -684,7 +684,7 @@ onBeforeUnmount(() => {
     border: var(--border-width) solid var(--sahara-600);
     background-color: var(--sahara-100);
     color: var(--dark-900);
-    font-size: clamp(0.8125rem, calc(0.78rem + 0.2vw), 0.875rem);
+    font-size: 0.75rem;
     font-weight: var(--primary-semibold);
   }
 
@@ -722,7 +722,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     gap: 0.375rem;
     min-inline-size: 0;
-    font-size: clamp(0.8125rem, calc(0.78rem + 0.2vw), 0.875rem);
+    font-size: clamp(0.75rem, calc(0.72rem + 0.15vw), 0.8125rem);
     font-weight: var(--primary-medium);
     color: var(--dark-800);
   }
@@ -759,7 +759,7 @@ onBeforeUnmount(() => {
     }
 
     @media (width >= 48rem) {
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
     }
 
     &[aria-invalid="true"] {
@@ -797,7 +797,7 @@ onBeforeUnmount(() => {
     padding: 0;
     margin-block-end: 0.25rem;
     font-family: var(--primary-family);
-    font-size: clamp(0.6875rem, calc(0.65rem + 0.2vw), 0.75rem);
+    font-size: 0.6875rem;
     font-weight: var(--primary-semibold);
     color: var(--gold);
   }
@@ -815,7 +815,7 @@ onBeforeUnmount(() => {
 
     & .button_wrap {
       min-inline-size: 0;
-      font-size: clamp(0.8125rem, calc(0.78rem + 0.25vw), 0.9375rem);
+      font-size: 0.8125rem;
     }
   }
 }

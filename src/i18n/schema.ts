@@ -331,16 +331,6 @@ const bookingAsideSchema = z.object({
   perks: nonEmptyList.min(3),
 });
 
-const editorialMetaSchema = z.object({
-  aboutLabel: nonEmpty,
-  authorLabel: nonEmpty,
-  authorValue: nonEmpty,
-  faqLabel: nonEmpty,
-  methodText: nonEmpty,
-  reviewedLabel: nonEmpty,
-  transfersLabel: nonEmpty,
-});
-
 const contactDeskSchema = z.object({
   asideCopy: nonEmpty,
   callDesk: nonEmpty,
@@ -392,7 +382,6 @@ export const translationDictionarySchema = z.object({
   pages: pagesSchema,
   bookingModal: bookingModalSchema,
   bookingAside: bookingAsideSchema,
-  editorialMeta: editorialMetaSchema,
   contactDesk: contactDeskSchema,
   fleetShowcase: fleetShowcaseSchema,
 });

@@ -4,7 +4,6 @@ import type { CollectionEntry } from "astro:content";
 
 import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
-import EditorialMetaStrip from "@/components/content/EditorialMetaStrip.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import TourSnapshot from "@/components/content/TourSnapshot.astro";
@@ -244,6 +243,5 @@ const quickFacts = [
         {t.pages.detail.faq}
       </Button>
     </ButtonWrapper>
-    <EditorialMetaStrip {locale} />
   </Section>
 </BaseLayout>
