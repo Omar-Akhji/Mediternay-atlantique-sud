@@ -31,17 +31,29 @@ function isConsentRecord(value: unknown): value is ConsentRecord {
 }
 
 function syncLiveSummaries(record: ConsentRecord | null): void {
+  const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
+  const emptyTemplate =
+    banner?.dataset["summaryEmpty"]
+    ?? "No consent choice saved yet. Only essential storage is active until you choose an option.";
+  const savedTemplate =
+    banner?.dataset["summarySaved"]
+    ?? "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.";
+  const onLabel = banner?.dataset["statusOn"] ?? "enabled";
+  const offLabel = banner?.dataset["statusOff"] ?? "off";
+
   const summaries = document.querySelectorAll<HTMLElement>("[data-cookie-live-summary]");
   for (const el of summaries) {
     if (!record) {
-      el.textContent =
-        "No consent choice saved yet. Only essential storage is active until you choose an option.";
+      el.textContent = emptyTemplate;
       continue;
     }
-    const prefText = record.preferences ? "enabled" : "off";
-    const analyticsText = record.analytics ? "enabled" : "off";
+    const prefText = record.preferences ? onLabel : offLabel;
+    const analyticsText = record.analytics ? onLabel : offLabel;
     const dateText = record.updatedAt.slice(0, 10);
-    el.textContent = `Saved on ${dateText}: strictly necessary active, experience preferences ${prefText}, privacy-first analytics ${analyticsText}.`;
+    el.textContent = savedTemplate
+      .replaceAll("{date}", () => dateText)
+      .replaceAll("{preferences}", () => prefText)
+      .replaceAll("{analytics}", () => analyticsText);
   }
 }
 

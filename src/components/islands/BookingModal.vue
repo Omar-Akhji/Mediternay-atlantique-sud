@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
-import type { Locale } from "@/i18n/index.ts";
+import { formatMessage, formatPlural, getTranslations, type Locale } from "@/i18n/index.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 
 interface Props {
@@ -20,135 +20,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{ close: [] }>();
 
-const COPY = {
-  en: {
-    closeAria: "Close inquiry dialog",
-    copied: "Summary Copied",
-    copyBrief: "Copy Brief Text",
-    datesLabel: "Preferred dates",
-    editDetails: "Edit details",
-    emailLabel: "Email",
-    emailPlaceholder: "name@domain.com",
-    errDate: "Select a preferred start date.",
-    errEmail: "Enter a valid email address so we can reply.",
-    errName: "Enter your full name.",
-    fullNameLabel: "Full name",
-    fullNamePlaceholder: "Your full name",
-    headerTitle: "Request Private Itinerary",
-    notesLabel: "Message (optional)",
-    notesPlaceholder: "Dietary preferences, pacing, comfort level, special requests…",
-    openEmail: "Open in Email Client",
-    orWhatsapp: "Or Chat via WhatsApp",
-    personalLegend: "Personal details",
-    phoneLabel: "Phone / WhatsApp",
-    readyDescEnd: "directly to our Marrakech desk via WhatsApp, Email, or Copy below:",
-    readyDescStart: "Your private route brief for",
-    readyTitle: "Route Brief Ready to Send",
-    requiredTitle: "required",
-    sendWhatsapp: "Send via WhatsApp",
-    submitLabel: "Prepare Private Request",
-    travelerPlural: "travelers",
-    travelerSingular: "traveler",
-    travelersLabel: "Number of travelers",
-    tripLegend: "Trip details",
-  },
-  fr: {
-    closeAria: "Fermer la fenêtre de demande",
-    copied: "Récapitulatif copié",
-    copyBrief: "Copier le récapitulatif",
-    datesLabel: "Dates souhaitées",
-    editDetails: "Modifier les détails",
-    emailLabel: "E-mail",
-    emailPlaceholder: "nom@domaine.com",
-    errDate: "Sélectionnez une date de départ souhaitée.",
-    errEmail: "Saisissez une adresse e-mail valide pour recevoir notre réponse.",
-    errName: "Saisissez votre nom complet.",
-    fullNameLabel: "Nom complet",
-    fullNamePlaceholder: "Votre nom complet",
-    headerTitle: "Demander un itinéraire privé",
-    notesLabel: "Message (optionnel)",
-    notesPlaceholder: "Préférences alimentaires, rythme, confort, demandes particulières…",
-    openEmail: "Ouvrir dans votre messagerie",
-    orWhatsapp: "Ou écrire sur WhatsApp",
-    personalLegend: "Vos coordonnées",
-    phoneLabel: "Téléphone / WhatsApp",
-    readyDescEnd:
-      "directement à notre bureau de Marrakech par WhatsApp, e-mail ou copie ci-dessous :",
-    readyDescStart: "Votre demande privée pour",
-    readyTitle: "Demande prête à envoyer",
-    requiredTitle: "obligatoire",
-    sendWhatsapp: "Envoyer sur WhatsApp",
-    submitLabel: "Préparer ma demande privée",
-    travelerPlural: "voyageurs",
-    travelerSingular: "voyageur",
-    travelersLabel: "Nombre de voyageurs",
-    tripLegend: "Détails du voyage",
-  },
-  es: {
-    closeAria: "Cerrar ventana de consulta",
-    copied: "Resumen copiado",
-    copyBrief: "Copiar resumen",
-    datesLabel: "Fechas preferidas",
-    editDetails: "Editar detalles",
-    emailLabel: "Correo electrónico",
-    emailPlaceholder: "nombre@dominio.com",
-    errDate: "Seleccione una fecha de inicio preferida.",
-    errEmail: "Introduzca un correo electrónico válido para responderle.",
-    errName: "Introduzca su nombre completo.",
-    fullNameLabel: "Nombre completo",
-    fullNamePlaceholder: "Su nombre completo",
-    headerTitle: "Solicitar itinerario privado",
-    notesLabel: "Mensaje (opcional)",
-    notesPlaceholder: "Preferencias alimentarias, ritmo, categoría de alojamiento…",
-    openEmail: "Abrir en cliente de correo",
-    orWhatsapp: "O escribir por WhatsApp",
-    personalLegend: "Datos personales",
-    phoneLabel: "Teléfono / WhatsApp",
-    readyDescEnd: "directamente a nuestra oficina en Marrakech por WhatsApp, correo o copia:",
-    readyDescStart: "Su consulta privada para",
-    readyTitle: "Resumen listo para enviar",
-    requiredTitle: "obligatorio",
-    sendWhatsapp: "Enviar por WhatsApp",
-    submitLabel: "Preparar solicitud privada",
-    travelerPlural: "viajeros",
-    travelerSingular: "viajero",
-    travelersLabel: "Número de viajeros",
-    tripLegend: "Detalles del viaje",
-  },
-  de: {
-    closeAria: "Anfragefenster schließen",
-    copied: "Text kopiert",
-    copyBrief: "Anfrage kopieren",
-    datesLabel: "Wunschdaten",
-    editDetails: "Angaben bearbeiten",
-    emailLabel: "E-Mail",
-    emailPlaceholder: "name@domain.de",
-    errDate: "Bitte wählen Sie ein gewünschtes Startdatum.",
-    errEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    errName: "Bitte geben Sie Ihren vollständigen Namen ein.",
-    fullNameLabel: "Vollständiger Name",
-    fullNamePlaceholder: "Ihr vollständiger Name",
-    headerTitle: "Private Route anfragen",
-    notesLabel: "Nachricht (optional)",
-    notesPlaceholder: "Ernährungswünsche, Reisetempo, Hotelkategorie, besondere Wünsche…",
-    openEmail: "Im E-Mail-Programm öffnen",
-    orWhatsapp: "Oder per WhatsApp schreiben",
-    personalLegend: "Kontaktdaten",
-    phoneLabel: "Telefon / WhatsApp",
-    readyDescEnd: "direkt per WhatsApp, E-Mail oder Kopie an unser Büro in Marrakesch senden:",
-    readyDescStart: "Ihre private Routenanfrage für",
-    readyTitle: "Anfrage bereit zum Versand",
-    requiredTitle: "erforderlich",
-    sendWhatsapp: "Per WhatsApp senden",
-    submitLabel: "Private Anfrage vorbereiten",
-    travelerPlural: "Reisende",
-    travelerSingular: "Reisender",
-    travelersLabel: "Anzahl der Reisenden",
-    tripLegend: "Reisedetails",
-  },
-} as const;
-
-const copy = computed(() => COPY[props.locale]);
+const copy = computed(() => getTranslations(props.locale).bookingModal);
 
 function isValidEmail(raw: string): boolean {
   const trimmed = raw.trim();
@@ -186,11 +58,25 @@ const emailRef = ref<HTMLInputElement | null>(null);
 const dateTriggerRef = ref<{ focus: () => void } | null>(null);
 const statusRef = ref<HTMLElement | null>(null);
 const submitted = ref(false);
+const isSubmitting = ref(false);
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const copied = ref(false);
 const dialogRef = ref<HTMLDialogElement | null>(null);
 const closeBtnRef = ref<HTMLButtonElement | null>(null);
+
+const readyStatusText = computed(() =>
+  submitted.value ?
+    formatMessage(copy.value.readyStatusTemplate, { destination: destination.value })
+  : "",
+);
+
+const readyDescText = computed(() =>
+  formatMessage(copy.value.readyDescTemplate, {
+    destination: destination.value,
+    travelers: formatPlural(travelers.value, copy.value.travelersCount, props.locale),
+  }),
+);
 
 function clearFieldError(field: Exclude<InvalidField, null>) {
   if (invalidField.value === field) {
@@ -257,29 +143,37 @@ watch(
 
 // TODO: POST inquiry payload to backend endpoint when server dispatch is connected.
 async function handleSubmit() {
-  validationError.value = "";
-  invalidField.value = null;
-  if (!fullName.value.trim()) {
-    invalidField.value = "fullName";
-    validationError.value = copy.value.errName;
-    fullNameRef.value?.focus();
+  if (isSubmitting.value) {
     return;
   }
-  if (!isValidEmail(email.value)) {
-    invalidField.value = "email";
-    validationError.value = copy.value.errEmail;
-    emailRef.value?.focus();
-    return;
+  isSubmitting.value = true;
+  try {
+    validationError.value = "";
+    invalidField.value = null;
+    if (!fullName.value.trim()) {
+      invalidField.value = "fullName";
+      validationError.value = copy.value.errName;
+      fullNameRef.value?.focus();
+      return;
+    }
+    if (!isValidEmail(email.value)) {
+      invalidField.value = "email";
+      validationError.value = copy.value.errEmail;
+      emailRef.value?.focus();
+      return;
+    }
+    if (!date.value) {
+      invalidField.value = "date";
+      validationError.value = copy.value.errDate;
+      dateTriggerRef.value?.focus();
+      return;
+    }
+    submitted.value = true;
+    await nextTick();
+    statusRef.value?.focus();
+  } finally {
+    isSubmitting.value = false;
   }
-  if (!date.value) {
-    invalidField.value = "date";
-    validationError.value = copy.value.errDate;
-    dateTriggerRef.value?.focus();
-    return;
-  }
-  submitted.value = true;
-  await nextTick();
-  statusRef.value?.focus();
 }
 
 async function copySummary() {
@@ -291,17 +185,30 @@ async function copySummary() {
   }
 }
 
+let pointerDownOnBackdrop = false;
+
+function handleBackdropMouseDown(event: MouseEvent) {
+  pointerDownOnBackdrop = event.target === dialogRef.value;
+}
+
 function handleBackdropClick(event: MouseEvent) {
-  if (event.target === dialogRef.value) {
+  if (pointerDownOnBackdrop && event.target === dialogRef.value) {
     emit("close");
   }
+  pointerDownOnBackdrop = false;
 }
 
 onMounted(() => {
-  dialogRef.value?.addEventListener("click", handleBackdropClick);
+  const supportsClosedBy =
+    typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
+  if (!supportsClosedBy) {
+    dialogRef.value?.addEventListener("mousedown", handleBackdropMouseDown);
+    dialogRef.value?.addEventListener("click", handleBackdropClick);
+  }
 });
 
 onBeforeUnmount(() => {
+  dialogRef.value?.removeEventListener("mousedown", handleBackdropMouseDown);
   dialogRef.value?.removeEventListener("click", handleBackdropClick);
 });
 </script>
@@ -354,7 +261,7 @@ onBeforeUnmount(() => {
         aria-live="polite"
         aria-atomic="true"
       >
-        {{ submitted ? `Route summary ready to send for ${destination}.` : "" }}
+        {{ readyStatusText }}
       </div>
 
       <div
@@ -364,12 +271,7 @@ onBeforeUnmount(() => {
         class="booking-modal_success"
       >
         <p class="text-style-h5">{{ copy.readyTitle }}</p>
-        <p class="text-style-small">
-          {{ copy.readyDescStart }}
-          <strong>{{ destination }}</strong> ({{ travelers }}
-          {{ travelers === 1 ? copy.travelerSingular : copy.travelerPlural }})
-          {{ copy.readyDescEnd }}
-        </p>
+        <p class="text-style-small">{{ readyDescText }}</p>
         <div class="booking-modal_actions">
           <a
             :href="whatsappHref"
@@ -577,6 +479,7 @@ onBeforeUnmount(() => {
                 ref="dateTriggerRef"
                 v-model:start-date="date"
                 v-model:end-date="endDate"
+                :locale="props.locale"
                 :popover-id="datePopoverId"
                 :label-id="dateLabelId"
                 :invalid="invalidField === 'date'"
@@ -600,6 +503,7 @@ onBeforeUnmount(() => {
           <button
             type="submit"
             class="button_wrap is-full"
+            :disabled="isSubmitting"
           >
             <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
             <span

@@ -17,7 +17,8 @@
     "excursions": "Excursions",
     "customTrip": "Custom Trip",
     "transfers": "Transfers",
-    "contact": "Contact"
+    "contact": "Contact",
+    "breadcrumbAria": "Breadcrumb"
   },
   "footer": {
     "taglinePrefix": "Private Morocco routes designed directly on the ground with licensed transport and local historians.",
@@ -46,7 +47,8 @@
     "cookiePolicy": "Cookie Policy",
     "termsOfUse": "Terms of Use & CGV",
     "cookiePreferences": "Cookie Preferences",
-    "whatsappLabel": "WhatsApp"
+    "whatsappLabel": "WhatsApp",
+    "about": "About"
   },
   "whatsapp": {
     "floatLabel": "WhatsApp Desk",
@@ -71,7 +73,11 @@
     "analytics": "Measurement",
     "analyticsDesc": "Helps us understand which Moroccan routes and regions visitors inspect most.",
     "savePreferences": "Save preferences",
-    "readPolicy": "Read Cookie Policy"
+    "readPolicy": "Read Cookie Policy",
+    "liveSummaryEmpty": "No consent choice saved yet. Only essential storage is active until you choose an option.",
+    "liveSummarySaved": "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
+    "statusOn": "enabled",
+    "statusOff": "off"
   },
   "tourFilter": {
     "all": "All",
@@ -197,7 +203,13 @@
     "directPickupTag": "Direct Pickup",
     "circuitsCount": { "one": "{count} Circuit", "other": "{count} Circuits" },
     "fromCityTemplate": "From {city}",
-    "cityRoutesTemplate": "{city} Routes"
+    "cityRoutesTemplate": "{city} Routes",
+    "gatewayAlts": {
+      "marrakech": "Marrakech riad rooftops facing the High Atlas mountains at sunset",
+      "casablanca": "Morocco Atlantic coastline and sandstone sea arch at sunset",
+      "tangier": "Mediterranean turquoise cove along northern Morocco near Tangier",
+      "fes": "Golden-hour panoramic view of historic Fes El Bali medina rooftops"
+    }
   },
   "pages": {
     "tours": {
@@ -268,7 +280,8 @@
       "heroDescription": "Send your travel dates, arrival city, and route ideas. Our Marrakech and Tangier teams reply within 12 hours with a written proposal.",
       "heroCta": "Build Custom Trip",
       "formTitle": "Send a private inquiry",
-      "directTitle": "Speak with us directly"
+      "directTitle": "Speak with us directly",
+      "heroImageAlt": "Marrakech skyline and High Atlas mountain range at golden hour"
     },
     "detail": {
       "routeIndex": "Route index",
@@ -297,5 +310,102 @@
       "body": "The page you’re looking for may have moved, or the link that brought you here might be out of date.",
       "backHome": "Back to home"
     }
+  },
+  "bookingModal": {
+    "closeAria": "Close inquiry dialog",
+    "copied": "Summary Copied",
+    "copyBrief": "Copy Brief Text",
+    "datesLabel": "Preferred dates",
+    "editDetails": "Edit details",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@domain.com",
+    "errDate": "Select a preferred start date.",
+    "errEmail": "Enter a valid email address so we can reply.",
+    "errName": "Enter your full name.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Your full name",
+    "headerTitle": "Request Private Itinerary",
+    "notesLabel": "Message (optional)",
+    "notesPlaceholder": "Dietary preferences, pacing, comfort level, special requests…",
+    "openEmail": "Open in Email Client",
+    "orWhatsapp": "Or Chat via WhatsApp",
+    "personalLegend": "Personal details",
+    "phoneLabel": "Phone / WhatsApp",
+    "readyDescTemplate": "Your private route brief for {destination} ({travelers}) is ready to send directly to our Marrakech desk via WhatsApp, Email, or Copy below:",
+    "readyStatusTemplate": "Route summary ready to send for {destination}.",
+    "readyTitle": "Route Brief Ready to Send",
+    "requiredTitle": "required",
+    "sendWhatsapp": "Send via WhatsApp",
+    "submitLabel": "Prepare Private Request",
+    "travelersCount": {
+      "one": "{count} traveler",
+      "other": "{count} travelers"
+    },
+    "travelersLabel": "Number of travelers",
+    "tripLegend": "Trip details"
+  },
+  "bookingAside": {
+    "heading": "Find Us on TripAdvisor",
+    "scoreLabel": "Average guest rating",
+    "scoreSub": "Based on 180+ travellers",
+    "copy": "Read honest reviews and, if you prefer, request your reservation directly through our TripAdvisor listing.",
+    "perks": [
+      "Licensed drivers & certified city guides",
+      "Flexible daily departures & custom pickup from riads",
+      "Direct 24/7 on-trip assistance & transparent pricing"
+    ]
+  },
+  "editorialMeta": {
+    "authorLabel": "Prepared & road-checked by",
+    "authorValue": "Mediterany Atlantic Sud Marrakech Operations Desk",
+    "reviewedLabel": "Last reviewed",
+    "methodText": "Driving times, mountain pass timings, and EUR tariffs are verified directly with our local chauffeurs and partner riads.",
+    "aboutLabel": "How we operate",
+    "faqLabel": "Travel FAQ",
+    "transfersLabel": "Private transfers"
+  },
+  "contactDesk": {
+    "asideCopy": "From the Strait of Gibraltar to the Sahara dunes, every call and message goes straight to our local planners in Marrakech. Ask about real driving hours, seasonal passes, or custom routes.",
+    "callDesk": "Call Our Desk",
+    "deskHours": "Desk Hours",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@domain.com",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Your full name",
+    "inquiryLegend": "Inquiry details",
+    "messageLabel": "Tell us about your trip",
+    "messagePlaceholder": "Share your approximate travel dates, group size, arrival city, and any must-see regions…",
+    "officeDetails": "Office & Contact Details",
+    "openWhatsapp": "Open WhatsApp Chat",
+    "orWhatsapp": "Or Chat via WhatsApp",
+    "personalLegend": "Personal details",
+    "phoneLabel": "Phone",
+    "phoneWhatsappLabel": "Phone / WhatsApp",
+    "requiredTitle": "required",
+    "responseLabel": "Response Desk",
+    "responseValue": "<12h · Email & WhatsApp",
+    "routesLabel": "Routes Covered",
+    "routesValue": "Tangier to Dakhla",
+    "selectTopic": "Select a topic…",
+    "submitLabel": "Prepare Inquiry Brief",
+    "topicLabel": "Topic",
+    "topics": [
+      "Custom Multi-Day Morocco Tour",
+      "Sahara Desert Expedition",
+      "Mediterranean North or Atlantic South Route",
+      "Day Trips & Excursions",
+      "Private Airport / Inter-City Transfer",
+      "Group / Retreat / Partnership Inquiry"
+    ]
+  },
+  "fleetShowcase": {
+    "eyebrow": "Private touring fleet, scroll to turn and inspect cabin",
+    "tabsAria": "Vehicle inspection stages",
+    "stageFront": "Front Studio",
+    "stageSide": "Opposite Side & Specs",
+    "stageCabin": "Inside Cabin",
+    "viewFront": "Front 3/4 Studio",
+    "viewSide": "Turned Rear-Side Profile",
+    "viewCabin": "6-Seat Perforated Leather Lounge"
   }
 }

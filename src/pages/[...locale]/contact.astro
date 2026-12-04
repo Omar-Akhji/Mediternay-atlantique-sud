@@ -54,7 +54,7 @@ const schema = [
     ctaLabel={t.pages.contact.heroCta}
     description={t.pages.contact.heroDescription}
     image={heroMarrakech}
-    imageAlt="Marrakech skyline and High Atlas mountain range at golden hour"
+    imageAlt={t.pages.contact.heroImageAlt}
     kicker={t.pages.contact.heroKicker}
     pageNumber="06"
     title={t.pages.contact.heroTitle}
@@ -95,6 +95,9 @@ const schema = [
       </Heading>
       <Paragraph maxWidth={64}>{t.pages.customTrip.heroDescription}</Paragraph>
     </ContentWrapper>
-    <CustomTripWizard client:visible={{ rootMargin: "200px" }} />
+    <CustomTripWizard
+      client:visible={{ rootMargin: "200px" }}
+      {locale}
+    />
   </Section>
 </BaseLayout>

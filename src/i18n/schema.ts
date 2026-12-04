@@ -4,7 +4,14 @@ const nonEmpty = z.string().min(1);
 const nonEmptyList = z.array(nonEmpty);
 const stringRecord = z.record(z.string(), z.string());
 
-const pluralFormsSchema = z.object({ one: nonEmpty, other: nonEmpty, zero: nonEmpty.optional() });
+const pluralFormsSchema = z.object({
+  few: nonEmpty.optional(),
+  many: nonEmpty.optional(),
+  one: nonEmpty,
+  other: nonEmpty,
+  two: nonEmpty.optional(),
+  zero: nonEmpty.optional(),
+});
 
 const heroSlideTranslationSchema = z.object({
   alt: nonEmpty,
@@ -29,6 +36,7 @@ const navSchema = z.object({
   ariaLanguageHeader: nonEmpty,
   ariaLanguageHero: nonEmpty,
   ariaLanguageFooter: nonEmpty,
+  breadcrumbAria: nonEmpty,
   skipToContent: nonEmpty,
   home: nonEmpty,
   tours: nonEmpty,
@@ -67,6 +75,7 @@ const footerSchema = z.object({
   termsOfUse: nonEmpty,
   cookiePreferences: nonEmpty,
   whatsappLabel: nonEmpty,
+  about: nonEmpty,
 });
 
 const whatsappSchema = z.object({
@@ -94,6 +103,10 @@ const cookieSchema = z.object({
   analyticsDesc: nonEmpty,
   savePreferences: nonEmpty,
   readPolicy: nonEmpty,
+  liveSummaryEmpty: nonEmpty,
+  liveSummarySaved: nonEmpty,
+  statusOn: nonEmpty,
+  statusOff: nonEmpty,
 });
 
 const tourFilterSchema = z.object({
@@ -154,6 +167,12 @@ const homeSchema = z.object({
   circuitsCount: pluralFormsSchema,
   fromCityTemplate: nonEmpty,
   cityRoutesTemplate: nonEmpty,
+  gatewayAlts: z.object({
+    marrakech: nonEmpty,
+    casablanca: nonEmpty,
+    tangier: nonEmpty,
+    fes: nonEmpty,
+  }),
 });
 
 const toursPageSchema = z.object({
@@ -230,6 +249,7 @@ const contactPageSchema = z.object({
   heroCta: nonEmpty,
   formTitle: nonEmpty,
   directTitle: nonEmpty,
+  heroImageAlt: nonEmpty,
 });
 
 const detailPageSchema = z.object({
@@ -272,6 +292,94 @@ const pagesSchema = z.object({
   notFound: notFoundPageSchema,
 });
 
+const bookingModalSchema = z.object({
+  closeAria: nonEmpty,
+  copied: nonEmpty,
+  copyBrief: nonEmpty,
+  datesLabel: nonEmpty,
+  editDetails: nonEmpty,
+  emailLabel: nonEmpty,
+  emailPlaceholder: nonEmpty,
+  errDate: nonEmpty,
+  errEmail: nonEmpty,
+  errName: nonEmpty,
+  fullNameLabel: nonEmpty,
+  fullNamePlaceholder: nonEmpty,
+  headerTitle: nonEmpty,
+  notesLabel: nonEmpty,
+  notesPlaceholder: nonEmpty,
+  openEmail: nonEmpty,
+  orWhatsapp: nonEmpty,
+  personalLegend: nonEmpty,
+  phoneLabel: nonEmpty,
+  readyDescTemplate: nonEmpty,
+  readyStatusTemplate: nonEmpty,
+  readyTitle: nonEmpty,
+  requiredTitle: nonEmpty,
+  sendWhatsapp: nonEmpty,
+  submitLabel: nonEmpty,
+  travelersCount: pluralFormsSchema,
+  travelersLabel: nonEmpty,
+  tripLegend: nonEmpty,
+});
+
+const bookingAsideSchema = z.object({
+  heading: nonEmpty,
+  scoreLabel: nonEmpty,
+  scoreSub: nonEmpty,
+  copy: nonEmpty,
+  perks: nonEmptyList.min(3),
+});
+
+const editorialMetaSchema = z.object({
+  aboutLabel: nonEmpty,
+  authorLabel: nonEmpty,
+  authorValue: nonEmpty,
+  faqLabel: nonEmpty,
+  methodText: nonEmpty,
+  reviewedLabel: nonEmpty,
+  transfersLabel: nonEmpty,
+});
+
+const contactDeskSchema = z.object({
+  asideCopy: nonEmpty,
+  callDesk: nonEmpty,
+  deskHours: nonEmpty,
+  emailLabel: nonEmpty,
+  emailPlaceholder: nonEmpty,
+  fullNameLabel: nonEmpty,
+  fullNamePlaceholder: nonEmpty,
+  inquiryLegend: nonEmpty,
+  messageLabel: nonEmpty,
+  messagePlaceholder: nonEmpty,
+  officeDetails: nonEmpty,
+  openWhatsapp: nonEmpty,
+  orWhatsapp: nonEmpty,
+  personalLegend: nonEmpty,
+  phoneLabel: nonEmpty,
+  phoneWhatsappLabel: nonEmpty,
+  requiredTitle: nonEmpty,
+  responseLabel: nonEmpty,
+  responseValue: nonEmpty,
+  routesLabel: nonEmpty,
+  routesValue: nonEmpty,
+  selectTopic: nonEmpty,
+  submitLabel: nonEmpty,
+  topicLabel: nonEmpty,
+  topics: nonEmptyList.min(1),
+});
+
+const fleetShowcaseSchema = z.object({
+  eyebrow: nonEmpty,
+  tabsAria: nonEmpty,
+  stageFront: nonEmpty,
+  stageSide: nonEmpty,
+  stageCabin: nonEmpty,
+  viewFront: nonEmpty,
+  viewSide: nonEmpty,
+  viewCabin: nonEmpty,
+});
+
 export const translationDictionarySchema = z.object({
   site: siteSchema,
   nav: navSchema,
@@ -282,6 +390,11 @@ export const translationDictionarySchema = z.object({
   hero: heroSchema,
   home: homeSchema,
   pages: pagesSchema,
+  bookingModal: bookingModalSchema,
+  bookingAside: bookingAsideSchema,
+  editorialMeta: editorialMetaSchema,
+  contactDesk: contactDeskSchema,
+  fleetShowcase: fleetShowcaseSchema,
 });
 
 export type HeroSlideTranslation = z.infer<typeof heroSlideTranslationSchema>;

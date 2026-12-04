@@ -388,10 +388,10 @@
   --button-text-hover: var(--dark-900);
   --button-shadow: var(--shadow-button-dark);
   --button-shadow-hover: var(--shadow-button-dark-hover);
-  --button-2-background: color-mix(in srgb, var(--light-100) 8%, transparent);
+  --button-2-background: color-mix(in srgb, var(--light-100) 8%, var(--background));
   --button-2-border: color-mix(in srgb, var(--light-100) 24%, transparent);
   --button-2-text: var(--light-100);
-  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, var(--background));
   --button-2-border-hover: color-mix(in srgb, var(--sahara-400) 56%, transparent);
   --button-2-text-hover: var(--light-100);
   --button-2-badge: color-mix(in srgb, var(--light-100) 14%, transparent);
@@ -429,10 +429,10 @@
   --button-text-hover: var(--dark-900);
   --button-shadow: var(--shadow-button-dark);
   --button-shadow-hover: var(--shadow-button-dark-hover);
-  --button-2-background: color-mix(in srgb, var(--light-100) 8%, transparent);
+  --button-2-background: color-mix(in srgb, var(--light-100) 8%, var(--background));
   --button-2-border: color-mix(in srgb, var(--light-100) 24%, transparent);
   --button-2-text: var(--light-100);
-  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, transparent);
+  --button-2-background-hover: color-mix(in srgb, var(--light-100) 14%, var(--background));
   --button-2-border-hover: color-mix(in srgb, var(--sahara-300) 56%, transparent);
   --button-2-text-hover: var(--light-100);
   --button-2-badge: color-mix(in srgb, var(--light-100) 14%, transparent);
@@ -822,5 +822,28 @@ h6,
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  .theme-light,
+  .theme-dark .theme-invert,
+  .theme-brand .theme-invert {
+    --text: var(--dark-950);
+    --text-2: var(--dark-900);
+    --border: color-mix(in lab, var(--text) 48%, transparent);
+    --button-2-border: var(--dark-950);
+    --focus-width: 0.1875rem;
+  }
+
+  .theme-dark,
+  .theme-light .theme-invert,
+  .theme-brand {
+    --text: oklch(100% 0 0deg);
+    --text-2: var(--light-100);
+    --border: color-mix(in lab, var(--text) 56%, transparent);
+    --button-2-border: var(--light-100);
+    --focus-width: 0.1875rem;
   }
 }

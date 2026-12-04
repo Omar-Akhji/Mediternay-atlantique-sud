@@ -1,8 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
-import { formatPrice } from "@/data/morocco.ts";
+import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/index.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
+
+interface Props {
+  locale?: Locale;
+}
+
+const props = withDefaults(defineProps<Props>(), { locale: "en" });
+
+const formatPrice = (eurAmount: number): string => formatLocalePrice(eurAmount, props.locale);
 
 interface RegionOption {
   readonly id: string;
@@ -87,6 +95,7 @@ const email = ref("");
 const phone = ref("");
 const notes = ref("");
 const submitted = ref(false);
+const isSubmitting = ref(false);
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const selectionHint = ref("");
@@ -108,7 +117,10 @@ const notesId = `${wizardDateUid}-notes`;
 const errorNameId = `${wizardDateUid}-error-name`;
 const errorEmailId = `${wizardDateUid}-error-email`;
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+const dateFormatter = computed(
+  () =>
+    new Intl.DateTimeFormat(LOCALE_META[props.locale].bcp47, { month: "short", day: "numeric" }),
+);
 
 function parseIsoDate(iso: string): Date | null {
   const [year, month, day] = iso.split("-", 3).map(Number);
@@ -127,7 +139,7 @@ function parseIsoDate(iso: string): Date | null {
 
 function formatIsoDay(iso: string): string {
   const parsed = parseIsoDate(iso);
-  return parsed ? dateFormatter.format(parsed) : iso;
+  return parsed ? dateFormatter.value.format(parsed) : iso;
 }
 
 const formattedDateRange = computed(() => {
@@ -270,29 +282,37 @@ function selectStep(next: number) {
 
 // Submit hands off to email/WhatsApp dispatch cleanly until a backend endpoint is wired.
 async function handleSubmit() {
-  validationError.value = "";
-  invalidField.value = null;
-  if (!fullName.value.trim()) {
-    invalidField.value = "fullName";
-    validationError.value = "Enter your full name before preparing your proposal.";
-    step.value = 4;
-    await nextTick();
-    fullNameRef.value?.focus();
+  if (isSubmitting.value) {
     return;
   }
-  if (!email.value.trim() || !email.value.includes("@")) {
-    invalidField.value = "email";
-    validationError.value = "Enter a valid email address so we can reply with a quote.";
-    step.value = 4;
+  isSubmitting.value = true;
+  try {
+    validationError.value = "";
+    invalidField.value = null;
+    if (!fullName.value.trim()) {
+      invalidField.value = "fullName";
+      validationError.value = "Enter your full name before preparing your proposal.";
+      step.value = 4;
+      await nextTick();
+      fullNameRef.value?.focus();
+      return;
+    }
+    if (!email.value.trim() || !email.value.includes("@")) {
+      invalidField.value = "email";
+      validationError.value = "Enter a valid email address so we can reply with a quote.";
+      step.value = 4;
+      await nextTick();
+      emailRef.value?.focus();
+      return;
+    }
+    copied.value = false;
+    copyStatus.value = "";
+    submitted.value = true;
     await nextTick();
-    emailRef.value?.focus();
-    return;
+    statusRef.value?.focus();
+  } finally {
+    isSubmitting.value = false;
   }
-  copied.value = false;
-  copyStatus.value = "";
-  submitted.value = true;
-  await nextTick();
-  statusRef.value?.focus();
 }
 
 async function copyBlueprint() {
@@ -750,6 +770,7 @@ async function copyBlueprint() {
               <BookingDateRangePicker
                 v-model:start-date="startDate"
                 v-model:end-date="endDate"
+                :locale="props.locale"
                 :popover-id="wizardDatePopoverId"
                 :label-id="wizardDateLabelId"
                 @save="syncDaysFromRange"

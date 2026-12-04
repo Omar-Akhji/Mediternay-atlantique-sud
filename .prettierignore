@@ -16,3 +16,5 @@ scratch/
 tsconfig.tsbuildinfo
 .eslintcache
 .stylelintcache
+playwright-report/
+test-results/

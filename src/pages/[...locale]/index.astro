@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 
 import destFes from "@/assets/images/dest-fes-imperial.webp";
@@ -9,15 +11,14 @@ import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
-import logoSvg from "@/assets/logo/logo.svg";
 import Button from "@/components/Button.astro";
-import Icon from "@/components/media/Icon.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import DesertComparisonSection from "@/components/content/DesertComparisonSection.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import TrustStrip from "@/components/content/TrustStrip.astro";
+import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import FleetTourneoShowcase from "@/components/islands/FleetTourneoShowcase.vue";
 import HeroStage from "@/components/islands/HeroStage.vue";
@@ -51,28 +52,29 @@ const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
 const gatewayImages = {
-  marrakech: {
-    image: heroMarrakech,
-    alt: "Marrakech riad rooftops facing the High Atlas mountains at sunset",
-  },
-  casablanca: {
-    image: heroAtlantic,
-    alt: "Morocco Atlantic coastline and sandstone sea arch at sunset",
-  },
-  tangier: {
-    image: heroMed,
-    alt: "Mediterranean turquoise cove along northern Morocco near Tangier",
-  },
-  fes: {
-    image: destFes,
-    alt: "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
-  },
+  marrakech: { image: heroMarrakech, alt: t.home.gatewayAlts.marrakech },
+  casablanca: { image: heroAtlantic, alt: t.home.gatewayAlts.casablanca },
+  tangier: { image: heroMed, alt: t.home.gatewayAlts.tangier },
+  fes: { image: destFes, alt: t.home.gatewayAlts.fes },
 } as const;
 
-const [rawDestinations, gatewayEntries] = await Promise.all([
-  getCollection("destinations"),
-  getCollection("gateways"),
-]);
+async function buildHeroResponsiveImage(src: ImageMetadata) {
+  const [avif, webp] = await Promise.all([
+    getImage({ src, widths: [640, 1024, 1600], format: "avif", quality: "mid" }),
+    getImage({ src, widths: [640, 1024, 1600], format: "webp", quality: "high" }),
+  ]);
+  return { avifSrcset: avif.srcSet.attribute, webpSrcset: webp.srcSet.attribute, src: webp.src };
+}
+
+const [rawDestinations, gatewayEntries, saharaImg, medImg, marrakechImg, atlanticImg] =
+  await Promise.all([
+    getCollection("destinations"),
+    getCollection("gateways"),
+    buildHeroResponsiveImage(heroSahara),
+    buildHeroResponsiveImage(heroMed),
+    buildHeroResponsiveImage(heroMarrakech),
+    buildHeroResponsiveImage(heroAtlantic),
+  ]);
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
 const gateways = gatewayEntries.map((entry) => entry.data);
 
@@ -92,9 +94,11 @@ const homeSchema = [
     <link
       as="image"
       fetchpriority="high"
-      href={heroSahara.src}
+      href={saharaImg.src}
+      imagesizes="100vw"
+      imagesrcset={saharaImg.avifSrcset}
       rel="preload"
-      type="image/webp"
+      type="image/avif"
     />
     <link
       href="https://maps.google.com"
@@ -106,17 +110,16 @@ const homeSchema = [
   <HeroStage
     client:load
     images={{
-      sahara: heroSahara.src,
-      mediterranean: heroMed.src,
-      marrakech: heroMarrakech.src,
-      atlantic: heroAtlantic.src,
+      sahara: saharaImg,
+      mediterranean: medImg,
+      marrakech: marrakechImg,
+      atlantic: atlanticImg,
     }}
     {locale}
   >
-    <Icon
+    <BrandLogo
       slot="logo"
-      src={logoSvg}
-      variant="full-width"
+      variant="nav"
     />
     <LanguageSwitcher
       ariaLabel={t.nav.ariaLanguageHero}
@@ -176,6 +179,7 @@ const homeSchema = [
 
   <!-- Six Moroccan Regions -->
   <Section
+    class="cv-auto"
     paddingBottom="medium"
     paddingTop="medium"
     theme="dark"
@@ -202,6 +206,7 @@ const homeSchema = [
 
   <!-- Interactive Morocco Corridor & Transit Map -->
   <Section
+    class="cv-auto"
     paddingBottom="medium"
     paddingTop="medium"
     theme="light"
@@ -215,6 +220,7 @@ const homeSchema = [
 
   <!-- Sahara & Desert Comparison (AEO / GEO Answer Block) -->
   <Section
+    class="cv-auto"
     id="desert-comparison"
     paddingBottom="medium"
     paddingTop="medium"
@@ -234,12 +240,14 @@ const homeSchema = [
       client:visible={{ rootMargin: "300px" }}
       frontSrc={fleetFront.src}
       interiorSrc={fleetInterior.src}
+      {locale}
       sideSrc={fleetSide.src}
     />
   </Section>
 
   <!-- Departure Gateways -->
   <Section
+    class="cv-auto"
     id="gateways"
     paddingBottom="medium"
     paddingTop="medium"

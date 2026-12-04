@@ -1,17 +1,29 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
 import { HERO_SLIDES } from "@/data/morocco.ts";
 import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
-import BookingModal from "./BookingModal.vue";
+
+interface ResponsiveHeroImage {
+  readonly avifSrcset: string;
+  readonly src: string;
+  readonly webpSrcset: string;
+}
 
 interface Props {
-  images: { sahara: string; mediterranean: string; marrakech: string; atlantic: string };
+  images: {
+    atlantic: ResponsiveHeroImage;
+    marrakech: ResponsiveHeroImage;
+    mediterranean: ResponsiveHeroImage;
+    sahara: ResponsiveHeroImage;
+  };
   locale?: Locale;
   logoSrc?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), { locale: "en", logoSrc: "" });
+
+const BookingModal = defineAsyncComponent(async () => await import("./BookingModal.vue"));
 
 const t = computed(() => getTranslations(props.locale));
 const localizedSlides = computed(() =>
@@ -36,6 +48,7 @@ const AUTOPLAY_INTERVAL_MS = 4000;
 
 const activeIndex = ref(0);
 const bookingOpen = ref(false);
+const hasOpenedBooking = ref(false);
 const userPaused = ref(false);
 const reducedMotion = ref(false);
 const documentHidden = ref(false);
@@ -91,6 +104,7 @@ function nextSlide() {
 }
 
 function openBooking() {
+  hasOpenedBooking.value = true;
   bookingOpen.value = true;
 }
 
@@ -165,7 +179,7 @@ const topNavLinks = computed(() => [
         <button
           type="button"
           class="travel-hero_arrow-btn"
-          aria-label="Next destination slide"
+          :aria-label="t.hero.nextSlideAria"
           @click="nextSlide"
         >
           <svg
@@ -186,7 +200,7 @@ const topNavLinks = computed(() => [
           type="button"
           class="travel-hero_pause-btn"
           :aria-pressed="userPaused"
-          :aria-label="userPaused ? 'Resume slide rotation' : 'Pause slide rotation'"
+          :aria-label="userPaused ? t.hero.playLabel : t.hero.pauseLabel"
           @click="toggleAutoplay"
         >
           <svg
@@ -250,8 +264,8 @@ const topNavLinks = computed(() => [
             :src="logoSrc"
             :alt="SITE_NAME"
             class="travel-hero_logo"
-            width="180"
-            height="44"
+            width="48"
+            height="48"
           />
         </slot>
       </a>
@@ -291,20 +305,34 @@ const topNavLinks = computed(() => [
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
-      <img
+      <picture
         v-for="(slide, idx) in localizedSlides"
         :key="slide.id"
-        :src="props.images[slide.imageKey]"
-        :alt="slide.alt"
-        :aria-hidden="idx !== activeIndex"
-        class="travel-hero_bg"
-        :class="{ 'is-active': idx === activeIndex }"
-        width="1600"
-        height="900"
-        :loading="idx === 0 ? 'eager' : 'lazy'"
-        :fetchpriority="idx === 0 ? 'high' : undefined"
-        decoding="async"
-      />
+        class="travel-hero_picture"
+      >
+        <source
+          type="image/avif"
+          :srcset="props.images[slide.imageKey].avifSrcset"
+          sizes="100vw"
+        />
+        <source
+          type="image/webp"
+          :srcset="props.images[slide.imageKey].webpSrcset"
+          sizes="100vw"
+        />
+        <img
+          :src="props.images[slide.imageKey].src"
+          :alt="slide.alt"
+          :aria-hidden="idx !== activeIndex"
+          class="travel-hero_bg"
+          :class="{ 'is-active': idx === activeIndex }"
+          width="1600"
+          height="900"
+          :loading="idx === 0 ? 'eager' : 'lazy'"
+          :fetchpriority="idx === 0 ? 'high' : undefined"
+          :decoding="idx === 0 ? 'sync' : 'async'"
+        />
+      </picture>
       <!-- Signature 6388967.psd 50% frosted-blur left canvas over photo -->
       <div
         class="travel-hero_blur-pane"
@@ -518,7 +546,9 @@ const topNavLinks = computed(() => [
     </div>
 
     <BookingModal
+      v-if="hasOpenedBooking"
       :open="bookingOpen"
+      :locale="props.locale"
       :initial-destination="activeSlide.destination"
       @close="bookingOpen = false"
     />
@@ -749,6 +779,10 @@ const topNavLinks = computed(() => [
       grid-row: 2;
       min-height: min(44rem, 86svh);
     }
+  }
+
+  .travel-hero_picture {
+    display: contents;
   }
 
   .travel-hero_bg {

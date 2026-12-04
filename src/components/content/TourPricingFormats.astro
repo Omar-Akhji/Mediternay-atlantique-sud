@@ -10,9 +10,9 @@ interface Props extends HTMLAttributes<"section"> {
   pricingTitle?: string;
   /** Note describing what is included. */
   priceNote?: string;
-  /** Heading for the two tour format cards. */
+  /** Heading for the tour format table. */
   formatComparisonTitle?: string;
-  /** Price label for the Private VIP option. */
+  /** Price label for the Private departure option. */
   priceLabel: string;
 }
 
@@ -47,39 +47,61 @@ const {
 
       <div class="pricing-formats_section">
         <h4 class="pricing-formats_subheading">{formatComparisonTitle}</h4>
-        <div class="pricing-formats_grid">
-          <article class="pricing-formats_card is-featured">
-            <div>
-              <div class="pricing-formats_card-head">
-                <h4 class="pricing-formats_card-title">Private departure</h4>
-                <span class="pricing-formats_badge is-gold">Dedicated vehicle</span>
-              </div>
-              <p class="pricing-formats_card-desc">
-                Dedicated air-conditioned vehicle, personal driver-guide, flexible departure times
-                and custom scenic photo stops.
-              </p>
-            </div>
-            <div class="pricing-formats_card-foot">
-              <span class="pricing-formats_foot-label">Personal Driver &amp; 4x4</span>
-              <span class="pricing-formats_foot-price is-gold">{priceLabel}</span>
-            </div>
-          </article>
+        <div class="pricing-formats_table-wrap">
+          <table class="pricing-formats_table">
+            <caption class="sr-only">{formatComparisonTitle}</caption>
+            <tbody>
+              <tr>
+                <th
+                  class="pricing-formats_cell pricing-formats_head-cell is-featured"
+                  scope="col"
+                >
+                  <div class="pricing-formats_card-head">
+                    <span class="pricing-formats_card-title">Private departure</span>
+                    <span class="pricing-formats_badge is-gold">Dedicated vehicle</span>
+                  </div>
+                </th>
+                <th
+                  class="pricing-formats_cell pricing-formats_head-cell"
+                  scope="col"
+                >
+                  <div class="pricing-formats_card-head">
+                    <span class="pricing-formats_card-title">Small-Group Shared</span>
+                    <span class="pricing-formats_badge">Budget-Friendly</span>
+                  </div>
+                </th>
+              </tr>
 
-          <article class="pricing-formats_card">
-            <div>
-              <div class="pricing-formats_card-head">
-                <h4 class="pricing-formats_card-title">Small-Group Shared</h4>
-                <span class="pricing-formats_badge">Budget-Friendly</span>
-              </div>
-              <p class="pricing-formats_card-desc">
-                Join a small scheduled group of 8 to 14 travelers with guaranteed departures.
-              </p>
-            </div>
-            <div class="pricing-formats_card-foot">
-              <span class="pricing-formats_foot-label">Group departures</span>
-              <span class="pricing-formats_foot-price">Inquire via WhatsApp</span>
-            </div>
-          </article>
+              <tr>
+                <td class="pricing-formats_cell pricing-formats_desc-cell is-featured">
+                  <p class="pricing-formats_card-desc">
+                    Dedicated air-conditioned vehicle, personal driver-guide, flexible departure
+                    times and custom scenic photo stops.
+                  </p>
+                </td>
+                <td class="pricing-formats_cell pricing-formats_desc-cell">
+                  <p class="pricing-formats_card-desc">
+                    Join a small scheduled group of 8 to 14 travelers with guaranteed departures.
+                  </p>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="pricing-formats_cell pricing-formats_foot-cell is-featured">
+                  <div class="pricing-formats_card-foot">
+                    <span class="pricing-formats_foot-label">Personal Driver &amp; 4x4</span>
+                    <span class="pricing-formats_foot-price is-gold">{priceLabel}</span>
+                  </div>
+                </td>
+                <td class="pricing-formats_cell pricing-formats_foot-cell">
+                  <div class="pricing-formats_card-foot">
+                    <span class="pricing-formats_foot-label">Group departures</span>
+                    <span class="pricing-formats_foot-price">Inquire via WhatsApp</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -118,8 +140,8 @@ const {
     }
 
     .pricing-formats_section {
-      border-top: var(--border-width) solid var(--border);
-      padding-top: 1.5rem;
+      border-block-start: var(--border-width) solid var(--border);
+      padding-block-start: 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
@@ -134,30 +156,46 @@ const {
       margin: 0;
     }
 
-    .pricing-formats_grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+    .pricing-formats_table-wrap {
+      inline-size: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-block: var(--border-width) solid var(--border);
+    }
 
-      @media (width < 48rem) {
-        grid-template-columns: 1fr;
+    .pricing-formats_table {
+      inline-size: 100%;
+      min-inline-size: 32rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    .pricing-formats_cell {
+      padding-block: var(--fib-sm);
+      padding-inline: var(--fib-sm);
+      border-block-end: var(--border-width) solid var(--border);
+      border-inline-start: var(--border-width) solid var(--border);
+      vertical-align: top;
+      text-align: start;
+      background-color: var(--background);
+
+      @media (width >= 48rem) {
+        padding-block: var(--fib-md);
+        padding-inline: var(--fib-md);
+      }
+
+      &:first-child {
+        border-inline-start: 0;
+      }
+
+      &.is-featured {
+        background-color: var(--background-3);
       }
     }
 
-    .pricing-formats_card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.125rem;
-      border-radius: var(--card-inner-radius);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background);
-
-      &.is-featured {
-        border: 0.125rem solid color-mix(in sRGB, var(--gold) 45%, transparent);
-        background-color: var(--background-3);
-      }
+    .pricing-formats_table tbody tr:last-child .pricing-formats_cell {
+      border-block-end: 0;
     }
 
     .pricing-formats_card-head {
@@ -166,19 +204,17 @@ const {
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding-bottom: 0.625rem;
-      border-bottom: var(--border-width) solid var(--border);
     }
 
     .pricing-formats_card-title {
       font-size: 0.9375rem;
       font-weight: var(--primary-semibold);
       color: var(--text);
-      margin: 0;
     }
 
     .pricing-formats_badge {
-      padding: 0.2rem 0.625rem;
+      padding-block: 0.2rem;
+      padding-inline: 0.625rem;
       border-radius: var(--radius-round);
       border: var(--border-width) solid var(--border);
       background-color: var(--background-2);
@@ -198,15 +234,13 @@ const {
       font-size: var(--text-small);
       line-height: 1.55;
       color: var(--text-2);
-      margin: 0.625rem 0 0;
+      margin: 0;
     }
 
     .pricing-formats_card-foot {
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
-      padding-top: 0.625rem;
-      border-top: var(--border-width) solid var(--border);
       font-family: var(--mono-family);
     }
 

@@ -1,0 +1,127 @@
+---
+import logoMarkUrl from "@/assets/logo/waba-trips-mark.svg?url";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Surface context: compact light nav pill or spacious dark footer. */
+  variant?: "nav" | "footer";
+}
+
+const { render = true, variant = "nav" } = Astro.props;
+const isFooter = variant === "footer";
+const markSize = isFooter ? 72 : 44;
+---
+
+{render && (
+  <span
+    aria-hidden="true"
+    class:list={["brand-logo", `brand-logo--${variant}`]}
+  >
+    <img
+      alt=""
+      class="brand-logo_mark"
+      decoding="async"
+      height={markSize}
+      loading={isFooter ? "lazy" : "eager"}
+      src={logoMarkUrl}
+      width={markSize}
+    />
+    <span class="brand-logo_text">
+      <span class="brand-logo_title">WABA TRIPS</span>
+      <span class="brand-logo_subtitle">ATLAS · MEDITERRANEAN · SAHARA · NORD-SUD</span>
+    </span>
+  </span>
+)}
+
+<style is:global>
+  @layer components {
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-inline-size: 0;
+    }
+
+    .brand-logo_mark {
+      display: block;
+      flex: none;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+
+    .brand-logo_text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1875rem;
+      min-inline-size: 0;
+      text-align: start;
+    }
+
+    .brand-logo_title {
+      font-family: var(--primary-family);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-logo_subtitle {
+      font-family: var(--primary-family);
+      font-weight: var(--primary-bold);
+      letter-spacing: 0.055em;
+      line-height: 1.15;
+    }
+
+    /* Compact lockup for the light floating navigation pill */
+    .brand-logo--nav {
+      gap: 0.5rem;
+
+      & .brand-logo_mark {
+        inline-size: clamp(2.5rem, calc(2.25rem + 0.5vi), 2.875rem);
+        block-size: clamp(2.5rem, calc(2.25rem + 0.5vi), 2.875rem);
+      }
+
+      & .brand-logo_title {
+        font-size: clamp(1rem, calc(0.9rem + 0.35vi), 1.1875rem);
+        color: #ad5531;
+      }
+
+      & .brand-logo_subtitle {
+        font-size: 0.5625rem;
+        color: #3e453b;
+        white-space: nowrap;
+
+        @media (width < 36rem) {
+          display: none;
+        }
+      }
+    }
+
+    /* Spacious high-contrast lockup for the dark petrol footer */
+    .brand-logo--footer {
+      gap: 0.875rem;
+
+      & .brand-logo_mark {
+        inline-size: 4.5rem;
+        block-size: 4.5rem;
+      }
+
+      & .brand-logo_text {
+        gap: 0.3125rem;
+      }
+
+      & .brand-logo_title {
+        font-size: clamp(1.25rem, calc(1.1rem + 0.5vi), 1.5rem);
+        color: var(--light-100);
+      }
+
+      & .brand-logo_subtitle {
+        font-size: 0.6875rem;
+        color: var(--sahara-300);
+        letter-spacing: 0.07em;
+        line-height: 1.3;
+      }
+    }
+  }
+</style>

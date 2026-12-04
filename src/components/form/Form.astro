@@ -150,6 +150,19 @@ const content = await slotContent(Astro.slots);
     >
       {resolvedError}
     </p>
+    <noscript>
+      <div class="form_noscript text-style-small">
+        <a href={`mailto:${BUSINESS_INFO.email}`}>{ui.openEmail}</a>
+        {" · "}
+        <a
+          href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {ui.openWhatsapp}
+        </a>
+      </div>
+    </noscript>
   </div>
 )}
 
@@ -170,6 +183,7 @@ const content = await slotContent(Astro.slots);
     const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
 
     let lastBriefText = "";
+    let isSending = false;
 
     copyBtn?.addEventListener("click", async () => {
       if (!lastBriefText) {
@@ -193,6 +207,10 @@ const content = await slotContent(Astro.slots);
     });
 
     fields.addEventListener("submit", async (event) => {
+      if (isSending) {
+        event.preventDefault();
+        return;
+      }
       const endpoint = form.dataset["endpoint"];
 
       if (!fields.checkValidity()) {
@@ -201,6 +219,7 @@ const content = await slotContent(Astro.slots);
       }
 
       event.preventDefault();
+      isSending = true;
       form.dataset["state"] = "sending";
       if (submit) {
         submit.disabled = true;
@@ -241,12 +260,14 @@ const content = await slotContent(Astro.slots);
           }
         }
         form.dataset["state"] = "sent";
+        isSending = false;
         if (submit) {
           submit.disabled = false;
         }
         statusBox?.focus();
       } catch {
         form.dataset["state"] = "failed";
+        isSending = false;
         if (submit) {
           submit.disabled = false;
         }
@@ -337,6 +358,17 @@ const content = await slotContent(Astro.slots);
     .form_wrap[data-state="failed"] .form_note-failed {
       display: block;
       color: var(--text);
+    }
+
+    .form_noscript {
+      margin-block-start: var(--space-3);
+      color: var(--text);
+
+      & a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     }
   }
 </style>

@@ -132,23 +132,23 @@ const TOUR_TAB_TITLES: Record<string, string> = {
 
 const TOUR_META_DESCRIPTIONS: Record<string, string> = {
   "agadir-to-marrakech-sahara-4-days":
-    "4-day private Morocco tour from Agadir to Marrakech via Taroudant, Taliouine saffron country, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 560.",
+    "4-day private Morocco tour from Agadir to Marrakech via Taroudant, Taliouine saffron country, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 395.",
   "atlas-and-sahara-4-days-marrakech":
-    "4-day private Marrakech to Merzouga desert tour via Ait Benhaddou, Todra Gorge, Erg Chebbi camp, and the Draa Valley with an unhurried return. From EUR 540.",
+    "4-day private Marrakech to Merzouga desert tour via Ait Benhaddou, Todra Gorge, Erg Chebbi camp, and the Draa Valley with an unhurried return. From EUR 360.",
   "casablanca-to-marrakech-sahara-6-days":
-    "6-day private Casablanca to Marrakech tour linking Rabat, Chefchaouen, Volubilis, guided Fes, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 780.",
+    "6-day private Casablanca to Marrakech tour linking Rabat, Chefchaouen, Volubilis, guided Fes, Erg Chebbi Sahara dunes, and Ait Benhaddou. From EUR 590.",
   "erg-chigaga-wild-sahara-3-days":
-    "3-day private 4x4 expedition from Marrakech to wild Erg Chigaga dunes via Draa Valley, M'Hamid off-road tracks, and dry Lake Iriqui. From EUR 520.",
+    "3-day private 4x4 expedition from Marrakech to wild Erg Chigaga dunes via Draa Valley, M'Hamid off-road tracks, and dry Lake Iriqui. From EUR 340.",
   "fes-to-marrakech-sahara-3-days":
-    "3-day private one-way Fes to Marrakech Sahara tour via Middle Atlas cedar woods, Ziz Valley, Erg Chebbi dunes, Todra Gorge, and Ait Benhaddou. From EUR 430.",
+    "3-day private one-way Fes to Marrakech Sahara tour via Middle Atlas cedar woods, Ziz Valley, Erg Chebbi dunes, Todra Gorge, and Ait Benhaddou. From EUR 310.",
   "grand-morocco-circuit-10-days":
-    "10-day private Morocco grand circuit from Marrakech through Erg Chebbi Sahara, Fes, Volubilis, Chefchaouen, Rabat, and Casablanca. From EUR 1,290.",
+    "10-day private Morocco grand circuit from Marrakech through Erg Chebbi Sahara, Fes, Volubilis, Chefchaouen, Rabat, and Casablanca. From EUR 980.",
   "imperial-cities-chefchaouen-5-days":
-    "5-day private Imperial Cities and Chefchaouen tour from Casablanca linking Hassan II Mosque, Rabat, Rif blue lanes, Volubilis, Meknes, and Fes. From EUR 640.",
+    "5-day private Imperial Cities and Chefchaouen tour from Casablanca linking Hassan II Mosque, Rabat, Rif blue lanes, Volubilis, Meknes, and Fes. From EUR 490.",
   "sahara-erg-chebbi-3-days-marrakech":
-    "3-day private Marrakech to Merzouga Sahara tour across Tizi n'Tichka pass, Ait Benhaddou, Dades Valley, and Erg Chebbi dunes with desert camp. From EUR 410.",
+    "3-day private Marrakech to Merzouga Sahara tour across Tizi n'Tichka pass, Ait Benhaddou, Dades Valley, and Erg Chebbi dunes with desert camp. From EUR 295.",
   "tangier-to-marrakech-north-7-days":
-    "7-day private north-to-south Morocco tour from Tangier through Tetouan, Chefchaouen, Volubilis, Fes, Middle Atlas cedar woods, and Marrakech. From EUR 890.",
+    "7-day private north-to-south Morocco tour from Tangier through Tetouan, Chefchaouen, Volubilis, Fes, Middle Atlas cedar woods, and Marrakech. From EUR 690.",
 };
 
 const pageTabTitle =
@@ -383,7 +383,6 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
     </ContentWrapper>
     <TourFilter
       basePath={localizePath("/tours", locale)}
-      client:visible={{ rootMargin: "200px" }}
       headingTag="h3"
       {locale}
       showControls={false}

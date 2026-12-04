@@ -7,13 +7,13 @@ import { resolveLocale, type Locale } from "@/i18n/index.ts";
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Two-digit chapter index displayed above the contrast folio. */
+  /** Two-digit chapter index displayed above the coverage table. */
   chapterNumber?: string;
-  /** List of included services rendered inside the deep petrol-teal monograph plate. */
+  /** List of included services rendered in the first table column. */
   included: readonly string[];
-  /** List of excluded costs rendered in the open alabaster ledger column. */
+  /** List of excluded costs rendered in the second table column. */
   excluded: readonly string[];
-  /** Optional practical field notes rendered beneath exclusions. */
+  /** Optional practical field notes rendered beneath the table. */
   goodToKnow?: readonly string[];
   /** Optional ID prefix for accessible headings. */
   idPrefix?: string;
@@ -62,9 +62,10 @@ const {
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const copy = COPY[locale];
+const hasTable = included.length > 0 || excluded.length > 0;
 ---
 
-{render && (included.length > 0 || excluded.length > 0 || goodToKnow.length > 0) && (
+{render && (hasTable || goodToKnow.length > 0) && (
   <div
     class:list={["trip-folio_wrap", className]}
     {...rest}
@@ -79,86 +80,117 @@ const copy = COPY[locale];
       </h3>
     </div>
 
-    <div class="trip-folio_grid">
-      {included.length > 0 && (
-        <section
-          aria-labelledby={`${idPrefix}-included-heading`}
-          class="trip-folio_dark theme-dark"
-        >
-          <div class="trip-folio_col-head">
-            <h4
-              class="trip-folio_col-title text-style-h4"
-              id={`${idPrefix}-included-heading`}
-            >
-              {copy.includedTitle}
-            </h4>
-          </div>
-          <ul
-            class="trip-folio_list"
-            role="list"
-          >
-            {included.map((item) => (
-              <li class="trip-folio_item">
-                <CheckIcon class="trip-folio_mark" />
-                <span class="trip-folio_text">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <div class="trip-folio_light">
-        {excluded.length > 0 && (
-          <section
-            aria-labelledby={`${idPrefix}-excluded-heading`}
-            class="trip-folio_block"
-          >
-            <h4
-              class="trip-folio_sub-title text-style-h5"
-              id={`${idPrefix}-excluded-heading`}
-            >
-              {copy.excludedTitle}
-            </h4>
-            <ul
-              class="trip-folio_list"
-              role="list"
-            >
-              {excluded.map((item) => (
-                <li class="trip-folio_item">
-                  <span
-                    aria-hidden="true"
-                    class="trip-folio_minus"
-                  />
-                  <span class="trip-folio_text is-muted">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {goodToKnow.length > 0 && (
-          <section
-            aria-labelledby={`${idPrefix}-advisories-heading`}
-            class="trip-folio_block is-notes"
-          >
-            <h4
-              class="trip-folio_sub-title text-style-h5"
-              id={`${idPrefix}-advisories-heading`}
-            >
-              {copy.goodToKnowTitle}
-            </h4>
-            <ul
-              class="trip-folio_list"
-              role="list"
-            >
-              {goodToKnow.map((item) => (
-                <li class="trip-folio_note-item">{item}</li>
-              ))}
-            </ul>
-          </section>
-        )}
+    {hasTable && (
+      <div class="trip-folio_table-wrap">
+        <table class="trip-folio_table">
+          <caption class="sr-only">{copy.heading}</caption>
+          <thead>
+            <tr>
+              {included.length > 0 && (
+                <th
+                  class="trip-folio_cell trip-folio_th is-included theme-dark"
+                  id={`${idPrefix}-included-heading`}
+                  scope="col"
+                >
+                  {copy.includedTitle}
+                </th>
+              )}
+              {excluded.length > 0 && (
+                <th
+                  class="trip-folio_cell trip-folio_th"
+                  id={`${idPrefix}-excluded-heading`}
+                  scope="col"
+                >
+                  {copy.excludedTitle}
+                </th>
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {included.length > 0 && (
+                <td class="trip-folio_cell is-included theme-dark">
+                  <ul
+                    class="trip-folio_list"
+                    role="list"
+                  >
+                    {included.map((item) => (
+                      <li class="trip-folio_item">
+                        <CheckIcon class="trip-folio_mark" />
+                        <span class="trip-folio_text">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              )}
+              {excluded.length > 0 && (
+                <td class="trip-folio_cell">
+                  <ul
+                    class="trip-folio_list"
+                    role="list"
+                  >
+                    {excluded.map((item) => (
+                      <li class="trip-folio_item">
+                        <svg
+                          aria-hidden="true"
+                          class="trip-folio_close solar solar-close-broken"
+                          fill="none"
+                          focusable="false"
+                          height="24"
+                          stroke-width="1.5"
+                          viewBox="0 0 24 24"
+                          width="24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M19.0068 5L15.5068 8.5"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M12.0068 12L5.00684 19"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M19 19L5 5"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                        <span class="trip-folio_text is-muted">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              )}
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+    )}
+
+    {goodToKnow.length > 0 && (
+      <section
+        aria-labelledby={`${idPrefix}-advisories-heading`}
+        class="trip-folio_block is-notes"
+      >
+        <h4
+          class="trip-folio_sub-title text-style-h5"
+          id={`${idPrefix}-advisories-heading`}
+        >
+          {copy.goodToKnowTitle}
+        </h4>
+        <ul
+          class="trip-folio_list"
+          role="list"
+        >
+          {goodToKnow.map((item) => (
+            <li class="trip-folio_note-item">{item}</li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 )}
 
@@ -202,46 +234,49 @@ const copy = COPY[locale];
       color: var(--text);
     }
 
-    /* Single-column stack: Included, then Not included, then Good to know */
-    .trip-folio_grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--fib-lg);
-      align-items: start;
+    .trip-folio_table-wrap {
+      inline-size: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-block: var(--border-width) solid var(--border);
     }
 
-    .trip-folio_dark {
-      padding: var(--fib-lg);
-      border-radius: var(--radius-main);
-      border: var(--border-width) solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
+    .trip-folio_table {
+      inline-size: 100%;
+      min-inline-size: 34rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: start;
     }
 
-    .trip-folio_col-head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
+    .trip-folio_cell {
+      padding-block: var(--fib-sm);
+      padding-inline: var(--fib-sm);
+      border-block-end: var(--border-width) solid var(--border);
+      border-inline-start: var(--border-width) solid var(--border);
+      vertical-align: top;
+      text-align: start;
+      background-color: var(--background);
+
+      @media (width >= 48rem) {
+        padding-block: var(--fib-md);
+        padding-inline: var(--fib-md);
+      }
+
+      &:first-child {
+        border-inline-start: 0;
+      }
     }
 
-    .trip-folio_kicker {
-      margin: 0;
-      font-family: var(--primary-family);
-      font-size: 0.75rem;
+    .trip-folio_table tbody .trip-folio_cell {
+      border-block-end: 0;
+    }
+
+    .trip-folio_th {
+      font-size: 0.9375rem;
       font-weight: var(--primary-semibold);
-      color: var(--gold);
-    }
-
-    .trip-folio_col-title {
-      margin: 0 0 var(--fib-xs);
+      line-height: 1.35;
       color: var(--text);
-    }
-
-    .trip-folio_light {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-lg);
     }
 
     .trip-folio_block {
@@ -276,18 +311,18 @@ const copy = COPY[locale];
     }
 
     .trip-folio_mark {
-      width: 1.125rem;
-      height: 1.125rem;
-      margin-top: 0.1875rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      margin-block-start: 0.1875rem;
       color: var(--gold);
       flex: none;
     }
 
-    .trip-folio_minus {
-      width: 0.75rem;
-      height: 0.125rem;
-      margin-top: 0.6875rem;
-      background-color: var(--text-2);
+    .trip-folio_close {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      margin-block-start: 0.1875rem;
+      color: var(--text-2);
       flex: none;
     }
 

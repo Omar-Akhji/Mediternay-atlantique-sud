@@ -18,8 +18,8 @@
   "highlights": [
     "Visit the sea-edge marble courtyard and interior of Hassan II Mosque in Casablanca",
     "Walk Rabat's Hassan Tower esplanade, Mausoleum of Mohammed V, and Kasbah of the Udayas",
-    "Spend an afternoon and overnight inside Chefchaouen's blue Rif Mountain alleys",
-    "Explore the Roman mosaics of Volubilis and Sultan Moulay Ismail's gates in Meknes",
+    "Spend an afternoon, sunset at the Spanish Mosque, and overnight inside Chefchaouen's blue Rif alleys",
+    "Explore the Roman mosaics of Volubilis, hillside Moulay Idriss Zerhoun, and Meknes's Heri es-Souani",
     "Full guided day through Fes El Bali covering Bou Inania Madrasa, tanneries, and craft quarters",
     "Short daily driving legs suited to travelers who prefer cities and history over long desert stretches"
   ],
@@ -59,21 +59,21 @@
       "title": "Arrival in Casablanca → Hassan II Mosque",
       "driveTime": "45 min (CMN airport transfer)",
       "overnight": "Hotel in Casablanca",
-      "description": "Your driver meets your flight at Casablanca Mohammed V Airport (CMN) or your cruise terminal. Depending on landing time, visit the Corniche promenade and the Hassan II Mosque (guided interior visits run at fixed morning and early-afternoon slots outside prayer hours) before checking in."
+      "description": "Your driver meets your flight at Casablanca Mohammed V Airport (CMN) or your cruise terminal. Depending on landing time, visit the Corniche promenade and the Hassan II Mosque (guided interior visits run at fixed morning and early-afternoon slots outside prayer hours; late-day arrivals can visit the mosque at 09:00 on Day 2 before driving north)."
     },
     {
       "day": 2,
       "title": "Casablanca → Rabat → Chefchaouen",
-      "driveTime": "4h 45m (approx. 340 km total)",
+      "driveTime": "5h 15m (approx. 340 km total)",
       "overnight": "Riad or hotel in Chefchaouen",
-      "description": "Drive north along the Atlantic expressway to Rabat for stops at the 12th-century Hassan Tower, the Mausoleum of Mohammed V, and the blue-and-white lanes of the Kasbah of the Udayas overlooking the Bou Regreg river mouth. After lunch, turn inland toward Ouazzane and climb into the Rif foothills to reach Chefchaouen by late afternoon."
+      "description": "Drive north along the Atlantic expressway to Rabat for stops at the 12th-century Hassan Tower, the Mausoleum of Mohammed V, and the blue-and-white lanes of the Kasbah of the Udayas overlooking the Bou Regreg river mouth. After lunch, turn inland past Ouazzane into the Rif foothills to reach Chefchaouen in time for Outa El Hammam square, Ras El Maa spring, and sunset from the hillside Spanish Mosque."
     },
     {
       "day": 3,
       "title": "Chefchaouen → Volubilis → Meknes → Fes",
-      "driveTime": "4h 15m (approx. 240 km)",
+      "driveTime": "4h 30m (approx. 255 km)",
       "overnight": "Medina riad in Fes",
-      "description": "Take an early morning stroll through Chefchaouen's steep blue alleys before the tour buses arrive, then head south through olive hills to the Roman ruins of Volubilis. Walk among intact floor mosaics and triumphal arches before pausing in Meknes to see Bab Mansour and the royal granaries, continuing 60 km east into Fes."
+      "description": "Take an early morning stroll through Chefchaouen's steep blue alleys before day-trippers arrive, then head south through olive hills to the UNESCO Roman ruins of Volubilis and nearby hillside Moulay Idriss Zerhoun. Walk among intact floor mosaics and triumphal arches before pausing in Meknes to see Place El Hedim, Bab Mansour, and Sultan Moulay Ismail's Heri es-Souani royal granaries, continuing 65 km east into Fes."
     },
     {
       "day": 4,
@@ -85,9 +85,9 @@
     {
       "day": 5,
       "title": "Fes Departure Transfer (or Highway Return to Casablanca)",
-      "driveTime": "30 min to FEZ Airport (or 3h 30m to CMN)",
+      "driveTime": "30 min to FEZ Airport (or 3h 45m / 315 km to CMN)",
       "overnight": "Drop-off at Fes-Saiss Airport, train station, or Casablanca",
-      "description": "Enjoy a slow riad breakfast on the rooftop before your private transfer to Fes-Saiss Airport (FEZ) or ONCF rail station. If your international flight departs Casablanca, we run a direct toll-highway transfer straight to CMN timed to your check-in window."
+      "description": "Enjoy a slow riad breakfast on the rooftop before your private transfer to Fes-Saiss Airport (FEZ) or ONCF rail station. If your international flight departs Casablanca, we run a direct A2 toll-highway transfer straight to CMN timed to your check-in window (book an afternoon or evening flight for a comfortable margin)."
     }
   ],
   "included": [
@@ -99,14 +99,14 @@
   ],
   "excluded": [
     "Lunches, dinners, and beverages",
-    "Monument tickets (Hassan II Mosque interior, Volubilis, Fes madrasas)",
+    "Monument tickets (Hassan II Mosque interior, Volubilis, Meknes granaries, Fes madrasas)",
     "Optional return transfer from Fes to Casablanca Airport if departing CMN",
     "Tips for driver and city guide"
   ],
   "goodToKnow": [
-    "Hassan II Mosque interior tours require modest dress (shoulders and knees covered) and run on set morning/early-afternoon schedules.",
+    "Hassan II Mosque interior tours require modest dress (shoulders and knees covered) and run on set schedules outside prayer hours (note reduced Friday midday slots).",
     "Chefchaouen and Fes El Bali are stepped pedestrian medinas; comfortable grip-sole walking shoes matter more than dress shoes.",
-    "Adding a fast return transfer from Fes back to Casablanca CMN takes about 3.5 hours on the A2 toll highway."
+    "Adding a direct return transfer from Fes back to Casablanca CMN takes about 3h 45m (315 km) on the A2 toll highway."
   ],
   "accommodationTiers": [
     {
@@ -127,15 +127,15 @@
   "faqs": [
     {
       "question": "Is this itinerary built around history and cities with no Sahara driving?",
-      "answer": "Yes. It focuses on architecture, Roman ruins, medinas, and northern mountain scenery with daily drives under five hours. If you also want Erg Chebbi dunes, look at the 6-day Casablanca-to-Marrakech tour."
+      "answer": "Yes. It focuses on architecture, Roman ruins, medinas, and northern mountain scenery with daily drives around five hours or less. If you also want Erg Chebbi dunes, look at the 6-day Casablanca-to-Marrakech tour."
     },
     {
       "question": "Can we return to Casablanca Airport on Day 5 instead of flying out of Fes?",
-      "answer": "Yes. The A2 toll highway links Fes straight to Casablanca Mohammed V Airport in about 3.5 hours, so we can drop you directly at your terminal for an afternoon or evening flight."
+      "answer": "Yes. The A2 toll highway links Fes straight to Casablanca Mohammed V Airport in about 3h 45m (315 km), so we can drop you directly at your terminal for an afternoon or evening flight."
     },
     {
       "question": "How much actual walking time do we get in Chefchaouen?",
-      "answer": "Arriving in late afternoon on Day 2 gives you golden-hour light across the blue steps plus dinner on Outa El Hammam square, and Day 3 leaves the quiet morning hours free before leaving for Volubilis around 10:30."
+      "answer": "Arriving in late afternoon on Day 2 gives you golden-hour light across the blue steps, Ras El Maa, and dinner on Outa El Hammam square, and Day 3 leaves the quiet morning hours free before leaving for Volubilis around 10:30."
     },
     {
       "question": "Does the tariff cover an official local guide in Fes?",

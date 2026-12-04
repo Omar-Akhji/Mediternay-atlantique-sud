@@ -17,7 +17,8 @@
     "excursions": "Ausflüge",
     "customTrip": "Wunschreise",
     "transfers": "Transfers",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "breadcrumbAria": "Brotkrümelnavigation"
   },
   "footer": {
     "taglinePrefix": "Private Marokko-Routen direkt vor Ort geplant, mit lizenzierten Fahrzeugen und staatlich geprüften Kulturführern.",
@@ -46,7 +47,8 @@
     "cookiePolicy": "Cookie-Richtlinie",
     "termsOfUse": "AGB & Nutzungsbedingungen",
     "cookiePreferences": "Cookie-Einstellungen",
-    "whatsappLabel": "WhatsApp"
+    "whatsappLabel": "WhatsApp",
+    "about": "Über uns"
   },
   "whatsapp": {
     "floatLabel": "WhatsApp-Beratung",
@@ -71,7 +73,11 @@
     "analytics": "Reichweitenmessung",
     "analyticsDesc": "Hilft uns zu verstehen, welche marokkanischen Routen und Regionen Besucher am häufigsten ansehen.",
     "savePreferences": "Auswahl speichern",
-    "readPolicy": "Cookie-Richtlinie lesen"
+    "readPolicy": "Cookie-Richtlinie lesen",
+    "liveSummaryEmpty": "Noch keine Auswahl gespeichert. Bis zu Ihrer Wahl bleibt nur essenzieller Speicher aktiv.",
+    "liveSummarySaved": "Gespeichert am {date}: Essenziell aktiv, Präferenzen {preferences}, Messung {analytics}.",
+    "statusOn": "aktiviert",
+    "statusOff": "aus"
   },
   "tourFilter": {
     "all": "Alle",
@@ -197,7 +203,13 @@
     "directPickupTag": "Direktabholung",
     "circuitsCount": { "one": "{count} Route", "other": "{count} Routen" },
     "fromCityTemplate": "Ab {city}",
-    "cityRoutesTemplate": "{city}-Routen"
+    "cityRoutesTemplate": "{city}-Routen",
+    "gatewayAlts": {
+      "marrakech": "Riad-Dachterrassen in Marrakesch mit Blick auf den Hohen Atlas bei Sonnenuntergang",
+      "casablanca": "Marokkanische Atlantikküste und Sandsteinbogen im Abendlicht",
+      "tangier": "Türkisfarbene Mittelmeerbucht in Nordmarokko nahe Tanger",
+      "fes": "Panoramablick in der goldenen Stunde über die historische Medina von Fès El Bali"
+    }
   },
   "pages": {
     "tours": {
@@ -268,7 +280,8 @@
       "heroDescription": "Senden Sie uns Ihre Reisedaten, Ihren Ankunftsort und Ihre Routenwünsche. Unser Team in Marrakesch und Tanger antwortet innerhalb von 12 Stunden mit einem schriftlichen Vorschlag.",
       "heroCta": "Wunschreise planen",
       "formTitle": "Private Anfrage senden",
-      "directTitle": "Direkt mit uns sprechen"
+      "directTitle": "Direkt mit uns sprechen",
+      "heroImageAlt": "Skyline von Marrakesch und Hoher Atlas in der goldenen Stunde"
     },
     "detail": {
       "routeIndex": "Routenindex",
@@ -297,5 +310,102 @@
       "body": "Die gesuchte Seite wurde möglicherweise verschoben oder der verwendete Link ist nicht mehr aktuell.",
       "backHome": "Zurück zur Startseite"
     }
+  },
+  "bookingModal": {
+    "closeAria": "Anfragefenster schließen",
+    "copied": "Text kopiert",
+    "copyBrief": "Anfrage kopieren",
+    "datesLabel": "Wunschdaten",
+    "editDetails": "Angaben bearbeiten",
+    "emailLabel": "E-Mail",
+    "emailPlaceholder": "name@domain.de",
+    "errDate": "Bitte wählen Sie ein gewünschtes Startdatum.",
+    "errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "errName": "Bitte geben Sie Ihren vollständigen Namen ein.",
+    "fullNameLabel": "Vollständiger Name",
+    "fullNamePlaceholder": "Ihr vollständiger Name",
+    "headerTitle": "Private Route anfragen",
+    "notesLabel": "Nachricht (optional)",
+    "notesPlaceholder": "Ernährungswünsche, Reisetempo, Hotelkategorie, besondere Wünsche…",
+    "openEmail": "Im E-Mail-Programm öffnen",
+    "orWhatsapp": "Oder per WhatsApp schreiben",
+    "personalLegend": "Kontaktdaten",
+    "phoneLabel": "Telefon / WhatsApp",
+    "readyDescTemplate": "Ihre private Routenanfrage für {destination} ({travelers}) kann direkt per WhatsApp, E-Mail oder Kopie an unser Büro in Marrakesch gesendet werden:",
+    "readyStatusTemplate": "Routenübersicht für {destination} versandbereit.",
+    "readyTitle": "Anfrage bereit zum Versand",
+    "requiredTitle": "erforderlich",
+    "sendWhatsapp": "Per WhatsApp senden",
+    "submitLabel": "Private Anfrage vorbereiten",
+    "travelersCount": {
+      "one": "{count} Reisender",
+      "other": "{count} Reisende"
+    },
+    "travelersLabel": "Anzahl der Reisenden",
+    "tripLegend": "Reisedetails"
+  },
+  "bookingAside": {
+    "heading": "Finden Sie uns auf TripAdvisor",
+    "scoreLabel": "Durchschnittliche Gästebewertung",
+    "scoreSub": "Basierend auf über 180 Reisenden",
+    "copy": "Lesen Sie unabhängige Bewertungen und senden Sie Ihre Anfrage auf Wunsch direkt über unser TripAdvisor-Profil.",
+    "perks": [
+      "Lizenzierte Fahrer & staatlich zertifizierte Stadtführer",
+      "Flexible tägliche Abfahrten & Abholung direkt am Riad",
+      "Persönliche 24/7-Betreuung vor Ort & transparente Euro-Preise"
+    ]
+  },
+  "editorialMeta": {
+    "authorLabel": "Erstellt und vor Ort geprüft durch",
+    "authorValue": "Betriebsbüro Mediterany Atlantic Sud, Marrakesch",
+    "reviewedLabel": "Zuletzt geprüft",
+    "methodText": "Fahrzeiten, Gebirgspässe und Euro-Tarife werden direkt mit unseren Fahrern vor Ort und Partner-Riads abgeglichen.",
+    "aboutLabel": "Arbeitsweise",
+    "faqLabel": "Marokko-FAQ",
+    "transfersLabel": "Privattransfers"
+  },
+  "contactDesk": {
+    "asideCopy": "Von der Straße von Gibraltar bis zu den Dünen der Sahara geht jede Anfrage direkt an unser Team in Marrakesch. Fragen Sie nach realistischen Fahrzeiten, Pässen oder Maßrouten.",
+    "callDesk": "Unser Büro anrufen",
+    "deskHours": "Bürozeiten",
+    "emailLabel": "E-Mail",
+    "emailPlaceholder": "name@domain.de",
+    "fullNameLabel": "Vollständiger Name",
+    "fullNamePlaceholder": "Ihr vollständiger Name",
+    "inquiryLegend": "Angaben zur Anfrage",
+    "messageLabel": "Erzählen Sie uns von Ihrer Reise",
+    "messagePlaceholder": "Nennen Sie ungefähre Reisedaten, Gruppengröße, Ankunftsstadt und gewünschte Regionen…",
+    "officeDetails": "Büro & Kontaktdaten",
+    "openWhatsapp": "WhatsApp öffnen",
+    "orWhatsapp": "Oder per WhatsApp schreiben",
+    "personalLegend": "Kontaktdaten",
+    "phoneLabel": "Telefon",
+    "phoneWhatsappLabel": "Telefon / WhatsApp",
+    "requiredTitle": "erforderlich",
+    "responseLabel": "Antwortzeit",
+    "responseValue": "<12h · E-Mail & WhatsApp",
+    "routesLabel": "Routengebiet",
+    "routesValue": "Tanger bis Dakhla",
+    "selectTopic": "Thema wählen…",
+    "submitLabel": "Anfrage vorbereiten",
+    "topicLabel": "Thema",
+    "topics": [
+      "Individuelle Privatrundreise durch Marokko",
+      "Sahara-Wüstenexpedition",
+      "Mittelmeer-Norden oder Atlantik-Süden",
+      "Tagesausflüge & Exkursionen",
+      "Privater Flughafen- / Städte-Transfer",
+      "Gruppen- / Retreat- / Partneranfrage"
+    ]
+  },
+  "fleetShowcase": {
+    "eyebrow": "Private Tourenflotte, scrollen zum Drehen und Kabinenblick",
+    "tabsAria": "Fahrzeugansichten",
+    "stageFront": "Frontansicht",
+    "stageSide": "Seitenprofil & Daten",
+    "stageCabin": "Innenraum",
+    "viewFront": "3/4-Frontansicht Studio",
+    "viewSide": "Gedrehtes Seitenprofil",
+    "viewCabin": "6-Sitzer-Lounge aus perforiertem Leder"
   }
 }

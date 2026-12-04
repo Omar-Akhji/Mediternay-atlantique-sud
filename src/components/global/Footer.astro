@@ -1,5 +1,5 @@
 ---
-import logo from "@/assets/logo/logo.svg";
+import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
@@ -7,7 +7,6 @@ import LetterIcon from "@/components/icons/LetterIcon.astro";
 import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
 import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
-import Icon from "@/components/media/Icon.astro";
 import { BUSINESS_INFO, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -24,13 +23,7 @@ const t = getTranslations(locale);
 
 const currentYear = new Date().getFullYear();
 const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
-const aboutLabels: Record<Locale, string> = {
-  en: "About",
-  fr: "À propos",
-  es: "Nosotros",
-  de: "Über uns",
-};
-const aboutLabel = aboutLabels[locale];
+const aboutLabel = t.footer.about;
 
 const primaryFooterGroups = [
   {
@@ -88,10 +81,7 @@ const primaryFooterGroups = [
               class="footer_logo"
               href={localizePath("/", locale)}
             >
-              <Icon
-                src={logo}
-                variant="full-width"
-              />
+              <BrandLogo variant="footer" />
             </a>
             <div class="footer_brand-card">
               <p class="footer_tagline text-style-small">
@@ -403,18 +393,16 @@ const primaryFooterGroups = [
     }
 
     .footer_logo {
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
+      align-items: flex-start;
       justify-content: flex-end;
-      gap: 0.5rem;
-      width: 13.5rem;
-      max-width: 100%;
+      gap: 0.625rem;
+      inline-size: fit-content;
+      max-inline-size: 100%;
       color: var(--light-100);
+      text-decoration: none;
       transition: opacity var(--hover-duration) var(--ease-snappy);
-
-      @media (width >= 64rem) {
-        min-block-size: 3.25rem;
-      }
 
       &::after {
         content: "";
@@ -425,7 +413,7 @@ const primaryFooterGroups = [
 
       @media (hover: hover) {
         &:hover {
-          opacity: 0.78;
+          opacity: 0.82;
         }
       }
     }

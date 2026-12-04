@@ -274,6 +274,7 @@ const speculationRules = JSON.stringify({
 />
 {jsonLd.map((json) => (
   <script
+    /* eslint-disable-next-line astro/no-set-html-directive -- Escaped JSON-LD payload (`<` -> `\u003c`) */
     set:html={json}
     type="application/ld+json"
   />
@@ -281,6 +282,7 @@ const speculationRules = JSON.stringify({
 {!isNoindex && (
   /* eslint-disable-next-line astro/no-unsafe-inline-scripts -- Inert JSON Speculation Rules block */
   <script
+    /* eslint-disable-next-line astro/no-set-html-directive -- Escaped static Speculation Rules JSON */
     set:html={speculationRules}
     type="speculationrules"
   />

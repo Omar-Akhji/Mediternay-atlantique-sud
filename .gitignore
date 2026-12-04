@@ -40,6 +40,8 @@ skills-lock.json
 .eslintcache
 .stylelintcache
 tsconfig.tsbuildinfo
+playwright-report/
+test-results/
 
 # design source files and large local assets (kept on disk, not in git)
 *.psd

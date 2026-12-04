@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { getTranslations, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   frontSrc: string;
   interiorSrc: string;
+  locale?: Locale;
   sideSrc: string;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { locale: "en" });
+
+const copy = computed(() => getTranslations(props.locale).fleetShowcase);
 
 const trackRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);
@@ -15,11 +19,11 @@ const smoothProgress = ref(0);
 const reducedMotion = ref(false);
 const manualStage = ref(0);
 
-const stages = [
-  { id: 0, code: "01", label: "Front Studio" },
-  { id: 1, code: "02", label: "Opposite Side & Specs" },
-  { id: 2, code: "03", label: "Inside Cabin" },
-] as const;
+const stages = computed(() => [
+  { id: 0, code: "01", label: copy.value.stageFront },
+  { id: 1, code: "02", label: copy.value.stageSide },
+  { id: 2, code: "03", label: copy.value.stageCabin },
+]);
 
 /* Perlin C2 smootherstep for zero acceleration snaps during scroll transitions */
 function smootherstep(edge0: number, edge1: number, x: number): number {
@@ -42,12 +46,12 @@ const activeStage = computed(() => {
 
 const currentViewLabel = computed(() => {
   if (activeStage.value === 0) {
-    return "Front 3/4 Studio";
+    return copy.value.viewFront;
   }
   if (activeStage.value === 1) {
-    return "Turned Rear-Side Profile";
+    return copy.value.viewSide;
   }
-  return "6-Seat Perforated Leather Lounge";
+  return copy.value.viewCabin;
 });
 
 /* Continuous choreographed curves across scroll progress [0..1] */
@@ -267,9 +271,14 @@ function selectStage(stageId: number) {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
+function handleMotionChange(event: MediaQueryListEvent) {
+  reducedMotion.value = event.matches;
+}
+
 onMounted(() => {
   motionQuery = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
   reducedMotion.value = motionQuery.matches;
+  motionQuery.addEventListener("change", handleMotionChange);
 
   updateScroll();
   smoothProgress.value = scrollProgress.value;
@@ -284,6 +293,7 @@ onBeforeUnmount(() => {
   if (scrollRaf) {
     cancelAnimationFrame(scrollRaf);
   }
+  motionQuery?.removeEventListener("change", handleMotionChange);
   window.removeEventListener("scroll", onWindowScroll);
   window.removeEventListener("resize", onWindowScroll);
 });
@@ -301,7 +311,7 @@ onBeforeUnmount(() => {
           <div class="tourneo-stack_title-group">
             <div class="eyebrow_wrap">
               <p class="eyebrow_text text-style-small">
-                Private touring fleet, scroll to turn and inspect cabin
+                {{ copy.eyebrow }}
               </p>
             </div>
             <h2 class="text-style-h2 tourneo-stack_heading">Ford Tourneo Custom 2025</h2>
@@ -309,15 +319,14 @@ onBeforeUnmount(() => {
 
           <div
             class="tourneo-stack_tabs"
-            role="tablist"
-            aria-label="Vehicle inspection stages"
+            role="group"
+            :aria-label="copy.tabsAria"
           >
             <button
               v-for="st in stages"
               :key="st.id"
               type="button"
-              role="tab"
-              :aria-selected="activeStage === st.id"
+              :aria-pressed="activeStage === st.id"
               class="tourneo-stack_tab"
               :class="{ 'is-active': activeStage === st.id }"
               @click="selectStage(st.id)"

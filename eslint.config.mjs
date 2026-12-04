@@ -26,6 +26,8 @@ export default defineConfig(
       "dist/**",
       ".astro/**",
       "node_modules/**",
+      "playwright-report/**",
+      "test-results/**",
       ".eslintcache",
       ".stylelintcache",
       "public/**",
@@ -319,6 +321,13 @@ export default defineConfig(
       ],
     },
   },
+  {
+    files: ["src/styles/animations.css", "src/styles/nav.css"],
+    plugins: { css },
+    language: "css/css",
+    languageOptions: { tolerant: true },
+    rules: { "css/use-layers": "error" },
+  },
 
   // ─── 9. Scoped Project Overrides ──────────────────────────────────────────
   { files: ["src/pages/**/*.astro"], rules: { "astro/no-exports-from-components": "off" } },
@@ -341,7 +350,6 @@ export default defineConfig(
       "src/components/typography/Heading.astro",
       "src/components/typography/Paragraph.astro",
       "src/components/typography/RichText.astro",
-      "src/components/utility/BaseHead.astro",
       "src/components/wrapper/ButtonWrapper.astro",
       "src/components/wrapper/ContentWrapper.astro",
       "src/components/wrapper/Grid.astro",
@@ -411,7 +419,7 @@ export default defineConfig(
       "css/no-duplicate-keyframe-selectors": "error",
       "css/no-empty-blocks": "error",
       "css/no-important": "error",
-      "css/prefer-logical-properties": "warn",
+      "css/prefer-logical-properties": "error",
       "css/use-baseline": [
         "warn",
         {
@@ -439,6 +447,13 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    files: ["src/styles/animations.css", "src/styles/nav.css"],
+    plugins: { css },
+    language: "css/css",
+    languageOptions: { tolerant: true },
+    rules: { "css/use-layers": "error" },
   },
 
   // ─── 12. Oxlint Fusion — Disable ESLint rules already enforced by Oxlint ──

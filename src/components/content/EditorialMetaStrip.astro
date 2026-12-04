@@ -1,104 +1,55 @@
 ---
-import { formatLocaleDate, localizePath, type Locale } from "@/i18n/index.ts";
+import { formatLocaleDate, getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
 
 interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Active locale for date formatting and localized labels. */
   locale: Locale;
+  /** ISO-8601 review date (`YYYY-MM-DD`). */
   reviewedDate?: string;
 }
 
-const { locale, reviewedDate = "2026-12-03" } = Astro.props;
+const { render = true, locale, reviewedDate = "2026-12-03" } = Astro.props;
 
 const formattedDate = formatLocaleDate(new Date(`${reviewedDate}T00:00:00Z`), locale);
-
-const COPY: Record<
-  Locale,
-  {
-    aboutLabel: string;
-    authorLabel: string;
-    authorValue: string;
-    faqLabel: string;
-    methodText: string;
-    reviewedLabel: string;
-    transfersLabel: string;
-  }
-> = {
-  en: {
-    authorLabel: "Prepared & road-checked by",
-    authorValue: "Mediterany Atlantic Sud Marrakech Operations Desk",
-    reviewedLabel: "Last reviewed",
-    methodText:
-      "Driving times, mountain pass timings, and EUR tariffs are verified directly with our local chauffeurs and partner riads.",
-    aboutLabel: "How we operate",
-    faqLabel: "Travel FAQ",
-    transfersLabel: "Private transfers",
-  },
-  fr: {
-    authorLabel: "Préparé et vérifié sur le terrain par",
-    authorValue: "Bureau opérationnel Mediterany Atlantic Sud, Marrakech",
-    reviewedLabel: "Dernière révision",
-    methodText:
-      "Temps de route, passages de cols et tarifs en euros vérifiés directement avec nos chauffeurs locaux et riads partenaires.",
-    aboutLabel: "Notre fonctionnement",
-    faqLabel: "FAQ Maroc",
-    transfersLabel: "Transferts privés",
-  },
-  es: {
-    authorLabel: "Preparado y verificado en ruta por",
-    authorValue: "Equipo operativo Mediterany Atlantic Sud, Marrakech",
-    reviewedLabel: "Última revisión",
-    methodText:
-      "Tiempos de conducción, puertos de montaña y tarifas en euros comprobados directamente con nuestros conductores locales y riads.",
-    aboutLabel: "Cómo operamos",
-    faqLabel: "Preguntas frecuentes",
-    transfersLabel: "Traslados privados",
-  },
-  de: {
-    authorLabel: "Erstellt und vor Ort geprüft durch",
-    authorValue: "Betriebsbüro Mediterany Atlantic Sud, Marrakesch",
-    reviewedLabel: "Zuletzt geprüft",
-    methodText:
-      "Fahrzeiten, Gebirgspässe und Euro-Tarife werden direkt mit unseren Fahrern vor Ort und Partner-Riads abgeglichen.",
-    aboutLabel: "Arbeitsweise",
-    faqLabel: "Marokko-FAQ",
-    transfersLabel: "Privattransfers",
-  },
-};
-
-const copy = COPY[locale];
+const copy = getTranslations(locale).editorialMeta;
 ---
 
-<aside
-  aria-label={copy.authorLabel}
-  class="editorial-meta_wrap"
->
-  <div class="editorial-meta_main">
-    <p class="editorial-meta_byline">
-      <span>{copy.authorLabel}</span>{" "}
-      <a
-        class="editorial-meta_brand"
-        href={localizePath("/about", locale)}
-      >
-        {copy.authorValue}
-      </a>
-      <span
-        aria-hidden="true"
-        class="editorial-meta_sep"
-      >
-        ·
-      </span>
-      <span>{copy.reviewedLabel}:</span> <time datetime={reviewedDate}>{formattedDate}</time>
-    </p>
-    <p class="editorial-meta_note">{copy.methodText}</p>
-  </div>
-  <nav
-    aria-label={copy.aboutLabel}
-    class="editorial-meta_links"
+{render && (
+  <aside
+    aria-label={copy.authorLabel}
+    class="editorial-meta_wrap"
   >
-    <a href={localizePath("/about", locale)}>{copy.aboutLabel}</a>
-    <a href={localizePath("/faq", locale)}>{copy.faqLabel}</a>
-    <a href={localizePath("/transfers", locale)}>{copy.transfersLabel}</a>
-  </nav>
-</aside>
+    <div class="editorial-meta_main">
+      <p class="editorial-meta_byline">
+        <span>{copy.authorLabel}</span>{" "}
+        <a
+          class="editorial-meta_brand"
+          href={localizePath("/about", locale)}
+        >
+          {copy.authorValue}
+        </a>
+        <span
+          aria-hidden="true"
+          class="editorial-meta_sep"
+        >
+          ·
+        </span>
+        <span>{copy.reviewedLabel}:</span> <time datetime={reviewedDate}>{formattedDate}</time>
+      </p>
+      <p class="editorial-meta_note">{copy.methodText}</p>
+    </div>
+    <nav
+      aria-label={copy.aboutLabel}
+      class="editorial-meta_links"
+    >
+      <a href={localizePath("/about", locale)}>{copy.aboutLabel}</a>
+      <a href={localizePath("/faq", locale)}>{copy.faqLabel}</a>
+      <a href={localizePath("/transfers", locale)}>{copy.transfersLabel}</a>
+    </nav>
+  </aside>
+)}
 
 <style>
   @layer components {

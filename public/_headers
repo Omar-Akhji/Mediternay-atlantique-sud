@@ -1,0 +1,15 @@
+# Static HTTP response security headers (Cloudflare Pages / Netlify format).
+# Complements Astro's built-in <meta> CSP (`security.csp`), enforcing header-only
+# directives like `frame-ancestors 'none'` that browsers ignore inside <meta>.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+# Immutable content-hashed Astro assets (JS, CSS, self-hosted fonts, optimized images)
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -17,7 +17,8 @@
     "excursions": "Excursions",
     "customTrip": "Sur-Mesure",
     "transfers": "Transferts",
-    "contact": "Contact"
+    "contact": "Contact",
+    "breadcrumbAria": "Fil d’Ariane"
   },
   "footer": {
     "taglinePrefix": "Itinéraires privés au Maroc conçus directement sur place avec transport agréé et guides historiens locaux.",
@@ -46,7 +47,8 @@
     "cookiePolicy": "Politique de cookies",
     "termsOfUse": "Conditions générales (CGV)",
     "cookiePreferences": "Préférences de cookies",
-    "whatsappLabel": "WhatsApp"
+    "whatsappLabel": "WhatsApp",
+    "about": "À propos"
   },
   "whatsapp": {
     "floatLabel": "Bureau WhatsApp",
@@ -71,7 +73,11 @@
     "analytics": "Mesure d’audience",
     "analyticsDesc": "Nous aide à comprendre quels itinéraires et régions du Maroc intéressent le plus nos visiteurs.",
     "savePreferences": "Enregistrer mes choix",
-    "readPolicy": "Lire la politique de cookies"
+    "readPolicy": "Lire la politique de cookies",
+    "liveSummaryEmpty": "Aucun choix enregistré pour le moment. Seul le stockage essentiel est actif.",
+    "liveSummarySaved": "Enregistré le {date} : essentiel actif, préférences {preferences}, mesure d’audience {analytics}.",
+    "statusOn": "activé",
+    "statusOff": "désactivé"
   },
   "tourFilter": {
     "all": "Tous",
@@ -197,7 +203,13 @@
     "directPickupTag": "Accueil direct",
     "circuitsCount": { "one": "{count} Circuit", "other": "{count} Circuits" },
     "fromCityTemplate": "Depuis {city}",
-    "cityRoutesTemplate": "Circuits {city}"
+    "cityRoutesTemplate": "Circuits {city}",
+    "gatewayAlts": {
+      "marrakech": "Toits de riads à Marrakech face aux sommets du Haut Atlas au coucher du soleil",
+      "casablanca": "Côte atlantique marocaine et arche naturelle de grès au crépuscule",
+      "tangier": "Crique turquoise de Méditerranée dans le nord du Maroc près de Tanger",
+      "fes": "Vue panoramique dorée sur les toits de la médina historique de Fès El Bali"
+    }
   },
   "pages": {
     "tours": {
@@ -268,7 +280,8 @@
       "heroDescription": "Indiquez vos dates, votre ville d’arrivée et vos idées d’étapes. Nos équipes de Marrakech et Tanger répondent sous 12 heures avec une proposition écrite.",
       "heroCta": "Composer un voyage",
       "formTitle": "Envoyer une demande privée",
-      "directTitle": "Nous joindre directement"
+      "directTitle": "Nous joindre directement",
+      "heroImageAlt": "Toits de Marrakech et chaîne du Haut Atlas à l’heure dorée"
     },
     "detail": {
       "routeIndex": "Index du parcours",
@@ -297,5 +310,102 @@
       "body": "La page que vous recherchez a peut-être été déplacée ou le lien suivi n’est plus à jour.",
       "backHome": "Retour à l’accueil"
     }
+  },
+  "bookingModal": {
+    "closeAria": "Fermer la fenêtre de demande",
+    "copied": "Récapitulatif copié",
+    "copyBrief": "Copier le récapitulatif",
+    "datesLabel": "Dates souhaitées",
+    "editDetails": "Modifier les détails",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nom@domaine.com",
+    "errDate": "Sélectionnez une date de départ souhaitée.",
+    "errEmail": "Saisissez une adresse e-mail valide pour recevoir notre réponse.",
+    "errName": "Saisissez votre nom complet.",
+    "fullNameLabel": "Nom complet",
+    "fullNamePlaceholder": "Votre nom complet",
+    "headerTitle": "Demander un itinéraire privé",
+    "notesLabel": "Message (optionnel)",
+    "notesPlaceholder": "Préférences alimentaires, rythme, confort, demandes particulières…",
+    "openEmail": "Ouvrir dans votre messagerie",
+    "orWhatsapp": "Ou écrire sur WhatsApp",
+    "personalLegend": "Vos coordonnées",
+    "phoneLabel": "Téléphone / WhatsApp",
+    "readyDescTemplate": "Votre demande privée pour {destination} ({travelers}) est prête à être envoyée directement à notre bureau de Marrakech par WhatsApp, e-mail ou copie ci-dessous :",
+    "readyStatusTemplate": "Récapitulatif prêt à envoyer pour {destination}.",
+    "readyTitle": "Demande prête à envoyer",
+    "requiredTitle": "obligatoire",
+    "sendWhatsapp": "Envoyer sur WhatsApp",
+    "submitLabel": "Préparer ma demande privée",
+    "travelersCount": {
+      "one": "{count} voyageur",
+      "other": "{count} voyageurs"
+    },
+    "travelersLabel": "Nombre de voyageurs",
+    "tripLegend": "Détails du voyage"
+  },
+  "bookingAside": {
+    "heading": "Retrouvez-nous sur TripAdvisor",
+    "scoreLabel": "Note moyenne des voyageurs",
+    "scoreSub": "Basée sur plus de 180 avis",
+    "copy": "Consultez nos avis vérifiés et, si vous le souhaitez, demandez votre réservation directement depuis notre fiche TripAdvisor.",
+    "perks": [
+      "Chauffeurs agréés et guides officiels de ville",
+      "Départs quotidiens flexibles et prise en charge au riad",
+      "Assistance locale 24/7 et tarifs en euros transparents"
+    ]
+  },
+  "editorialMeta": {
+    "authorLabel": "Préparé et vérifié sur le terrain par",
+    "authorValue": "Bureau opérationnel Mediterany Atlantic Sud, Marrakech",
+    "reviewedLabel": "Dernière révision",
+    "methodText": "Temps de route, passages de cols et tarifs en euros vérifiés directement avec nos chauffeurs locaux et riads partenaires.",
+    "aboutLabel": "Notre fonctionnement",
+    "faqLabel": "FAQ Maroc",
+    "transfersLabel": "Transferts privés"
+  },
+  "contactDesk": {
+    "asideCopy": "Du détroit de Gibraltar aux dunes du Sahara, chaque appel et message arrive directement à nos conseillers à Marrakech. Demandez les temps de route réels, cols saisonniers ou circuits sur mesure.",
+    "callDesk": "Appeler notre bureau",
+    "deskHours": "Horaires du bureau",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nom@domaine.com",
+    "fullNameLabel": "Nom complet",
+    "fullNamePlaceholder": "Votre nom complet",
+    "inquiryLegend": "Votre demande",
+    "messageLabel": "Parlez-nous de votre voyage",
+    "messagePlaceholder": "Partagez vos dates approximatives, le nombre de voyageurs, votre ville d’arrivée et vos régions souhaitées…",
+    "officeDetails": "Bureau & Coordonnées",
+    "openWhatsapp": "Ouvrir WhatsApp",
+    "orWhatsapp": "Ou écrire sur WhatsApp",
+    "personalLegend": "Vos coordonnées",
+    "phoneLabel": "Téléphone",
+    "phoneWhatsappLabel": "Téléphone / WhatsApp",
+    "requiredTitle": "obligatoire",
+    "responseLabel": "Réponse",
+    "responseValue": "<12h · E-mail & WhatsApp",
+    "routesLabel": "Axes couverts",
+    "routesValue": "Tanger à Dakhla",
+    "selectTopic": "Sélectionner un sujet…",
+    "submitLabel": "Préparer ma demande",
+    "topicLabel": "Sujet",
+    "topics": [
+      "Circuit privé sur mesure au Maroc",
+      "Expédition désert du Sahara",
+      "Nord Méditerranéen ou Sud Atlantique",
+      "Excursions à la journée",
+      "Transfert privé aéroport / inter-villes",
+      "Groupe / Retraite / Partenariat"
+    ]
+  },
+  "fleetShowcase": {
+    "eyebrow": "Flotte privée de tourisme, faites défiler pour inspecter l’habitacle",
+    "tabsAria": "Étapes d’inspection du véhicule",
+    "stageFront": "Vue avant studio",
+    "stageSide": "Profil latéral & fiche",
+    "stageCabin": "Intérieur salon",
+    "viewFront": "Studio avant 3/4",
+    "viewSide": "Profil arrière-latéral",
+    "viewCabin": "Salon cuir perforé 6 places"
   }
 }

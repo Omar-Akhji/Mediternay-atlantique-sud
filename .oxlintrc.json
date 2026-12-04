@@ -27,6 +27,8 @@
     "dist/**",
     ".astro/**",
     "node_modules/**",
+    "playwright-report/**",
+    "test-results/**",
     ".agents/**",
     ".claude/**",
     "public/**"
@@ -110,6 +112,8 @@
         "no-unused-vars": "off",
         "typescript/no-unused-vars": "off"
       }
-    }
+    },
+    { "files": ["**/*.d.ts"], "rules": { "import/unambiguous": "off" } },
+    { "files": ["**/*.d.ts"], "rules": { "import/unambiguous": "off" } }
   ]
 }

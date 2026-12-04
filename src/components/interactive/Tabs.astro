@@ -90,25 +90,27 @@ const panels = await slotContent(Astro.slots);
 {}
 <noscript>
   <style>
-    .tabs_bar,
-    .tabs_controls {
-      display: none;
-    }
+    @layer components {
+      .tabs_bar,
+      .tabs_controls {
+        display: none;
+      }
 
-    .tabs_wrap {
-      grid-template-columns: none;
-    }
+      .tabs_wrap {
+        grid-template-columns: none;
+      }
 
-    .tabs_panels {
-      gap: var(--space-6);
-      overflow: visible;
-    }
+      .tabs_panels {
+        gap: var(--space-6);
+        overflow: visible;
+      }
 
-    .tabs_panels > * {
-      grid-area: auto;
-      opacity: 1;
-      visibility: visible;
-      translate: none;
+      .tabs_panels > * {
+        grid-area: auto;
+        opacity: 1;
+        visibility: visible;
+        translate: none;
+      }
     }
   </style>
 </noscript>

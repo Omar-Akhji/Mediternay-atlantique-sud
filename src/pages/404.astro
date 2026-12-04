@@ -5,13 +5,16 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
+import { getTranslations, LOCALE_META } from "@/i18n/index.ts";
 import Layout from "@/layouts/BaseLayout.astro";
+
+const t = getTranslations("en");
 ---
 
 <Layout
-  description="The page you requested could not be found. Return to Mediterany Atlantic Sud to browse private Morocco tours, coastal routes, and Sahara itineraries."
+  description={t.pages.notFound.body}
   navOverlap={true}
-  title="Page not found"
+  title={t.pages.notFound.metaTitle}
 >
   <Section
     class="flex-grow"
@@ -24,34 +27,33 @@ import Layout from "@/layouts/BaseLayout.astro";
         tag="h1"
         variant="h3"
       >
-        This page doesn’t exist
+        {t.pages.notFound.heading}
       </Heading>
       <Paragraph
         maxWidth={36}
         variant="large"
       >
-        The page you’re looking for may have moved, or the link that brought you here might be out
-        of date.
+        {t.pages.notFound.body}
       </Paragraph>
       <ButtonWrapper>
-        <Button href="/">English</Button>
+        <Button href="/">{LOCALE_META.en.nativeName}</Button>
         <Button
           emphasis="secondary"
           href="/fr"
         >
-          Français
+          {LOCALE_META.fr.nativeName}
         </Button>
         <Button
           emphasis="secondary"
           href="/es"
         >
-          Español
+          {LOCALE_META.es.nativeName}
         </Button>
         <Button
           emphasis="secondary"
           href="/de"
         >
-          Deutsch
+          {LOCALE_META.de.nativeName}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>

@@ -51,7 +51,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => !isNoindexRoute(new URL(page).pathname),
       i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr", es: "es", de: "de" } },
-      serialize: (item) => ({ ...item, lastmod: "2026-12-03T00:00:00.000Z" }),
+      serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
     }),
   ],
   fonts: [

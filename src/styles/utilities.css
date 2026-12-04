@@ -10,6 +10,11 @@
   flex: none;
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36rem;
+}
+
 /* Padding — all sides */
 .padding-0 {
   padding: 0;

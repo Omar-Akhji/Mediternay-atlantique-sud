@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
+import { LOCALE_META, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   describedBy?: string;
   endDate?: string;
   invalid?: boolean;
   labelId?: string;
+  locale?: Locale;
   popoverId: string;
   startDate: string;
 }
@@ -36,6 +38,7 @@ const props = withDefaults(defineProps<Props>(), {
   endDate: "",
   invalid: false,
   labelId: undefined,
+  locale: "en",
 });
 
 const emit = defineEmits<{
@@ -87,7 +90,18 @@ function diffDays(startIso: string, endIso: string): number {
   return Math.round((end.getTime() - start.getTime()) / 86_400_000);
 }
 
-const WEEKDAY_LABELS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const;
+const bcp47 = computed(() => LOCALE_META[props.locale].bcp47);
+
+const WEEKDAY_LABELS = computed(() => {
+  const formatter = new Intl.DateTimeFormat(bcp47.value, { weekday: "short" });
+  // 2026-01-04 is a Sunday; iterate Sun..Sat for localized weekday column headers.
+  return Array.from({ length: 7 }, (_, idx) =>
+    formatter
+      .format(new Date(2026, 0, 4 + idx))
+      .replace(/\.$/u, "")
+      .toUpperCase(),
+  );
+});
 const MOBILE_MONTH_COUNT = 6;
 
 const today = new Date();
@@ -144,14 +158,16 @@ function buildMonthBlock(year: number, month: number): MonthBlock {
       isStart,
       isToday: iso === todayIso,
       iso,
-      label: new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(cellDate),
+      label: new Intl.DateTimeFormat(bcp47.value, { dateStyle: "long" }).format(cellDate),
     });
   }
 
   return {
     cells,
     key: `${year}-${month}`,
-    label: new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(firstDay),
+    label: new Intl.DateTimeFormat(bcp47.value, { month: "long", year: "numeric" }).format(
+      firstDay,
+    ),
     month,
     year,
   };

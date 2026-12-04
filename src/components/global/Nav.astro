@@ -1,8 +1,7 @@
 ---
-import logo from "@/assets/logo/logo.svg";
+import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import NavLink from "@/components/global/NavLink.astro";
-import Icon from "@/components/media/Icon.astro";
 import { SITE_NAME } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -35,10 +34,7 @@ const topPillLinks = [
         class="nav_logo"
         href={localizePath("/", locale)}
       >
-        <Icon
-          src={logo}
-          variant="full-width"
-        />
+        <BrandLogo variant="nav" />
       </a>
       <span
         aria-hidden="true"

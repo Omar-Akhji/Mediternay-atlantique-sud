@@ -126,12 +126,15 @@ export function formatMessage(template: string, params: Record<string, string | 
 }
 
 export interface PluralForms {
+  readonly few?: string | undefined;
+  readonly many?: string | undefined;
   readonly one: string;
   readonly other: string;
+  readonly two?: string | undefined;
   readonly zero?: string | undefined;
 }
 
-/** Select and format a CLDR plural template using `Intl.PluralRules` and `Intl.NumberFormat`. */
+/** Select and format a full CLDR plural template using `Intl.PluralRules` and `Intl.NumberFormat`. */
 export function formatPlural(count: number, forms: PluralForms, locale: Locale): string {
   const bcp47 = LOCALE_META[locale].bcp47;
   const formattedCount = new Intl.NumberFormat(bcp47).format(count);
@@ -139,7 +142,7 @@ export function formatPlural(count: number, forms: PluralForms, locale: Locale):
     return formatMessage(forms.zero, { count: formattedCount });
   }
   const category = new Intl.PluralRules(bcp47).select(count);
-  const template = category === "one" ? forms.one : forms.other;
+  const template = forms[category] ?? forms.other;
   return formatMessage(template, { count: formattedCount });
 }
 

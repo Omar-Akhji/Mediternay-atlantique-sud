@@ -17,12 +17,7 @@ interface Props {
 const { render = true, destination, locale: localeProp } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
-
-const perks = [
-  "Licensed drivers & certified city guides",
-  "Flexible daily departures & custom pickup from riads",
-  "Direct 24/7 on-trip assistance & transparent pricing",
-] as const;
+const aside = t.bookingAside;
 ---
 
 {render && (
@@ -32,6 +27,7 @@ const perks = [
         client:visible={{ rootMargin: "200px" }}
         initialDestination={destination}
         inline
+        {locale}
       />
 
       <aside
@@ -45,7 +41,7 @@ const perks = [
               class="text-style-h4"
               id="booking-aside-title"
             >
-              Find Us on TripAdvisor
+              {aside.heading}
             </h3>
           </div>
 
@@ -56,21 +52,18 @@ const perks = [
           <div class="booking-section_rating">
             <div class="booking-section_score">5.0</div>
             <div class="text-style-small booking-section_score-label">
-              Average guest rating
-              <span class="booking-section_score-sub">Based on 180+ travellers</span>
+              {aside.scoreLabel}
+              <span class="booking-section_score-sub">{aside.scoreSub}</span>
             </div>
           </div>
 
-          <p class="booking-section_copy text-style-small">
-            Read honest reviews and, if you prefer, request your reservation directly through our
-            TripAdvisor listing.
-          </p>
+          <p class="booking-section_copy text-style-small">{aside.copy}</p>
 
           <ol
             class="booking-section_perks"
             role="list"
           >
-            {perks.map((perk, index) => (
+            {aside.perks.map((perk, index) => (
               <li class="booking-section_perk">
                 <span
                   aria-hidden="true"
@@ -124,7 +117,7 @@ const perks = [
     }
 
     .booking-section_grid {
-      --_seam-width: 2px;
+      --_seam-width: var(--border-width);
       --_seam-color: color-mix(in oklch, var(--text) 36%, transparent);
       --_frame-border-width: 0rem;
       --_frame-border: 0;

@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import { getTranslations, resolveLocale } from "@/i18n/index.ts";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
 
 interface Props extends HTMLAttributes<"nav"> {
@@ -11,11 +12,12 @@ interface Props extends HTMLAttributes<"nav"> {
 }
 
 const { render = true, items, class: className, ...rest } = Astro.props;
+const breadcrumbAria = getTranslations(resolveLocale(Astro.currentLocale)).nav.breadcrumbAria;
 ---
 
 {render && items.length > 0 && (
   <nav
-    aria-label="Breadcrumb"
+    aria-label={breadcrumbAria}
     class:list={["breadcrumbs_wrap", className]}
     {...rest}
   >
