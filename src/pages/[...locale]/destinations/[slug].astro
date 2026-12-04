@@ -6,7 +6,7 @@ import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
 import PageHero from "@/components/content/PageHero.astro";
-import TourSnapshot from "@/components/content/TourSnapshot.astro";
+import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
@@ -147,7 +147,7 @@ const quickFacts = [
     paddingTop="small"
     theme="dark"
   >
-    <TourSnapshot metrics={quickFacts} />
+    <TripMetricsGrid metrics={quickFacts} />
   </Section>
 
   <Section
@@ -155,26 +155,24 @@ const quickFacts = [
     paddingTop="medium"
     theme="light"
   >
-    <Grid variant="golden">
-      <ContentWrapper>
-        <Eyebrow>Regional Overview</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
-          {destination.data.name}
-        </Heading>
-        <RichText>
-          {destination.data.overview.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
-        </RichText>
-      </ContentWrapper>
-      <ChecklistCard
-        heading={`Highlights in ${destination.data.name}`}
-        items={destination.data.highlights}
-      />
-    </Grid>
+    <ContentWrapper>
+      <Eyebrow>Regional Overview</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {destination.data.name}
+      </Heading>
+      <RichText maxWidth={78}>
+        {destination.data.overview.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </RichText>
+    </ContentWrapper>
+    <ChecklistCard
+      heading={`Highlights in ${destination.data.name}`}
+      items={destination.data.highlights}
+    />
   </Section>
 
   <Section

@@ -38,7 +38,9 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
 <style is:global>
   @layer components {
     .trip-manifest_wrap {
-      width: 100%;
+      inline-size: 100%;
+      container-type: inline-size;
+      container-name: trip-manifest;
       border-block: var(--border-width) solid var(--border);
     }
 
@@ -49,29 +51,29 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
       grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: 1fr;
 
-      @container dossier (width >= 32rem) {
+      @container trip-manifest (width >= 32rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      @container dossier (width >= 44rem) {
+      @container trip-manifest (width >= 44rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
     .trip-manifest_cell {
-      min-width: 0;
+      min-inline-size: 0;
       display: flex;
       flex-direction: column;
       gap: var(--fib-xs);
       padding-block: var(--fib-sm);
       padding-inline: 0;
-      border-bottom: var(--border-width) solid var(--border);
+      border-block-end: var(--border-width) solid var(--border);
 
       &:last-child {
-        border-bottom: 0;
+        border-block-end: 0;
       }
 
-      @container dossier (width >= 32rem) {
+      @container trip-manifest (width >= 32rem) {
         padding-block: var(--fib-md);
         padding-inline-end: var(--fib-md);
 
@@ -81,14 +83,14 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
         }
 
         &:nth-last-child(-n + 2) {
-          border-bottom: 0;
+          border-block-end: 0;
         }
       }
 
-      @container dossier (width >= 44rem) {
+      @container trip-manifest (width >= 44rem) {
         padding-block: var(--fib-md);
         padding-inline: var(--fib-md);
-        border-bottom: 0;
+        border-block-end: 0;
         border-inline-start: var(--border-width) solid var(--border);
 
         &:first-child {
