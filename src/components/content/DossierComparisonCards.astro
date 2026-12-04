@@ -43,7 +43,7 @@ function splitLeadItem(text: string): { lead: string | null; rest: string } {
 
 {render && cards.length === 2 && (
   <div
-    class:list={["dossier-compare_grid", className]}
+    class:list={["dossier-compare_wrap", className]}
     {...rest}
   >
     {cards.map((card) => (
@@ -86,7 +86,7 @@ function splitLeadItem(text: string): { lead: string | null; rest: string } {
 
 <style is:global>
   @layer components {
-    .dossier-compare_grid {
+    .dossier-compare_wrap {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;

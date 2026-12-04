@@ -325,7 +325,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
 {render && (
   <morocco-route-map
-    class:list={["route-map_card", className]}
+    class:list={["route-map_wrap", className]}
     data-animate="curtain-up"
     data-default-corridor={defaultCorridor.id}
     {...rest}
@@ -768,7 +768,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 <style is:global>
   @layer components {
     /* Framed Shell + Hairline Inner Panel + Ticket Notches matching BookingSection */
-    .route-map_card {
+    .route-map_wrap {
       --_shell-pad: var(--card-shell-padding);
       --_radius: var(--card-radius);
       --_inner-radius: calc(var(--_radius) - var(--_shell-pad));
@@ -1307,7 +1307,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .route-map_card,
+      .route-map_wrap,
       .route-map_layer-btn,
       .route-map_tab,
       .route-map_stop-chip,

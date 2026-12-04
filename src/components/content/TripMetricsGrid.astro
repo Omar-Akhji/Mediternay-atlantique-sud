@@ -21,7 +21,7 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
     class:list={["trip-manifest_wrap", className]}
     {...rest}
   >
-    <dl class="trip-manifest_grid">
+    <dl class="trip-manifest_list">
       {metrics.map((metric, idx) => (
         <div class="trip-manifest_cell">
           <dt class="trip-manifest_label">
@@ -42,7 +42,7 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
       border-block: var(--border-width) solid var(--border);
     }
 
-    .trip-manifest_grid {
+    .trip-manifest_list {
       margin: 0;
       padding: 0;
       display: grid;

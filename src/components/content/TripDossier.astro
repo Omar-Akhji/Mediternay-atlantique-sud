@@ -1,6 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import { slotContent } from "@/utils/slots.ts";
+
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
@@ -27,11 +29,11 @@ const {
   ...rest
 } = Astro.props;
 
-const hasMain = Astro.slots.has("default");
-const hasAside = Astro.slots.has("aside");
+const main = await slotContent(Astro.slots);
+const aside = await slotContent(Astro.slots, "aside");
 ---
 
-{render && hasMain && (
+{render && main && (
   <div
     class:list={["trip-dossier_wrap", className]}
     {...rest}
@@ -60,7 +62,7 @@ const hasAside = Astro.slots.has("aside");
       </nav>
     )}
 
-    <div class="trip-dossier_grid">
+    <div class="trip-dossier_layout">
       <article
         aria-labelledby={dossierTitle ? headingId : undefined}
         class="trip-dossier_article"
@@ -78,16 +80,18 @@ const hasAside = Astro.slots.has("aside");
         )}
 
         <div class="trip-dossier_main">
-          <slot />
+          {/* eslint-disable-next-line astro/no-set-html-directive -- Lumos slotContent HTML */}
+          <Fragment set:html={main} />
         </div>
       </article>
 
-      {hasAside && (
+      {aside && (
         <aside
           aria-label={asideLabel}
           class="trip-dossier_aside"
         >
-          <slot name="aside" />
+          {/* eslint-disable-next-line astro/no-set-html-directive -- Lumos slotContent HTML */}
+          <Fragment set:html={aside} />
         </aside>
       )}
     </div>
@@ -156,7 +160,7 @@ const hasAside = Astro.slots.has("aside");
     }
 
     /* Editorial details spread + compact sticky route index column */
-    .trip-dossier_grid {
+    .trip-dossier_layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--fib-xl);

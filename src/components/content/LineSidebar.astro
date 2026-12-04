@@ -70,7 +70,7 @@ const {
 
 {render && items.length > 0 && (
   <line-sidebar-nav
-    class:list={["line-sidebar_host", align === "end" && "line-sidebar_host--end"]}
+    class:list={["line-sidebar_wrap", align === "end" && "end"]}
     data-default-active={defaultActive === null ? "" : String(defaultActive)}
     data-falloff={falloff}
     data-proximity-radius={String(proximityRadius)}
@@ -120,16 +120,16 @@ const {
 
 <style is:global>
   @layer components {
-    .line-sidebar_host {
+    .line-sidebar_wrap {
       display: block;
       inline-size: 100%;
-    }
 
-    .line-sidebar_host--end {
-      @media (width >= 64rem) {
-        inline-size: fit-content;
-        max-inline-size: 100%;
-        margin-inline-start: auto;
+      &.end {
+        @media (width >= 64rem) {
+          inline-size: fit-content;
+          max-inline-size: 100%;
+          margin-inline-start: auto;
+        }
       }
     }
 

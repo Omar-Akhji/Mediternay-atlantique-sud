@@ -33,7 +33,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
     class:list={["contact-section_wrap", className]}
     {...rest}
   >
-    <div class="contact-section_grid">
+    <div class="contact-section_layout">
       <section
         aria-labelledby="contact-form-title"
         class="contact-section_main theme-light"
@@ -293,7 +293,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
       }
     }
 
-    .contact-section_grid {
+    .contact-section_layout {
       --_seam-width: var(--border-width);
       --_seam-color: color-mix(in oklch, var(--light-100) 36%, transparent);
       --_frame-border-width: 0rem;
@@ -921,7 +921,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
     }
 
     @supports (corner-shape: scoop) {
-      .contact-section_grid {
+      .contact-section_layout {
         --_notch-r: 0.625rem;
 
         @media (width >= 30rem) {
