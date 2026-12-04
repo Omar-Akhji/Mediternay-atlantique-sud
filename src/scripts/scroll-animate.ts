@@ -2,7 +2,6 @@ const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
 const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
-let counterObserver: IntersectionObserver | undefined;
 
 function getReducedMotionPreference(): boolean {
   return (
@@ -60,45 +59,6 @@ function createRevealObserver(): IntersectionObserver {
   );
 }
 
-function animateCounter(el: HTMLElement): void {
-  const countToAttr = el.dataset["countTo"];
-  const text = el.textContent;
-  const match = /\d+/u.exec(text);
-  const hasMultipleNumbers =
-    match !== null && /\d+/u.test(text.slice(match.index + match[0].length));
-  if (!countToAttr && (match === null || hasMultipleNumbers)) {
-    return;
-  }
-
-  const targetVal = Number(countToAttr ?? match?.[0]);
-  if (Number.isNaN(targetVal)) {
-    return;
-  }
-
-  const prefix = countToAttr || !match ? "" : text.slice(0, match.index);
-  const suffix = countToAttr || !match ? "" : text.slice(match.index + match[0].length);
-
-  const durationAttr = el.dataset["countDuration"];
-  const duration = durationAttr === undefined ? 1500 : Number(durationAttr);
-  const startTime = performance.now();
-  const docLang = document.documentElement.lang || "en";
-
-  function tick(now: number): void {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - (1 - progress) ** 3;
-    const current = Math.round(eased * targetVal);
-
-    el.textContent = `${prefix}${current.toLocaleString(docLang)}${suffix}`;
-
-    if (progress < 1) {
-      requestAnimationFrame(tick);
-    }
-  }
-
-  requestAnimationFrame(tick);
-}
-
 function startObserving(): void {
   if (getReducedMotionPreference()) {
     return;
@@ -131,36 +91,11 @@ function startObserving(): void {
     }
     revealObserver.observe(el);
   }
-
-  // Optional animated numeric counters
-  counterObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          continue;
-        }
-        if (entry.target instanceof HTMLElement) {
-          animateCounter(entry.target);
-        }
-        counterObserver?.unobserve(entry.target);
-      }
-    },
-    { root: null, rootMargin: "0px 0px -5% 0px", threshold: 0.1 },
-  );
-
-  const counterElements = document.querySelectorAll<HTMLElement>(
-    "[data-scroll-counter], [data-count-to]",
-  );
-  for (const el of counterElements) {
-    counterObserver.observe(el);
-  }
 }
 
 function cleanup(): void {
   revealObserver?.disconnect();
   revealObserver = undefined;
-  counterObserver?.disconnect();
-  counterObserver = undefined;
   document.documentElement.classList.remove("scroll-init");
 }
 

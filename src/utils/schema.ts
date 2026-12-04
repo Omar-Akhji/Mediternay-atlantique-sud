@@ -250,38 +250,3 @@ export function buildFaqPageSchema(
     })),
   };
 }
-
-/** BlogPosting JSON-LD with named local author and publish/updated dates. */
-export function buildBlogPostingSchema(
-  post: {
-    title: string;
-    excerpt: string;
-    path: string;
-    author: string;
-    authorRole: string;
-    publishDate: Date;
-    updatedDate?: Date;
-  },
-  imageUrl: string,
-  site?: URL,
-): Record<string, unknown> {
-  const postUrl = absoluteUrl(post.path, site);
-  const homeUrl = absoluteUrl("/", site);
-  return {
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    url: postUrl,
-    image: imageUrl,
-    datePublished: post.publishDate.toISOString().split("T", 1)[0],
-    dateModified: (post.updatedDate ?? post.publishDate).toISOString().split("T", 1)[0],
-    author: { "@type": "Organization", name: post.author, description: post.authorRole },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: homeUrl,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/favicon.svg", site) },
-    },
-    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
-  };
-}

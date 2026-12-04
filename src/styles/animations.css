@@ -23,7 +23,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Scroll reveal (AmsirarTrip hybrid CSS + IntersectionObserver)
+     1. Scroll reveal (hybrid CSS + IntersectionObserver)
      ------------------------------------------------------------------------ */
 
   @keyframes reveal-enter {
@@ -38,34 +38,10 @@
     }
   }
 
-  @keyframes reveal-zoom-in {
-    from {
-      opacity: 0.001;
-      transform: scale(0.95);
-    }
-
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
   @keyframes reveal-creative-slide-right {
     from {
       opacity: 0.001;
       transform: translate3d(-1.75rem, 0, 0);
-    }
-
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes reveal-creative-slide-left {
-    from {
-      opacity: 0.001;
-      transform: translate3d(1.75rem, 0, 0);
     }
 
     to {
@@ -166,36 +142,8 @@
       animation-fill-mode: both;
     }
 
-    &[data-animate="zoom-in"].is-visible {
-      animation-name: reveal-zoom-in;
-    }
-
-    &[data-animate="creative-slide-right"].is-visible {
-      animation-name: reveal-creative-slide-right;
-    }
-
-    &[data-animate="creative-slide-left"].is-visible {
-      animation-name: reveal-creative-slide-left;
-    }
-
     &[data-animate="curtain-up"].is-visible {
       animation-name: reveal-curtain-up;
-    }
-
-    &[data-animate="card-fan-rise"].is-visible {
-      animation-name: reveal-card-fan-rise;
-    }
-
-    &[data-animate="focus-unblur"].is-visible {
-      animation-name: reveal-focus-unblur;
-    }
-
-    &[data-animate="step-unfold"].is-visible {
-      animation-name: reveal-step-unfold;
-    }
-
-    &[data-animate="pillar-rise"].is-visible {
-      animation-name: reveal-pillar-rise;
     }
 
     &[data-animate="glide-tilt"].is-visible {
@@ -213,17 +161,9 @@
     }
   }
 
-  /* Stagger parent variant bindings matching AmsirarTrip's 9 reveal families */
-  .scroll-init [data-stagger="zoom-in"] > *.is-visible {
-    animation-name: reveal-zoom-in;
-  }
-
+  /* Active stagger parent reveal bindings */
   .scroll-init [data-stagger="creative-slide-right"] > *.is-visible {
     animation-name: reveal-creative-slide-right;
-  }
-
-  .scroll-init [data-stagger="creative-slide-left"] > *.is-visible {
-    animation-name: reveal-creative-slide-left;
   }
 
   .scroll-init [data-stagger="curtain-up"] > *.is-visible {
@@ -246,11 +186,7 @@
     animation-name: reveal-pillar-rise;
   }
 
-  .scroll-init [data-stagger="glide-tilt"] > *.is-visible {
-    animation-name: reveal-glide-tilt;
-  }
-
-  /* CSP-safe batch stagger delays (100ms AmsirarTrip cadence, zero inline style mutations) */
+  /* CSP-safe batch stagger delays (zero inline style mutations) */
   .scroll-init [data-stagger] > [data-stagger-idx="1"].is-visible {
     animation-delay: 100ms;
   }
@@ -271,78 +207,11 @@
     animation-delay: 500ms;
   }
 
-  /* Explicit delay utility classes (matching AmsirarTrip's animate-delay-* cadence) */
-  .animate-delay-0 {
-    animation-delay: 0ms;
-  }
-
-  .animate-delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .animate-delay-150 {
-    animation-delay: 150ms;
-  }
-
-  .animate-delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .animate-delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .animate-delay-400 {
-    animation-delay: 400ms;
-  }
-
   /* ------------------------------------------------------------------------
-     2. CSS Scroll-Driven view() animations (AmsirarTrip progressive enhancement)
+     2. CSS Scroll-Driven view() animations
      ------------------------------------------------------------------------ */
 
   @supports (animation-timeline: view()) {
-    @keyframes scroll-parallax-y {
-      from {
-        transform: translate3d(0, -6%, 0);
-      }
-
-      to {
-        transform: translate3d(0, 6%, 0);
-      }
-    }
-
-    @keyframes scroll-cinematic-enter {
-      from {
-        transform: translate3d(0, 1.5rem, 0) scale(0.95);
-      }
-
-      to {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    @keyframes scroll-rule-wipe {
-      from {
-        transform: scaleX(0.25);
-        opacity: 0.35;
-      }
-
-      to {
-        transform: scaleX(1);
-        opacity: 1;
-      }
-    }
-
-    @keyframes scroll-split-start {
-      from {
-        transform: translate3d(-1.125rem, 1rem, 0) scale(0.985);
-      }
-
-      to {
-        transform: none;
-      }
-    }
-
     @keyframes scroll-booking-aside {
       from {
         transform-origin: center right;
@@ -355,53 +224,11 @@
       }
     }
 
-    @keyframes scroll-contact-aside {
-      from {
-        transform: translate3d(0, 1.75rem, 0) scale(0.97);
-      }
-
-      to {
-        transform: none;
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
-      [data-scroll-parallax] > .parallax-media,
-      [data-scroll-parallax]:not(:has(> .parallax-media)) > img {
-        animation: scroll-parallax-y linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-
-      [data-scroll-cinematic] {
-        animation: scroll-cinematic-enter cubic-bezier(0.33, 1, 0.67, 1) both;
-        animation-timeline: view(35dvb 8dvb);
-        animation-range: entry-crossing 0% exit-crossing 0%;
-      }
-
-      [data-scroll-wipe] {
-        transform-origin: left center;
-        animation: scroll-rule-wipe ease-out both;
-        animation-timeline: view();
-        animation-range: entry 10% entry 80%;
-      }
-
-      [data-scroll-split="start"] {
-        animation: scroll-split-start var(--ease-snappy) both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 26%;
-      }
-
       [data-scroll-split="booking-aside"] {
         animation: scroll-booking-aside var(--ease-snappy) both;
         animation-timeline: view();
         animation-range: entry 2% cover 28%;
-      }
-
-      [data-scroll-split="contact-aside"] {
-        animation: scroll-contact-aside var(--ease-snappy) both;
-        animation-timeline: view();
-        animation-range: entry 4% cover 30%;
       }
     }
   }
@@ -482,10 +309,6 @@
       animation: hero-pill-drop 380ms var(--ease-snappy) 40ms both;
     }
 
-    .hero-anim_eyebrow {
-      animation: hero-enter 380ms var(--ease-snappy) 60ms both;
-    }
-
     .hero-anim_title-left {
       animation: hero-enter 420ms var(--ease-snappy) 110ms both;
     }
@@ -544,10 +367,6 @@
       will-change: auto;
     }
 
-    [data-scroll-parallax] > .parallax-media,
-    [data-scroll-parallax]:not(:has(> .parallax-media)) > img,
-    [data-scroll-cinematic],
-    [data-scroll-wipe],
     [data-scroll-split] {
       animation: none;
       transform: none;
@@ -555,7 +374,6 @@
     }
 
     .hero-anim_pill,
-    .hero-anim_eyebrow,
     .hero-anim_title-left,
     .hero-anim_title-right,
     .hero-anim_subtitle,

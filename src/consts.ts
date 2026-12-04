@@ -8,9 +8,6 @@ export const SITE_DESCRIPTION =
 /** Canonical origin. Resolves canonical URLs, social images, and the sitemap. */
 export const SITE_URL = "https://mediterany-atlanticsud.ma";
 
-/** BCP 47 locale tag used to format dates and numbers. */
-export const SITE_LOCALE = "en-US";
-
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = ["/404", "/example-components"];
 

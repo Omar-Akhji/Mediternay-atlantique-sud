@@ -13,17 +13,6 @@
   margin-block-start: var(--space-3);
 }
 
-.layout:not(.centered) .heading + .text,
-.testimonials-marquee_subtitle,
-.cta-banner_body .text {
-  margin-block-start: var(--space-4);
-  border-inline-start: 0.125rem solid var(--gold);
-  padding-inline-start: var(--space-4);
-  padding-block: 0.25rem;
-  max-inline-size: min(var(--_mw, 60ch), 64ch);
-  color: var(--text-2);
-}
-
 .heading + .text {
   margin-block-start: var(--space-4);
 }
@@ -39,6 +28,16 @@
 
 .text + :is(.info-table_wrap, .checklist-card_wrap, .card_wrap) {
   margin-block-start: var(--space-6);
+}
+
+.layout:not(.centered) .heading + .text,
+.testimonials-marquee_subtitle {
+  margin-block-start: var(--space-4);
+  border-inline-start: 0.125rem solid var(--gold);
+  padding-inline-start: var(--space-4);
+  padding-block: 0.25rem;
+  max-inline-size: min(var(--_mw, 60ch), 64ch);
+  color: var(--text-2);
 }
 
 /* Section header bottom divider matching AmsirarTrip (pb-6 sm:pb-8 + hairline rule) */

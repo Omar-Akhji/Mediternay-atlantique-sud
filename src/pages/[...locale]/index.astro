@@ -17,6 +17,7 @@ import DesertComparisonSection from "@/components/content/DesertComparisonSectio
 import GatewayCard from "@/components/content/GatewayCard.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
+import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro";
 import TrustStrip from "@/components/content/TrustStrip.astro";
 import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
@@ -245,13 +246,24 @@ const homeSchema = [
     />
   </Section>
 
+  <!-- Guest Testimonials Marquee -->
+  <Section
+    class="cv-auto"
+    id="reviews"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <TestimonialsMarquee />
+  </Section>
+
   <!-- Departure Gateways -->
   <Section
     class="cv-auto"
     id="gateways"
     paddingBottom="medium"
     paddingTop="medium"
-    theme="dark"
+    theme="light"
   >
     <ContentWrapper variant="auto-width">
       <ContentWrapper data-stagger="curtain-up">
