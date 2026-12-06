@@ -13,7 +13,7 @@ type PageHeroVariant = "editorial" | "dossier" | "compact";
 interface Props extends HTMLAttributes<"section"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Primary page heading rendered in natural sentence case. */
+  /** Primary page heading rendered in chalk-textured uppercase display style. */
   title: string;
   /** Optional short category or route kicker rendered above the heading in Sahara ochre. */
   kicker?: string;
@@ -67,6 +67,41 @@ const hasKickerRow = Boolean(kicker || pageNumber);
     {...rest}
   >
     <div class="page-hero_stage">
+      <svg
+        aria-hidden="true"
+        class="page-hero_texture-defs"
+        focusable="false"
+      >
+        <defs>
+          <filter
+            height="120%"
+            id="page-hero-chalk-texture"
+            width="110%"
+            x="-5%"
+            y="-10%"
+          >
+            <feTurbulence
+              baseFrequency="0.68"
+              numOctaves="3"
+              result="noise"
+              seed="7"
+              type="fractalNoise"
+            />
+            <feColorMatrix
+              in="noise"
+              result="grain"
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
+            />
+            <feComposite
+              in="SourceGraphic"
+              in2="grain"
+              operator="in"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       {isFullBleedPhoto && image && (
         <>
           <Image
@@ -98,7 +133,9 @@ const hasKickerRow = Boolean(kicker || pageNumber);
                 {kicker && <span>{kicker}</span>}
               </p>
             )}
-            <h1 class="page-hero_title">{title}</h1>
+            <h1 class="page-hero_title">
+              <span class="page-hero_title-textured">{title}</span>
+            </h1>
             <p class="page-hero_desc">{description}</p>
           </hgroup>
 
@@ -286,15 +323,11 @@ const hasKickerRow = Boolean(kicker || pageNumber);
 
     .page-hero_body {
       min-inline-size: 0;
-      max-inline-size: 46rem;
+      inline-size: 100%;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: var(--space-4);
-
-      .page-hero_wrap.is-compact:not(.has-inset-photo) & {
-        max-inline-size: 52rem;
-      }
     }
 
     .page-hero_crumbs {
@@ -328,27 +361,41 @@ const hasKickerRow = Boolean(kicker || pageNumber);
       color: color-mix(in oklch, var(--sahara-400) 78%, var(--light-100));
     }
 
+    .page-hero_texture-defs {
+      position: absolute;
+      inline-size: 0;
+      block-size: 0;
+      pointer-events: none;
+    }
+
     .page-hero_title {
       margin: 0;
       font-family: var(--primary-family);
       font-size: clamp(2rem, calc(1.35rem + 2.2vw), 3.5rem);
-      font-weight: var(--primary-semibold);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
+      font-weight: var(--primary-bold);
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       color: var(--light-100);
-      text-wrap: balance;
+      text-wrap: wrap;
       overflow-wrap: break-word;
-      text-box: trim-both cap alphabetic;
+      text-box: normal;
 
       .page-hero_wrap.is-dossier & {
         font-size: clamp(1.875rem, calc(1.25rem + 2vw), 3.125rem);
-        line-height: 1.1;
+        line-height: 1.06;
       }
 
       .page-hero_wrap.is-compact & {
         font-size: clamp(1.75rem, calc(1.25rem + 1.5vw), 2.75rem);
-        line-height: 1.12;
+        line-height: 1.08;
       }
+    }
+
+    .page-hero_title-textured {
+      display: inline-block;
+      color: var(--light-100);
+      filter: url("#page-hero-chalk-texture");
     }
 
     .page-hero_desc {

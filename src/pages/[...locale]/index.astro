@@ -3,13 +3,14 @@ import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 
-import destFes from "@/assets/images/dest-fes-imperial.webp";
+import destCasablanca from "@/assets/images/dest-casablanca-hassan-ii.webp";
+import destFes from "@/assets/images/dest-fes-tanneries.webp";
 import fleetFront from "@/assets/images/fleet-ford-front.webp";
 import fleetInterior from "@/assets/images/fleet-ford-interior.webp";
 import fleetSide from "@/assets/images/fleet-ford-side.webp";
 import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
-import heroMed from "@/assets/images/hero-mediterranean-tangier.webp";
+import heroMed from "@/assets/images/hero-mediterranean-al-hoceima.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
@@ -54,7 +55,7 @@ const t = getTranslations(locale);
 
 const gatewayImages = {
   marrakech: { image: heroMarrakech, alt: t.home.gatewayAlts.marrakech },
-  casablanca: { image: heroAtlantic, alt: t.home.gatewayAlts.casablanca },
+  casablanca: { image: destCasablanca, alt: t.home.gatewayAlts.casablanca },
   tangier: { image: heroMed, alt: t.home.gatewayAlts.tangier },
   fes: { image: destFes, alt: t.home.gatewayAlts.fes },
 } as const;

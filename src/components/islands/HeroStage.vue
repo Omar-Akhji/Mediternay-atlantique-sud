@@ -333,64 +333,64 @@ const topNavLinks = computed(() => [
           :decoding="idx === 0 ? 'sync' : 'async'"
         />
       </picture>
-      <!-- Signature 6388967.psd 50% frosted-blur left canvas over photo -->
+      <!-- Full-canvas translucent frosted glass over hero photo -->
       <div
         class="travel-hero_blur-pane"
         aria-hidden="true"
       />
+      <svg
+        class="travel-hero_texture-defs"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <filter
+            id="world-chalk-texture"
+            x="-5%"
+            y="-10%"
+            width="110%"
+            height="120%"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.68"
+              numOctaves="3"
+              seed="7"
+              result="noise"
+            />
+            <feColorMatrix
+              in="noise"
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
+              result="grain"
+            />
+            <feComposite
+              in="SourceGraphic"
+              in2="grain"
+              operator="in"
+            />
+          </filter>
+        </defs>
+      </svg>
 
-      <!-- Staggered Hero Typography & Content -->
+      <!-- Hero Typography & Content -->
       <div
         :key="activeSlide.id"
         class="travel-hero_content"
       >
         <div class="travel-hero_headline-group">
           <p class="travel-hero_title">
-            <span class="travel-hero_title-left hero-anim_title-left">
-              <svg
-                class="travel-hero_texture-defs"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <defs>
-                  <filter
-                    id="world-chalk-texture"
-                    x="-5%"
-                    y="-5%"
-                    width="110%"
-                    height="110%"
-                  >
-                    <feTurbulence
-                      type="fractalNoise"
-                      baseFrequency="0.68"
-                      numOctaves="3"
-                      seed="7"
-                      result="noise"
-                    />
-                    <feColorMatrix
-                      in="noise"
-                      type="matrix"
-                      values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
-                      result="grain"
-                    />
-                    <feComposite
-                      in="SourceGraphic"
-                      in2="grain"
-                      operator="in"
-                    />
-                  </filter>
-                </defs>
-              </svg>
+            <span class="travel-hero_title-word hero-anim_title-left">
               <span class="travel-hero_title-textured">{{ activeSlide.titleLeft }}</span>
             </span>
-            <span class="travel-hero_title-right hero-anim_title-right">
-              <span class="travel-hero_title-solid">
-                {{ activeSlide.titleRight }}
-              </span>
+            <span class="travel-hero_title-word hero-anim_title-right">
+              <span class="travel-hero_title-textured">{{ activeSlide.titleRight }}</span>
             </span>
           </p>
-          <p class="travel-hero_subtitle hero-anim_subtitle">{{ activeSlide.subtitle }}</p>
-          <p class="travel-hero_desc hero-anim_desc">{{ activeSlide.description }}</p>
+          <div class="travel-hero_lead">
+            <p class="travel-hero_subtitle hero-anim_subtitle">{{ activeSlide.subtitle }}</p>
+            <p class="travel-hero_desc hero-anim_desc">{{ activeSlide.description }}</p>
+          </div>
         </div>
 
         <button
@@ -817,32 +817,22 @@ const topNavLinks = computed(() => [
     }
   }
 
-  /* Signature split frosted-blur left half: Full scrim on Mobile, 62% on Tablet, 50% on Laptop & Desktop */
+  /* Full-bleed translucent frosted glass over hero photography */
   .travel-hero_blur-pane {
     position: absolute;
-    inset: 0 50% 0 0;
+    inset: 0;
     z-index: -1;
-    backdrop-filter: blur(2.25rem) saturate(1.08);
+    backdrop-filter: blur(0.375rem) saturate(1.12);
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--dark-900) 16%, transparent) 0%,
-      color-mix(in oklch, var(--dark-900) 56%, transparent) 54%,
-      color-mix(in oklch, var(--dark-950) 86%, transparent) 100%
+      color-mix(in oklch, var(--dark-900) 8%, transparent) 0%,
+      color-mix(in oklch, var(--dark-900) 20%, transparent) 54%,
+      color-mix(in oklch, var(--dark-950) 36%, transparent) 100%
     );
     pointer-events: none;
 
-    @media (48rem <= width < 64rem) {
-      inset: 0 38% 0 0;
-    }
-
     @media (width < 48rem) {
-      inset: 0;
-      backdrop-filter: blur(1.25rem);
-      background: linear-gradient(
-        180deg,
-        color-mix(in oklch, var(--dark-900) 36%, transparent) 0%,
-        color-mix(in oklch, var(--dark-950) 78%, transparent) 100%
-      );
+      backdrop-filter: blur(0.3125rem) saturate(1.1);
     }
   }
 
@@ -882,7 +872,7 @@ const topNavLinks = computed(() => [
     padding-inline: var(--site-margin);
     padding-block: clamp(2rem, calc(1.25rem + 2.8svh), 3.75rem);
     gap: 1.375rem;
-    text-shadow: 0 0.125rem 1rem color-mix(in oklch, var(--dark-950) 28%, transparent);
+    text-shadow: 0 0.125rem 1.25rem color-mix(in oklch, var(--dark-950) 42%, transparent);
 
     @media (width >= 48rem) {
       padding-inline: clamp(1.5rem, calc(0.75rem + 4.5vw), 5.5rem);
@@ -897,48 +887,28 @@ const topNavLinks = computed(() => [
   }
 
   .travel-hero_title {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    width: 100%;
-    font-size: clamp(2.125rem, calc(1.25rem + 6.2vw), 7.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.08em 0.28em;
+    inline-size: 100%;
+    font-size: clamp(2rem, calc(1rem + 5vw), 6rem);
     font-weight: var(--primary-bold);
-    line-height: 0.96;
+    line-height: 1;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     overflow-wrap: break-word;
     text-box: normal;
-
-    @media (width < 48rem) {
-      grid-template-columns: 1fr;
-    }
   }
 
   .travel-hero_texture-defs {
     position: absolute;
-    width: 0;
-    height: 0;
+    inline-size: 0;
+    block-size: 0;
     pointer-events: none;
   }
 
-  .travel-hero_title-left {
-    grid-column: 1;
-    grid-row: 1;
-    display: block;
-    color: var(--light-100);
-  }
-
-  .travel-hero_title-right {
-    grid-column: 2;
-    grid-row: 2;
-    display: block;
-    margin-block-start: clamp(0.25rem, calc(0.15rem + 0.6vw), 0.75rem);
-
-    @media (width < 48rem) {
-      grid-column: 1;
-    }
-  }
-
-  .travel-hero_title-solid {
+  .travel-hero_title-word {
     display: inline-block;
     color: var(--light-100);
   }
@@ -949,8 +919,17 @@ const topNavLinks = computed(() => [
     filter: url("#world-chalk-texture");
   }
 
-  .travel-hero_subtitle {
+  .travel-hero_lead {
     margin-block-start: calc(clamp(1.75rem, calc(1rem + 2.6svh), 3.5rem) - 0.875rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    border-inline-start: 0.125rem solid var(--gold);
+    padding-inline-start: var(--space-4);
+    padding-block: 0.25rem;
+  }
+
+  .travel-hero_subtitle {
     max-width: 34rem;
     font-size: clamp(1.0625rem, calc(0.85rem + 0.9vw), 1.75rem);
     font-weight: var(--primary-medium);
@@ -962,7 +941,7 @@ const topNavLinks = computed(() => [
   .travel-hero_desc {
     font-size: clamp(0.875rem, calc(0.825rem + 0.15vw), 0.9375rem);
     line-height: 1.65;
-    color: color-mix(in sRGB, var(--light-100) 84%, transparent);
+    color: color-mix(in sRGB, var(--light-100) 92%, transparent);
     max-width: 46ch;
   }
 
