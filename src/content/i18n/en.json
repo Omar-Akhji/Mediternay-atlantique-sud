@@ -17,6 +17,7 @@
     "excursions": "Excursions",
     "customTrip": "Custom Trip",
     "transfers": "Transfers",
+    "blog": "Blog",
     "contact": "Contact",
     "breadcrumbAria": "Breadcrumb"
   },
@@ -48,6 +49,7 @@
     "termsOfUse": "Terms of Use & CGV",
     "cookiePreferences": "Cookie Preferences",
     "whatsappLabel": "WhatsApp",
+    "travelBlog": "City Travel Blog",
     "about": "About"
   },
   "whatsapp": {
@@ -115,7 +117,7 @@
     "playLabel": "Resume slideshow",
     "nextSlideAria": "Next destination slide",
     "exploreTours": "Explore Private Tours",
-    "scrollDown": "Scroll to discover",
+    "scrollDown": "Scroll for routes",
     "slides": [
       {
         "eyebrow": "Sahara Desert",
@@ -241,7 +243,7 @@
       "metaDescription": "Six private day trips from Marrakech: Ouzoud Waterfalls, Essaouira harbor, Imlil Atlas hikes, Ourika Valley, Agafay desert dinner, and sunrise ballooning.",
       "heroKicker": "Single-day departures from Marrakech",
       "heroTitle": "Marrakech day trips & excursions",
-      "heroDescription": "Based in Marrakech? Escape to Ouzoud's 110-meter falls, Essaouira's port, High Atlas trails in Imlil and Ourika, Agafay's stone plateau, or a dawn balloon flight and sleep back at your riad the same night.",
+      "heroDescription": "Based in Marrakech? Visit Ouzoud's 110-meter falls, Essaouira's port, High Atlas trails in Imlil and Ourika, Agafay's stone plateau, or a dawn balloon flight and return to your riad the same night.",
       "heroCta": "Custom Itinerary",
       "listEyebrow": "Six single-day routes",
       "listHeading": "Six day trips from Marrakech",
@@ -271,6 +273,56 @@
       "heroTitle": "Plan your private Morocco trip",
       "heroDescription": "Choose the regions, trip length, and stay tier that fit your group to build a clear day-by-day route brief.",
       "heroCta": "Browse Ready Circuits"
+    },
+    "blog": {
+      "metaTitle": "Morocco City Travel Guides & Blog",
+      "metaDescription": "Detailed city travel guides for Marrakech, Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis with real timing, sights, and transport notes.",
+      "heroKicker": "Field notes from Morocco's cities",
+      "heroTitle": "Morocco city travel guides",
+      "heroDescription": "Practical city guides written from the road, starting in Marrakech and continuing through Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.",
+      "heroCta": "Browse Private Tours",
+      "catalogEyebrow": "Seven city guides",
+      "catalogHeading": "Read each city guide by route and season",
+      "catalogLead": "Every card carries real coordinates, best visiting months, local transport tips, and key monuments before you open the full guide.",
+      "filterAria": "Filter city travel guides by heritage group",
+      "filterAll": "All Guides",
+      "filterReset": "Show All City Guides",
+      "emptyText": "No city guide matches this filter right now.",
+      "showingGuides": {
+        "one": "Showing {count} city guide",
+        "other": "Showing {count} city guides"
+      },
+      "readTimeTemplate": "{minutes} min read",
+      "landmarksCount": {
+        "one": "{count} key sight",
+        "other": "{count} key sights"
+      },
+      "labelBestTime": "Best timing",
+      "labelGettingThere": "Getting around",
+      "labelLocalNote": "Local note",
+      "labelTopSights": "Key sights",
+      "labelCoordinates": "Coordinates",
+      "labelRegion": "Focus",
+      "leadBadge": "Lead City Guide",
+      "allGuidesCta": "All City Guides",
+      "relatedEyebrow": "Continue reading",
+      "relatedHeading": "More Morocco city travel guides",
+      "tocTitle": "In this guide",
+      "exploreRegionCta": "Explore Regional Guide",
+      "planJourneyEyebrow": "Route planning",
+      "planJourneyHeading": "Pair these cities into a private Morocco itinerary",
+      "planJourneyLead": "Connect Marrakech, the Imperial Cities, Chefchaouen, and the Atlantic coast with a licensed driver and vetted courtyard riads.",
+      "planJourneyCta": "Plan a Custom Route",
+      "tableColAttraction": "Attraction",
+      "tableColDetails": "Overview & Highlights",
+      "tableColTopic": "Practical Topic",
+      "tableColGuidance": "Local Guidance",
+      "categories": {
+        "Imperial Cities": "Imperial Cities",
+        "Rif & North": "Rif & North",
+        "Atlantic Coast": "Atlantic Coast",
+        "Ancient Heritage": "Ancient Heritage"
+      }
     },
     "contact": {
       "metaTitle": "Contact & Custom Trip Planner",
@@ -365,7 +417,7 @@
     "fullNamePlaceholder": "Your full name",
     "inquiryLegend": "Inquiry details",
     "messageLabel": "Tell us about your trip",
-    "messagePlaceholder": "Share your approximate travel dates, group size, arrival city, and any must-see regions…",
+    "messagePlaceholder": "Share your approximate travel dates, group size, arrival city, and preferred regions…",
     "officeDetails": "Office & Contact Details",
     "openWhatsapp": "Open WhatsApp Chat",
     "orWhatsapp": "Or Chat via WhatsApp",

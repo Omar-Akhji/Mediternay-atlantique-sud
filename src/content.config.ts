@@ -97,6 +97,32 @@ const fleetVehicleSchema = z.object({
   features: stringList,
 });
 
+const blogCategoryEnum = z.enum([
+  "Imperial Cities",
+  "Rif & North",
+  "Atlantic Coast",
+  "Ancient Heritage",
+]);
+
+const blogCardVariantEnum = z.enum([
+  "lead",
+  "wide-light",
+  "plate-dark",
+  "dossier-teal",
+  "magazine-split",
+  "archival-ledger",
+  "monolith-dark",
+]);
+
+const blogDetailItemSchema = z.object({ label: z.string().min(1), text: z.string().min(1) });
+
+const blogAttractionSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  bullets: z.array(blogDetailItemSchema).optional(),
+});
+
 const i18n = defineCollection({
   loader: glob({ base: "./src/content/i18n", pattern: "**/*.json" }),
   schema: translationDictionarySchema,
@@ -202,4 +228,43 @@ const fleet = defineCollection({
   schema: fleetVehicleSchema,
 });
 
-export const collections = { i18n, tours, destinations, excursions, gateways, transfers, fleet };
+const blog = defineCollection({
+  loader: glob({ base: "./src/content/blog", pattern: "**/*.json" }),
+  schema: ({ image }: SchemaContext) =>
+    z.object({
+      title: z.string().min(1),
+      shortTitle: z.string().min(1),
+      description: z.string().min(1),
+      tags: stringList.min(1),
+      category: blogCategoryEnum,
+      regionSlug: z.string().min(1),
+      order: z.number().int().min(1),
+      cardVariant: blogCardVariantEnum,
+      publishedDate: z.iso.date(),
+      readingTimeMinutes: z.number().int().min(1),
+      coordinates: z.string().min(1),
+      bestTime: z.string().min(1),
+      gettingThere: z.string().min(1),
+      stayOrTip: z.string().min(1),
+      highlights: stringList.min(3),
+      heroImage: image(),
+      heroAlt: z.string().min(10).max(125),
+      ctaLabel: z.string().min(1),
+      intro: z.string().min(1),
+      attractionsHeading: z.string().min(1),
+      attractions: z.array(blogAttractionSchema).min(3),
+      tipsHeading: z.string().min(1),
+      practicalTips: z.array(blogDetailItemSchema).min(2),
+    }),
+});
+
+export const collections = {
+  i18n,
+  tours,
+  destinations,
+  excursions,
+  gateways,
+  transfers,
+  fleet,
+  blog,
+};

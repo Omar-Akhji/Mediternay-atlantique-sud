@@ -17,6 +17,7 @@
     "excursions": "Excursiones",
     "customTrip": "A Medida",
     "transfers": "Traslados",
+    "blog": "Blog",
     "contact": "Contacto",
     "breadcrumbAria": "Ruta de navegación"
   },
@@ -48,6 +49,7 @@
     "termsOfUse": "Términos de uso y CGV",
     "cookiePreferences": "Preferencias de cookies",
     "whatsappLabel": "WhatsApp",
+    "travelBlog": "Blog y Guías de Ciudades",
     "about": "Nosotros"
   },
   "whatsapp": {
@@ -115,7 +117,7 @@
     "playLabel": "Reanudar presentación",
     "nextSlideAria": "Siguiente destino",
     "exploreTours": "Explorar circuitos privados",
-    "scrollDown": "Desplázate para descubrir",
+    "scrollDown": "Ver las rutas",
     "slides": [
       {
         "eyebrow": "Desierto del Sahara",
@@ -274,6 +276,56 @@
       "heroTitle": "Planifica tu viaje privado por Marruecos",
       "heroDescription": "Elige las regiones marroquíes, la duración del viaje y la categoría de alojamiento que encajan con tu grupo para generar un plan día a día.",
       "heroCta": "Ver circuitos listos"
+    },
+    "blog": {
+      "metaTitle": "Blog y Guías de Ciudades de Marruecos",
+      "metaDescription": "Guías detalladas de Marrakech, Fez, Chefchaouen, Esauira, Rabat, Mequinez y Volubilis con temporadas ideales, transporte y monumentos clave.",
+      "heroKicker": "Notas de ruta por las ciudades de Marruecos",
+      "heroTitle": "Guías de viaje por ciudades de Marruecos",
+      "heroDescription": "Guías prácticas escritas sobre el terreno, empezando en Marrakech y siguiendo por Fez, Chefchaouen, Esauira, Rabat, Mequinez y Volubilis.",
+      "heroCta": "Explorar circuitos privados",
+      "catalogEyebrow": "Siete guías urbanas",
+      "catalogHeading": "Consulta cada guía urbana por ruta y temporada",
+      "catalogLead": "Cada ficha muestra coordenadas reales, mejor época, consejos de desplazamiento y visitas principales antes de abrir el artículo completo.",
+      "filterAria": "Filtrar guías de ciudades por temática",
+      "filterAll": "Todas las guías",
+      "filterReset": "Mostrar todas las guías",
+      "emptyText": "Ninguna guía urbana coincide con este filtro en este momento.",
+      "showingGuides": {
+        "one": "Mostrando {count} guía urbana",
+        "other": "Mostrando {count} guías urbanas"
+      },
+      "readTimeTemplate": "{minutes} min de lectura",
+      "landmarksCount": {
+        "one": "{count} lugar clave",
+        "other": "{count} lugares clave"
+      },
+      "labelBestTime": "Mejor época",
+      "labelGettingThere": "Cómo moverse",
+      "labelLocalNote": "Apunte local",
+      "labelTopSights": "Lugares clave",
+      "labelCoordinates": "Coordenadas",
+      "labelRegion": "Enfoque",
+      "leadBadge": "Guía principal",
+      "allGuidesCta": "Todas las guías",
+      "relatedEyebrow": "Seguir leyendo",
+      "relatedHeading": "Más guías de ciudades en Marruecos",
+      "tocTitle": "En esta guía",
+      "exploreRegionCta": "Ver guía regional",
+      "planJourneyEyebrow": "Planificación de ruta",
+      "planJourneyHeading": "Une estas ciudades en un itinerario privado por Marruecos",
+      "planJourneyLead": "Conecta Marrakech, las Ciudades Imperiales, Chefchaouen y la costa atlántica con conductor privado y riads seleccionados.",
+      "planJourneyCta": "Diseñar ruta a medida",
+      "tableColAttraction": "Atracción",
+      "tableColDetails": "Descripción y destacados",
+      "tableColTopic": "Tema práctico",
+      "tableColGuidance": "Guía local",
+      "categories": {
+        "Imperial Cities": "Ciudades imperiales",
+        "Rif & North": "Rif y Norte",
+        "Atlantic Coast": "Costa atlántica",
+        "Ancient Heritage": "Patrimonio antiguo"
+      }
     },
     "contact": {
       "metaTitle": "Contacto y Viajes Marruecos",

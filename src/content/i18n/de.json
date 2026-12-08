@@ -17,6 +17,7 @@
     "excursions": "Ausflüge",
     "customTrip": "Wunschreise",
     "transfers": "Transfers",
+    "blog": "Blog",
     "contact": "Kontakt",
     "breadcrumbAria": "Brotkrümelnavigation"
   },
@@ -48,6 +49,7 @@
     "termsOfUse": "AGB & Nutzungsbedingungen",
     "cookiePreferences": "Cookie-Einstellungen",
     "whatsappLabel": "WhatsApp",
+    "travelBlog": "Reiseblog & Stadtführer",
     "about": "Über uns"
   },
   "whatsapp": {
@@ -115,7 +117,7 @@
     "playLabel": "Diashow fortsetzen",
     "nextSlideAria": "Nächstes Reiseziel",
     "exploreTours": "Private Rundreisen ansehen",
-    "scrollDown": "Zum Entdecken scrollen",
+    "scrollDown": "Zu den Routen",
     "slides": [
       {
         "eyebrow": "Sahara-Wüste",
@@ -271,6 +273,56 @@
       "heroTitle": "Ihre private Marokko-Reise planen",
       "heroDescription": "Wählen Sie Regionen, Reisedauer und Unterkunftskategorie für Ihre Gruppe und erhalten Sie einen klaren Tages-Routenentwurf.",
       "heroCta": "Fertige Rundreisen ansehen"
+    },
+    "blog": {
+      "metaTitle": "Marokko Reiseblog & Stadtführer",
+      "metaDescription": "Ausführliche Stadtführer für Marrakesch, Fès, Chefchaouen, Essaouira, Rabat, Meknès und Volubilis mit bester Reisezeit, Anfahrt und Sehenswürdigkeiten.",
+      "heroKicker": "Reiseberichte aus Marokkos Städten",
+      "heroTitle": "Marokko Stadtführer & Reiseblog",
+      "heroDescription": "Praxisnahe Stadtführer direkt aus der Region, beginnend in Marrakesch über Fès, Chefchaouen, Essaouira, Rabat und Meknès bis nach Volubilis.",
+      "heroCta": "Privatrundreisen ansehen",
+      "catalogEyebrow": "Sieben Stadtführer",
+      "catalogHeading": "Jeden Stadtführer nach Route und Saison entdecken",
+      "catalogLead": "Jede Karte zeigt reale Koordinaten, beste Besuchszeiten, Verkehrswege und wichtige Bauwerke vor dem vollständigen Reiseführer.",
+      "filterAria": "Stadtführer nach Themenbereich filtern",
+      "filterAll": "Alle Stadtführer",
+      "filterReset": "Alle Stadtführer anzeigen",
+      "emptyText": "Für diesen Filter gibt es aktuell keinen passenden Stadtführer.",
+      "showingGuides": {
+        "one": "{count} Stadtführer angezeigt",
+        "other": "{count} Stadtführer angezeigt"
+      },
+      "readTimeTemplate": "{minutes} Min. Lesezeit",
+      "landmarksCount": {
+        "one": "{count} Höhepunkt",
+        "other": "{count} Höhepunkte"
+      },
+      "labelBestTime": "Beste Reisezeit",
+      "labelGettingThere": "Anfahrt & Wege",
+      "labelLocalNote": "Hinweis vor Ort",
+      "labelTopSights": "Wichtigste Orte",
+      "labelCoordinates": "Koordinaten",
+      "labelRegion": "Schwerpunkt",
+      "leadBadge": "Haupt-Stadtführer",
+      "allGuidesCta": "Alle Stadtführer",
+      "relatedEyebrow": "Weiterlesen",
+      "relatedHeading": "Weitere Marokko Stadtführer",
+      "tocTitle": "In diesem Führer",
+      "exploreRegionCta": "Regionalguide ansehen",
+      "planJourneyEyebrow": "Routenplanung",
+      "planJourneyHeading": "Diese Städte zu einer privaten Marokko-Route verbinden",
+      "planJourneyLead": "Kombinieren Sie Marrakesch, die Königsstädte, Chefchaouen und die Atlantikküste mit lizenziertem Fahrer und ausgewählten Riads.",
+      "planJourneyCta": "Wunschroute planen",
+      "tableColAttraction": "Sehenswürdigkeit",
+      "tableColDetails": "Überblick & Highlights",
+      "tableColTopic": "Reisetipp",
+      "tableColGuidance": "Lokaler Hinweis",
+      "categories": {
+        "Imperial Cities": "Königsstädte",
+        "Rif & North": "Rif & Norden",
+        "Atlantic Coast": "Atlantikküste",
+        "Ancient Heritage": "Antikes Erbe"
+      }
     },
     "contact": {
       "metaTitle": "Kontakt & Reiseberatung Marokko",

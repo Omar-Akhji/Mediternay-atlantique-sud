@@ -1,0 +1,276 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import Button from "@/components/Button.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import {
+  formatPlural,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Local stay or seasonal tip displayed in the guide table. */
+  stayOrTip: string;
+  /** Key landmark highlights for the city guide. */
+  highlights: readonly string[];
+  /** Topic tags for the city guide. */
+  tags: readonly string[];
+  /** Localized category badge displayed in the local note header. */
+  categoryLabel?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
+}
+
+const {
+  render = true,
+  stayOrTip,
+  highlights,
+  tags,
+  categoryLabel,
+  locale: localeProp,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale).pages.blog;
+const landmarksLabel = formatPlural(highlights.length, t.landmarksCount, locale);
+const noteBadge = categoryLabel ?? t.labelRegion;
+---
+
+{render && (
+  <div
+    class:list={["blog-cards_wrap", className]}
+    {...rest}
+  >
+    <div class="blog-cards_table-wrap">
+      <table class="blog-cards_table">
+        <caption class="sr-only">{`${t.labelTopSights} · ${t.labelLocalNote}`}</caption>
+        <thead>
+          <tr>
+            <th
+              class="blog-cards_cell blog-cards_head-cell is-featured"
+              scope="col"
+            >
+              <div class="blog-cards_head">
+                <span class="blog-cards_col-title">{t.labelTopSights}</span>
+                <span class="blog-cards_badge is-gold">{landmarksLabel}</span>
+              </div>
+            </th>
+            <th
+              class="blog-cards_cell blog-cards_head-cell is-note theme-dark"
+              scope="col"
+            >
+              <div class="blog-cards_head">
+                <span class="blog-cards_col-title">{t.labelLocalNote}</span>
+                <span class="blog-cards_badge">{noteBadge}</span>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td
+              class="blog-cards_cell blog-cards_body-cell is-featured"
+              rowspan={2}
+            >
+              <ul
+                class="blog-cards_list"
+                role="list"
+              >
+                {highlights.map((item) => (
+                  <li class="blog-cards_item">{item}</li>
+                ))}
+              </ul>
+            </td>
+            <td class="blog-cards_cell blog-cards_body-cell is-note theme-dark">
+              <p class="blog-cards_copy">{stayOrTip}</p>
+              <ul
+                class="trip-dossier_tags"
+                role="list"
+              >
+                {tags.map((tag) => (
+                  <li class="trip-dossier_tag">{tag}</li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="blog-cards_cell blog-cards_foot-cell is-note theme-dark">
+              <div class="blog-cards_foot">
+                <span class="blog-cards_foot-label">{t.planJourneyEyebrow}</span>
+                <ButtonWrapper class="blog-cards_actions">
+                  <Button
+                    class="is-compact"
+                    href={`${localizePath("/contact", locale)}#custom-trip-planner`}
+                  >
+                    {t.planJourneyCta}
+                  </Button>
+                  <Button
+                    class="is-compact"
+                    emphasis="secondary"
+                    href={localizePath("/blog", locale)}
+                  >
+                    {t.allGuidesCta}
+                  </Button>
+                </ButtonWrapper>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .blog-cards_wrap {
+      inline-size: 100%;
+    }
+
+    .blog-cards_table-wrap {
+      inline-size: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-block: var(--border-width) solid var(--border);
+    }
+
+    .blog-cards_table {
+      inline-size: 100%;
+      min-inline-size: 32rem;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: start;
+    }
+
+    .blog-cards_cell {
+      padding: var(--fib-sm);
+      border-block-end: var(--border-width) solid var(--border);
+      border-inline-start: var(--border-width) solid var(--border);
+      vertical-align: top;
+      text-align: start;
+      background-color: var(--background);
+      color: var(--text);
+
+      @media (width >= 48rem) {
+        padding: var(--fib-md);
+      }
+
+      &.is-featured {
+        border-inline-start: 0;
+        background-color: var(--background-3);
+      }
+
+      &.is-note.theme-dark {
+        background-color: var(--background);
+      }
+    }
+
+    .blog-cards_body-cell.is-featured,
+    .blog-cards_table tbody tr:last-child .blog-cards_cell {
+      border-block-end: 0;
+    }
+
+    .blog-cards_head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .blog-cards_col-title {
+      font-size: 0.9375rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text);
+    }
+
+    .blog-cards_badge {
+      padding-block: 0.2rem;
+      padding-inline: 0.625rem;
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid var(--border);
+      background-color: var(--background-2);
+      font-family: var(--primary-family);
+      font-size: 0.75rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+
+      &.is-gold {
+        border-color: color-mix(in sRGB, var(--gold) 40%, transparent);
+        background-color: color-mix(in sRGB, var(--gold) 12%, transparent);
+        color: var(--gold);
+      }
+    }
+
+    .blog-cards_list {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-cards_item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.625rem;
+      padding-block: 0.5rem;
+      border-block-end: var(--border-width) solid var(--border);
+      font-size: var(--text-small);
+      line-height: 1.5;
+      color: var(--text);
+
+      &::before {
+        content: "";
+        inline-size: 0.375rem;
+        block-size: 0.375rem;
+        border-radius: var(--radius-round);
+        background-color: var(--gold);
+        flex: none;
+      }
+
+      &:first-child {
+        padding-block-start: 0;
+      }
+
+      &:last-child {
+        padding-block-end: 0;
+        border-block-end: 0;
+      }
+    }
+
+    .blog-cards_copy {
+      margin: 0;
+      font-size: var(--text-small);
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .blog-cards_body-cell .trip-dossier_tags {
+      margin-block-start: var(--fib-sm);
+    }
+
+    .blog-cards_foot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.625rem;
+    }
+
+    .blog-cards_foot-label {
+      font-family: var(--mono-family);
+      font-size: 0.75rem;
+      color: var(--text-2);
+    }
+
+    .blog-cards_actions {
+      margin: 0;
+    }
+  }
+</style>

@@ -42,6 +42,7 @@ const primaryFooterGroups = [
     heading: t.footer.columnRegions,
     links: [
       { label: t.footer.allDestinations, href: localizePath("/destinations", locale) },
+      { label: t.footer.travelBlog, href: localizePath("/blog", locale) },
       {
         label: t.footer.regionMedNorth,
         href: localizePath("/destinations/mediterranean-north", locale),
@@ -256,6 +257,12 @@ const primaryFooterGroups = [
               href={localizePath("/about", locale)}
             >
               {aboutLabel}
+            </a>
+            <a
+              class="footer_bottom-link"
+              href={localizePath("/blog", locale)}
+            >
+              {t.footer.travelBlog}
             </a>
             <a
               class="footer_bottom-link"

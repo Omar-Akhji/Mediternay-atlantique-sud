@@ -1,0 +1,74 @@
+{
+  "title": "Rabat Travel Guide: Kasbah of the Udayas, Hassan Tower, and Chellah",
+  "shortTitle": "Rabat",
+  "description": "What to see in Morocco's Atlantic capital: Kasbah of the Udayas, Hassan Tower, Chellah ruins, modern art museums, and easy tramway links.",
+  "tags": ["Rabat", "Morocco Travel", "Imperial Cities", "Capital City"],
+  "category": "Imperial Cities",
+  "regionSlug": "imperial-cities",
+  "order": 5,
+  "cardVariant": "magazine-split",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "34.02°N · 6.84°W",
+  "bestTime": "Year-round coastal Atlantic climate",
+  "gettingThere": "Al Boraq high-speed rail & modern city tramway",
+  "stayOrTip": "Relaxed, hassle-free medina crafts & Café Maure",
+  "highlights": [
+    "Kasbah of the Udayas",
+    "Hassan Tower & Mausoleum of Mohammed V",
+    "Chellah Roman-Medieval Necropolis",
+    "Mohammed VI Contemporary Art Museum"
+  ],
+  "heroImage": "../../assets/images/blog/blog-rabat-udayas.webp",
+  "heroAlt": "Kasbah of the Udayas fortress walls overlooking the Bou Regreg river and Atlantic coast in Rabat",
+  "ctaLabel": "Read Rabat Guide",
+  "intro": "Often skipped by travelers moving directly between Marrakech and Fes, Rabat is Morocco's administrative capital and a UNESCO World Heritage Site. Built where the Bou Regreg river meets the Atlantic Ocean, it pairs wide palm-lined boulevards and a quieter coast with royal monuments.",
+  "attractionsHeading": "Top Attractions in Rabat",
+  "attractions": [
+    {
+      "id": "kasbah-of-the-udayas",
+      "title": "Kasbah of the Udayas",
+      "description": "Built on a cliff above the Atlantic Ocean, this 12th-century fortress holds quiet blue-and-white residential lanes, the Andalusian Gardens, and Café Maure, where you can drink mint tea with pastries overlooking the river."
+    },
+    {
+      "id": "hassan-tower-mausoleum",
+      "title": "Hassan Tower & Mausoleum of Mohammed V",
+      "description": "Facing each other across a stone esplanade above the Bou Regreg river, these two monuments mark both Almohad and modern Moroccan architecture.",
+      "bullets": [
+        {
+          "label": "Hassan Tower",
+          "text": "A 44-meter red sandstone minaret built for a 12th-century mosque that was never finished, surrounded by rows of remaining stone columns across the esplanade."
+        },
+        {
+          "label": "Mausoleum of Mohammed V",
+          "text": "Directly across from the tower, this white marble shrine holds the tombs of King Mohammed V and his sons. Guarded by ceremonial royal horsemen, it is open to non-Muslim visitors."
+        }
+      ]
+    },
+    {
+      "id": "chellah-necropolis",
+      "title": "Chellah Necropolis",
+      "description": "Chellah is a medieval fortified Muslim necropolis built over the ruins of Sala Colonia, an ancient Roman port city. Today, dozens of storks nest atop its weathered minarets, Roman columns, and overgrown gardens."
+    },
+    {
+      "id": "mohammed-vi-museum",
+      "title": "Mohammed VI Museum of Modern and Contemporary Art",
+      "description": "Located in the modern city center (Ville Nouvelle), this museum exhibits modern and contemporary works by Moroccan and international artists."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Getting Around",
+      "text": "Rabat has a clean, modern, and inexpensive tramway network that connects the main sights, the train station (Rabat-Ville), and the neighboring city of Salé."
+    },
+    {
+      "label": "High-Speed Rail",
+      "text": "Rabat is connected to Tangier and Casablanca via Al Boraq, Africa's first high-speed train, making it an easy stop on any northern itinerary."
+    },
+    {
+      "label": "Atmosphere",
+      "text": "Because it is less crowded with tourists than Marrakech, Rabat's medina is a relaxed, hassle-free place to shop for carpets and crafts."
+    }
+  ]
+}

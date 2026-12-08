@@ -1,0 +1,307 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+
+import Button from "@/components/Button.astro";
+import BlogGuideCards from "@/components/content/BlogGuideCards.astro";
+import InfoTable from "@/components/content/InfoTable.astro";
+import LineSidebar from "@/components/content/LineSidebar.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import TripDossier from "@/components/content/TripDossier.astro";
+import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import RichText from "@/components/typography/RichText.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Section from "@/components/wrapper/Section.astro";
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  formatMessage,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { absoluteUrl, buildBlogPostingSchema, buildBreadcrumbSchema } from "@/utils/schema.ts";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  const sortedPosts = posts.toSorted((a, b) => a.data.order - b.data.order);
+  return SUPPORTED_LOCALES.flatMap((locale) =>
+    sortedPosts.map((post) => ({
+      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, slug: post.id },
+      props: { locale, post, allPosts: sortedPosts },
+    })),
+  );
+}
+
+interface Props {
+  locale?: Locale;
+  post: CollectionEntry<"blog">;
+  allPosts: CollectionEntry<"blog">[];
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+const { post, allPosts } = Astro.props;
+
+const postPath = localizePath(`/blog/${post.id}`, locale);
+const categoryLabel = t.pages.blog.categories[post.data.category] ?? post.data.category;
+const readTimeLabel = formatMessage(t.pages.blog.readTimeTemplate, {
+  minutes: post.data.readingTimeMinutes,
+});
+
+const breadcrumbs = [
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.blog, path: localizePath("/blog", locale) },
+  { name: post.data.shortTitle, path: postPath },
+];
+
+const imageAbsoluteUrl = absoluteUrl(post.data.heroImage.src, Astro.site);
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildBlogPostingSchema(
+    {
+      title: post.data.title,
+      description: post.data.description,
+      path: postPath,
+      publishedDate: post.data.publishedDate,
+      tags: post.data.tags,
+      inLanguage: locale,
+    },
+    imageAbsoluteUrl,
+    Astro.site,
+  ),
+];
+
+const dossierAnchors = [
+  { id: "overview", label: t.pages.detail.overview },
+  { id: "attractions", label: post.data.attractionsHeading },
+  { id: "practical-tips", label: post.data.tipsHeading },
+  { id: "field-notes", label: t.pages.blog.labelTopSights },
+  { id: "more-guides", label: t.pages.blog.relatedEyebrow },
+];
+
+const quickMetrics = [
+  { label: t.pages.blog.labelRegion, value: categoryLabel },
+  { label: t.pages.blog.labelCoordinates, value: post.data.coordinates },
+  { label: t.pages.blog.labelBestTime, value: post.data.bestTime },
+  { label: t.pages.blog.labelGettingThere, value: post.data.gettingThere },
+] as const;
+
+const relatedPosts = allPosts.filter((entry) => entry.id !== post.id).slice(0, 3);
+const pageNumber = String(post.data.order).padStart(2, "0");
+
+const attractionRows = post.data.attractions.map((item) => {
+  const bulletNotes =
+    item.bullets && item.bullets.length > 0 ?
+      item.bullets.map((bullet) => `${bullet.label}: ${bullet.text}`).join(" ")
+    : "";
+  const details = bulletNotes ? `${item.description} ${bulletNotes}` : item.description;
+  return [item.title, details] as const;
+});
+
+const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.text] as const);
+---
+
+<BaseLayout
+  description={post.data.description}
+  image={post.data.heroImage.src}
+  imageAlt={post.data.heroAlt}
+  imageHeight={post.data.heroImage.height}
+  imageWidth={post.data.heroImage.width}
+  {locale}
+  {schema}
+  schemaType="BlogPosting"
+  title={post.data.title}
+  type="article"
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref={localizePath(`/destinations/${post.data.regionSlug}`, locale)}
+    ctaLabel={t.pages.blog.exploreRegionCta}
+    description={post.data.description}
+    image={post.data.heroImage}
+    imageAlt={post.data.heroAlt}
+    kicker={`${categoryLabel} · ${readTimeLabel}`}
+    {pageNumber}
+    title={post.data.shortTitle}
+    variant="dossier"
+  />
+
+  <Section
+    paddingBottom="small"
+    paddingTop="small"
+    theme="dark"
+  >
+    <TripMetricsGrid metrics={quickMetrics} />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <TripDossier
+      asideLabel={t.pages.blog.tocTitle}
+      dossierCode={`${pageNumber} · ${post.data.coordinates} · ${readTimeLabel}`}
+      dossierTitle={post.data.title}
+    >
+      <section
+        aria-labelledby="overview-heading"
+        class="trip-dossier_chapter-first"
+        id="overview"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">01</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="overview-heading"
+          >
+            {t.pages.detail.overview}
+          </h3>
+        </div>
+
+        <RichText
+          maxWidth={56}
+          variant="large"
+        >
+          <p>{post.data.intro}</p>
+        </RichText>
+
+        {post.data.tags.length > 0 && (
+          <ul
+            class="trip-dossier_tags"
+            role="list"
+          >
+            {post.data.tags.map((tag) => (
+              <li class="trip-dossier_tag">{tag}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section
+        aria-labelledby="attractions-heading"
+        class="trip-dossier_chapter"
+        id="attractions"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">02</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="attractions-heading"
+          >
+            {post.data.attractionsHeading}
+          </h3>
+        </div>
+
+        <InfoTable
+          caption={post.data.attractionsHeading}
+          headers={[t.pages.blog.tableColAttraction, t.pages.blog.tableColDetails]}
+          rows={attractionRows}
+        />
+      </section>
+
+      <section
+        aria-labelledby="practical-tips-heading"
+        class="trip-dossier_chapter"
+        id="practical-tips"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">03</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="practical-tips-heading"
+          >
+            {post.data.tipsHeading}
+          </h3>
+        </div>
+
+        <InfoTable
+          caption={post.data.tipsHeading}
+          headers={[t.pages.blog.tableColTopic, t.pages.blog.tableColGuidance]}
+          rows={practicalTipRows}
+        />
+      </section>
+
+      <section
+        aria-labelledby="field-notes-heading"
+        class="trip-dossier_chapter"
+        id="field-notes"
+      >
+        <div class="trip-dossier_chapter-bar">
+          <span class="trip-dossier_chapter-num">04</span>
+          <h3
+            class="trip-dossier_chapter-title text-style-h4"
+            id="field-notes-heading"
+          >
+            {t.pages.blog.labelTopSights}
+          </h3>
+        </div>
+
+        <BlogGuideCards
+          {categoryLabel}
+          highlights={post.data.highlights}
+          {locale}
+          stayOrTip={post.data.stayOrTip}
+          tags={post.data.tags}
+        />
+      </section>
+
+      <LineSidebar
+        align="end"
+        heading={t.pages.blog.tocTitle}
+        items={dossierAnchors}
+        slot="aside"
+      />
+    </TripDossier>
+  </Section>
+
+  <Section
+    id="more-guides"
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>{t.pages.blog.relatedEyebrow}</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {t.pages.blog.relatedHeading}
+      </Heading>
+    </ContentWrapper>
+
+    <Grid
+      large={3}
+      medium={2}
+    >
+      {relatedPosts.map((related) => (
+        <Card
+          buttonHref={localizePath(`/blog/${related.id}`, locale)}
+          buttonLabel={related.data.ctaLabel}
+          eyebrow={`${String(related.data.order).padStart(2, "0")} · ${t.pages.blog.categories[related.data.category] ?? related.data.category}`}
+          heading={related.data.shortTitle}
+          headingTag="h3"
+          image={related.data.heroImage}
+          imageAlt={related.data.heroAlt}
+          meta={related.data.coordinates}
+          text={related.data.description}
+          variant="stacked"
+        />
+      ))}
+    </Grid>
+
+    <ButtonWrapper>
+      <Button href={localizePath("/blog", locale)}>{t.pages.blog.allGuidesCta}</Button>
+    </ButtonWrapper>
+  </Section>
+</BaseLayout>

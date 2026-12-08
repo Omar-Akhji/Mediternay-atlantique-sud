@@ -1,0 +1,80 @@
+{
+  "title": "Marrakech Travel Guide: Medina, Palaces, and Souks",
+  "shortTitle": "Marrakech",
+  "description": "What to see and how to get around Marrakech, from Jemaa el-Fnaa and Jardin Majorelle to the southern palaces and medina souks.",
+  "tags": ["Marrakech", "Morocco Travel", "Imperial Cities", "Red City"],
+  "category": "Imperial Cities",
+  "regionSlug": "marrakech-high-atlas",
+  "order": 1,
+  "cardVariant": "lead",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "31.63°N · 7.98°W",
+  "bestTime": "Mar to May & Sep to Nov",
+  "gettingThere": "Walk the Medina; metered petit taxis",
+  "stayOrTip": "Medina Riad or modern Guéliz & Hivernage",
+  "highlights": [
+    "Jemaa el-Fnaa",
+    "Jardin Majorelle & YSL Museum",
+    "Bahia & El Badi Palaces",
+    "Koutoubia Mosque",
+    "The Souks of the Medina"
+  ],
+  "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
+  "heroAlt": "Sunlit Marrakech riad terrace overlooking terracotta medina roofs and High Atlas peaks",
+  "ctaLabel": "Read Marrakech Guide",
+  "intro": "Known as the Red City for its terracotta walls, Marrakech was founded in 1070 by the Almoravid dynasty. As Morocco's most visited former imperial capital, it pairs a walled medieval medina with newer districts like Guéliz and Hivernage.",
+  "attractionsHeading": "Top Attractions in Marrakech",
+  "attractions": [
+    {
+      "id": "jemaa-el-fnaa",
+      "title": "Jemaa el-Fnaa",
+      "description": "Marrakech's main square is a UNESCO Masterpiece of Oral and Intangible Heritage. By day, orange juice stalls and street vendors fill the plaza. At sunset, musicians, storytellers, and open-air street-food grills take over."
+    },
+    {
+      "id": "jardin-majorelle-ysl",
+      "title": "Jardin Majorelle & Yves Saint Laurent Museum",
+      "description": "Created by French painter Jacques Majorelle and later restored by Yves Saint Laurent, this botanical garden pairs cacti and bamboo groves with cobalt-blue buildings. Next door, the YSL Museum exhibits the designer's work and ties to Morocco."
+    },
+    {
+      "id": "bahia-el-badi-palaces",
+      "title": "Bahia Palace & El Badi Palace",
+      "description": "Two royal complexes from the 16th and 19th centuries sit close together in the southern medina.",
+      "bullets": [
+        {
+          "label": "Bahia Palace",
+          "text": "A 19th-century palace with marble courtyards, painted cedarwood ceilings, and zellige tilework."
+        },
+        {
+          "label": "El Badi Palace",
+          "text": "16th-century Saadian palace ruins with wide views over the medina and storks nesting along the walls."
+        }
+      ]
+    },
+    {
+      "id": "koutoubia-mosque",
+      "title": "Koutoubia Mosque",
+      "description": "Marrakech's largest mosque rises above the medina with a 77-meter 12th-century minaret that inspired the Giralda in Seville and the Hassan Tower in Rabat. Non-Muslims cannot enter the mosque, though the surrounding gardens are open to everyone."
+    },
+    {
+      "id": "souks-of-the-medina",
+      "title": "The Souks of the Medina",
+      "description": "Walk the covered market streets north of Jemaa el-Fnaa, organized by trade into sections for handwoven carpets, brass lanterns, leather goods, spices, and babouche slippers."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Best Time to Visit",
+      "text": "March to May and September to November offer pleasant, sunny temperatures. Summers (July to August) can regularly exceed 40°C (104°F)."
+    },
+    {
+      "label": "Where to Stay",
+      "text": "Choose a traditional Riad (a historic house built around an interior courtyard) inside the Medina for an authentic experience, or stay in Guéliz or Hivernage for modern hotels and wide boulevards."
+    },
+    {
+      "label": "Getting Around",
+      "text": "The Medina is best explored on foot. For longer distances, use beige petit taxis (always ask the driver to use the meter, or agree on a fare beforehand)."
+    }
+  ]
+}

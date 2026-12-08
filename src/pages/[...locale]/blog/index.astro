@@ -1,0 +1,129 @@
+---
+import { getCollection } from "astro:content";
+
+import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
+import Button from "@/components/Button.astro";
+import BlogAtlasGrid from "@/components/content/BlogAtlasGrid.astro";
+import PageHero from "@/components/content/PageHero.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Section from "@/components/wrapper/Section.astro";
+import {
+  getLocaleStaticPaths,
+  getTranslations,
+  localizePath,
+  resolveLocale,
+  type Locale,
+} from "@/i18n/index.ts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+interface Props {
+  locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const t = getTranslations(locale);
+
+const rawPosts = await getCollection("blog");
+const posts = rawPosts.toSorted((a, b) => a.data.order - b.data.order);
+
+const breadcrumbs = [
+  { name: t.nav.home, path: localizePath("/", locale) },
+  { name: t.nav.blog, path: localizePath("/blog", locale) },
+];
+
+const schema = [
+  buildBreadcrumbSchema(breadcrumbs, Astro.site),
+  buildItemListSchema(
+    t.pages.blog.heroTitle,
+    posts.map((post) => ({
+      name: post.data.title,
+      path: localizePath(`/blog/${post.id}`, locale),
+    })),
+    Astro.site,
+  ),
+];
+---
+
+<BaseLayout
+  description={t.pages.blog.metaDescription}
+  image={heroMarrakech.src}
+  imageAlt="Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks"
+  imageHeight={heroMarrakech.height}
+  imageWidth={heroMarrakech.width}
+  {locale}
+  {schema}
+  schemaType="CollectionPage"
+  title={t.pages.blog.metaTitle}
+>
+  <PageHero
+    {breadcrumbs}
+    ctaHref={localizePath("/tours", locale)}
+    ctaLabel={t.pages.blog.heroCta}
+    description={t.pages.blog.heroDescription}
+    image={heroMarrakech}
+    imageAlt="Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks"
+    kicker={t.pages.blog.heroKicker}
+    pageNumber="05"
+    title={t.pages.blog.heroTitle}
+    variant="editorial"
+  />
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="light"
+  >
+    <ContentWrapper>
+      <Eyebrow>{t.pages.blog.catalogEyebrow}</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {t.pages.blog.catalogHeading}
+      </Heading>
+      <Paragraph maxWidth={62}>{t.pages.blog.catalogLead}</Paragraph>
+    </ContentWrapper>
+
+    <BlogAtlasGrid
+      {locale}
+      {posts}
+    />
+  </Section>
+
+  <Section
+    paddingBottom="medium"
+    paddingTop="medium"
+    theme="dark"
+  >
+    <ContentWrapper>
+      <Eyebrow>{t.pages.blog.planJourneyEyebrow}</Eyebrow>
+      <Heading
+        tag="h2"
+        variant="h3"
+      >
+        {t.pages.blog.planJourneyHeading}
+      </Heading>
+      <Paragraph maxWidth={62}>{t.pages.blog.planJourneyLead}</Paragraph>
+      <ButtonWrapper>
+        <Button href={`${localizePath("/contact", locale)}#custom-trip-planner`}>
+          {t.pages.blog.planJourneyCta}
+        </Button>
+        <Button
+          emphasis="secondary"
+          href={localizePath("/destinations", locale)}
+        >
+          {t.pages.blog.exploreRegionCta}
+        </Button>
+      </ButtonWrapper>
+    </ContentWrapper>
+  </Section>
+</BaseLayout>

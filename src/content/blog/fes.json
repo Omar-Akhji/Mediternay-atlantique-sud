@@ -1,0 +1,70 @@
+{
+  "title": "Fes Travel Guide: Fes el-Bali, Tanneries, and Madrasas",
+  "shortTitle": "Fes",
+  "description": "Walk car-free Fes el-Bali: Al Quaraouiyine University, Chouara Tannery, 14th-century Marinid madrasas, and artisan workshops.",
+  "tags": ["Fes", "Morocco Travel", "Imperial Cities", "UNESCO"],
+  "category": "Imperial Cities",
+  "regionSlug": "imperial-cities",
+  "order": 2,
+  "cardVariant": "wide-light",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "34.03°N · 5.00°W",
+  "bestTime": "Apr to May & Sep to Oct",
+  "gettingThere": "Car-free Fes el-Bali; hire a licensed guide",
+  "stayOrTip": "Try Pastilla and traditional Fassi tagines",
+  "highlights": [
+    "Al Quaraouiyine University (859 AD)",
+    "Chouara Tannery",
+    "Bou Inania & Al-Attarine Madrasas",
+    "Bab Bou Jeloud (Blue Gate)",
+    "Marinid Tombs Sunset"
+  ],
+  "heroImage": "../../assets/images/dest-fes-tanneries.webp",
+  "heroAlt": "Golden-hour panoramic view across historic Fes el-Bali medina rooftops and minarets",
+  "ctaLabel": "Read Fes Guide",
+  "intro": "Founded in the 8th century, Fes is the oldest of Morocco's four Imperial Cities and remains a center of religious scholarship and traditional crafts. Its old quarter, Fes el-Bali, is a UNESCO World Heritage Site and the largest car-free urban area in the world, with over 9,000 narrow streets.",
+  "attractionsHeading": "Top Attractions in Fes",
+  "attractions": [
+    {
+      "id": "al-quaraouiyine",
+      "title": "Al Quaraouiyine Mosque and University",
+      "description": "Founded in 859 AD by Fatima al-Fihri, Al Quaraouiyine is recognized by UNESCO and Guinness World Records as the oldest continuously operating university in the world. Non-Muslims cannot enter the prayer hall, but you can view the courtyard from the open gates and nearby rooftops."
+    },
+    {
+      "id": "chouara-tannery",
+      "title": "Chouara Tannery",
+      "description": "Dating back to the 11th century, Chouara is the largest and oldest leather tannery in Fes. From the terraces of surrounding leather shops, you can watch artisans dye animal hides in honeycomb-like stone vats using natural pigments like saffron, poppy, and indigo."
+    },
+    {
+      "id": "bou-inania-al-attarine",
+      "title": "Bou Inania Madrasa & Al-Attarine Madrasa",
+      "description": "Both 14th-century Marinid theological schools are open to visitors, with carved stucco walls, cedarwood latticework, and geometric tile mosaics."
+    },
+    {
+      "id": "bab-bou-jeloud",
+      "title": "Bab Bou Jeloud (The Blue Gate)",
+      "description": "Built in 1913 as the main western gate into Fes el-Bali, it is tiled in blue for Fes on the outside and green on the medina side."
+    },
+    {
+      "id": "marinid-tombs",
+      "title": "Marinid Tombs",
+      "description": "Set on a hill north of the old city, these 14th-century ruins give a wide view across Fes el-Bali, especially at sunset when the call to prayer carries across the valley."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Hire a Local Guide",
+      "text": "Fes el-Bali is easy to get turned around in on your first day. An official, licensed guide explains the city's history, craft guilds, and lesser-known historic buildings."
+    },
+    {
+      "label": "Best Time to Visit",
+      "text": "Spring (April to May) and Autumn (September to October) bring mild, comfortable weather for walking."
+    },
+    {
+      "label": "Local Cuisine",
+      "text": "Do not leave without trying Pastilla (a savory-sweet flaky pie filled with spiced poultry, almonds, and cinnamon) and traditional Fassi tagines."
+    }
+  ]
+}

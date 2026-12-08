@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import BookOpenIcon from "@/components/icons/BookOpenIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
 import ExcursionsIcon from "@/components/icons/ExcursionsIcon.astro";
 import HomeIcon from "@/components/icons/HomeIcon.astro";
@@ -35,6 +36,7 @@ const DOCK_ITEMS = [
   { href: localizePath("/tours", locale), label: t.nav.tours, icon: "tours" },
   { href: localizePath("/destinations", locale), label: t.nav.destinations, icon: "destinations" },
   { href: localizePath("/excursions", locale), label: t.nav.excursions, icon: "excursions" },
+  { href: localizePath("/blog", locale), label: t.nav.blog, icon: "blog" },
   { href: localizePath("/contact", locale), label: t.nav.contact, icon: "custom" },
 ] as const;
 ---
@@ -75,6 +77,8 @@ const DOCK_ITEMS = [
               {item.icon === "destinations" && <PointOnMapIcon class="mobile-dock_icon" />}
 
               {item.icon === "excursions" && <ExcursionsIcon class="mobile-dock_icon" />}
+
+              {item.icon === "blog" && <BookOpenIcon class="mobile-dock_icon" />}
 
               {item.icon === "custom" && <RouteIcon class="mobile-dock_icon" />}
 

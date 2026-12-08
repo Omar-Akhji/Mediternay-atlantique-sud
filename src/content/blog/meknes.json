@@ -1,0 +1,60 @@
+{
+  "title": "Meknes Travel Guide: Bab Mansour, Royal Stables, and Medina",
+  "shortTitle": "Meknes",
+  "description": "Visit Meknes, Sultan Moulay Ismail's 17th-century imperial capital, with Bab Mansour, the Royal Stables, and a walkable historic medina.",
+  "tags": ["Meknes", "Morocco Travel", "Imperial Cities", "History"],
+  "category": "Imperial Cities",
+  "regionSlug": "imperial-cities",
+  "order": 6,
+  "cardVariant": "archival-ledger",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 2,
+  "coordinates": "33.89°N · 5.55°W",
+  "bestTime": "Day trip or peaceful overnight stay",
+  "gettingThere": "45m train from Fes · 2h train from Rabat",
+  "stayOrTip": "Pair with Volubilis & local olive oil plains",
+  "highlights": [
+    "Bab Mansour Gateway (1732)",
+    "Heri es-Souani Royal Stables",
+    "Mausoleum of Moulay Ismail",
+    "Place el-Hedim & Medina"
+  ],
+  "heroImage": "../../assets/images/blog/blog-meknes-bab-mansour.webp",
+  "heroAlt": "Monumental Bab Mansour gate in Meknes adorned with green-and-white zellige tilework and marble columns",
+  "ctaLabel": "Read Meknes Guide",
+  "intro": "An hour west of Fes, Meknes is the quietest of Morocco's four Imperial Cities despite the scale of its walls and gates. In the 17th century, Alaouite Sultan Moulay Ismail rebuilt it as a fortified capital enclosed by 40 kilometers of defensive walls.",
+  "attractionsHeading": "Top Attractions in Meknes",
+  "attractions": [
+    {
+      "id": "bab-mansour",
+      "title": "Bab Mansour",
+      "description": "Completed in 1732 facing Place el-Hedim, Bab Mansour is one of the largest historic gateways in North Africa, built with marble columns reclaimed from Roman Volubilis, green-and-white zellige tilework, and carved Arabic calligraphy."
+    },
+    {
+      "id": "heri-es-souani",
+      "title": "Heri es-Souani (Royal Granaries & Stables)",
+      "description": "Built under Moulay Ismail to store grain and house up to 12,000 royal horses, this complex uses thick mud-brick walls and underground water channels that keep the interior cool in hot summers."
+    },
+    {
+      "id": "mausoleum-moulay-ismail",
+      "title": "Mausoleum of Moulay Ismail",
+      "description": "Unlike most religious shrines in Morocco, Sultan Moulay Ismail's mausoleum is open to non-Muslim visitors (modest dress required), with quiet courtyards, tiled fountains, and a decorated sanctuary."
+    },
+    {
+      "id": "place-el-hedim-medina",
+      "title": "Place el-Hedim & The Medina",
+      "description": "Place el-Hedim is Meknes's calmer counterpart to Marrakech's Jemaa el-Fnaa, where local families gather in the evening for street food. Off the square sits the compact medina, known for its covered food markets and damascene metalwork."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Ideal Day Trip or Overnight",
+      "text": "Meknes is easily reached by train from Fes (about 45 minutes) or Rabat (about 2 hours). Staying one night lets you enjoy the peaceful evening atmosphere and visit nearby Volubilis the next morning."
+    },
+    {
+      "label": "Surroundings",
+      "text": "The surrounding plains produce much of Morocco's olive oil and wine."
+    }
+  ]
+}

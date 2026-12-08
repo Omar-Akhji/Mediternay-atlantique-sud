@@ -17,6 +17,7 @@
     "excursions": "Excursions",
     "customTrip": "Sur-Mesure",
     "transfers": "Transferts",
+    "blog": "Blog",
     "contact": "Contact",
     "breadcrumbAria": "Fil d’Ariane"
   },
@@ -48,6 +49,7 @@
     "termsOfUse": "Conditions générales (CGV)",
     "cookiePreferences": "Préférences de cookies",
     "whatsappLabel": "WhatsApp",
+    "travelBlog": "Blog & Guides Villes",
     "about": "À propos"
   },
   "whatsapp": {
@@ -115,7 +117,7 @@
     "playLabel": "Reprendre le diaporama",
     "nextSlideAria": "Destination suivante",
     "exploreTours": "Voir les circuits privés",
-    "scrollDown": "Défiler pour découvrir",
+    "scrollDown": "Voir les circuits",
     "slides": [
       {
         "eyebrow": "Désert du Sahara",
@@ -271,6 +273,56 @@
       "heroTitle": "Composer votre voyage privé au Maroc",
       "heroDescription": "Choisissez les régions marocaines, la durée et le niveau d’hébergement adaptés à votre groupe pour obtenir un programme clair jour par jour.",
       "heroCta": "Voir nos circuits prêts"
+    },
+    "blog": {
+      "metaTitle": "Blog & Guides Villes du Maroc",
+      "metaDescription": "Guides détaillés de Marrakech, Fès, Chefchaouen, Essaouira, Rabat, Meknès et Volubilis avec saisons idéales, accès et monuments clés.",
+      "heroKicker": "Carnets de terrain des villes marocaines",
+      "heroTitle": "Guides pratiques des villes du Maroc",
+      "heroDescription": "Des repères concrets rédigés sur la route, en commençant par Marrakech puis Fès, Chefchaouen, Essaouira, Rabat, Meknès et Volubilis.",
+      "heroCta": "Voir les circuits privés",
+      "catalogEyebrow": "Sept guides villes",
+      "catalogHeading": "Parcourir chaque guide ville par axe et saison",
+      "catalogLead": "Chaque carte rassemble coordonnées réelles, meilleure période, accès sur place et sites majeurs avant d’ouvrir le guide complet.",
+      "filterAria": "Filtrer les guides villes par thématique",
+      "filterAll": "Tous les guides",
+      "filterReset": "Afficher tous les guides",
+      "emptyText": "Aucun guide ville ne correspond à ce filtre pour le moment.",
+      "showingGuides": {
+        "one": "{count} guide ville affiché",
+        "other": "{count} guides villes affichés"
+      },
+      "readTimeTemplate": "{minutes} min de lecture",
+      "landmarksCount": {
+        "one": "{count} site clé",
+        "other": "{count} sites clés"
+      },
+      "labelBestTime": "Meilleur moment",
+      "labelGettingThere": "Accès & trajets",
+      "labelLocalNote": "Repère local",
+      "labelTopSights": "Sites majeurs",
+      "labelCoordinates": "Coordonnées",
+      "labelRegion": "Thème",
+      "leadBadge": "Guide principal",
+      "allGuidesCta": "Tous les guides villes",
+      "relatedEyebrow": "Poursuivre la lecture",
+      "relatedHeading": "Autres guides villes au Maroc",
+      "tocTitle": "Dans ce guide",
+      "exploreRegionCta": "Voir le guide régional",
+      "planJourneyEyebrow": "Préparer votre itinéraire",
+      "planJourneyHeading": "Relier ces villes dans un voyage privé au Maroc",
+      "planJourneyLead": "Combinez Marrakech, les Villes impériales, Chefchaouen et la côte atlantique avec chauffeur agréé et riads sélectionnés.",
+      "planJourneyCta": "Créer un itinéraire sur mesure",
+      "tableColAttraction": "Site incontournable",
+      "tableColDetails": "Aperçu et points forts",
+      "tableColTopic": "Conseil pratique",
+      "tableColGuidance": "Recommandation locale",
+      "categories": {
+        "Imperial Cities": "Villes impériales",
+        "Rif & North": "Rif & Nord",
+        "Atlantic Coast": "Côte atlantique",
+        "Ancient Heritage": "Patrimoine antique"
+      }
     },
     "contact": {
       "metaTitle": "Contact & Devis Voyage au Maroc",

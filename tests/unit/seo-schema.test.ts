@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   absoluteUrl,
+  buildBlogPostingSchema,
   buildBreadcrumbSchema,
   buildTravelAgencySchema,
   buildWebsiteSchema,
@@ -64,5 +65,29 @@ describe("Schema.org JSON-LD builders", () => {
     expect(crumbs["@type"]).toBe("BreadcrumbList");
     const serialized = JSON.stringify(crumbs).replaceAll("<", String.raw`\u003c`);
     expect(serialized).not.toContain("</script>");
+  });
+
+  it("builds BlogPosting schema with publisher reference and safe serialization", () => {
+    const post = buildBlogPostingSchema(
+      {
+        title: "Marrakech Travel Guide: Medina, Palaces, and Souks",
+        description: "Jemaa el-Fnaa, palaces, and historic medina souks.",
+        path: "/blog/marrakech/",
+        publishedDate: "2026-12-07",
+        tags: ["Marrakech", "Imperial Cities"],
+        inLanguage: "en",
+      },
+      "https://mediterany-atlanticsud.ma/marrakech.webp",
+      site,
+    );
+
+    expect(post["@type"]).toBe("BlogPosting");
+    expect(post["url"]).toBe("https://mediterany-atlanticsud.ma/blog/marrakech");
+    expect(post["inLanguage"]).toBe("en");
+    expect(post["datePublished"]).toBe("2026-12-07");
+    expect(post["publisher"]).toEqual({
+      "@id": "https://mediterany-atlanticsud.ma/#travel-agency",
+    });
+    expect(JSON.stringify(post).replaceAll("<", String.raw`\u003c`)).not.toContain("</script>");
   });
 });

@@ -1,0 +1,78 @@
+{
+  "title": "Volubilis (Oualili) Travel Guide: Roman Mosaics and Ruins",
+  "shortTitle": "Volubilis (Oualili)",
+  "description": "Visit Volubilis (Oualili), Morocco's UNESCO-listed Roman ruins with in-situ floor mosaics, the Arch of Caracalla, and ancient olive presses.",
+  "tags": ["Volubilis", "Oualili", "Morocco Travel", "Roman Ruins", "UNESCO"],
+  "category": "Ancient Heritage",
+  "regionSlug": "imperial-cities",
+  "order": 7,
+  "cardVariant": "monolith-dark",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "34.07°N · 5.55°W",
+  "bestTime": "Early morning or late afternoon (little shade)",
+  "gettingThere": "30m from Meknes · 1.5h from Fes",
+  "stayOrTip": "Lunch stop in hilltop Moulay Idriss Zerhoun (5 km)",
+  "highlights": [
+    "In-Situ Roman Floor Mosaics",
+    "Triumphal Arch of Caracalla (217 AD)",
+    "Basilica & Capitoline Temple",
+    "Ancient Stone Olive Presses"
+  ],
+  "heroImage": "../../assets/images/blog/blog-volubilis-arch.webp",
+  "heroAlt": "Marble Triumphal Arch of Caracalla and Roman columns at Volubilis framed by olive groves in golden light",
+  "ctaLabel": "Read Volubilis Guide",
+  "intro": "Surrounded by green hills and olive groves near Meknes, Volubilis (known locally as Oualili) is Morocco's largest archaeological site and a UNESCO World Heritage Site. Founded as a Berber and Carthaginian settlement in the 3rd century BC, it grew under Rome as the capital of Mauretania Tingitana through olive oil and grain exports.",
+  "attractionsHeading": "Top Highlights at Volubilis",
+  "attractions": [
+    {
+      "id": "roman-floor-mosaics",
+      "title": "In-Situ Roman Floor Mosaics",
+      "description": "Volubilis is best known for its Roman floor mosaics, which remain in place nearly 2,000 years after they were laid inside wealthy villas.",
+      "bullets": [
+        {
+          "label": "House of Orpheus",
+          "text": "Featuring dolphins and Orpheus playing his lyre."
+        },
+        {
+          "label": "House of the Labors of Hercules",
+          "text": "Depicting the twelve mythological tasks of Hercules."
+        },
+        {
+          "label": "House of the Athlete",
+          "text": "Depicts an acrobat riding a donkey backward."
+        }
+      ]
+    },
+    {
+      "id": "arch-of-caracalla",
+      "title": "The Triumphal Arch of Caracalla",
+      "description": "Built in 217 AD for Emperor Caracalla and his mother Julia Domna, this marble arch stands at the center of the colonnaded Decumanus Maximus, framing the open countryside beyond."
+    },
+    {
+      "id": "basilica-capitoline-temple",
+      "title": "The Basilica and Capitoline Temple",
+      "description": "The Basilica's tall stone arches and the adjacent Capitoline Temple, dedicated to Jupiter, Juno, and Minerva, formed the civic center of ancient Volubilis."
+    },
+    {
+      "id": "ancient-olive-presses",
+      "title": "Ancient Olive Presses",
+      "description": "Dozens of stone olive presses and mills remain scattered across the site, showing the agricultural industry that funded the city."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Combine with Moulay Idriss Zerhoun",
+      "text": "Five kilometers away sits the hilltop town of Moulay Idriss Zerhoun, burial site of the founder of Morocco's first Islamic dynasty and a convenient lunch stop after the ruins."
+    },
+    {
+      "label": "Best Time of Day",
+      "text": "There is very little shade at Volubilis. Visit early in the morning or in the late afternoon for cooler temperatures and golden-hour photography."
+    },
+    {
+      "label": "Getting There",
+      "text": "Volubilis is about 30 minutes from Meknes and 1.5 hours from Fes. The easiest way to visit is by grand taxi, rental car, or a guided day tour."
+    }
+  ]
+}

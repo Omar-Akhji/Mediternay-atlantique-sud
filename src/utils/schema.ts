@@ -250,3 +250,34 @@ export function buildFaqPageSchema(
     })),
   };
 }
+
+/** BlogPosting JSON-LD for Moroccan city travel guides. */
+export function buildBlogPostingSchema(
+  post: {
+    title: string;
+    description: string;
+    path: string;
+    publishedDate: string;
+    tags: readonly string[];
+    inLanguage?: string;
+  },
+  imageUrl: string,
+  site?: URL,
+): Record<string, unknown> {
+  const articleUrl = absoluteUrl(post.path, site);
+  const homeUrl = absoluteUrl("/", site);
+  return {
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url: articleUrl,
+    image: imageUrl,
+    datePublished: post.publishedDate,
+    dateModified: post.publishedDate,
+    ...(post.inLanguage && { inLanguage: post.inLanguage }),
+    keywords: post.tags.join(", "),
+    author: { "@id": `${homeUrl}#travel-agency` },
+    publisher: { "@id": `${homeUrl}#travel-agency` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+  };
+}

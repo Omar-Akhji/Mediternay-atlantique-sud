@@ -1,0 +1,70 @@
+{
+  "title": "Essaouira Travel Guide: Ramparts, Fishing Port, and Atlantic Coast",
+  "shortTitle": "Essaouira",
+  "description": "Visit Essaouira on Morocco's Atlantic coast: 18th-century Skala ramparts, wooden fishing boats, grid medina workshops, and steady winds for kitesurfing.",
+  "tags": ["Essaouira", "Morocco Travel", "Atlantic Coast", "UNESCO"],
+  "category": "Atlantic Coast",
+  "regionSlug": "atlantic-south",
+  "order": 4,
+  "cardVariant": "dossier-teal",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "31.51°N · 9.76°W",
+  "bestTime": "Year-round · Pack a windbreaker for evenings",
+  "gettingThere": "3h direct from Marrakech (Supratours / CTM / transfer)",
+  "stayOrTip": "Argan cooperative route & June Gnaoua Festival",
+  "highlights": [
+    "Skala de la Kasbah",
+    "Historic Fishing Port",
+    "Grid Medina & Thuya Workshops",
+    "Essaouira Beach Kitesurfing",
+    "Gnawa Music Heritage"
+  ],
+  "heroImage": "../../assets/images/dest-essaouira-medina.webp",
+  "heroAlt": "Essaouira stone sea ramparts, whitewashed coastal medina, and Atlantic Ocean waves",
+  "ctaLabel": "Read Essaouira Guide",
+  "intro": "Formerly known as Mogador, Essaouira is a coastal town three hours west of Marrakech. Ringed by 18th-century stone sea ramparts and cooled by steady Atlantic trade winds, the UNESCO-listed city draws musicians, painters, surfers, and travelers looking for a slower pace by the sea.",
+  "attractionsHeading": "Top Attractions in Essaouira",
+  "attractions": [
+    {
+      "id": "skala-de-la-kasbah",
+      "title": "Skala de la Kasbah",
+      "description": "Essaouira's fortified sea bastion looks directly over the Atlantic surf. Lined with historic European brass cannons, the ramparts give wide ocean views and served as a filming location for Game of Thrones (Astapor)."
+    },
+    {
+      "id": "historic-fishing-port",
+      "title": "The Historic Fishing Port",
+      "description": "Every morning and afternoon, traditional wooden blue fishing boats return to the harbor to unload their catch. You can walk along the pier, watch seagulls circle overhead, and eat freshly grilled sardines, prawns, and sea bream right at the open-air harbor stalls."
+    },
+    {
+      "id": "medina-artisan-galleries",
+      "title": "The Medina & Artisan Galleries",
+      "description": "Unlike the narrow alleys of Fes or Marrakech, Essaouira's 18th-century old town was laid out on wide, grid-like streets. It is easy to walk on foot while browsing art galleries, silver jewelry shops, and thuya woodcarving workshops."
+    },
+    {
+      "id": "essaouira-beach",
+      "title": "Essaouira Beach & Water Sports",
+      "description": "Nicknamed the Windy City of Africa, Essaouira has a wide crescent beach known for kitesurfing and windsurfing, as well as sunset walks and camel rides along the sand."
+    },
+    {
+      "id": "gnawa-music-culture",
+      "title": "Gnawa Music Culture",
+      "description": "Essaouira is a center of Gnawa music, a North African musical tradition with Sub-Saharan roots. Every June, the city hosts the Gnaoua World Music Festival, drawing thousands of visitors."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Pack a Jacket",
+      "text": "Even in the middle of summer, the Atlantic wind (Alizée) can make evenings quite chilly. Always bring a light windbreaker or sweater."
+    },
+    {
+      "label": "Getting There",
+      "text": "Supratours and CTM operate comfortable, direct daily buses from Marrakech (approximately 3 hours)."
+    },
+    {
+      "label": "Argan Oil",
+      "text": "The road between Marrakech and Essaouira passes through Morocco's endemic argan tree region, a direct place to visit a women's cooperative for culinary or cosmetic argan oil."
+    }
+  ]
+}

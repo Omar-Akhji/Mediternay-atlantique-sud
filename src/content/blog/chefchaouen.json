@@ -1,0 +1,70 @@
+{
+  "title": "Chefchaouen Travel Guide: The Blue Medina and Rif Mountains",
+  "shortTitle": "Chefchaouen",
+  "description": "Plan a visit to Chefchaouen in the Rif Mountains, with blue-washed medina streets, Ras El Ma spring, the Spanish Mosque trail, and Akchour waterfalls.",
+  "tags": ["Chefchaouen", "Blue City", "Morocco Travel", "Rif Mountains"],
+  "category": "Rif & North",
+  "regionSlug": "chefchaouen-rif",
+  "order": 3,
+  "cardVariant": "plate-dark",
+  "publishedDate": "2026-12-07",
+  "readingTimeMinutes": 3,
+  "coordinates": "35.17°N · 5.26°W",
+  "bestTime": "7:00 to 8:00 AM for quiet blue alleys",
+  "gettingThere": "2.5h from Tangier · 1.5h Tetouan · 3.5h Fes",
+  "stayOrTip": "Sample local Jben goat cheese with honey",
+  "highlights": [
+    "The Blue Medina",
+    "Plaza Uta el-Hammam & Kasbah",
+    "Ras El Ma Spring",
+    "Spanish Mosque Sunset",
+    "Akchour Waterfalls"
+  ],
+  "heroImage": "../../assets/images/dest-chefchaouen-medina.webp",
+  "heroAlt": "Blue-washed cobbled alleyways and terracotta planters inside Chefchaouen medina in the Rif Mountains",
+  "ctaLabel": "Read Chefchaouen Guide",
+  "intro": "Set high in the Rif Mountains of northern Morocco, Chefchaouen was founded in 1471 as a fortress against Portuguese invasions. Its medina is painted in shades of blue, a tradition linked to Jewish refugees who settled here and to keeping houses cooler in summer.",
+  "attractionsHeading": "Top Attractions in Chefchaouen",
+  "attractions": [
+    {
+      "id": "blue-medina",
+      "title": "The Blue Medina",
+      "description": "Most visitors spend their time walking the steep cobbled lanes past blue-washed doorways, terracotta flower pots, and small workshops selling handwoven wool blankets and natural pigment powders."
+    },
+    {
+      "id": "plaza-uta-el-hammam",
+      "title": "Plaza Uta el-Hammam & The Kasbah",
+      "description": "The shaded main square is lined with cafes and restaurants. On one side stand the 15th-century Grand Mosque, with its octagonal minaret, and the restored Kasbah, which holds a quiet garden and an ethnographic museum."
+    },
+    {
+      "id": "ras-el-ma",
+      "title": "Ras El Ma",
+      "description": "Located at the eastern edge of the medina, Ras El Ma is a refreshing mountain spring and small waterfall where locals gather to socialize, cool off, and wash traditional rugs."
+    },
+    {
+      "id": "spanish-mosque",
+      "title": "The Spanish Mosque (Sunset Viewpoint)",
+      "description": "A 20-to-30-minute uphill walk from Ras El Ma leads to the abandoned 1920s Spanish Mosque, the clearest viewpoint for watching sunset over the blue medina and surrounding Rif peaks."
+    },
+    {
+      "id": "akchour-waterfalls",
+      "title": "Akchour Waterfalls (Day Trip)",
+      "description": "About 45 minutes from town in Talassemtane National Park, Akchour has mountain trails leading to turquoise river pools, waterfalls, and the natural rock arch known as God's Bridge."
+    }
+  ],
+  "tipsHeading": "Practical Travel Tips",
+  "practicalTips": [
+    {
+      "label": "Photography Tip",
+      "text": "Wake up early (around 7:00 to 8:00 AM) to photograph the famous blue staircases and alleyways before the midday crowds arrive."
+    },
+    {
+      "label": "Getting There",
+      "text": "Chefchaouen does not have a train station or airport. Most travelers arrive via CTM bus or private transfer from Tangier (2.5 hours), Tetouan (1.5 hours), or Fes (3.5 to 4 hours)."
+    },
+    {
+      "label": "Local Specialty",
+      "text": "Try fresh local goat cheese (Jben) served with warm bread, olive oil, and honey for breakfast."
+    }
+  ]
+}

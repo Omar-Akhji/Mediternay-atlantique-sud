@@ -1,7 +1,15 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const KEY_ROUTES = ["/", "/fr", "/contact", "/tours", "/tours/sahara-erg-chebbi-3-days-marrakech"];
+const KEY_ROUTES = [
+  "/",
+  "/fr",
+  "/contact",
+  "/tours",
+  "/tours/sahara-erg-chebbi-3-days-marrakech",
+  "/blog",
+  "/blog/marrakech",
+];
 
 test.describe("Production build E2E verification (Rules 01–08)", () => {
   for (const route of KEY_ROUTES) {
@@ -147,5 +155,85 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await expect(page.locator("form.form_fields")).toBeVisible();
     await expect(page.locator(".form_noscript a[href^='mailto:']")).toBeVisible();
     await context.close();
+  });
+
+  test("blog index renders Marrakech first, unique cards with details, working filters, and clean WCAG/RTL", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Desktop navbar link navigates to /blog and marks aria-current
+    const desktopBlogLink = page.locator('header nav a[href="/blog"]');
+    await expect(desktopBlogLink).toBeVisible();
+    await desktopBlogLink.click();
+    await page.waitForURL("**/blog");
+    await expect(page.locator('header nav a[href="/blog"]')).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+
+    const cards = page.locator("[data-blog-card]");
+    await expect(cards).toHaveCount(7);
+    await expect(cards.first()).toHaveAttribute("data-slug", "marrakech");
+    await expect(cards.first()).toContainText("31.63°N · 7.98°W");
+    await expect(cards.first()).toContainText("Jemaa el-Fnaa");
+
+    // Verify category filtering and status readout
+    const rifFilter = page.locator('[data-blog-filter="Rif & North"]');
+    await rifFilter.click();
+    await expect(rifFilter).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(1);
+    await expect(page.locator("[data-blog-status]")).toContainText("Showing 1 city guide");
+
+    // Reset back to All Guides
+    const allFilter = page.locator('[data-blog-filter="all"]');
+    await allFilter.click();
+    await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(7);
+
+    // WCAG 2.2 AA check on /blog
+    const blogResults = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      blogResults.violations.map(
+        (v) =>
+          `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`,
+      ),
+      "WCAG 2.2 AA violations found on /blog",
+    ).toEqual([]);
+
+    // 200% zoom & RTL overflow checks on /blog
+    await page.setViewportSize({ width: 640, height: 800 });
+    const ltrOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(ltrOverflow).toBeLessThanOrEqual(1);
+
+    await page.evaluate(() => {
+      document.documentElement.dir = "rtl";
+    });
+    const rtlOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(rtlOverflow).toBeLessThanOrEqual(1);
+
+    // Mobile navbar link visibility and zero overflow at 375x812
+    await page.evaluate(() => {
+      document.documentElement.dir = "ltr";
+    });
+    await page.setViewportSize({ width: 375, height: 812 });
+    const mobileBlogLink = page.locator('#mobile-bottom-nav a[href="/blog"]');
+    await expect(mobileBlogLink).toBeVisible();
+    await expect(mobileBlogLink).toHaveAttribute("aria-current", "page");
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(mobileOverflow).toBeLessThanOrEqual(1);
+
+    // Detail guide page: aside has LineSidebar index list, main blog flow holds cards
+    await page.goto("/blog/marrakech", { waitUntil: "networkidle" });
+    await expect(page.locator("aside .line-sidebar_wrap")).toBeVisible();
+    await expect(page.locator(".trip-dossier_main .blog-cards_wrap")).toBeVisible();
+    await expect(page.locator("aside .blog-cards_wrap")).toHaveCount(0);
   });
 });
