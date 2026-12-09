@@ -78,6 +78,9 @@ const footerSchema = z.object({
   whatsappLabel: nonEmpty,
   travelBlog: nonEmpty,
   about: nonEmpty,
+  preFooterEyebrow: nonEmpty,
+  preFooterHeading: nonEmpty,
+  preFooterCta: nonEmpty,
 });
 
 const whatsappSchema = z.object({

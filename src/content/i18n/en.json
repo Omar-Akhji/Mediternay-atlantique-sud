@@ -50,7 +50,10 @@
     "cookiePreferences": "Cookie Preferences",
     "whatsappLabel": "WhatsApp",
     "travelBlog": "City Travel Blog",
-    "about": "About"
+    "about": "About",
+    "preFooterEyebrow": "Mediterranean North to Atlantic South",
+    "preFooterHeading": "Plan your private Morocco route with our local desk",
+    "preFooterCta": "Plan a Custom Trip"
   },
   "whatsapp": {
     "floatLabel": "WhatsApp Desk",

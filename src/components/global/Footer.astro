@@ -1,4 +1,6 @@
 ---
+import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import Button from "@/components/Button.astro";
 import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
@@ -7,17 +9,20 @@ import LetterIcon from "@/components/icons/LetterIcon.astro";
 import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
 import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
+import Img from "@/components/media/Img.astro";
 import { BUSINESS_INFO, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
+  /** Set to `false` to omit the sticky pre-footer media curtain. */
+  showPreFooter?: boolean;
   /** Active locale override; defaults to `Astro.currentLocale`. */
   locale?: Locale;
 }
 
-const { render = true, locale: localeProp } = Astro.props;
+const { render = true, showPreFooter = true, locale: localeProp } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
@@ -70,167 +75,217 @@ const primaryFooterGroups = [
 ---
 
 {render && (
-  <div class="footer_shell">
-    <!-- Main Petrol-Teal Footer -->
-    <footer class="footer_wrap theme-dark">
-      <div class="footer_inner">
-        <div class="footer_grid">
-          <!-- Column 1: Logo + Brand Card -->
-          <div class="footer_brand-col">
-            <a
-              aria-label={SITE_NAME}
-              class="footer_logo"
-              href={localizePath("/", locale)}
-            >
-              <BrandLogo variant="footer" />
-            </a>
-            <div class="footer_brand-card">
-              <p class="footer_tagline text-style-small">
-                {t.site.tagline}. {t.footer.taglinePrefix}
-              </p>
-              <nav
-                aria-label={t.footer.ariaChannels}
-                class="footer_channels"
-              >
-                <a
-                  aria-label={t.whatsapp.floatAria}
-                  class="footer_channel-btn"
-                  href={whatsappHref}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <WhatsAppIcon />
-                </a>
-                <a
-                  aria-label={`${t.nav.contact}: ${BUSINESS_INFO.email}`}
-                  class="footer_channel-btn"
-                  href={`mailto:${BUSINESS_INFO.email}`}
-                >
-                  <LetterIcon />
-                </a>
-                <a
-                  aria-label={`${t.nav.contact}: ${BUSINESS_INFO.phoneDisplay}`}
-                  class="footer_channel-btn"
-                  href={BUSINESS_INFO.phoneHref}
-                >
-                  <SmartphoneIcon />
-                </a>
-                <a
-                  aria-label={t.footer.planCustomTrip}
-                  class="footer_channel-btn"
-                  href={`${localizePath("/contact", locale)}#custom-trip-planner`}
-                >
-                  <CompassIcon />
-                </a>
-              </nav>
-            </div>
-          </div>
-
-          <!-- Column 2: Journeys & Regions -->
-          <div class="footer_nav-group">
-            {primaryFooterGroups.map((col) => (
-              <nav
-                aria-label={col.heading}
-                class="footer_col"
-              >
-                <h3 class="footer_col-title">{col.heading}</h3>
-                <ul
-                  class="footer_links"
-                  role="list"
-                >
-                  {col.links.map((link) => (
-                    <li>
-                      <a
-                        class="footer_link"
-                        href={link.href}
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
-
-          <!-- Column 3: Contact Us with Circular Icon Badges -->
-          <address class="footer_contact">
-            <h3 class="footer_col-title">{t.footer.columnContact}</h3>
-            <ul
-              class="footer_contact-list"
-              role="list"
-            >
-              <li class="footer_contact-item">
-                <span
-                  aria-hidden="true"
-                  class="footer_contact-icon"
-                >
-                  <PointOnMapIcon />
-                </span>
-                <span class="footer_contact-text text-style-small">
-                  {BUSINESS_INFO.streetAddress}
-                  <br />
-                  {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city}, {BUSINESS_INFO.countryName}
-                </span>
-              </li>
-
-              <li>
-                <a
-                  class="footer_contact-row"
-                  href={BUSINESS_INFO.phoneHref}
-                >
-                  <span
-                    aria-hidden="true"
-                    class="footer_contact-icon"
-                  >
-                    <SmartphoneIcon />
-                  </span>
-                  <span class="footer_contact-text text-style-small">
-                    <bdi>{BUSINESS_INFO.phoneDisplay}</bdi>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  class="footer_contact-row"
-                  href={`mailto:${BUSINESS_INFO.email}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    class="footer_contact-icon"
-                  >
-                    <LetterIcon />
-                  </span>
-                  <span class="footer_contact-text text-style-small">
-                    <bdi>{BUSINESS_INFO.email}</bdi>
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  class="footer_contact-row"
-                  href={whatsappHref}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span
-                    aria-hidden="true"
-                    class="footer_contact-icon"
-                  >
-                    <ClockCircleIcon />
-                  </span>
-                  <span class="footer_contact-text text-style-small">
-                    {t.footer.whatsappLabel} ({t.site.hoursDisplay})
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </address>
+  <footer
+    class="footer_shell theme-dark"
+    data-footer-stack
+  >
+    {showPreFooter && (
+      <div class="footer_pre">
+        <div
+          aria-hidden="true"
+          class="footer_pre-media"
+        >
+          <Img
+            alt=""
+            class="footer_pre-img"
+            src={heroSahara}
+          />
+          <div class="footer_pre-scrim" />
         </div>
 
-        <!-- Bottom Bar -->
+        <div class="footer_pre-content">
+          <div class="footer_pre-eyebrow-stack">
+            <p class="footer_pre-eyebrow text-style-small">{t.footer.preFooterEyebrow}</p>
+            <p
+              aria-hidden="true"
+              class="footer_pre-eyebrow footer_pre-eyebrow-tint text-style-small"
+            >
+              {t.footer.preFooterEyebrow}
+            </p>
+          </div>
+
+          <div class="footer_pre-title-stack">
+            <h2 class="footer_pre-title text-style-h1">{t.footer.preFooterHeading}</h2>
+            <span
+              aria-hidden="true"
+              class="footer_pre-title footer_pre-title-tint text-style-h1"
+            >
+              {t.footer.preFooterHeading}
+            </span>
+          </div>
+
+          <div class="footer_pre-cta">
+            <Button href={`${localizePath("/contact", locale)}#custom-trip-planner`}>
+              {t.footer.preFooterCta}
+            </Button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class="footer_foreground footer_wrap">
+      <div class="footer_card">
+        <div class="footer_inner">
+          <div class="footer_grid">
+            <!-- Column 1: Logo + Brand Card -->
+            <div class="footer_brand-col">
+              <a
+                aria-label={SITE_NAME}
+                class="footer_logo"
+                href={localizePath("/", locale)}
+              >
+                <BrandLogo variant="footer" />
+              </a>
+              <div class="footer_brand-card">
+                <p class="footer_tagline text-style-small">
+                  {t.site.tagline}. {t.footer.taglinePrefix}
+                </p>
+                <nav
+                  aria-label={t.footer.ariaChannels}
+                  class="footer_channels"
+                >
+                  <a
+                    aria-label={t.whatsapp.floatAria}
+                    class="footer_channel-btn"
+                    href={whatsappHref}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <WhatsAppIcon />
+                  </a>
+                  <a
+                    aria-label={`${t.nav.contact}: ${BUSINESS_INFO.email}`}
+                    class="footer_channel-btn"
+                    href={`mailto:${BUSINESS_INFO.email}`}
+                  >
+                    <LetterIcon />
+                  </a>
+                  <a
+                    aria-label={`${t.nav.contact}: ${BUSINESS_INFO.phoneDisplay}`}
+                    class="footer_channel-btn"
+                    href={BUSINESS_INFO.phoneHref}
+                  >
+                    <SmartphoneIcon />
+                  </a>
+                  <a
+                    aria-label={t.footer.planCustomTrip}
+                    class="footer_channel-btn"
+                    href={`${localizePath("/contact", locale)}#custom-trip-planner`}
+                  >
+                    <CompassIcon />
+                  </a>
+                </nav>
+              </div>
+            </div>
+
+            <!-- Column 2: Journeys & Regions -->
+            <div class="footer_nav-group">
+              {primaryFooterGroups.map((col) => (
+                <nav
+                  aria-label={col.heading}
+                  class="footer_col"
+                >
+                  <h3 class="footer_col-title">{col.heading}</h3>
+                  <ul
+                    class="footer_links"
+                    role="list"
+                  >
+                    {col.links.map((link) => (
+                      <li>
+                        <a
+                          class="footer_link"
+                          href={link.href}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+
+            <!-- Column 3: Contact Us with Circular Icon Badges -->
+            <address class="footer_contact">
+              <h3 class="footer_col-title">{t.footer.columnContact}</h3>
+              <ul
+                class="footer_contact-list"
+                role="list"
+              >
+                <li class="footer_contact-item">
+                  <span
+                    aria-hidden="true"
+                    class="footer_contact-icon"
+                  >
+                    <PointOnMapIcon />
+                  </span>
+                  <span class="footer_contact-text text-style-small">
+                    {BUSINESS_INFO.streetAddress}
+                    <br />
+                    {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city}, {BUSINESS_INFO.countryName}
+                  </span>
+                </li>
+
+                <li>
+                  <a
+                    class="footer_contact-row"
+                    href={BUSINESS_INFO.phoneHref}
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="footer_contact-icon"
+                    >
+                      <SmartphoneIcon />
+                    </span>
+                    <span class="footer_contact-text text-style-small">
+                      <bdi>{BUSINESS_INFO.phoneDisplay}</bdi>
+                    </span>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    class="footer_contact-row"
+                    href={`mailto:${BUSINESS_INFO.email}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="footer_contact-icon"
+                    >
+                      <LetterIcon />
+                    </span>
+                    <span class="footer_contact-text text-style-small">
+                      <bdi>{BUSINESS_INFO.email}</bdi>
+                    </span>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    class="footer_contact-row"
+                    href={whatsappHref}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="footer_contact-icon"
+                    >
+                      <ClockCircleIcon />
+                    </span>
+                    <span class="footer_contact-text text-style-small">
+                      {t.footer.whatsappLabel} ({t.site.hoursDisplay})
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <!-- Separated Under-Footer Bar -->
+      <div class="footer_under">
         <div class="footer_bottom">
           <small class="footer_copyright text-style-small">
             &copy;{" "}
@@ -304,8 +359,8 @@ const primaryFooterGroups = [
           </nav>
         </div>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 )}
 
 <script>
@@ -320,30 +375,170 @@ const primaryFooterGroups = [
 <style is:global>
   @layer components {
     .footer_shell {
+      --_pre-enter: 1;
+      --_stack: 0;
+      --_card-enter: 1;
+
       position: relative;
-      width: 100%;
+      z-index: 1;
+      inline-size: 100%;
+      overflow: clip;
+      background-color: var(--dark-950);
+      color: var(--light-100);
     }
 
-    /* Main Dark Petrol Footer */
-    .footer_wrap {
+    /* Sticky Pre-Footer Media Curtain */
+    .footer_pre {
       position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: clamp(22rem, 52svb, 30rem);
+      overflow: hidden;
+      isolation: isolate;
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        position: sticky;
+        inset-block-start: 0;
+        block-size: 100svb;
+      }
+    }
+
+    .footer_pre-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .footer_pre-img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        transform: translate3d(0, calc((1 - var(--_pre-enter)) * -20%), 0)
+          scale(calc(1 + (1 - var(--_pre-enter)) * 0.1));
+      }
+    }
+
+    .footer_pre-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--dark-950) 58%, transparent) 0%,
+        color-mix(in oklch, var(--dark-950) 68%, transparent) 55%,
+        color-mix(in oklch, var(--dark-950) 86%, transparent) 100%
+      );
+      opacity: calc(0.84 + var(--_stack) * 0.16);
+    }
+
+    .footer_pre-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-5);
+      inline-size: min(var(--site-width), 58rem);
+      padding-block: var(--section-space-medium);
+      padding-inline: var(--site-margin);
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        transform: scale(calc(1 - var(--_stack) * 0.06));
+      }
+    }
+
+    .footer_pre-eyebrow-stack,
+    .footer_pre-title-stack {
+      display: grid;
+      place-items: center;
+    }
+
+    .footer_pre-eyebrow {
+      grid-area: 1 / 1;
+      margin: 0;
+      font-family: var(--primary-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-semibold);
+      letter-spacing: var(--letter-spacing-normal);
+      color: var(--sahara-300);
+    }
+
+    .footer_pre-title {
+      grid-area: 1 / 1;
+      margin: 0;
+      color: var(--light-100);
+      max-inline-size: 20ch;
+    }
+
+    .footer_pre-eyebrow-tint,
+    .footer_pre-title-tint {
+      pointer-events: none;
+      user-select: none;
+      color: var(--sahara-400);
+      opacity: calc(var(--_stack) * 0.4);
+    }
+
+    .footer_pre-cta {
       display: flex;
       justify-content: center;
-      padding-top: var(--space-7);
-      padding-bottom: calc(2rem + 3.75rem);
+      margin-block-start: var(--space-2);
+    }
+
+    /* Foreground Inset Frosted-Glass Footer Card */
+    .footer_foreground {
+      position: relative;
+      z-index: 2;
+      inline-size: 100%;
       padding-inline: var(--site-margin);
-      background-color: var(--dark-900);
-      color: var(--light-100);
-      border-block-start: 0.25rem solid var(--gold);
+      padding-block: var(--space-5) calc(1.5rem + 3.75rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        padding-block-end: var(--space-5);
+      }
+    }
+
+    .footer_card {
+      position: relative;
+      z-index: 2;
+      inline-size: 100%;
+      max-inline-size: var(--max-width-main);
+      padding-block: var(--space-6);
+      padding-inline: var(--space-5);
+      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 14%, transparent);
+      background-color: color-mix(in oklch, var(--dark-950) 88%, transparent);
+      box-shadow: var(--shadow-elevated);
+
+      @supports (backdrop-filter: blur(0.875rem)) {
+        background-color: color-mix(in oklch, var(--dark-950) 82%, transparent);
+        backdrop-filter: blur(0.875rem);
+      }
 
       @media (width >= 48rem) {
-        padding-top: var(--space-8);
+        padding-block: var(--space-7);
+        padding-inline: var(--space-6);
+      }
+
+      @media (width >= 64rem) {
+        padding-inline: var(--space-7);
+      }
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        transform-origin: center bottom;
+        transform: translate3d(0, calc((1 - var(--_card-enter)) * 5.5rem), 0)
+          scale(calc(1 + (1 - var(--_card-enter)) * 0.05));
       }
     }
 
     .footer_inner {
-      width: 100%;
-      max-width: var(--max-width-main);
+      inline-size: 100%;
       display: flex;
       flex-direction: column;
       gap: 2.5rem;
@@ -425,15 +620,6 @@ const primaryFooterGroups = [
       }
     }
 
-    .footer_brand-kicker {
-      font-family: var(--primary-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      letter-spacing: var(--letter-spacing-normal);
-      color: var(--gold);
-      margin: 0;
-    }
-
     .footer_tagline {
       font-size: 0.8125rem;
       color: var(--text-2);
@@ -445,12 +631,12 @@ const primaryFooterGroups = [
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      padding-top: 0.5rem;
+      padding-block-start: 0.5rem;
     }
 
     .footer_channel-btn {
-      width: 2.75rem;
-      height: 2.75rem;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
       display: grid;
       place-items: center;
       border-radius: var(--radius-round);
@@ -464,8 +650,8 @@ const primaryFooterGroups = [
         transform var(--hover-duration) var(--ease-snappy);
 
       & svg {
-        width: 1rem;
-        height: 1rem;
+        inline-size: 1rem;
+        block-size: 1rem;
       }
 
       &:active {
@@ -534,7 +720,7 @@ const primaryFooterGroups = [
         transform var(--hover-duration) var(--ease-snappy);
 
       @media (pointer: coarse) {
-        min-height: 2.75rem;
+        min-block-size: 2.75rem;
       }
 
       @media (hover: hover) {
@@ -574,8 +760,8 @@ const primaryFooterGroups = [
     }
 
     .footer_contact-icon {
-      width: 2.5rem;
-      height: 2.5rem;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
       flex: none;
       display: grid;
       place-items: center;
@@ -589,8 +775,8 @@ const primaryFooterGroups = [
         color var(--hover-duration) var(--ease-snappy);
 
       & svg {
-        width: 1rem;
-        height: 1rem;
+        inline-size: 1rem;
+        block-size: 1rem;
       }
     }
 
@@ -614,16 +800,25 @@ const primaryFooterGroups = [
       }
     }
 
-    /* Regulatory & Bottom Bar */
-    .footer_legal {
-      padding-top: 1.5rem;
-      border-top: var(--border-width) solid var(--border);
-    }
+    /* Separated Under-Footer Bar */
+    .footer_under {
+      position: relative;
+      z-index: 1;
+      inline-size: 100%;
+      max-inline-size: var(--max-width-main);
+      padding-block: var(--space-4);
+      padding-inline: var(--space-5);
+      background-color: color-mix(in oklch, var(--dark-950) 86%, transparent);
+      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 10%, transparent);
 
-    .footer_regulatory {
-      color: var(--text-2);
-      line-height: 1.6;
-      margin: 0;
+      @supports (backdrop-filter: blur(0.625rem)) {
+        background-color: color-mix(in oklch, var(--dark-950) 78%, transparent);
+        backdrop-filter: blur(0.625rem);
+      }
+
+      @media (width >= 64rem) and (height >= 36rem) {
+        transform: translate3d(0, calc((1 - var(--_card-enter)) * -2.25rem), 0);
+      }
     }
 
     .footer_bottom {
@@ -632,8 +827,6 @@ const primaryFooterGroups = [
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-top: 1.5rem;
-      border-top: var(--border-width) solid var(--border);
     }
 
     .footer_copyright {
@@ -655,7 +848,7 @@ const primaryFooterGroups = [
       transition: color var(--hover-duration) var(--ease-snappy);
 
       @media (pointer: coarse) {
-        min-height: 2.75rem;
+        min-block-size: 2.75rem;
         display: inline-flex;
         align-items: center;
       }
@@ -676,6 +869,23 @@ const primaryFooterGroups = [
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .footer_pre {
+        position: relative;
+        block-size: auto;
+      }
+
+      .footer_pre-img,
+      .footer_pre-content,
+      .footer_card,
+      .footer_under {
+        transform: none;
+      }
+
+      .footer_pre-eyebrow-tint,
+      .footer_pre-title-tint {
+        display: none;
+      }
+
       .footer_link:hover,
       .footer_channel-btn:hover {
         transform: none;

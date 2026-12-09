@@ -8,6 +8,8 @@ import destFes from "@/assets/images/dest-fes-tanneries.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import BlogAtlasGrid from "@/components/content/BlogAtlasGrid.astro";
 import BookingSection from "@/components/content/BookingSection.astro";
+import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
+import Footer from "@/components/global/Footer.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 
 describe("Astro Container API component rendering", () => {
@@ -136,5 +138,80 @@ describe("Astro Container API component rendering", () => {
     });
     expect(hiddenHtml).not.toContain("<blog-atlas-filter");
     expect(hiddenHtml).not.toContain("data-blog-card");
+  });
+
+  it("renders Footer sticky pre-footer curtain stack in EN/FR and respects showPreFooter/render", async () => {
+    const container = await AstroContainer.create();
+
+    const enHtml = await container.renderToString(Footer, { props: { locale: "en" } });
+    expect(enHtml).toContain("data-footer-stack");
+    expect(enHtml.match(/<footer\b/gu)?.length).toBe(1);
+    expect(enHtml).toContain("Plan your private Morocco route with our local desk");
+    expect(enHtml).toContain("footer_pre");
+    expect(enHtml).toContain("footer_card");
+    expect(enHtml).toContain("footer_under");
+
+    const frHtml = await container.renderToString(Footer, { props: { locale: "fr" } });
+    expect(frHtml).toContain("Planifiez votre itinéraire privé au Maroc avec notre équipe locale");
+
+    const noPreHtml = await container.renderToString(Footer, {
+      props: { locale: "en", showPreFooter: false },
+    });
+    expect(noPreHtml).not.toContain("footer_pre");
+    expect(noPreHtml).toContain("footer_card");
+
+    const hiddenHtml = await container.renderToString(Footer, { props: { render: false } });
+    expect(hiddenHtml).not.toContain("<footer");
+    expect(hiddenHtml).not.toContain("footer_pre");
+    expect(hiddenHtml).not.toContain("footer_card");
+  });
+
+  it("renders GoldenSpiralShowcase with original card shapes and 6 serpentine stack cards", async () => {
+    const container = await AstroContainer.create();
+    const regionKeys = [
+      "Mediterranean North",
+      "Chefchaouen & Rif",
+      "Imperial Cities",
+      "Marrakech & High Atlas",
+      "Sahara Desert",
+      "Atlantic South",
+    ] as const;
+
+    const sampleDestinations: CollectionEntry<"destinations">[] = regionKeys.map((name, idx) => ({
+      id: `region-${idx + 1}`,
+      collection: "destinations",
+      data: {
+        name,
+        regionKey: name,
+        tagline: `${name} coastal and mountain routes.`,
+        summary: `${name} route summary.`,
+        bestSeason: "April to October",
+        idealDuration: "3 to 4 days",
+        nearestAirports: "Marrakech (RAK)",
+        heroImage: heroMarrakech,
+        heroAlt: `${name} landscape photograph across Morocco`,
+        highlights: ["Highlight 1", "Highlight 2", "Highlight 3"],
+        touristTypes: ["Cultural Explorers"],
+        seasonalGuide: [{ season: "Spring", weather: "22°C", bestFor: "Touring" }],
+        localTips: ["Book early"],
+        order: idx + 1,
+        overview: ["Overview paragraph."],
+      },
+    }));
+
+    const html = await container.renderToString(GoldenSpiralShowcase, {
+      props: { destinations: sampleDestinations, locale: "en" },
+    });
+
+    expect(html).toContain('data-snake-grid="true"');
+    expect(html).toContain("data-snake-stage");
+    expect(html.match(/data-snake-card="/gu)?.length).toBe(6);
+    expect(html).not.toContain("golden-spiral_index");
+    expect(html).not.toContain("golden-spiral_hud");
+
+    const hiddenHtml = await container.renderToString(GoldenSpiralShowcase, {
+      props: { render: false, destinations: sampleDestinations },
+    });
+    expect(hiddenHtml.trim()).toBe("");
   });
 });

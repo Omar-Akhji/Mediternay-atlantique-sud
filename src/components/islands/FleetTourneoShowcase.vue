@@ -148,9 +148,10 @@ const specsCardStyle = computed(() => {
   }
   const op = 1 - cardSwap.value;
   const ty = -cardSwap.value * 1.25;
+  const sc = 1 - cardSwap.value * 0.06;
   return {
     opacity: op,
-    transform: `translate3d(0, ${ty.toFixed(3)}rem, 0)`,
+    transform: `translate3d(0, ${ty.toFixed(3)}rem, 0) scale(${sc.toFixed(4)})`,
     pointerEvents: op > 0.5 ? "auto" : "none",
   } as const;
 });
@@ -163,10 +164,11 @@ const cabinCardStyle = computed(() => {
     } as const;
   }
   const op = cardSwap.value;
-  const ty = (1 - cardSwap.value) * 1.25;
+  const ty = (1 - cardSwap.value) * 1.5;
+  const sc = 1 + (1 - cardSwap.value) * 0.04;
   return {
     opacity: op,
-    transform: `translate3d(0, ${ty.toFixed(3)}rem, 0)`,
+    transform: `translate3d(0, ${ty.toFixed(3)}rem, 0) scale(${sc.toFixed(4)})`,
     pointerEvents: op > 0.5 ? "auto" : "none",
   } as const;
 });

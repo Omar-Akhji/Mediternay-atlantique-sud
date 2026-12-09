@@ -19,78 +19,92 @@ interface Props extends HTMLAttributes<"div"> {
 const { render = true, destinations, locale: localeProp, class: className, ...rest } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 
-/* Pair destinations into 3 alternating Golden Ratio & Root-Phi visual-flow rows */
-const rows = [
-  { items: destinations.slice(0, 2), rhythm: "is-golden" },
-  { items: destinations.slice(2, 4), rhythm: "is-golden-reverse" },
-  { items: destinations.slice(4, 6), rhythm: "is-golden-root" },
-].filter((row) => row.items.length > 0);
+const cards = destinations.slice(0, 6);
 ---
 
-{render && rows.length > 0 && (
+{render && cards.length > 0 && (
   <div
     class:list={["golden-spiral_wrap", className]}
+    data-snake-grid={cards.length >= 5 ? "true" : undefined}
     {...rest}
   >
-    {rows.map((row) => (
-      <ul
-        class:list={["golden-spiral_row", row.rhythm]}
-        data-stagger="pillar-rise"
-        role="list"
-      >
-        {row.items.map((dest) => (
-          <li class="golden-spiral_item">
-            <a
-              class="golden-spiral_card"
-              href={localizePath(`/destinations/${dest.id}`, locale)}
+    <div class="golden-spiral_sticky">
+      <div class="golden-spiral_viewport">
+        <ul
+          class="golden-spiral_stage"
+          data-snake-stage
+          role="list"
+        >
+          {cards.map((dest, idx) => (
+            <li
+              class="golden-spiral_item"
+              data-snake-card={String(idx)}
             >
-              <Img
-                alt={dest.data.heroAlt}
-                class="golden-spiral_img"
-                src={dest.data.heroImage}
-              />
-              <div
-                aria-hidden="true"
-                class="golden-spiral_scrim"
-              />
-              <div class="golden-spiral_content">
-                <hgroup class="golden-spiral_details">
-                  <h3 class="golden-spiral_title text-style-h4">{dest.data.name}</h3>
-                  <p class="golden-spiral_season">{dest.data.bestSeason}</p>
-                  <p class="golden-spiral_tagline text-style-small">{dest.data.tagline}</p>
-                </hgroup>
-                <span class="golden-spiral_cta">
-                  <span>View {dest.data.name}</span>
-                  <span
-                    aria-hidden="true"
-                    class="button_badge"
-                  >
-                    <span class="button_arrows">
-                      <ArrowUpRightIcon class="button_arrow button_arrow-default" />
-                      <ArrowRightIcon class="button_arrow button_arrow-hover" />
+              <a
+                class="golden-spiral_card"
+                href={localizePath(`/destinations/${dest.id}`, locale)}
+              >
+                <Img
+                  alt={dest.data.heroAlt}
+                  class="golden-spiral_img"
+                  src={dest.data.heroImage}
+                />
+                <div
+                  aria-hidden="true"
+                  class="golden-spiral_scrim"
+                />
+                <div
+                  aria-hidden="true"
+                  class="golden-spiral_stack-veil"
+                />
+                <div class="golden-spiral_content">
+                  <hgroup class="golden-spiral_details">
+                    <h3 class="golden-spiral_title text-style-h4">{dest.data.name}</h3>
+                    <p class="golden-spiral_season">{dest.data.bestSeason}</p>
+                    <p class="golden-spiral_tagline text-style-small">{dest.data.tagline}</p>
+                  </hgroup>
+                  <span class="golden-spiral_cta">
+                    <span>View {dest.data.name}</span>
+                    <span
+                      aria-hidden="true"
+                      class="button_badge"
+                    >
+                      <span class="button_arrows">
+                        <ArrowUpRightIcon class="button_arrow button_arrow-default" />
+                        <ArrowRightIcon class="button_arrow button_arrow-hover" />
+                      </span>
                     </span>
                   </span>
-                </span>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    ))}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </div>
 )}
 
 <style is:global>
   @layer components {
     .golden-spiral_wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+      inline-size: 100%;
+      position: relative;
+      isolation: isolate;
     }
 
-    /* Mobile: 1-col stack; Tablet (48rem): balanced 2-col; Laptop (64rem) & Desktop (80rem): Golden Spiral rows */
-    .golden-spiral_row {
+    .golden-spiral_sticky {
+      inline-size: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .golden-spiral_viewport {
+      inline-size: 100%;
+    }
+
+    /* Mobile: 1-col stack; Tablet (48rem): balanced 2-col; Laptop (64rem+): alternating Golden Spiral rows */
+    .golden-spiral_stage {
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--site-gutter);
@@ -100,22 +114,48 @@ const rows = [
       }
 
       @media (width >= 64rem) {
-        &.is-golden {
-          grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
-        }
-
-        &.is-golden-reverse {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-        }
-
-        &.is-golden-root {
-          grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
-        }
+        grid-template-columns: 38.2fr 17.8fr 5.8fr 38.2fr;
+        gap: var(--site-gutter) 0;
       }
     }
 
     .golden-spiral_item {
-      display: contents;
+      display: flex;
+      min-inline-size: 0;
+
+      @media (width >= 64rem) {
+        &:nth-child(odd) {
+          padding-inline-end: calc(var(--site-gutter) / 2);
+        }
+
+        &:nth-child(even) {
+          padding-inline-start: calc(var(--site-gutter) / 2);
+        }
+
+        &:nth-child(1) {
+          grid-column: 1 / 4;
+        }
+
+        &:nth-child(2) {
+          grid-column: 4 / 5;
+        }
+
+        &:nth-child(3) {
+          grid-column: 1 / 2;
+        }
+
+        &:nth-child(4) {
+          grid-column: 2 / 5;
+        }
+
+        &:nth-child(5) {
+          grid-column: 1 / 3;
+        }
+
+        &:nth-child(6) {
+          grid-column: 3 / 5;
+        }
+      }
     }
 
     .golden-spiral_card {
@@ -125,28 +165,30 @@ const rows = [
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      min-width: 0;
-      min-height: 19rem;
+      inline-size: 100%;
+      block-size: 100%;
+      min-inline-size: 0;
+      min-block-size: 19rem;
       border-radius: var(--card-radius);
       overflow: clip;
       text-decoration: none;
+      background-color: var(--dark-950);
       color: var(--light-100);
       border: var(--card-border);
+      box-shadow: var(--shadow-card-dark);
       isolation: isolate;
-      transition:
-        border-color var(--hover-duration) var(--hover-ease),
-        transform 400ms var(--ease-out-expo);
+      transition: border-color var(--hover-duration) var(--hover-ease);
 
       @media (width >= 48rem) {
-        min-height: 22rem;
+        min-block-size: 22rem;
       }
 
       @media (width >= 64rem) {
-        min-height: 24rem;
+        min-block-size: 24rem;
       }
 
       @media (width >= 80rem) {
-        min-height: 26rem;
+        min-block-size: 26rem;
       }
 
       @container region-card (width < 22rem) {
@@ -158,7 +200,7 @@ const rows = [
           padding: 0.375rem 0.375rem 0.375rem 1rem;
           gap: 0.625rem;
           font-size: 0.75rem;
-          max-width: 100%;
+          max-inline-size: 100%;
         }
       }
 
@@ -168,7 +210,7 @@ const rows = [
         }
 
         &:hover .golden-spiral_img {
-          transform: scale(1.05);
+          scale: 1.16;
         }
 
         &:hover .golden-spiral_scrim {
@@ -195,10 +237,12 @@ const rows = [
       position: absolute;
       inset: 0;
       z-index: -2;
-      width: 100%;
-      height: 100%;
+      inline-size: 100%;
+      block-size: 100%;
       object-fit: cover;
-      transition: transform 650ms var(--ease-out-expo);
+      scale: 1.1;
+      transform: translate3d(var(--_snake-img-x, 0), var(--_snake-img-y, 0), 0);
+      transition: scale 650ms var(--ease-out-expo);
     }
 
     .golden-spiral_scrim {
@@ -212,6 +256,15 @@ const rows = [
         color-mix(in oklch, var(--dark-950) 90%, transparent) 100%
       );
       transition: opacity 350ms ease;
+    }
+
+    .golden-spiral_stack-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-color: var(--dark-950);
+      opacity: var(--_snake-veil, 0);
     }
 
     .golden-spiral_content {
@@ -246,16 +299,16 @@ const rows = [
 
     .golden-spiral_tagline {
       color: color-mix(in sRGB, var(--light-100) 84%, transparent);
-      max-width: 44ch;
+      max-inline-size: 44ch;
       margin: 0;
     }
 
     .golden-spiral_cta {
-      margin-top: 0.75rem;
+      margin-block-start: 0.75rem;
       display: inline-flex;
       align-items: center;
       gap: 1rem;
-      min-height: 3rem;
+      min-block-size: 3rem;
       padding: 0.5rem 0.5rem 0.5rem 1.5rem;
       border-radius: var(--radius-round);
       background-color: var(--light-100);
@@ -267,9 +320,114 @@ const rows = [
       box-shadow: var(--shadow-button-light);
     }
 
+    /* Active Desktop Golden Ratio 2x2 Serpentine ("Snake") Scroll-Stack Stage */
+    @media (width >= 64rem) and (height >= 42rem) {
+      .golden-spiral_wrap[data-snake-active="true"] {
+        --_card-h: 24rem;
+        --_stage-gap: var(--site-gutter);
+
+        block-size: 280svb;
+
+        @media (width >= 80rem) {
+          --_card-h: 26rem;
+        }
+      }
+
+      .golden-spiral_wrap[data-snake-active="true"] .golden-spiral_sticky {
+        position: sticky;
+        inset-block-start: 0;
+        min-block-size: 100svb;
+        justify-content: center;
+      }
+
+      .golden-spiral_wrap[data-snake-active="true"] .golden-spiral_viewport {
+        position: relative;
+        block-size: calc(var(--_card-h) * 2 + var(--_stage-gap) + 1.5rem);
+        padding-block-start: 1.5rem;
+        overflow: clip;
+      }
+
+      .golden-spiral_wrap[data-snake-active="true"] .golden-spiral_stage {
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        column-gap: var(--site-gutter);
+      }
+
+      .golden-spiral_wrap[data-snake-active="true"] .golden-spiral_card {
+        min-block-size: 0;
+        block-size: 100%;
+      }
+
+      .golden-spiral_wrap[data-snake-active="true"] .golden-spiral_item {
+        --_snake-x: 0;
+        --_snake-y: 0;
+        --_snake-w: 50%;
+        --_snake-scale: 1;
+        --_snake-opacity: 1;
+        --_snake-veil: 0;
+        --_snake-img-x: 0;
+        --_snake-img-y: 0;
+
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        padding-inline: 0;
+        inline-size: var(--_snake-w);
+        block-size: var(--_card-h);
+        transform-origin: center top;
+        transform: translate3d(var(--_snake-x), var(--_snake-y), 0) scale(var(--_snake-scale));
+        opacity: var(--_snake-opacity);
+
+        &:nth-child(1) {
+          z-index: 1;
+        }
+
+        &:nth-child(2) {
+          z-index: 2;
+        }
+
+        &:nth-child(3) {
+          z-index: 3;
+        }
+
+        &:nth-child(4) {
+          z-index: 4;
+        }
+
+        &:nth-child(5) {
+          z-index: 5;
+        }
+
+        &:nth-child(6) {
+          z-index: 6;
+        }
+
+        &[data-snake-state="stacked"],
+        &[data-snake-state="queued"] {
+          pointer-events: none;
+        }
+
+        &[data-snake-state="head"] .golden-spiral_card {
+          border-color: color-mix(in oklch, var(--sahara-400) 50%, transparent);
+        }
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .golden-spiral_wrap[data-snake-active="true"] {
+        block-size: auto;
+      }
+
+      .golden-spiral_img {
+        scale: 1;
+        transform: none;
+      }
+
       .golden-spiral_card:hover .golden-spiral_img,
       .golden-spiral_card:hover .button_badge {
+        scale: 1;
         transform: none;
       }
     }

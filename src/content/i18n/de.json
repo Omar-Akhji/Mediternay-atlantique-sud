@@ -50,7 +50,10 @@
     "cookiePreferences": "Cookie-Einstellungen",
     "whatsappLabel": "WhatsApp",
     "travelBlog": "Reiseblog & Stadtführer",
-    "about": "Über uns"
+    "about": "Über uns",
+    "preFooterEyebrow": "Vom Mittelmeer-Norden bis zum Atlantik-Süden",
+    "preFooterHeading": "Planen Sie Ihre private Marokko-Route mit unserem lokalen Team",
+    "preFooterCta": "Individuelle Reise planen"
   },
   "whatsapp": {
     "floatLabel": "WhatsApp-Beratung",
