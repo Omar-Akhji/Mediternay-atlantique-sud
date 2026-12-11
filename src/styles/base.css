@@ -108,8 +108,8 @@
   --card-padding: 1rem;
   --card-gap: var(--fib-md);
   --card-detail-gap: var(--fib-xs);
-  --card-radius: 1.25rem;
-  --card-inner-radius: calc(var(--card-radius) - var(--card-shell-padding));
+  --card-radius: 0rem;
+  --card-inner-radius: 0rem;
   --card-border: var(--border-width) solid var(--border);
   --card-border-hover: color-mix(in oklch, var(--gold) 55%, transparent);
 

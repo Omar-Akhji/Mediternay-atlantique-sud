@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
+import { napiImageService } from "@astrojs/image-napi";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
 import htmlValidate from "astro-html-validate";
@@ -16,6 +17,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  image: { service: napiImageService() },
   markdown: { syntaxHighlight: false },
   security: {
     csp: {

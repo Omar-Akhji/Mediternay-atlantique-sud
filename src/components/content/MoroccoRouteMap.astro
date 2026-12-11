@@ -771,7 +771,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     .route-map_wrap {
       --_shell-pad: var(--card-shell-padding);
       --_radius: var(--card-radius);
-      --_inner-radius: calc(var(--_radius) - var(--_shell-pad));
+      --_inner-radius: max(0rem, calc(var(--_radius) - var(--_shell-pad)));
       --_shell-bg: var(--light-300);
       --_frame-border-width: 0rem;
       --_frame-border: 0;

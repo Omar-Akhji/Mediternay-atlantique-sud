@@ -129,7 +129,8 @@ describe("Astro Container API component rendering", () => {
     const fesIdx = html.indexOf('data-slug="fes"');
     expect(marrakechIdx).toBeGreaterThan(-1);
     expect(fesIdx).toBeGreaterThan(marrakechIdx);
-    expect(html).toContain("31.63°N · 7.98°W");
+    expect(html).toContain('datetime="2026-12-07"');
+    expect(html).toContain("Imperial Cities");
     expect(html).toContain("Jemaa el-Fnaa");
     expect(html).toContain("Read Marrakech Guide");
 

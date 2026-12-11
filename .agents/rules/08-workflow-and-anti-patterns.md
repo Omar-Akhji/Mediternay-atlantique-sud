@@ -21,7 +21,7 @@ description: Banned anti-patterns, mandatory inspection/planning workflow, Vites
 12. Combining `experimental.clientPrerender: true` or `<ClientRouter />` with built-in `security.csp: true`.
 13. Leaving `session.ttl` unset (`Infinity`) or omitting `session: false` on sessionless SSR apps.
 14. Installing ESLint-9-only `eslint-plugin-jsx-a11y` instead of `eslint-plugin-jsx-a11y-x` on ESLint 10; using `css/require-baseline` or leaving `css/use-baseline` / `baseline-js/use-baseline` at default `"widely"`; running `baseline-js` over server-only Node 26 files; abandoning Astro Fonts API over `@eslint/css` `--font-*` warnings; omitting `eslint-config-prettier`; relying on `closedby="any"` without a Safari fallback; or using Satori for Arabic/RTL OG images.
-15. Upgrading Astro 7.4 projects to TypeScript `7.x`, logging PII/tokens, leaving stray `console.log`s, swallowing errors, concatenating translated strings, using physical directional CSS (including un-audited Lumos starter files), or shipping `any`.
+15. Upgrading Astro 7.5 projects to TypeScript `7.x`, logging PII/tokens, leaving stray `console.log`s, swallowing errors, concatenating translated strings, using physical directional CSS (including un-audited Lumos starter files), or shipping `any`.
 
 ## Mandatory Workflow, Testing & Verification Gates
 
@@ -32,7 +32,7 @@ description: Banned anti-patterns, mandatory inspection/planning workflow, Vites
    - **Playwright E2E (against `astro build && astro preview`):** Fail on any `securitypolicyviolation` or console error; verify CSP headers, caching, WCAG 2.2 keyboard/contrast a11y (including `SkipLink` and 200% zoom), RTL layout, reciprocal `hreflang`/canonicals, JS-disabled progressive forms, Safari dialog fallback, and `astro:page-load` idempotency (if using `ClientRouter`).
 4. **Agent Dev & CLI Ship Gate:** Use Astro 7's background dev commands (`bunx astro dev --background`, `status`, `logs`, `stop`). Before finishing any task, run the workspace validation gate (`bun run validate` — covering format check, lint, `astro check`, `tsc --noEmit`, and `astro build`, plus `bunx vitest run` when Vitest is installed; diagnose slow builds with `bunx astro build --timings`).
 5. **Pre-Completion Self-Check:** Before responding, audit every change against these 7 questions:
-   - Does it comply with Astro 7.4, Lumos `v1.0.4+` (4 `@layer`s, `render` prop, built-in primitives, no overwrites), TypeScript 6, `astro/zod` (Zod 4), and ESLint 10?
+   - Does it comply with Astro 7.5, Lumos `v1.0.4+` (4 `@layer`s, `render` prop, built-in primitives, no overwrites), TypeScript 6, `astro/zod` (Zod 4), and ESLint 10?
    - Could any SSR route stay Static, or could any client JS / hydrated island be replaced by static `.astro` markup, a bundled Custom Element `<script>`, or native HTML/CSS/Web Platform APIs?
    - Are Limited Availability features (`closedby="any"`, `interpolate-size`, `@view-transition`, Speculation Rules) progressively enhanced with safe fallbacks?
    - Are all user-facing strings externalized, ICU-pluralized, sorted with `Intl.Collator`, formatted via `Intl.*`, and styled with CSS Logical Properties for full RTL/LTR parity?

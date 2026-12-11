@@ -170,7 +170,7 @@
       padding-inline: 1rem;
     }
 
-    &:where([aria-current="page"], [data-active="section"], :focus-visible) {
+    &:where([aria-current="page"], [aria-current="true"], [data-active="section"], :focus-visible) {
       color: var(--dark-900);
     }
 
@@ -194,13 +194,13 @@
       block-size: anchor-size(--nav-target block);
     }
 
-    .nav_menu:has(.nav_link:where([aria-current="page"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
+    .nav_menu:has(.nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
       opacity: 1;
       visibility: visible;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .nav_menu:has(.nav_link:where([aria-current="page"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
+      .nav_menu:has(.nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
         transition:
           inset-inline-start 180ms var(--ease-snappy),
           inset-block-start 180ms var(--ease-snappy),
@@ -210,13 +210,13 @@
       }
 
       @starting-style {
-        .nav_menu:has(.nav_link:where([aria-current="page"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
+        .nav_menu:has(.nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"], :hover, :focus-visible)) .nav_indicator {
           opacity: 0;
         }
       }
     }
 
-    .nav_link:where([aria-current="page"], [data-active="section"], :focus-visible) {
+    .nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"], :focus-visible) {
       anchor-name: --nav-target;
     }
 
@@ -226,7 +226,7 @@
       }
 
       /* Release active anchor & tint back to light while hovering another link */
-      .nav_menu:has(.nav_link:where(:hover, :focus-visible)) .nav_link:where([aria-current="page"], [data-active="section"]):not(:hover, :focus-visible) {
+      .nav_menu:has(.nav_link:where(:hover, :focus-visible)) .nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"]):not(:hover, :focus-visible) {
         anchor-name: none;
         color: var(--light-100);
       }
@@ -263,7 +263,7 @@
       transition: none;
     }
 
-    .nav_link:where([aria-current="page"], [data-active="section"]):not([data-indicator="true"]) {
+    .nav_link:where([aria-current="page"], [aria-current="true"], [data-active="section"]):not([data-indicator="true"]) {
       color: var(--light-100);
     }
 

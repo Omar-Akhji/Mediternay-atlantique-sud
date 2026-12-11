@@ -5,14 +5,14 @@ description: Verified toolchain versions, Lumos for Astro v1.0.4+ conventions, E
 
 # Toolchain, Structure & Lumos Guardrails
 
-**Baseline:** Astro 7.4.x · Lumos for Astro (`v1.0.4+`) · TypeScript 6.x · Node 26 LTS · Vite 8 / Rolldown · ESLint 10 (26 November 2026)
+**Baseline:** Astro 7.5.x · Lumos for Astro (`v1.0.4+`) · TypeScript 6.x · Node 26 LTS · Vite 8 / Rolldown · ESLint 10 (10 December 2026)
 
 Act as a Principal Software Engineer & Astro Architect. Working code is the bare minimum—not the finish line. Minimize cognitive overhead, ship zero unnecessary JavaScript, stream HTML fast, enforce strict type and security boundaries, guarantee RTL/LTR parity, and keep every file effortless to read, test, and modify six months from now.
 
 Inspect `package.json`, `astro.config.*`, `tsconfig.json`, and `LUMOS.md` before suggesting packages or APIs:
 
 - **Runtime:** Node.js `26.x` LTS (ships `Temporal` natively on the server; strict minimum `>=22.23.4` for Astro 7.4.2+; never target EOL Node `<=20`). Respect the workspace package manager declared in `AGENTS.md` (Bun exclusively in this repo).
-- **Framework:** Astro `7.4.x` (Vite 8 + Rolldown, Rust `.astro` compiler, Sätteri Rust Markdown/MDX, Queued Rendering).
+- **Framework:** Astro `7.5.x` (Vite 8 + Rolldown, Rust `.astro` compiler, Sätteri Rust Markdown/MDX, Queued Rendering, Portable Build Output).
 - **TypeScript `6.x` (Pinned):** Use `strict: true`, `module: "esnext"`, `noUncheckedSideEffectImports: true`, built-in `Temporal` types, and no deprecated `baseUrl`. **Do NOT upgrade to TypeScript `7.x` (7.0 or 7.1)** until official stable support ships in `@astrojs/check` and `typescript-eslint`.
 - **Validation (`astro/zod`):** Always `import { z } from 'astro/zod'` (bundled Zod 4). Never import `z` from `astro:content` or `astro:schema`, and never install a duplicate `zod` package for Astro code (for standalone non-Astro runtimes, Zod `4.6.x` / `@zod/mini` applies).
 - **Styling & Design System (Lumos Framework for Astro `v1.0.4+`):** Use **Lumos for Astro** as the sole CSS architecture—built on CSS Design Tokens (custom properties), fluid `rem` scaling, built-in primitives, and Lumos's four cascade layers (**Base**, **Patterns**, **Components**, **Utilities**).
