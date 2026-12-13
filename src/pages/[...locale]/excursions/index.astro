@@ -18,6 +18,7 @@ import {
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
+import { serializeExcursion } from "@/utils/tours.ts";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -33,22 +34,7 @@ const t = getTranslations(locale);
 const rawExcursions = await getCollection("excursions");
 const excursions = rawExcursions.toSorted((a, b) => a.data.order - b.data.order);
 
-const serializedExcursions = excursions.map((exc) => ({
-  slug: exc.id,
-  title: exc.data.title,
-  shortTitle: exc.data.title,
-  region: t.pages.excursions.footnote,
-  regionsCovered: [],
-  style: exc.data.driveTime,
-  departureCity: exc.data.departureCity,
-  startCityLabel: exc.data.departureCity,
-  durationDays: 1,
-  durationLabel: exc.data.durationLabel,
-  priceEur: exc.data.priceEur,
-  summary: exc.data.summary,
-  imageSrc: exc.data.heroImage.src,
-  imageAlt: exc.data.heroAlt,
-}));
+const serializedExcursions = excursions.map((exc) => serializeExcursion(exc));
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },

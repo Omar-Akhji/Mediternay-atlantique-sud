@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { buildWhatsAppUrl, BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
+import { SITE_NAME } from "@/consts.ts";
 import { HERO_SLIDES } from "@/data/morocco.ts";
 import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
 
@@ -23,7 +23,24 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), { locale: "en", logoSrc: "" });
 
-const BookingModal = defineAsyncComponent(async () => await import("./BookingModal.vue"));
+const AUTOPLAY_INTERVAL_MS = 4000;
+
+const activeIndex = ref(0);
+const bookingOpen = ref(false);
+const hasOpenedBooking = ref(false);
+const userPaused = ref(false);
+const reducedMotion = ref(false);
+const documentHidden = ref(false);
+
+const BookingModal = defineAsyncComponent({
+  loader: async () => await import("./BookingModal.vue"),
+  onError(error, _retry, fail) {
+    console.error("Failed to load booking modal:", error);
+    bookingOpen.value = false;
+    hasOpenedBooking.value = false;
+    fail();
+  },
+});
 
 const t = computed(() => getTranslations(props.locale));
 const localizedSlides = computed(() =>
@@ -44,15 +61,6 @@ const localizedSlides = computed(() =>
   }),
 );
 
-const AUTOPLAY_INTERVAL_MS = 4000;
-
-const activeIndex = ref(0);
-const bookingOpen = ref(false);
-const hasOpenedBooking = ref(false);
-const userPaused = ref(false);
-const reducedMotion = ref(false);
-const documentHidden = ref(false);
-
 let autoplayTimer: ReturnType<typeof setInterval> | null = null;
 let motionQuery: MediaQueryList | null = null;
 
@@ -63,8 +71,6 @@ const activeSlide = computed(() => {
   }
   return localizedSlides.value[activeIndex.value] ?? fallback;
 });
-
-const whatsappHref = computed(() => buildWhatsAppUrl(t.value.whatsapp.defaultMessage));
 
 const shouldAutoplay = computed(
   () => !userPaused.value && !reducedMotion.value && !documentHidden.value && !bookingOpen.value,
@@ -434,115 +440,6 @@ const topNavLinks = computed(() => [
           </span>
         </button>
       </div>
-
-      <div
-        class="travel-hero_social"
-        aria-label="Direct contact channels"
-      >
-        <a
-          :href="whatsappHref"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-          class="travel-hero_social-link"
-        >
-          <svg
-            viewBox="0 0 640 640"
-            aria-hidden="true"
-          >
-            <path
-              fill="currentColor"
-              d="M476.9 161.1C435 119.1 379.2 96 319.9 96C197.5 96 97.9 195.6 97.9 318C97.9 357.1 108.1 395.3 127.5 429L96 544L213.7 513.1C246.1 530.8 282.6 540.1 319.8 540.1L319.9 540.1C442.2 540.1 544 440.5 544 318.1C544 258.8 518.8 203.1 476.9 161.1zM319.9 502.7C286.7 502.7 254.2 493.8 225.9 477L219.2 473L149.4 491.3L168 423.2L163.6 416.2C145.1 386.8 135.4 352.9 135.4 318C135.4 216.3 218.2 133.5 320 133.5C369.3 133.5 415.6 152.7 450.4 187.6C485.2 222.5 506.6 268.8 506.5 318.1C506.5 419.9 421.6 502.7 319.9 502.7zM421.1 364.5C415.6 361.7 388.3 348.3 383.2 346.5C378.1 344.6 374.4 343.7 370.7 349.3C367 354.9 356.4 367.3 353.1 371.1C349.9 374.8 346.6 375.3 341.1 372.5C308.5 356.2 287.1 343.4 265.6 306.5C259.9 296.7 271.3 297.4 281.9 276.2C283.7 272.5 282.8 269.3 281.4 266.5C280 263.7 268.9 236.4 264.3 225.3C259.8 214.5 255.2 216 251.8 215.8C248.6 215.6 244.9 215.6 241.2 215.6C237.5 215.6 231.5 217 226.4 222.5C221.3 228.1 207 241.5 207 268.8C207 296.1 226.9 322.5 229.6 326.2C232.4 329.9 268.7 385.9 324.4 410C359.6 425.2 373.4 426.5 391 423.9C401.7 422.3 423.8 410.5 428.4 397.5C433 384.5 433 373.4 431.6 371.1C430.3 368.6 426.6 367.2 421.1 364.5z"
-            />
-          </svg>
-        </a>
-        <a
-          :href="`mailto:${BUSINESS_INFO.email}`"
-          aria-label="Email Marrakech desk"
-          class="travel-hero_social-link"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke-width="1.5"
-            aria-hidden="true"
-            class="solar solar-letter-broken"
-          >
-            <path
-              d="M22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C21.4816 5.82475 21.7706 6.69989 21.8985 8"
-              stroke-linecap="round"
-              stroke="currentColor"
-            />
-            <path
-              d="M18 8L15.8411 9.79908C14.0045 11.3296 13.0861 12.0949 12 12.0949C11.3507 12.0949 10.7614 11.8214 10 11.2744M7.8 9.5L6.9 8.75L6 8"
-              stroke-linecap="round"
-              stroke="currentColor"
-            />
-          </svg>
-        </a>
-        <a
-          :href="BUSINESS_INFO.phoneHref"
-          aria-label="Call Marrakech desk"
-          class="travel-hero_social-link"
-        >
-          <svg
-            aria-hidden="true"
-            class="solar solar-smartphone-2-broken"
-            fill="none"
-            height="24"
-            stroke-width="1.5"
-            viewBox="0 0 24 24"
-            width="24"
-          >
-            <path
-              d="M20 14C20 17.7712 20 19.6569 18.8284 20.8284C17.6569 22 15.7712 22 12 22C8.22876 22 6.34315 22 5.17157 20.8284C4 19.6569 4 17.7712 4 14V10C4 6.22876 4 4.34315 5.17157 3.17157C6.34315 2 8.22876 2 12 2C15.7712 2 17.6569 2 18.8284 3.17157C20 4.34315 20 6.22876 20 10"
-              stroke="currentColor"
-              stroke-linecap="round"
-            />
-            <path
-              d="M15 5H9"
-              stroke="currentColor"
-              stroke-linecap="round"
-            />
-            <circle
-              cx="12"
-              cy="17"
-              r="2"
-              stroke="currentColor"
-              stroke-linecap="round"
-            />
-          </svg>
-        </a>
-        <a
-          :href="`${localizePath('/contact', props.locale)}#custom-trip-planner`"
-          :aria-label="t.footer.planCustomTrip"
-          class="travel-hero_social-link"
-        >
-          <svg
-            aria-hidden="true"
-            class="solar solar-compass-broken"
-            fill="none"
-            height="24"
-            stroke-width="1.5"
-            viewBox="0 0 24 24"
-            width="24"
-          >
-            <path
-              d="M13.024 14.5601C13.5166 14.363 13.763 14.2645 13.9562 14.095C14.0055 14.0518 14.0518 14.0055 14.095 13.9562C14.2645 13.763 14.363 13.5166 14.5601 13.024C15.484 10.7142 15.946 9.5593 15.4977 8.89964C15.3914 8.74324 15.2565 8.60834 15.1001 8.50206C14.4405 8.0538 13.2856 8.51575 10.9758 9.43966C10.4831 9.63673 10.2368 9.73527 10.0435 9.90474C9.99429 9.94792 9.94792 9.99429 9.90474 10.0435C9.73527 10.2368 9.63673 10.4831 9.43967 10.9758C8.51575 13.2856 8.0538 14.4405 8.50206 15.1001C8.60834 15.2565 8.74324 15.3914 8.89964 15.4977C9.5593 15.946 10.7142 15.484 13.024 14.5601Z"
-              stroke="currentColor"
-              stroke-linecap="round"
-            />
-            <path
-              d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
-              stroke="currentColor"
-              stroke-linecap="round"
-            />
-          </svg>
-        </a>
-      </div>
     </div>
 
     <BookingModal
@@ -794,26 +691,38 @@ const topNavLinks = computed(() => [
     object-fit: cover;
     object-position: center;
     opacity: 0;
+    visibility: hidden;
     transform: scale(1.04);
     pointer-events: none;
     transition:
       opacity 900ms var(--ease-out-expo),
-      transform 4.2s ease-out;
+      transform 4.2s ease-out,
+      visibility 0s linear 900ms;
   }
 
   .travel-hero_bg.is-active {
     opacity: 1;
+    visibility: visible;
     transform: scale(1);
+    transition:
+      opacity 900ms var(--ease-out-expo),
+      transform 4.2s ease-out,
+      visibility 0s linear 0s;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .travel-hero_bg {
       transform: none;
-      transition: opacity 250ms ease;
+      transition:
+        opacity 250ms ease,
+        visibility 0s linear 250ms;
     }
 
     .travel-hero_bg.is-active {
       transform: none;
+      transition:
+        opacity 250ms ease,
+        visibility 0s linear 0s;
     }
   }
 
@@ -825,9 +734,9 @@ const topNavLinks = computed(() => [
     backdrop-filter: blur(0.375rem) saturate(1.12);
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--dark-900) 8%, transparent) 0%,
-      color-mix(in oklch, var(--dark-900) 20%, transparent) 54%,
-      color-mix(in oklch, var(--dark-950) 36%, transparent) 100%
+      color-mix(in oklch, var(--shadow-color) 8%, transparent) 0%,
+      color-mix(in oklch, var(--shadow-color) 20%, transparent) 54%,
+      color-mix(in oklch, var(--shadow-color) 36%, transparent) 100%
     );
     pointer-events: none;
 
@@ -949,42 +858,6 @@ const topNavLinks = computed(() => [
     margin-block-start: 0;
     align-self: flex-start;
     text-shadow: none;
-  }
-
-  .travel-hero_social {
-    align-self: center;
-    width: min(86%, 22.5rem);
-    background-color: color-mix(in sRGB, var(--light-100) 92%, transparent);
-    border-radius: 0.75rem 0.75rem 0 0;
-    padding: 0.375rem clamp(1rem, calc(0.75rem + 1.4vw), 2rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--dark-900);
-  }
-
-  .travel-hero_social-link {
-    width: 2.75rem;
-    height: 2.75rem;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-round);
-    color: var(--dark-900);
-    transition:
-      transform var(--hover-duration) var(--hover-ease),
-      color var(--hover-duration) var(--hover-ease);
-  }
-
-  @media (hover: hover) {
-    .travel-hero_social-link:hover {
-      color: var(--dark-900);
-      transform: translateY(-0.125rem);
-    }
-  }
-
-  .travel-hero_social-link svg {
-    width: 1.1875rem;
-    height: 1.1875rem;
   }
 }
 </style>

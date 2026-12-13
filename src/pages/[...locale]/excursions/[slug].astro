@@ -36,6 +36,7 @@ import {
   buildFaqPageSchema,
   buildTouristTripSchema,
 } from "@/utils/schema.ts";
+import { serializeExcursion } from "@/utils/tours.ts";
 
 export async function getStaticPaths() {
   const excursions = await getCollection("excursions");
@@ -110,22 +111,7 @@ const dossierAnchors = [
   { id: "more-trips", label: t.pages.detail.moreDayTrips },
 ];
 
-const serializedRelatedExcursions = relatedExcursions.map((rel) => ({
-  slug: rel.id,
-  title: rel.data.title,
-  shortTitle: rel.data.title,
-  region: t.pages.excursions.footnote,
-  regionsCovered: [],
-  style: rel.data.driveTime,
-  departureCity: rel.data.departureCity,
-  startCityLabel: rel.data.departureCity,
-  durationDays: 1,
-  durationLabel: rel.data.durationLabel,
-  priceEur: rel.data.priceEur,
-  summary: rel.data.summary,
-  imageSrc: rel.data.heroImage.src,
-  imageAlt: rel.data.heroAlt,
-}));
+const serializedRelatedExcursions = relatedExcursions.map((rel) => serializeExcursion(rel));
 const EXCURSION_TAB_TITLES: Record<string, string> = {
   "agafay-stone-desert-sunset": "Agafay Desert Sunset & Dinner",
   "essaouira-coastal-day-trip": "Essaouira Coastal Day Trip",

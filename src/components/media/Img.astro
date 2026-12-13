@@ -154,13 +154,21 @@ const widthLimit =
   : undefined;
 
 const withinLimit = (widths: number[]) => {
-  const limit = widthLimit as number;
-  const kept = widths.filter((w) => w <= limit);
-  return kept.at(-1) === limit ? kept : [...kept, limit];
+  if (widthLimit === undefined) {
+    return widths;
+  }
+  const kept = widths.filter((w) => w <= widthLimit);
+  return kept.at(-1) === widthLimit ? kept : [...kept, widthLimit];
 };
 
-if (source !== undefined && width !== undefined && height !== undefined && import.meta.env.DEV) {
-  const dropped = BREAKPOINTS.filter((w) => w <= source.width && w > (widthLimit as number));
+if (
+  source !== undefined
+  && width !== undefined
+  && height !== undefined
+  && widthLimit !== undefined
+  && import.meta.env.DEV
+) {
+  const dropped = BREAKPOINTS.filter((w) => w <= source.width && w > widthLimit);
   if (variant === "full-width" && dropped.length > 0) {
     console.warn(
       `[lumos] <Img> crops to ${width}×${height}, which a ${source.width}×${source.height} source can only hold up to ${widthLimit}px wide. Widths ${dropped.join(", ")} were dropped rather than enlarged; a source that tall is needed to serve them.`,
@@ -171,7 +179,7 @@ if (source !== undefined && width !== undefined && height !== undefined && impor
 const srcset =
   unoptimizedRemote || isSvg ? { layout: "none" as const }
   : variant === "densities" ?
-    { densities: cropsToRatio && width * 2 > (widthLimit as number) ? [1] : [1, 2] }
+    { densities: cropsToRatio && widthLimit !== undefined && width * 2 > widthLimit ? [1] : [1, 2] }
   : variant === "full-width" ?
     {
       layout: variant,
@@ -181,7 +189,7 @@ const srcset =
   : {
       sizes: sizes ?? (loading === "lazy" && width === undefined ? "auto, 100vw" : defaultSizes),
       layout: variant,
-      ...(cropsToRatio && { widths: withinLimit([width, width * 2]) }),
+      ...(cropsToRatio && widthLimit !== undefined && { widths: withinLimit([width, width * 2]) }),
     };
 
 const classes = [

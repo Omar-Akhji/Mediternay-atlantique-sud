@@ -147,6 +147,7 @@ const content = await slotContent(Astro.slots);
     <p
       class="form_note form_note-failed text-style-main"
       role="alert"
+      tabindex="-1"
     >
       {resolvedError}
     </p>
@@ -177,6 +178,7 @@ const content = await slotContent(Astro.slots);
       'button:not([type]), button[type="submit"], input[type="submit"]',
     );
     const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
+    const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
     const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
     const whatsappLink = form.querySelector<HTMLAnchorElement>(".form_whatsapp-link");
     const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
@@ -231,9 +233,10 @@ const content = await slotContent(Astro.slots);
             method: fields.method || "post",
             body: new FormData(fields),
             headers: { Accept: "application/json" },
+            signal: AbortSignal.timeout(15_000),
           });
           if (!answer.ok) {
-            throw new Error(String(answer.status));
+            throw new Error(`Form endpoint responded with HTTP ${answer.status}`);
           }
           fields.reset();
         } else {
@@ -265,12 +268,14 @@ const content = await slotContent(Astro.slots);
           submit.disabled = false;
         }
         statusBox?.focus();
-      } catch {
+      } catch (error) {
+        console.error("Form submission failed:", error);
         form.dataset["state"] = "failed";
         isSending = false;
         if (submit) {
           submit.disabled = false;
         }
+        errorBox?.focus();
       }
     });
   }

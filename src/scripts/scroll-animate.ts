@@ -3,7 +3,7 @@ const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
 
-function getReducedMotionPreference(): boolean {
+function isReducedMotionPreferred(): boolean {
   return (
     typeof window !== "undefined"
     && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -60,7 +60,7 @@ function createRevealObserver(): IntersectionObserver {
 }
 
 function startObserving(): void {
-  if (getReducedMotionPreference()) {
+  if (isReducedMotionPreferred()) {
     return;
   }
 
@@ -100,8 +100,11 @@ function cleanup(): void {
 }
 
 function init(): void {
+  if (typeof document === "undefined") {
+    return;
+  }
   cleanup();
-  if (!getReducedMotionPreference()) {
+  if (!isReducedMotionPreferred()) {
     document.documentElement.classList.add("scroll-init");
   }
   startObserving();
@@ -111,14 +114,16 @@ function isDocumentPrerendering(): boolean {
   return "prerendering" in document && Reflect.get(document, "prerendering") === true;
 }
 
-if (isDocumentPrerendering()) {
-  document.addEventListener("prerenderingchange", init, { once: true });
-} else if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init, { once: true });
-} else {
-  init();
-}
+if (typeof document !== "undefined") {
+  if (isDocumentPrerendering()) {
+    document.addEventListener("prerenderingchange", init, { once: true });
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 
-globalThis.addEventListener("pagehide", cleanup, { once: true });
+  globalThis.addEventListener("pagehide", cleanup, { once: true });
+}
 
 export { init as initScrollAnimations };

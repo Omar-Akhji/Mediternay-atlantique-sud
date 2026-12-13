@@ -13,6 +13,7 @@
   "prettier.documentSelectors": ["**/*.astro", "**/*.vue"],
   "oxc.enable.oxlint": true,
   "oxc.enable.oxfmt": false,
+  "oxc.useExecPath": true,
   "oxc.lint.run": "onType",
   "oxc.requireConfig": true,
   "oxc.typeAware": true,

@@ -1,4 +1,7 @@
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
+import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config.ts";
+
+const SCHEMA_IN_STOCK = "https://schema.org/InStock";
 
 export interface BreadcrumbItem {
   name: string;
@@ -17,7 +20,7 @@ export function absoluteUrl(path: string, site?: URL): string {
 
 /** WebSite JSON-LD linked to the primary TravelAgency entity. */
 export function buildWebsiteSchema(
-  locale: string,
+  locale: Locale,
   localizedHomePath: string,
   site?: URL,
 ): Record<string, unknown> {
@@ -53,7 +56,7 @@ export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
     email: BUSINESS_INFO.email,
     priceRange: BUSINESS_INFO.priceRange,
     currenciesAccepted: "EUR, MAD",
-    knowsLanguage: ["en", "fr", "es", "de"],
+    knowsLanguage: [...SUPPORTED_LOCALES],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -86,7 +89,7 @@ export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
 /** Private Transfer Service JSON-LD matching visible per-vehicle EUR tariffs on /transfers. */
 export function buildTransferServiceSchema(options: {
   routes: readonly { route: string; distance: string; duration: string; sedanEur: number }[];
-  locale: string;
+  locale: Locale;
   transfersPath: string;
   site?: URL | undefined;
 }): Record<string, unknown> {
@@ -108,7 +111,7 @@ export function buildTransferServiceSchema(options: {
         "@type": "Offer",
         price: String(item.sedanEur),
         priceCurrency: "EUR",
-        availability: "https://schema.org/InStock",
+        availability: SCHEMA_IN_STOCK,
         url: serviceUrl,
         itemOffered: {
           "@type": "Service",
@@ -163,7 +166,7 @@ export function buildTouristTripSchema(
     priceEur: number;
     touristTypes: string[];
     stops: string[];
-    inLanguage?: string;
+    inLanguage?: Locale;
     durationIso?: string;
   },
   imageUrl: string,
@@ -200,7 +203,7 @@ export function buildTouristTripSchema(
       "@type": "Offer",
       price: String(tour.priceEur),
       priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
+      availability: SCHEMA_IN_STOCK,
       url: tripUrl,
     },
   };
@@ -214,7 +217,7 @@ export function buildTouristDestinationSchema(
     path: string;
     highlights: string[];
     touristTypes: string[];
-    inLanguage?: string;
+    inLanguage?: Locale;
   },
   imageUrl: string,
   site?: URL,
@@ -238,7 +241,7 @@ export function buildTouristDestinationSchema(
 /** FAQPage JSON-LD matching visible FAQ accordion entries on tour and excursion pages. */
 export function buildFaqPageSchema(
   faqs: readonly { question: string; answer: string }[],
-  inLanguage?: string,
+  inLanguage?: Locale,
 ): Record<string, unknown> {
   return {
     "@type": "FAQPage",
@@ -259,7 +262,7 @@ export function buildBlogPostingSchema(
     path: string;
     publishedDate: string;
     tags: readonly string[];
-    inLanguage?: string;
+    inLanguage?: Locale;
   },
   imageUrl: string,
   site?: URL,

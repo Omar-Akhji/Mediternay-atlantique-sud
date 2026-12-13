@@ -42,7 +42,6 @@ const resolvedFootnote = computed(() => props.footnote || ui.value.defaultFootno
 const customTripHref = computed(
   () => `${localizePath("/contact", props.locale)}#custom-trip-planner`,
 );
-const showDuration = computed(() => !props.basePath.endsWith("/excursions"));
 
 const regions = [
   "All",
@@ -78,7 +77,7 @@ const filteredTours = computed<SerializedTour[]>(() =>
     const matchesRegion =
       selectedRegion.value === "All"
       || tour.region === selectedRegion.value
-      || tour.regionsCovered.includes(selectedRegion.value);
+      || (tour.regionsCovered?.includes(selectedRegion.value) ?? false);
     const matchesDeparture =
       selectedDeparture.value === "All" || tour.departureCity === selectedDeparture.value;
     return matchesRegion && matchesDeparture;
@@ -215,7 +214,7 @@ function resetFilters() {
         <!-- Outer Shell Header Bar -->
         <header class="tour-filter_bar-head">
           <div
-            v-if="showDuration"
+            v-if="tour.durationDays !== undefined"
             class="tour-filter_bar-title"
           >
             <span class="tour-filter_region">

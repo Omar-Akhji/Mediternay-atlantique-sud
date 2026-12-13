@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, getTranslations, type Locale } from "@/i18n/index.ts";
+import { isValidEmail } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 
 interface Props {
@@ -21,23 +22,6 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<{ close: [] }>();
 
 const copy = computed(() => getTranslations(props.locale).bookingModal);
-
-function isValidEmail(raw: string): boolean {
-  const trimmed = raw.trim();
-  if (!trimmed || /\s/u.test(trimmed)) {
-    return false;
-  }
-  const parts = trimmed.split("@");
-  if (parts.length !== 2) {
-    return false;
-  }
-  const [local, domain] = parts;
-  if (!local || !domain?.includes(".")) {
-    return false;
-  }
-  const tld = domain.slice(domain.lastIndexOf(".") + 1);
-  return tld.length >= 2 && !domain.startsWith(".");
-}
 
 type InvalidField = "fullName" | "email" | "date" | null;
 
@@ -139,6 +123,7 @@ watch(
       dialog.close();
     }
   },
+  { immediate: true },
 );
 
 // TODO: POST inquiry payload to backend endpoint when server dispatch is connected.

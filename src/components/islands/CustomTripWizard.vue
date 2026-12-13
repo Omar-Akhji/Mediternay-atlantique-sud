@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, useId } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
 import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/index.ts";
+import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 
 interface Props {
@@ -122,21 +123,6 @@ const dateFormatter = computed(
     new Intl.DateTimeFormat(LOCALE_META[props.locale].bcp47, { month: "short", day: "numeric" }),
 );
 
-function parseIsoDate(iso: string): Date | null {
-  const [year, month, day] = iso.split("-", 3).map(Number);
-  if (
-    year === undefined
-    || month === undefined
-    || day === undefined
-    || Number.isNaN(year)
-    || Number.isNaN(month)
-    || Number.isNaN(day)
-  ) {
-    return null;
-  }
-  return new Date(year, month - 1, day);
-}
-
 function formatIsoDay(iso: string): string {
   const parsed = parseIsoDate(iso);
   return parsed ? dateFormatter.value.format(parsed) : iso;
@@ -177,12 +163,7 @@ function syncDaysFromRange(payload: { endDate: string; startDate: string }) {
   if (!payload.startDate || !payload.endDate) {
     return;
   }
-  const start = parseIsoDate(payload.startDate);
-  const end = parseIsoDate(payload.endDate);
-  if (!start || !end) {
-    return;
-  }
-  const spanDays = Math.round((end.getTime() - start.getTime()) / 86_400_000) + 1;
+  const spanDays = diffDays(payload.startDate, payload.endDate) + 1;
   if (spanDays >= 3) {
     days.value = Math.min(16, Math.max(3, spanDays));
   }
@@ -297,7 +278,7 @@ async function handleSubmit() {
       fullNameRef.value?.focus();
       return;
     }
-    if (!email.value.trim() || !email.value.includes("@")) {
+    if (!isValidEmail(email.value)) {
       invalidField.value = "email";
       validationError.value = "Enter a valid email address so we can reply with a quote.";
       step.value = 4;
@@ -2127,14 +2108,10 @@ async function copyBlueprint() {
     border: 0;
     border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
     background-color: var(--dark-900);
-    background-image: repeating-linear-gradient(
-      to right,
-      var(--_seam-color) 0 0.375rem,
-      transparent 0.375rem 0.75rem
-    );
-    background-size: 100% var(--_seam-width);
+    background-image: linear-gradient(to right, var(--_seam-color) 0 50%, transparent 50% 100%);
+    background-size: 0.75rem var(--_seam-width);
     background-position: top;
-    background-repeat: no-repeat;
+    background-repeat: repeat-x;
     color: var(--light-100);
     display: flex;
     flex-direction: column;
@@ -2174,13 +2151,10 @@ async function copyBlueprint() {
 
     @media (width >= 64rem) {
       border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        var(--_seam-color) 0 0.375rem,
-        transparent 0.375rem 0.75rem
-      );
-      background-size: var(--_seam-width) 100%;
+      background-image: linear-gradient(to bottom, var(--_seam-color) 0 50%, transparent 50% 100%);
+      background-size: var(--_seam-width) 0.75rem;
       background-position: left top;
+      background-repeat: repeat-y;
 
       [dir="rtl"] & {
         background-position: right top;

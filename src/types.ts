@@ -23,9 +23,10 @@ export interface SeoProps {
   /** Override `NOINDEX_ROUTES` for this page's robots tag. */
   noindex?: boolean;
   /**
-   * Advanced override for structured data JSON-LD. Leave it out to use the automatic version. An
-   * object adds to or replaces parts of it, an array emits multiple JSON-LD blocks, and `false`
-   * turns it off. Skipped on noindex pages.
+   * Advanced override for structured data JSON-LD. Leave omitted to emit the default `schemaType`
+   * node. An object merges into that default node; an array emits a single `@graph` block (or one
+   * top-level node when length is 1, prepending the default node when `schemaType !== "WebPage"`
+   * and absent); an empty array or `false` omits JSON-LD. Always skipped on noindex pages.
    */
   schema?: Record<string, unknown> | Record<string, unknown>[] | false;
   /** What kind of page this is, so search engines can describe it correctly. */
@@ -41,29 +42,24 @@ export interface SeoProps {
     /** A news-style or long-form article. Includes the headline and social image. */
     | "Article"
     /** A blog post or travel guide. Includes the headline and social image. */
-    | "BlogPosting"
-    /** Legacy FAQPage type; kept for compatibility (note: Google retired FAQ rich results May 2026). */
-    | "FAQPage";
+    | "BlogPosting";
   /** Page title. The site name is appended. */
   title?: string;
   /** Open Graph type. */
   type?: "website" | "article";
 }
 
-/** Client-safe tour summary passed into interactive islands. */
+/** Client-safe tour or excursion summary passed into interactive catalog islands. */
 export interface SerializedTour {
-  departureCity: string;
-  durationDays: number;
-  durationLabel: string;
+  departureCity?: string;
+  durationDays?: number;
   imageAlt: string;
   imageSrc: string;
   priceEur: number;
-  region: string;
-  regionsCovered: string[];
+  region?: string;
+  regionsCovered?: string[];
   shortTitle: string;
   slug: string;
   startCityLabel: string;
-  style: string;
   summary: string;
-  title: string;
 }

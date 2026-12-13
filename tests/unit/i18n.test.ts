@@ -6,9 +6,7 @@ import esJson from "@/content/i18n/es.json";
 import frJson from "@/content/i18n/fr.json";
 import {
   buildAlternates,
-  compareLocalized,
   formatLocaleDate,
-  formatLocaleList,
   formatLocalePrice,
   formatMessage,
   formatPlural,
@@ -38,7 +36,7 @@ describe("i18n dictionaries & Zod boundary schema", () => {
   });
 });
 
-describe("i18n formatting, CLDR plurals, Intl.Collator, and paths", () => {
+describe("i18n formatting, CLDR plurals, and paths", () => {
   it("interpolates named placeholders without concatenating fragments", () => {
     expect(formatMessage("From {city} ({count})", { city: "Marrakech", count: 4 })).toBe(
       "From Marrakech (4)",
@@ -53,20 +51,13 @@ describe("i18n formatting, CLDR plurals, Intl.Collator, and paths", () => {
     expect(formatPlural(5, forms, "en")).toBe("5 routes");
   });
 
-  it("formats EUR currency, dates, lists, and localized sorting via Intl APIs", () => {
+  it("formats EUR currency and dates via Intl APIs", () => {
     expect(formatLocalePrice(490, "en")).toContain("490");
     expect(formatLocalePrice(490, "fr")).toContain("€");
 
     const sampleDate = new Date("2026-12-03T00:00:00Z");
     expect(formatLocaleDate(sampleDate, "en")).toContain("2026");
     expect(formatLocaleDate(sampleDate, "fr")).toContain("2026");
-
-    expect(formatLocaleList(["Tangier", "Fes", "Marrakech"], "en")).toBe(
-      "Tangier, Fes, and Marrakech",
-    );
-
-    const sorted = ["Éssaouira", "Agadir", "Fès"].toSorted((a, b) => compareLocalized(a, b, "fr"));
-    expect(sorted).toEqual(["Agadir", "Éssaouira", "Fès"]);
   });
 
   it("localizes paths, strips prefixes, and emits reciprocal hreflang + x-default", () => {

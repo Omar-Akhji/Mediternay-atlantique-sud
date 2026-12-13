@@ -1,8 +1,9 @@
-const SUPPORTS_SCROLL_TIMELINE =
-  typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()");
-
 let ticking = false;
 let progressController: AbortController | null = null;
+
+function supportsScrollTimeline(): boolean {
+  return typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()");
+}
 
 function updateProgress(): void {
   const bar = document.querySelector<HTMLElement>("#scroll-progress-bar");
@@ -48,59 +49,65 @@ function scrollToPointer(track: HTMLElement, clientY: number, smooth: boolean): 
   window.scrollTo({ top: targetScroll, behavior: smooth && !prefersReduced ? "smooth" : "auto" });
 }
 
-function setupScrollProgress(): void {
+function bindTrackScrubbing(track: HTMLElement, signal: AbortSignal): void {
+  let dragging = false;
+
+  const stopDragging = (event?: PointerEvent): void => {
+    if (!dragging) {
+      return;
+    }
+    dragging = false;
+    if (event && track.hasPointerCapture(event.pointerId)) {
+      track.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  track.addEventListener(
+    "pointerdown",
+    (event: PointerEvent) => {
+      dragging = true;
+      track.setPointerCapture(event.pointerId);
+      scrollToPointer(track, event.clientY, true);
+    },
+    { signal },
+  );
+
+  track.addEventListener(
+    "pointermove",
+    (event: PointerEvent) => {
+      if (dragging) {
+        scrollToPointer(track, event.clientY, false);
+      }
+    },
+    { signal },
+  );
+
+  track.addEventListener("pointerup", stopDragging, { signal });
+  track.addEventListener("pointercancel", stopDragging, { signal });
+  track.addEventListener("lostpointercapture", stopDragging, { signal });
+  window.addEventListener(
+    "blur",
+    () => {
+      stopDragging();
+    },
+    { signal },
+  );
+}
+
+function initScrollProgress(): void {
+  if (typeof document === "undefined") {
+    return;
+  }
   progressController?.abort();
   progressController = new AbortController();
   const { signal } = progressController;
 
   const track = document.querySelector<HTMLElement>("#scroll-progress-track");
   if (track) {
-    let dragging = false;
-
-    track.addEventListener(
-      "pointerdown",
-      (event: PointerEvent) => {
-        dragging = true;
-        track.setPointerCapture(event.pointerId);
-        scrollToPointer(track, event.clientY, true);
-      },
-      { signal },
-    );
-
-    track.addEventListener(
-      "pointermove",
-      (event: PointerEvent) => {
-        if (!dragging) {
-          return;
-        }
-        scrollToPointer(track, event.clientY, false);
-      },
-      { signal },
-    );
-
-    const stopDragging = (event?: PointerEvent) => {
-      if (!dragging) {
-        return;
-      }
-      dragging = false;
-      if (event && track.hasPointerCapture(event.pointerId)) {
-        track.releasePointerCapture(event.pointerId);
-      }
-    };
-
-    track.addEventListener("pointerup", stopDragging, { signal });
-    track.addEventListener("pointercancel", stopDragging, { signal });
-    track.addEventListener("lostpointercapture", stopDragging, { signal });
-    window.addEventListener(
-      "blur",
-      () => {
-        stopDragging();
-      },
-      { signal },
-    );
+    bindTrackScrubbing(track, signal);
   }
 
-  if (SUPPORTS_SCROLL_TIMELINE) {
+  if (supportsScrollTimeline()) {
     return;
   }
 
@@ -109,20 +116,22 @@ function setupScrollProgress(): void {
   window.addEventListener("resize", onScroll, { passive: true, signal });
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", setupScrollProgress, { once: true });
-} else {
-  setupScrollProgress();
+if (typeof document !== "undefined") {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollProgress, { once: true });
+  } else {
+    initScrollProgress();
+  }
+
+  globalThis.addEventListener(
+    "pagehide",
+    () => {
+      progressController?.abort();
+      progressController = null;
+      ticking = false;
+    },
+    { once: true },
+  );
 }
 
-globalThis.addEventListener(
-  "pagehide",
-  () => {
-    progressController?.abort();
-    progressController = null;
-    ticking = false;
-  },
-  { once: true },
-);
-
-export { setupScrollProgress };
+export { initScrollProgress };

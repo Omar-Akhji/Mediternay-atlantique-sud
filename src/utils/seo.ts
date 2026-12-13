@@ -30,21 +30,16 @@ export function formatPageTitle(
   maxLength = 60,
 ): string {
   const cleanSite = siteName.replaceAll(/\s+/gu, " ").trim();
-  if (!title) {
+  const cleanTitle = title?.replaceAll(/\s+/gu, " ").trim() ?? "";
+  if (!cleanTitle) {
     return cleanSite;
   }
-  const cleanTitle = title.replaceAll(/\s+/gu, " ").trim();
   if (cleanTitle.toLowerCase().includes(cleanSite.toLowerCase())) {
-    return cleanTitle.length <= maxLength ?
-        cleanTitle
-      : truncateAtWordBoundary(cleanTitle, maxLength);
+    return truncateAtWordBoundary(cleanTitle, maxLength);
   }
   const withBrand = `${cleanTitle} | ${cleanSite}`;
   if (withBrand.length <= maxLength) {
     return withBrand;
-  }
-  if (cleanTitle.length <= maxLength) {
-    return cleanTitle;
   }
   return truncateAtWordBoundary(cleanTitle, maxLength);
 }

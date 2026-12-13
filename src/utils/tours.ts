@@ -1,18 +1,54 @@
-import type { CollectionEntry } from "astro:content";
 import type { SerializedTour } from "@/types.ts";
 
-export function serializeTour(entry: CollectionEntry<"tours">): SerializedTour {
+export interface SerializableTourEntry {
+  readonly data: {
+    readonly departureCity: string;
+    readonly durationDays: number;
+    readonly heroAlt: string;
+    readonly heroImage: { readonly src: string };
+    readonly priceEur: number;
+    readonly region: string;
+    readonly regionsCovered: string[];
+    readonly shortTitle: string;
+    readonly startCityLabel: string;
+    readonly summary: string;
+  };
+  readonly id: string;
+}
+
+export interface SerializableExcursionEntry {
+  readonly data: {
+    readonly departureCity: string;
+    readonly heroAlt: string;
+    readonly heroImage: { readonly src: string };
+    readonly priceEur: number;
+    readonly summary: string;
+    readonly title: string;
+  };
+  readonly id: string;
+}
+
+export function serializeTour(entry: SerializableTourEntry): SerializedTour {
   return {
     slug: entry.id,
-    title: entry.data.title,
     shortTitle: entry.data.shortTitle,
     region: entry.data.region,
     regionsCovered: entry.data.regionsCovered,
-    style: entry.data.style,
     departureCity: entry.data.departureCity,
     startCityLabel: entry.data.startCityLabel,
     durationDays: entry.data.durationDays,
-    durationLabel: entry.data.durationLabel,
+    priceEur: entry.data.priceEur,
+    summary: entry.data.summary,
+    imageSrc: entry.data.heroImage.src,
+    imageAlt: entry.data.heroAlt,
+  };
+}
+
+export function serializeExcursion(entry: SerializableExcursionEntry): SerializedTour {
+  return {
+    slug: entry.id,
+    shortTitle: entry.data.title,
+    startCityLabel: entry.data.departureCity,
     priceEur: entry.data.priceEur,
     summary: entry.data.summary,
     imageSrc: entry.data.heroImage.src,

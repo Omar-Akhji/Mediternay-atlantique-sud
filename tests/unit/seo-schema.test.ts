@@ -4,6 +4,11 @@ import {
   absoluteUrl,
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
+  buildFaqPageSchema,
+  buildItemListSchema,
+  buildTouristDestinationSchema,
+  buildTouristTripSchema,
+  buildTransferServiceSchema,
   buildTravelAgencySchema,
   buildWebsiteSchema,
 } from "@/utils/schema.ts";
@@ -12,6 +17,9 @@ import { formatMetaDescription, formatPageTitle, isNoindexRoute } from "@/utils/
 describe("SEO utilities", () => {
   it("formats titles within budget without duplicating site name", () => {
     expect(formatPageTitle(undefined, "Mediterany Atlantic Sud")).toBe("Mediterany Atlantic Sud");
+    expect(formatPageTitle(" ".repeat(3), "Mediterany Atlantic Sud")).toBe(
+      "Mediterany Atlantic Sud",
+    );
     expect(formatPageTitle("Sahara Tours", "Mediterany Atlantic Sud")).toBe(
       "Sahara Tours | Mediterany Atlantic Sud",
     );
@@ -89,5 +97,64 @@ describe("Schema.org JSON-LD builders", () => {
       "@id": "https://mediterany-atlanticsud.ma/#travel-agency",
     });
     expect(JSON.stringify(post).replaceAll("<", String.raw`\u003c`)).not.toContain("</script>");
+  });
+
+  it("builds TransferService, ItemList, TouristTrip, TouristDestination, and FAQPage schemas", () => {
+    const transfer = buildTransferServiceSchema({
+      routes: [
+        { route: "Marrakech to Essaouira", distance: "180 km", duration: "2h 45m", sedanEur: 95 },
+      ],
+      locale: "es",
+      transfersPath: "/es/transfers/",
+      site,
+    });
+    expect(transfer["@type"]).toBe("Service");
+    expect(transfer["inLanguage"]).toBe("es");
+    expect(transfer["url"]).toBe("https://mediterany-atlanticsud.ma/es/transfers");
+
+    const list = buildItemListSchema(
+      "Private Tours",
+      [{ name: "Sahara 3 Days", path: "/tours/sahara" }],
+      site,
+    );
+    expect(list["@type"]).toBe("ItemList");
+    expect(list["numberOfItems"]).toBe(1);
+
+    const trip = buildTouristTripSchema(
+      {
+        title: "Sahara Loop",
+        summary: "Private loop.",
+        path: "/tours/sahara/",
+        priceEur: 295,
+        touristTypes: ["Couples"],
+        stops: ["Marrakech", "Merzouga"],
+        inLanguage: "de",
+        durationIso: "P3D",
+      },
+      "https://mediterany-atlanticsud.ma/sahara.webp",
+      site,
+    );
+    expect(trip["@type"]).toBe("TouristTrip");
+    expect(trip["inLanguage"]).toBe("de");
+    expect(trip["duration"]).toBe("P3D");
+
+    const destination = buildTouristDestinationSchema(
+      {
+        name: "Sahara Desert",
+        summary: "Erg Chebbi and Erg Chigaga.",
+        path: "/destinations/sahara/",
+        highlights: ["Erg Chebbi"],
+        touristTypes: ["Photographers"],
+        inLanguage: "fr",
+      },
+      "https://mediterany-atlanticsud.ma/sahara.webp",
+      site,
+    );
+    expect(destination["@type"]).toBe("TouristDestination");
+    expect(destination["inLanguage"]).toBe("fr");
+
+    const faq = buildFaqPageSchema([{ question: "Currency?", answer: "EUR or MAD." }], "en");
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq["inLanguage"]).toBe("en");
   });
 });

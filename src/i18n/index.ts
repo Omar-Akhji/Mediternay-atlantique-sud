@@ -20,10 +20,8 @@ export function getTranslations(locale: string | undefined): TranslationDictiona
 
 export {
   buildAlternates,
-  compareLocalized,
   DEFAULT_LOCALE,
   formatLocaleDate,
-  formatLocaleList,
   formatLocalePrice,
   formatMessage,
   formatPlural,

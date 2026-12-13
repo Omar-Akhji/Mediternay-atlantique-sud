@@ -601,14 +601,10 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
       border: 0;
       border-radius: 0 0 var(--_inner-radius) var(--_inner-radius);
       background-color: var(--background-3);
-      background-image: repeating-linear-gradient(
-        to right,
-        var(--_seam-color) 0 0.375rem,
-        transparent 0.375rem 0.75rem
-      );
-      background-size: 100% var(--_seam-width);
+      background-image: linear-gradient(to right, var(--_seam-color) 0 50%, transparent 50% 100%);
+      background-size: 0.75rem var(--_seam-width);
       background-position: top;
-      background-repeat: no-repeat;
+      background-repeat: repeat-x;
       color: var(--text);
 
       &::before,
@@ -645,13 +641,14 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
 
       @media (width >= 64rem) {
         border-radius: 0 var(--_inner-radius) var(--_inner-radius) 0;
-        background-image: repeating-linear-gradient(
+        background-image: linear-gradient(
           to bottom,
-          var(--_seam-color) 0 0.375rem,
-          transparent 0.375rem 0.75rem
+          var(--_seam-color) 0 50%,
+          transparent 50% 100%
         );
-        background-size: var(--_seam-width) 100%;
+        background-size: var(--_seam-width) 0.75rem;
         background-position: left top;
+        background-repeat: repeat-y;
 
         [dir="rtl"] & {
           background-position: right top;

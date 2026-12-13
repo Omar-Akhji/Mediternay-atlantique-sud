@@ -1,3 +1,34 @@
+function updateFilterButtons(buttons: readonly HTMLButtonElement[], activeCategory: string): void {
+  for (const button of buttons) {
+    const isActive = (button.dataset["blogFilter"] ?? "all") === activeCategory;
+    button.setAttribute("aria-pressed", isActive ? "true" : "false");
+  }
+}
+
+function updateCardVisibility(cards: readonly HTMLElement[], activeCategory: string): number {
+  let visibleCount = 0;
+  for (const card of cards) {
+    const cardCategory = card.dataset["category"] ?? "";
+    const matches = activeCategory === "all" || cardCategory === activeCategory;
+    card.hidden = !matches;
+    if (matches) {
+      visibleCount += 1;
+    }
+  }
+  return visibleCount;
+}
+
+function updateFilterStatus(status: HTMLElement | null, visibleCount: number): void {
+  if (!status) {
+    return;
+  }
+  const template =
+    visibleCount === 1 ?
+      (status.dataset["countOne"] ?? "Showing {count} city guide")
+    : (status.dataset["countOther"] ?? "Showing {count} city guides");
+  status.textContent = template.replace("{count}", () => String(visibleCount));
+}
+
 class BlogAtlasFilter extends HTMLElement {
   private abortController: AbortController | null = null;
 
@@ -17,37 +48,15 @@ class BlogAtlasFilter extends HTMLElement {
       return;
     }
 
-    const applyFilter = (category: string) => {
-      let visibleCount = 0;
-
-      for (const button of buttons) {
-        const isActive = (button.dataset["blogFilter"] ?? "all") === category;
-        button.setAttribute("aria-pressed", isActive ? "true" : "false");
-      }
-
-      for (const card of cards) {
-        const cardCategory = card.dataset["category"] ?? "";
-        const matches = category === "all" || cardCategory === category;
-        card.hidden = !matches;
-        if (matches) {
-          visibleCount += 1;
-        }
-      }
-
+    const applyFilter = (category: string): void => {
+      updateFilterButtons(buttons, category);
+      const visibleCount = updateCardVisibility(cards, category);
       grid.dataset["filtered"] = category === "all" ? "false" : "true";
       grid.dataset["matchCount"] = String(visibleCount);
-
       if (empty) {
         empty.hidden = visibleCount > 0;
       }
-
-      if (status) {
-        const template =
-          visibleCount === 1 ?
-            (status.dataset["countOne"] ?? "Showing {count} city guide")
-          : (status.dataset["countOther"] ?? "Showing {count} city guides");
-        status.textContent = template.replace("{count}", () => String(visibleCount));
-      }
+      updateFilterStatus(status, visibleCount);
     };
 
     for (const button of buttons) {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import { LOCALE_META, type Locale } from "@/i18n/index.ts";
+import { diffDays, formatDotDate, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
 
 interface Props {
   describedBy?: string;
@@ -47,50 +48,13 @@ const emit = defineEmits<{
   "update:startDate": [value: string];
 }>();
 
-function toIsoDate(value: Date): string {
-  const month = String(value.getMonth() + 1).padStart(2, "0");
-  const day = String(value.getDate()).padStart(2, "0");
-  return `${value.getFullYear()}-${month}-${day}`;
-}
-
-function parseIsoDate(iso: string): Date | null {
-  if (!iso) {
-    return null;
-  }
-  const [year, month, day] = iso.split("-", 3).map(Number);
-  if (
-    year === undefined
-    || month === undefined
-    || day === undefined
-    || Number.isNaN(year)
-    || Number.isNaN(month)
-    || Number.isNaN(day)
-  ) {
-    return null;
-  }
-  return new Date(year, month - 1, day);
-}
-
-function formatDotDate(iso: string): string {
-  const parsed = parseIsoDate(iso);
-  if (!parsed) {
-    return "";
-  }
-  const day = String(parsed.getDate()).padStart(2, "0");
-  const month = String(parsed.getMonth() + 1).padStart(2, "0");
-  return `${day}.${month}.${parsed.getFullYear()}`;
-}
-
-function diffDays(startIso: string, endIso: string): number {
-  const start = parseIsoDate(startIso);
-  const end = parseIsoDate(endIso);
-  if (!start || !end) {
-    return 0;
-  }
-  return Math.round((end.getTime() - start.getTime()) / 86_400_000);
-}
-
 const bcp47 = computed(() => LOCALE_META[props.locale].bcp47);
+const dayLabelFormatter = computed(
+  () => new Intl.DateTimeFormat(bcp47.value, { dateStyle: "long" }),
+);
+const monthLabelFormatter = computed(
+  () => new Intl.DateTimeFormat(bcp47.value, { month: "long", year: "numeric" }),
+);
 
 const WEEKDAY_LABELS = computed(() => {
   const formatter = new Intl.DateTimeFormat(bcp47.value, { weekday: "short" });
@@ -141,6 +105,7 @@ function buildMonthBlock(year: number, month: number): MonthBlock {
   const { start, end } = effectiveRange.value;
   const cells: (DayCell | null)[] = Array.from({ length: startOffset }, () => null);
 
+  const formatDay = dayLabelFormatter.value;
   for (let day = 1; day <= daysInMonth; day += 1) {
     const cellDate = new Date(year, month, day);
     const iso = toIsoDate(cellDate);
@@ -158,16 +123,14 @@ function buildMonthBlock(year: number, month: number): MonthBlock {
       isStart,
       isToday: iso === todayIso,
       iso,
-      label: new Intl.DateTimeFormat(bcp47.value, { dateStyle: "long" }).format(cellDate),
+      label: formatDay.format(cellDate),
     });
   }
 
   return {
     cells,
     key: `${year}-${month}`,
-    label: new Intl.DateTimeFormat(bcp47.value, { month: "long", year: "numeric" }).format(
-      firstDay,
-    ),
+    label: monthLabelFormatter.value.format(firstDay),
     month,
     year,
   };
@@ -235,13 +198,7 @@ function handleDayClick(iso: string) {
   }
   hoveredIso.value = "";
 
-  if (activeField.value === "end" && draftStart.value && iso >= draftStart.value) {
-    draftEnd.value = iso === draftStart.value ? "" : iso;
-    activeField.value = "start";
-    return;
-  }
-
-  if (!draftStart.value || (draftStart.value && draftEnd.value) || iso < draftStart.value) {
+  if (!draftStart.value || draftEnd.value || iso < draftStart.value) {
     draftStart.value = iso;
     draftEnd.value = "";
     activeField.value = "end";
@@ -250,7 +207,7 @@ function handleDayClick(iso: string) {
 
   if (iso === draftStart.value) {
     draftEnd.value = "";
-    activeField.value = "end";
+    activeField.value = activeField.value === "end" ? "start" : "end";
     return;
   }
 

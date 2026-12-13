@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { getTranslations, type Locale } from "@/i18n/index.ts";
+import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
 
 interface Props {
   frontSrc: string;
   interiorSrc: string;
   locale?: Locale;
+  reserveHref?: string;
   sideSrc: string;
 }
 
-const props = withDefaults(defineProps<Props>(), { locale: "en" });
+const props = withDefaults(defineProps<Props>(), { locale: "en", reserveHref: "" });
 
 const copy = computed(() => getTranslations(props.locale).fleetShowcase);
+const resolvedReserveHref = computed(
+  () => props.reserveHref || localizePath("/transfers#transfer-form", props.locale),
+);
 
 const trackRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);
@@ -521,7 +525,7 @@ onBeforeUnmount(() => {
 
                   <footer class="tourneo-stack_card-footer">
                     <a
-                      href="#transfer-form"
+                      :href="resolvedReserveHref"
                       class="button_wrap is-compact"
                     >
                       <span class="button_text text-style-trim">Reserve This Vehicle</span>

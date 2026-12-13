@@ -160,17 +160,3 @@ export function formatLocaleDate(
 ): string {
   return new Intl.DateTimeFormat(LOCALE_META[locale].bcp47, options).format(date);
 }
-
-/** Join localized items using `Intl.ListFormat`. */
-export function formatLocaleList(
-  items: readonly string[],
-  locale: Locale,
-  type: Intl.ListFormatType = "conjunction",
-): string {
-  return new Intl.ListFormat(LOCALE_META[locale].bcp47, { style: "long", type }).format(items);
-}
-
-/** Locale-aware string comparison using `Intl.Collator`. */
-export function compareLocalized(a: string, b: string, locale: Locale): number {
-  return new Intl.Collator(LOCALE_META[locale].bcp47, { sensitivity: "base" }).compare(a, b);
-}
