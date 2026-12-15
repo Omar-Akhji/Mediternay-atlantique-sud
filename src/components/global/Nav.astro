@@ -10,11 +10,16 @@ interface Props {
   render?: boolean;
   /** Fix the nav over the page. */
   navOverlap?: boolean;
+  /**
+   * `"floating"` wraps the pill in `.nav_wrap`; `"hero"` mounts the pill directly in the HeroStage
+   * grid.
+   */
+  variant?: "floating" | "hero";
   /** Active locale override; defaults to `Astro.currentLocale`. */
   locale?: Locale;
 }
 
-const { render = true, navOverlap = false, locale: localeProp } = Astro.props;
+const { render = true, navOverlap = false, variant = "floating", locale: localeProp } = Astro.props;
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
@@ -25,11 +30,23 @@ const topPillLinks = [
   { label: t.nav.blog, href: localizePath("/blog", locale) },
   { label: t.nav.contact, href: localizePath("/contact", locale) },
 ] as const;
+
+const langAriaLabel = variant === "hero" ? t.nav.ariaLanguageHero : t.nav.ariaLanguageHeader;
 ---
 
 {render && (
-  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
-    <div class="nav_pill">
+  <header
+    class:list={[
+      {
+        "nav_pill travel-hero_header hero-anim_pill": variant === "hero",
+        nav_wrap: variant === "floating",
+        "nav-overlap": variant === "floating" && navOverlap,
+      },
+    ]}
+  >
+    <div
+      class:list={[variant === "floating" && "nav_pill", variant === "hero" && "nav_pill-contents"]}
+    >
       <a
         aria-label={SITE_NAME}
         class="nav_logo"
@@ -61,7 +78,7 @@ const topPillLinks = [
         </ul>
       </nav>
       <LanguageSwitcher
-        ariaLabel={t.nav.ariaLanguageHeader}
+        ariaLabel={langAriaLabel}
         {locale}
         variant="dropdown"
       />
@@ -70,3 +87,11 @@ const topPillLinks = [
 )}
 
 <script src="../../scripts/nav-indicator.ts"></script>
+
+<style is:global>
+  @layer components {
+    .nav_pill-contents {
+      display: contents;
+    }
+  }
+</style>

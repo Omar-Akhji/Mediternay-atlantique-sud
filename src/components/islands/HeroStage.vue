@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { SITE_NAME } from "@/consts.ts";
 import { HERO_SLIDES } from "@/data/morocco.ts";
-import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
+import { localizePath, type Locale } from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 
 interface ResponsiveHeroImage {
   readonly avifSrcset: string;
@@ -11,6 +11,8 @@ interface ResponsiveHeroImage {
 }
 
 interface Props {
+  bookingCopy: TranslationDictionary["bookingModal"];
+  heroCopy: TranslationDictionary["hero"];
   images: {
     atlantic: ResponsiveHeroImage;
     marrakech: ResponsiveHeroImage;
@@ -18,10 +20,9 @@ interface Props {
     sahara: ResponsiveHeroImage;
   };
   locale?: Locale;
-  logoSrc?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), { locale: "en", logoSrc: "" });
+const props = withDefaults(defineProps<Props>(), { locale: "en" });
 
 const AUTOPLAY_INTERVAL_MS = 4000;
 
@@ -42,10 +43,9 @@ const BookingModal = defineAsyncComponent({
   },
 });
 
-const t = computed(() => getTranslations(props.locale));
 const localizedSlides = computed(() =>
   HERO_SLIDES.map((slide, idx) => {
-    const tr = t.value.hero.slides[idx];
+    const tr = props.heroCopy.slides[idx];
     return {
       ...slide,
       alt: tr?.alt ?? slide.alt,
@@ -142,33 +142,24 @@ onBeforeUnmount(() => {
   motionQuery?.removeEventListener("change", handleMotionChange);
   document.removeEventListener("visibilitychange", handleVisibilityChange);
 });
-
-const homeHref = computed(() => localizePath("/", props.locale));
-
-const topNavLinks = computed(() => [
-  { label: t.value.nav.tours, href: localizePath("/tours", props.locale) },
-  { label: t.value.nav.destinations, href: localizePath("/destinations", props.locale) },
-  { label: t.value.nav.excursions, href: localizePath("/excursions", props.locale) },
-  { label: t.value.nav.contact, href: localizePath("/contact", props.locale) },
-]);
 </script>
 
 <template>
   <section
     id="home"
     class="travel-hero_wrap theme-dark"
-    :aria-label="t.hero.ariaSection"
+    :aria-label="props.heroCopy.ariaSection"
   >
     <!-- Left dark teal rail -->
     <aside
       class="travel-hero_rail"
-      :aria-label="t.hero.ariaControls"
+      :aria-label="props.heroCopy.ariaControls"
     >
       <div class="travel-hero_pager">
         <div
           class="travel-hero_dots"
           role="group"
-          :aria-label="t.hero.ariaSlides"
+          :aria-label="props.heroCopy.ariaSlides"
         >
           <button
             v-for="(slide, idx) in localizedSlides"
@@ -185,7 +176,7 @@ const topNavLinks = computed(() => [
         <button
           type="button"
           class="travel-hero_arrow-btn"
-          :aria-label="t.hero.nextSlideAria"
+          :aria-label="props.heroCopy.nextSlideAria"
           @click="nextSlide"
         >
           <svg
@@ -206,7 +197,7 @@ const topNavLinks = computed(() => [
           type="button"
           class="travel-hero_pause-btn"
           :aria-pressed="userPaused"
-          :aria-label="userPaused ? t.hero.playLabel : t.hero.pauseLabel"
+          :aria-label="userPaused ? props.heroCopy.playLabel : props.heroCopy.pauseLabel"
           @click="toggleAutoplay"
         >
           <svg
@@ -257,57 +248,8 @@ const topNavLinks = computed(() => [
       </div>
     </aside>
 
-    <!-- Top floating white header pill -->
-    <header class="nav_pill travel-hero_header hero-anim_pill">
-      <a
-        :href="homeHref"
-        class="nav_logo"
-        :aria-label="SITE_NAME"
-      >
-        <slot name="logo">
-          <img
-            v-if="logoSrc"
-            :src="logoSrc"
-            :alt="SITE_NAME"
-            class="travel-hero_logo"
-            width="48"
-            height="48"
-          />
-        </slot>
-      </a>
-      <span
-        class="nav_divider"
-        aria-hidden="true"
-      />
-      <nav
-        class="nav_menu"
-        :aria-label="t.nav.ariaMain"
-        data-nav-menu
-      >
-        <span
-          class="nav_indicator"
-          aria-hidden="true"
-          data-nav-indicator
-        />
-        <ul
-          class="nav_links"
-          role="list"
-        >
-          <li
-            v-for="link in topNavLinks"
-            :key="link.href"
-          >
-            <a
-              :href="link.href"
-              class="nav_link"
-            >
-              {{ link.label }}
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <slot name="lang-switcher" />
-    </header>
+    <!-- Top floating header pill (single source of truth in Nav.astro) -->
+    <slot name="header" />
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
@@ -444,6 +386,7 @@ const topNavLinks = computed(() => [
 
     <BookingModal
       v-if="hasOpenedBooking"
+      :copy="props.bookingCopy"
       :open="bookingOpen"
       :locale="props.locale"
       :initial-destination="activeSlide.destination"
@@ -761,12 +704,6 @@ const topNavLinks = computed(() => [
       margin-block: 0;
       margin-inline-start: var(--site-margin);
     }
-  }
-
-  .travel-hero_logo {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
   }
 
   /* Hero Typography & Content */

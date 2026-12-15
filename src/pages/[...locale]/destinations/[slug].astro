@@ -220,6 +220,7 @@ const quickFacts = [
     <TourFilter
       basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
+      copy={t.tourFilter}
       initialFilter={{ region: destination.data.regionKey }}
       {locale}
       tours={serializedTours}

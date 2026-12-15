@@ -6,6 +6,8 @@
     "airportCode": "RAK",
     "arrivalHub": "Marrakech Menara Airport (RAK) & Medina Riad Pickups",
     "headline": "Private Tours from Marrakech",
+    "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
+    "heroAlt": "Marrakech riad rooftops facing the High Atlas mountains at sunset",
     "intro": "Marrakech is the main southern starting point for High Atlas crossings, 3- to 5-day Erg Chebbi and Erg Chigaga Sahara loops, and Atlantic coast trips to Essaouira, Taghazout, and Mirleft.",
     "logisticsNote": "Because traditional medina riads sit inside pedestrian alleys, our drivers meet you directly at Marrakech Menara Airport or the closest vehicular bab (gate) to your riad with luggage assistance.",
     "bestRoutes": [
@@ -41,6 +43,8 @@
     "airportCode": "CMN",
     "arrivalHub": "Mohammed V International Airport (CMN) & Cruise Port",
     "headline": "Private Tours from Casablanca",
+    "heroImage": "../../assets/images/dest-casablanca-hassan-ii.webp",
+    "heroAlt": "Hassan II Mosque minaret and carved stone arches in Casablanca under a clear blue sky",
     "intro": "Most long-haul flights from North America, Europe, and the Gulf land at Casablanca Mohammed V (CMN). Starting here lets you visit the Hassan II Mosque before looping north through Rabat, Chefchaouen, and Fes toward the Sahara and Marrakech.",
     "logisticsNote": "We coordinate directly with your inbound flight number, monitoring delays and offering optional coastal lunch stops in Rabat or El Jadida on arrival day so you ease into local time.",
     "bestRoutes": [
@@ -72,6 +76,8 @@
     "airportCode": "TNG",
     "arrivalHub": "Tangier Ibn Battouta Airport (TNG), Tangier Ville Ferry & Tanger Med Port",
     "headline": "Private Tours from Tangier",
+    "heroImage": "../../assets/images/hero-mediterranean-al-hoceima.webp",
+    "heroAlt": "Mediterranean turquoise cove along northern Morocco near Tangier",
     "intro": "Tangier sits where the Mediterranean meets the Atlantic at Cap Spartel. It is a practical base for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south trips down to the Sahara and Marrakech.",
     "logisticsNote": "If you arrive by fast ferry from Tarifa or Algeciras, your private driver waits outside customs at Tangier Ville Port or Tanger Med with your name sign. We can also pair road segments with the Al Boraq high-speed train.",
     "bestRoutes": [
@@ -103,6 +109,8 @@
     "airportCode": "FEZ",
     "arrivalHub": "Fes-Saïss Airport (FEZ) & Fes El Bali Medina Gates",
     "headline": "Private Tours from Fes",
+    "heroImage": "../../assets/images/dest-fes-tanneries.webp",
+    "heroAlt": "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
     "intro": "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Valley palm groves, and the Erg Chebbi Sahara dunes, making it the shortest route into the desert before continuing west to Marrakech.",
     "logisticsNote": "Our licensed Fes city historians meet you at Bab Bou Jeloud or your riad before your private 4x4 departs south through Ifrane and Midelt toward Merzouga.",
     "bestRoutes": [

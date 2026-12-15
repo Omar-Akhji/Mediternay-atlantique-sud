@@ -340,8 +340,11 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
     </ContentWrapper>
     <TourFilter
       basePath={localizePath("/excursions", locale)}
-      ctaLabel={t.pages.excursions.ctaLabel}
-      footnote={t.pages.excursions.footnote}
+      copy={{
+        ...t.tourFilter,
+        defaultCta: t.pages.excursions.ctaLabel,
+        defaultFootnote: t.pages.excursions.footnote,
+      }}
       headingTag="h3"
       {locale}
       showControls={false}

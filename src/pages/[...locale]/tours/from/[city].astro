@@ -2,10 +2,6 @@
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 
-import destCasablanca from "@/assets/images/dest-casablanca-hassan-ii.webp";
-import destFes from "@/assets/images/dest-fes-tanneries.webp";
-import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
-import heroMed from "@/assets/images/hero-mediterranean-al-hoceima.webp";
 import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
@@ -51,26 +47,6 @@ interface Props {
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 const { gateway } = Astro.props;
-const gatewayImages = {
-  marrakech: {
-    image: heroMarrakech,
-    alt: "Marrakech luxury riad rooftops facing High Atlas mountains at golden hour",
-  },
-  casablanca: {
-    image: destCasablanca,
-    alt: "Hassan II Mosque minaret and carved stone arches in Casablanca under a clear blue sky",
-  },
-  tangier: {
-    image: heroMed,
-    alt: "Northern Morocco Mediterranean turquoise cove near Tangier and Al Hoceima",
-  },
-  fes: {
-    image: destFes,
-    alt: "Panoramic golden-hour view of historic Fes El Bali medina rooftops",
-  },
-} as const;
-
-const heroAsset = gatewayImages[gateway.slug];
 
 const allTours = await getCollection("tours");
 const matchingTours = allTours.filter((item) => item.data.departureCity === gateway.slug);
@@ -197,10 +173,10 @@ const schema = [
 
 <BaseLayout
   description={pageMetaDescription}
-  image={heroAsset.image.src}
-  imageAlt={heroAsset.alt}
-  imageHeight={heroAsset.image.height}
-  imageWidth={heroAsset.image.width}
+  image={gateway.heroImage.src}
+  imageAlt={gateway.heroAlt}
+  imageHeight={gateway.heroImage.height}
+  imageWidth={gateway.heroImage.width}
   {locale}
   {schema}
   schemaType="CollectionPage"
@@ -211,8 +187,8 @@ const schema = [
     ctaHref={`${localizePath("/contact", locale)}#custom-trip-planner`}
     ctaLabel={t.pages.tours.heroCta}
     description={gateway.intro}
-    image={heroAsset.image}
-    imageAlt={heroAsset.alt}
+    image={gateway.heroImage}
+    imageAlt={gateway.heroAlt}
     kicker={gateway.arrivalHub}
     pageNumber="02"
     title={cityPageTitle}
@@ -296,6 +272,7 @@ const schema = [
     <TourFilter
       basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
+      copy={t.tourFilter}
       initialFilter={{ departure: gateway.slug }}
       {locale}
       tours={orderedTours}

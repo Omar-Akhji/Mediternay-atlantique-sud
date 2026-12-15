@@ -4,10 +4,10 @@ import {
   formatLocalePrice,
   formatMessage,
   formatPlural,
-  getTranslations,
   localizePath,
   type Locale,
-} from "@/i18n/index.ts";
+} from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 import type { SerializedTour } from "@/types.ts";
 
 interface InitialFilter {
@@ -17,8 +17,7 @@ interface InitialFilter {
 
 interface Props {
   basePath?: string;
-  ctaLabel?: string;
-  footnote?: string;
+  copy: TranslationDictionary["tourFilter"];
   headingTag?: "h2" | "h3";
   initialFilter?: InitialFilter;
   locale?: Locale;
@@ -28,17 +27,12 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   basePath: "/tours",
-  ctaLabel: "",
-  footnote: "",
   headingTag: "h3",
   initialFilter: () => ({}),
   locale: "en",
   showControls: true,
 });
 
-const ui = computed(() => getTranslations(props.locale).tourFilter);
-const resolvedCtaLabel = computed(() => props.ctaLabel || ui.value.defaultCta);
-const resolvedFootnote = computed(() => props.footnote || ui.value.defaultFootnote);
 const customTripHref = computed(
   () => `${localizePath("/contact", props.locale)}#custom-trip-planner`,
 );
@@ -55,17 +49,17 @@ const regions = [
 
 function getRegionLabel(region: (typeof regions)[number]): string {
   if (region === "All") {
-    return ui.value.all;
+    return props.copy.all;
   }
-  return ui.value.regions[region] ?? region;
+  return props.copy.regions[region] ?? region;
 }
 
 function formatDuration(daysCount: number): string {
-  const daysText = formatPlural(daysCount, ui.value.days, props.locale);
+  const daysText = formatPlural(daysCount, props.copy.days, props.locale);
   if (daysCount <= 1) {
     return daysText;
   }
-  const nightsText = formatPlural(daysCount - 1, ui.value.nights, props.locale);
+  const nightsText = formatPlural(daysCount - 1, props.copy.nights, props.locale);
   return formatMessage("{days} / {nights}", { days: daysText, nights: nightsText });
 }
 
@@ -95,12 +89,12 @@ function resetFilters() {
     <search
       v-if="showControls"
       class="tour-filter_controls"
-      :aria-label="ui.ariaFilter"
+      :aria-label="copy.ariaFilter"
     >
       <div
         class="tour-filter_tabs"
         role="group"
-        :aria-label="ui.ariaGroup"
+        :aria-label="copy.ariaGroup"
       >
         <button
           v-for="region in regions"
@@ -121,7 +115,7 @@ function resetFilters() {
       class="tour-filter_empty"
     >
       <p class="text-style-main">
-        {{ ui.emptyText }}
+        {{ copy.emptyText }}
       </p>
       <div class="tour-filter_empty-actions">
         <button
@@ -129,7 +123,7 @@ function resetFilters() {
           class="button_wrap"
           @click="resetFilters"
         >
-          <span class="button_text text-style-trim">{{ ui.resetFilters }}</span>
+          <span class="button_text text-style-trim">{{ copy.resetFilters }}</span>
           <span
             class="button_badge"
             aria-hidden="true"
@@ -166,7 +160,7 @@ function resetFilters() {
           :href="customTripHref"
           class="button_wrap secondary"
         >
-          <span class="button_text text-style-trim">{{ ui.buildCustom }}</span>
+          <span class="button_text text-style-trim">{{ copy.buildCustom }}</span>
           <span
             class="button_badge"
             aria-hidden="true"
@@ -218,7 +212,7 @@ function resetFilters() {
             class="tour-filter_bar-title"
           >
             <span class="tour-filter_region">
-              {{ ui.durationLabel }}:
+              {{ copy.durationLabel }}:
               <data :value="tour.durationDays">
                 {{ formatDuration(tour.durationDays) }}
               </data>
@@ -265,7 +259,7 @@ function resetFilters() {
           <!-- 3. 2-Column Hairline Metrics Strip -->
           <dl class="tour-filter_metrics has-two">
             <div class="tour-filter_metric is-accent">
-              <dt class="tour-filter_metric-label">{{ ui.fromGuest }}</dt>
+              <dt class="tour-filter_metric-label">{{ copy.fromGuest }}</dt>
               <dd class="tour-filter_metric-val">
                 <data :value="tour.priceEur">{{
                   formatLocalePrice(tour.priceEur, props.locale)
@@ -273,19 +267,19 @@ function resetFilters() {
               </dd>
             </div>
             <div class="tour-filter_metric">
-              <dt class="tour-filter_metric-label">{{ ui.departureLabel }}</dt>
+              <dt class="tour-filter_metric-label">{{ copy.departureLabel }}</dt>
               <dd class="tour-filter_metric-val">{{ tour.startCityLabel }}</dd>
             </div>
           </dl>
 
           <!-- 4. Footer Action Band -->
           <footer class="tour-filter_actions">
-            <span class="tour-filter_footnote">{{ resolvedFootnote }}</span>
+            <span class="tour-filter_footnote">{{ copy.defaultFootnote }}</span>
             <a
               :href="`${basePath}/${tour.slug}`"
               class="button_wrap is-compact tour-filter_cta"
             >
-              <span class="button_text text-style-trim">{{ resolvedCtaLabel }}</span>
+              <span class="button_text text-style-trim">{{ copy.defaultCta }}</span>
               <span
                 class="button_badge"
                 aria-hidden="true"

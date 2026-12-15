@@ -93,8 +93,11 @@ const schema = [
     <TourFilter
       basePath={localizePath("/excursions", locale)}
       client:visible={{ rootMargin: "200px" }}
-      ctaLabel={t.pages.excursions.ctaLabel}
-      footnote={t.pages.excursions.footnote}
+      copy={{
+        ...t.tourFilter,
+        defaultCta: t.pages.excursions.ctaLabel,
+        defaultFootnote: t.pages.excursions.footnote,
+      }}
       headingTag="h3"
       {locale}
       showControls={false}

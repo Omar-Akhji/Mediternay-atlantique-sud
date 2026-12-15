@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
-import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/index.ts";
+import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 

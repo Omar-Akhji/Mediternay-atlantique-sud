@@ -163,11 +163,11 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await page.goto("/", { waitUntil: "networkidle" });
 
     // Desktop navbar link navigates to /blog and marks aria-current
-    const desktopBlogLink = page.locator('header nav a[href="/blog"]');
+    const desktopBlogLink = page.locator('header nav[data-nav-menu] a[href="/blog"]');
     await expect(desktopBlogLink).toBeVisible();
     await desktopBlogLink.click();
     await page.waitForURL("**/blog");
-    await expect(page.locator('header nav a[href="/blog"]')).toHaveAttribute(
+    await expect(page.locator('header nav[data-nav-menu] a[href="/blog"]')).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -175,7 +175,7 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     const cards = page.locator("[data-blog-card]");
     await expect(cards).toHaveCount(7);
     await expect(cards.first()).toHaveAttribute("data-slug", "marrakech");
-    await expect(cards.first()).toContainText("31.63°N · 7.98°W");
+    await expect(cards.first()).toContainText("Read Marrakech Guide");
     await expect(cards.first()).toContainText("Jemaa el-Fnaa");
 
     // Verify category filtering and status readout

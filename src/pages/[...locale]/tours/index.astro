@@ -1,10 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 
-import destCasablanca from "@/assets/images/dest-casablanca-hassan-ii.webp";
-import destFes from "@/assets/images/dest-fes-tanneries.webp";
-import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
-import heroMed from "@/assets/images/hero-mediterranean-al-hoceima.webp";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import DesertComparisonSection from "@/components/content/DesertComparisonSection.astro";
 import GatewayCard from "@/components/content/GatewayCard.astro";
@@ -39,25 +35,6 @@ interface Props {
 
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
-
-const gatewayImages = {
-  marrakech: {
-    image: heroMarrakech,
-    alt: "Marrakech riad rooftops facing the High Atlas mountains at sunset",
-  },
-  casablanca: {
-    image: destCasablanca,
-    alt: "Hassan II Mosque minaret and carved stone arches in Casablanca under a clear blue sky",
-  },
-  tangier: {
-    image: heroMed,
-    alt: "Mediterranean turquoise cove along northern Morocco near Tangier",
-  },
-  fes: {
-    image: destFes,
-    alt: "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
-  },
-} as const;
 
 const [allTours, gatewayEntries] = await Promise.all([
   getCollection("tours"),
@@ -113,6 +90,7 @@ const schema = [
     <TourFilter
       basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
+      copy={t.tourFilter}
       headingTag="h2"
       {locale}
       tours={serializedTours}
@@ -143,24 +121,21 @@ const schema = [
       medium={2}
       xlarge={4}
     >
-      {gateways.map((gw) => {
-        const asset = gatewayImages[gw.slug];
-        return (
-          <GatewayCard
-            buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
-            buttonLabel={formatMessage(t.pages.tours.fromCityTemplate, { city: gw.city })}
-            code={gw.airportCode}
-            heading={formatMessage(t.pages.tours.toursFromCityTemplate, { city: gw.city })}
-            image={asset.image}
-            imageAlt={asset.alt}
-            tags={[
-              t.home.directPickupTag,
-              formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
-            ]}
-            text={gw.arrivalHub}
-          />
-        );
-      })}
+      {gateways.map((gw) => (
+        <GatewayCard
+          buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
+          buttonLabel={formatMessage(t.pages.tours.fromCityTemplate, { city: gw.city })}
+          code={gw.airportCode}
+          heading={formatMessage(t.pages.tours.toursFromCityTemplate, { city: gw.city })}
+          image={gw.heroImage}
+          imageAlt={t.home.gatewayAlts[gw.slug]}
+          tags={[
+            t.home.directPickupTag,
+            formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
+          ]}
+          text={gw.arrivalHub}
+        />
+      ))}
     </Grid>
   </Section>
 </BaseLayout>

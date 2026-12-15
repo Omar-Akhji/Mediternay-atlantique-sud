@@ -215,7 +215,8 @@ const excursions = defineCollection({
 
 const gateways = defineCollection({
   loader: file("src/content/data/gateways.json"),
-  schema: gatewaySchema,
+  schema: ({ image }: SchemaContext) =>
+    gatewaySchema.extend({ heroImage: image(), heroAlt: z.string().min(10).max(125) }),
 });
 
 const transfers = defineCollection({

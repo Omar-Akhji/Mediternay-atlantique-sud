@@ -3,8 +3,6 @@ import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 
-import destCasablanca from "@/assets/images/dest-casablanca-hassan-ii.webp";
-import destFes from "@/assets/images/dest-fes-tanneries.webp";
 import fleetFront from "@/assets/images/fleet-ford-front.webp";
 import fleetInterior from "@/assets/images/fleet-ford-interior.webp";
 import fleetSide from "@/assets/images/fleet-ford-side.webp";
@@ -20,8 +18,7 @@ import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astr
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import TestimonialsMarquee from "@/components/content/TestimonialsMarquee.astro";
 import TrustStrip from "@/components/content/TrustStrip.astro";
-import BrandLogo from "@/components/global/BrandLogo.astro";
-import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
+import Nav from "@/components/global/Nav.astro";
 import FleetTourneoShowcase from "@/components/islands/FleetTourneoShowcase.vue";
 import HeroStage from "@/components/islands/HeroStage.vue";
 import Heading from "@/components/typography/Heading.astro";
@@ -52,13 +49,6 @@ interface Props {
 
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
-
-const gatewayImages = {
-  marrakech: { image: heroMarrakech, alt: t.home.gatewayAlts.marrakech },
-  casablanca: { image: destCasablanca, alt: t.home.gatewayAlts.casablanca },
-  tangier: { image: heroMed, alt: t.home.gatewayAlts.tangier },
-  fes: { image: destFes, alt: t.home.gatewayAlts.fes },
-} as const;
 
 async function buildHeroResponsiveImage(src: ImageMetadata) {
   const [avif, webp] = await Promise.all([
@@ -110,7 +100,9 @@ const homeSchema = [
 
   <!-- Hero -->
   <HeroStage
+    bookingCopy={t.bookingModal}
     client:load
+    heroCopy={t.hero}
     images={{
       sahara: saharaImg,
       mediterranean: medImg,
@@ -119,15 +111,10 @@ const homeSchema = [
     }}
     {locale}
   >
-    <BrandLogo
-      slot="logo"
-      variant="nav"
-    />
-    <LanguageSwitcher
-      ariaLabel={t.nav.ariaLanguageHero}
+    <Nav
       {locale}
-      slot="lang-switcher"
-      variant="dropdown"
+      slot="header"
+      variant="hero"
     />
   </HeroStage>
 
@@ -239,6 +226,7 @@ const homeSchema = [
   >
     <FleetTourneoShowcase
       client:visible={{ rootMargin: "300px" }}
+      copy={t.fleetShowcase}
       frontSrc={fleetFront.src}
       interiorSrc={fleetInterior.src}
       {locale}
@@ -284,24 +272,21 @@ const homeSchema = [
       medium={2}
       xlarge={4}
     >
-      {gateways.map((gw) => {
-        const asset = gatewayImages[gw.slug];
-        return (
-          <GatewayCard
-            buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
-            buttonLabel={formatMessage(t.home.cityRoutesTemplate, { city: gw.city })}
-            code={gw.airportCode}
-            heading={formatMessage(t.home.fromCityTemplate, { city: gw.city })}
-            image={asset.image}
-            imageAlt={asset.alt}
-            tags={[
-              t.home.directPickupTag,
-              formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
-            ]}
-            text={gw.arrivalHub}
-          />
-        );
-      })}
+      {gateways.map((gw) => (
+        <GatewayCard
+          buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}
+          buttonLabel={formatMessage(t.home.cityRoutesTemplate, { city: gw.city })}
+          code={gw.airportCode}
+          heading={formatMessage(t.home.fromCityTemplate, { city: gw.city })}
+          image={gw.heroImage}
+          imageAlt={t.home.gatewayAlts[gw.slug]}
+          tags={[
+            t.home.directPickupTag,
+            formatPlural(gw.bestRoutes.length, t.home.circuitsCount, locale),
+          ]}
+          text={gw.arrivalHub}
+        />
+      ))}
     </Grid>
   </Section>
 </LandingLayout>

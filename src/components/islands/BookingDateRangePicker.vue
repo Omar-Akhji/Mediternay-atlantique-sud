@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import { LOCALE_META, type Locale } from "@/i18n/index.ts";
+import { LOCALE_META, type Locale } from "@/i18n/config.ts";
 import { diffDays, formatDotDate, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
 
 interface Props {

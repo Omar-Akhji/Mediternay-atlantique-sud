@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
-import { formatMessage, formatPlural, getTranslations, type Locale } from "@/i18n/index.ts";
+import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { isValidEmail } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 
 interface Props {
+  copy: TranslationDictionary["bookingModal"];
   initialDestination?: string;
   inline?: boolean;
   locale?: Locale;
@@ -20,8 +22,6 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<{ close: [] }>();
-
-const copy = computed(() => getTranslations(props.locale).bookingModal);
 
 type InvalidField = "fullName" | "email" | "date" | null;
 
@@ -51,14 +51,14 @@ const closeBtnRef = ref<HTMLButtonElement | null>(null);
 
 const readyStatusText = computed(() =>
   submitted.value ?
-    formatMessage(copy.value.readyStatusTemplate, { destination: destination.value })
+    formatMessage(props.copy.readyStatusTemplate, { destination: destination.value })
   : "",
 );
 
 const readyDescText = computed(() =>
-  formatMessage(copy.value.readyDescTemplate, {
+  formatMessage(props.copy.readyDescTemplate, {
     destination: destination.value,
-    travelers: formatPlural(travelers.value, copy.value.travelersCount, props.locale),
+    travelers: formatPlural(travelers.value, props.copy.travelersCount, props.locale),
   }),
 );
 
@@ -137,19 +137,19 @@ async function handleSubmit() {
     invalidField.value = null;
     if (!fullName.value.trim()) {
       invalidField.value = "fullName";
-      validationError.value = copy.value.errName;
+      validationError.value = props.copy.errName;
       fullNameRef.value?.focus();
       return;
     }
     if (!isValidEmail(email.value)) {
       invalidField.value = "email";
-      validationError.value = copy.value.errEmail;
+      validationError.value = props.copy.errEmail;
       emailRef.value?.focus();
       return;
     }
     if (!date.value) {
       invalidField.value = "date";
-      validationError.value = copy.value.errDate;
+      validationError.value = props.copy.errDate;
       dateTriggerRef.value?.focus();
       return;
     }

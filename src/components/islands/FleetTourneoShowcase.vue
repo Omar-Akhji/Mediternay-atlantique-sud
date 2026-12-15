@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { getTranslations, localizePath, type Locale } from "@/i18n/index.ts";
+import { localizePath, type Locale } from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 
 interface Props {
+  copy: TranslationDictionary["fleetShowcase"];
   frontSrc: string;
   interiorSrc: string;
   locale?: Locale;
@@ -12,7 +14,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), { locale: "en", reserveHref: "" });
 
-const copy = computed(() => getTranslations(props.locale).fleetShowcase);
 const resolvedReserveHref = computed(
   () => props.reserveHref || localizePath("/transfers#transfer-form", props.locale),
 );
@@ -24,9 +25,9 @@ const reducedMotion = ref(false);
 const manualStage = ref(0);
 
 const stages = computed(() => [
-  { id: 0, code: "01", label: copy.value.stageFront },
-  { id: 1, code: "02", label: copy.value.stageSide },
-  { id: 2, code: "03", label: copy.value.stageCabin },
+  { id: 0, code: "01", label: props.copy.stageFront },
+  { id: 1, code: "02", label: props.copy.stageSide },
+  { id: 2, code: "03", label: props.copy.stageCabin },
 ]);
 
 /* Perlin C2 smootherstep for zero acceleration snaps during scroll transitions */
@@ -50,12 +51,12 @@ const activeStage = computed(() => {
 
 const currentViewLabel = computed(() => {
   if (activeStage.value === 0) {
-    return copy.value.viewFront;
+    return props.copy.viewFront;
   }
   if (activeStage.value === 1) {
-    return copy.value.viewSide;
+    return props.copy.viewSide;
   }
-  return copy.value.viewCabin;
+  return props.copy.viewCabin;
 });
 
 /* Continuous choreographed curves across scroll progress [0..1] */
