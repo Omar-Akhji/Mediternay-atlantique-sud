@@ -29,64 +29,72 @@ function updateFilterStatus(status: HTMLElement | null, visibleCount: number): v
   status.textContent = template.replace("{count}", () => String(visibleCount));
 }
 
-class BlogAtlasFilter extends HTMLElement {
-  private abortController: AbortController | null = null;
+export function registerBlogAtlasFilter(): void {
+  if (
+    typeof HTMLElement === "undefined"
+    || typeof customElements === "undefined"
+    || customElements.get("blog-atlas-filter")
+  ) {
+    return;
+  }
 
-  public connectedCallback(): void {
-    this.abortController?.abort();
-    const controller = new AbortController();
-    this.abortController = controller;
+  class BlogAtlasFilter extends HTMLElement {
+    private abortController: AbortController | null = null;
 
-    const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-blog-filter]")];
-    const cards = [...this.querySelectorAll<HTMLElement>("[data-blog-card]")];
-    const grid = this.querySelector<HTMLElement>("[data-blog-grid]");
-    const status = this.querySelector<HTMLElement>("[data-blog-status]");
-    const empty = this.querySelector<HTMLElement>("[data-blog-empty]");
-    const resetButton = this.querySelector<HTMLButtonElement>("[data-blog-reset]");
+    public connectedCallback(): void {
+      this.abortController?.abort();
+      const controller = new AbortController();
+      this.abortController = controller;
 
-    if (!grid || buttons.length === 0 || cards.length === 0) {
-      return;
-    }
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>("[data-blog-filter]")];
+      const cards = [...this.querySelectorAll<HTMLElement>("[data-blog-card]")];
+      const grid = this.querySelector<HTMLElement>("[data-blog-grid]");
+      const status = this.querySelector<HTMLElement>("[data-blog-status]");
+      const empty = this.querySelector<HTMLElement>("[data-blog-empty]");
+      const resetButton = this.querySelector<HTMLButtonElement>("[data-blog-reset]");
 
-    const applyFilter = (category: string): void => {
-      updateFilterButtons(buttons, category);
-      const visibleCount = updateCardVisibility(cards, category);
-      grid.dataset["filtered"] = category === "all" ? "false" : "true";
-      grid.dataset["matchCount"] = String(visibleCount);
-      if (empty) {
-        empty.hidden = visibleCount > 0;
+      if (!grid || buttons.length === 0 || cards.length === 0) {
+        return;
       }
-      updateFilterStatus(status, visibleCount);
-    };
 
-    for (const button of buttons) {
-      button.addEventListener(
+      const applyFilter = (category: string): void => {
+        updateFilterButtons(buttons, category);
+        const visibleCount = updateCardVisibility(cards, category);
+        grid.dataset["filtered"] = category === "all" ? "false" : "true";
+        grid.dataset["matchCount"] = String(visibleCount);
+        if (empty) {
+          empty.hidden = visibleCount > 0;
+        }
+        updateFilterStatus(status, visibleCount);
+      };
+
+      for (const button of buttons) {
+        button.addEventListener(
+          "click",
+          () => {
+            applyFilter(button.dataset["blogFilter"] ?? "all");
+          },
+          { signal: controller.signal },
+        );
+      }
+
+      resetButton?.addEventListener(
         "click",
         () => {
-          applyFilter(button.dataset["blogFilter"] ?? "all");
+          applyFilter("all");
+          buttons[0]?.focus();
         },
         { signal: controller.signal },
       );
     }
 
-    resetButton?.addEventListener(
-      "click",
-      () => {
-        applyFilter("all");
-        buttons[0]?.focus();
-      },
-      { signal: controller.signal },
-    );
+    public disconnectedCallback(): void {
+      this.abortController?.abort();
+      this.abortController = null;
+    }
   }
 
-  public disconnectedCallback(): void {
-    this.abortController?.abort();
-    this.abortController = null;
-  }
-}
-
-if (typeof customElements !== "undefined" && !customElements.get("blog-atlas-filter")) {
   customElements.define("blog-atlas-filter", BlogAtlasFilter);
 }
 
-export { BlogAtlasFilter };
+registerBlogAtlasFilter();

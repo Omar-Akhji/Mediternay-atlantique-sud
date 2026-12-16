@@ -85,6 +85,9 @@ const buildSchemaPayload = (): Record<string, unknown> | null => {
     return null;
   }
   if (Array.isArray(schema)) {
+    if (schema.length === 0) {
+      return null;
+    }
     const nodes: Record<string, unknown>[] = schema.map(({ "@context": _ctx, ...rest }) => rest);
     const { "@context": _defaultCtx, ...defaultNode } = defaultSchema;
     const needsPageNode =

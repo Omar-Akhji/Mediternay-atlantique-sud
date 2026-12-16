@@ -6,20 +6,28 @@ interface TableRowItem {
   readonly value: string;
 }
 
-interface Props extends HTMLAttributes<"article"> {
+type BaseProps = HTMLAttributes<"article"> & {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Ledger table title displayed above the hairline rules. */
   heading: string;
   /** Semantic heading level. Defaults to `h3`. */
   headingTag?: "h2" | "h3" | "h4";
-  /** Single-column statements rendered as numbered ledger rows (`01`, `02`, ...). */
-  items?: readonly string[];
-  /** Two-column key/value rows rendered as a numbered specification ledger. */
-  rows?: readonly TableRowItem[];
   /** Visual accent style. Defaults to `check`. */
   variant?: "check" | "minus" | "dot";
-}
+};
+
+type Props =
+  | (BaseProps & {
+      /** Single-column statements rendered as numbered ledger rows (`01`, `02`, ...). */
+      items: readonly string[];
+      rows?: never;
+    })
+  | (BaseProps & {
+      /** Two-column key/value rows rendered as a numbered specification ledger. */
+      rows: readonly TableRowItem[];
+      items?: never;
+    });
 
 const {
   render = true,

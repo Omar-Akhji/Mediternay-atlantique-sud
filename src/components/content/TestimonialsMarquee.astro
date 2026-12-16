@@ -22,7 +22,7 @@ interface Props extends HTMLAttributes<"div"> {
   heading?: string;
   /** Short supporting subtitle below the heading. */
   subtitle?: string;
-  /** Verified guest reviews supplied by the operator. Renders nothing when empty. */
+  /** Guest reviews to display. Defaults to the built-in showcase set; pass `[]` to omit rendering. */
   reviews?: readonly TestimonialItem[];
 }
 

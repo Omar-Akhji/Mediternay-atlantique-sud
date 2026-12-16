@@ -22,11 +22,18 @@ interface ConsentDom {
   readonly statusEl: HTMLOutputElement | null;
 }
 
+interface ConsentSession {
+  readonly dom: ConsentDom;
+  lastTrigger: HTMLElement | null;
+}
+
 const STORAGE_KEY = "mas_cookie_consent";
 const CONSENT_TTL_DAYS = 180;
 const SECONDS_PER_DAY = 86_400;
 const MS_PER_SECOND = 1000;
 const MAX_AGE_MS = CONSENT_TTL_DAYS * SECONDS_PER_DAY * MS_PER_SECOND;
+
+let consentController: AbortController | null = null;
 
 export function isConsentRecord(value: unknown): value is ConsentRecord {
   if (typeof value !== "object" || value === null) {
@@ -77,6 +84,9 @@ function getConsentLabels(banner: HTMLElement | null): {
 }
 
 function syncLiveSummaries(record: ConsentRecord | null): void {
+  if (typeof document === "undefined") {
+    return;
+  }
   const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
   const labels = getConsentLabels(banner);
   const summaries = document.querySelectorAll<HTMLElement>("[data-cookie-live-summary]");
@@ -97,6 +107,9 @@ function syncLiveSummaries(record: ConsentRecord | null): void {
 }
 
 function applyConsentState(record: ConsentRecord): void {
+  if (typeof document === "undefined") {
+    return;
+  }
   document.documentElement.dataset["cookieConsent"] = resolveConsentMode(record);
   syncLiveSummaries(record);
   globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: record }));
@@ -143,15 +156,20 @@ export function writeConsent(
   return { persisted, record };
 }
 
-export function clearConsent(): void {
+export function clearConsent(): { readonly cleared: boolean } {
+  let cleared = true;
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
   } catch {
-    // Ignore storage restrictions in private contexts.
+    cleared = false;
   }
 
-  delete document.documentElement.dataset["cookieConsent"];
-  globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: null }));
+  if (typeof document !== "undefined") {
+    delete document.documentElement.dataset["cookieConsent"];
+    syncLiveSummaries(null);
+    globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: null }));
+  }
+  return { cleared };
 }
 
 function syncToggleLabels(dom: ConsentDom): void {
@@ -174,32 +192,142 @@ function hydrateControls(dom: ConsentDom, record: ConsentRecord | null): void {
   syncToggleLabels(dom);
 }
 
-function bindButtons(selector: string, handler: (btn: HTMLElement) => void): void {
-  for (const btn of document.querySelectorAll<HTMLElement>(selector)) {
-    btn.addEventListener("click", () => {
-      handler(btn);
-    });
-  }
-}
-
 function restoreFocus(trigger: HTMLElement | null): void {
   if (trigger && document.contains(trigger)) {
     trigger.focus();
   }
 }
 
-function initCookieConsent(): void {
-  if (typeof document === "undefined") {
-    return;
+function closeConsentDialog(session: ConsentSession): void {
+  if (session.dom.dialog.open) {
+    session.dom.dialog.close();
   }
+  restoreFocus(session.lastTrigger);
+  session.lastTrigger = null;
+}
+
+function openConsentDialog(session: ConsentSession, trigger: HTMLElement | null): void {
+  session.lastTrigger = trigger;
+  hydrateControls(session.dom, readConsent());
+  if (session.dom.statusEl) {
+    session.dom.statusEl.hidden = true;
+    session.dom.statusEl.textContent = "";
+  }
+  if (!session.dom.dialog.open) {
+    session.dom.dialog.showModal();
+  }
+}
+
+interface ConsentChoice {
+  readonly analytics: boolean;
+  readonly announcement: string;
+  readonly preferences: boolean;
+}
+
+function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
+  const { persisted } = writeConsent(choice.preferences, choice.analytics);
+  session.dom.banner.hidden = true;
+  if (session.dom.statusEl) {
+    session.dom.statusEl.hidden = false;
+    session.dom.statusEl.textContent =
+      persisted ?
+        choice.announcement
+      : (session.dom.banner.dataset["statusStorageError"]
+        ?? "Applied for this visit only; browser storage is unavailable.");
+  }
+  // Keep dialog open when storage failed so the user can read the persistence notice.
+  if (persisted && session.dom.dialog.open) {
+    closeConsentDialog(session);
+  }
+}
+
+function bindActionButtons(
+  selector: string,
+  signal: AbortSignal,
+  handler: (btn: HTMLElement) => void,
+): void {
+  for (const btn of document.querySelectorAll<HTMLElement>(selector)) {
+    btn.addEventListener(
+      "click",
+      () => {
+        handler(btn);
+      },
+      { signal },
+    );
+  }
+}
+
+function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
+  const { dom } = session;
+  const onToggleChange = (): void => {
+    syncToggleLabels(dom);
+  };
+  dom.prefToggle?.addEventListener("change", onToggleChange, { signal });
+  dom.analyticsToggle?.addEventListener("change", onToggleChange, { signal });
+
+  bindActionButtons("[data-cookie-accept]", signal, () => {
+    commitConsentChoice(session, {
+      preferences: true,
+      analytics: true,
+      announcement: "All cookie categories saved.",
+    });
+  });
+  bindActionButtons("[data-cookie-essential]", signal, () => {
+    commitConsentChoice(session, {
+      preferences: false,
+      analytics: false,
+      announcement: "Essential-only storage saved.",
+    });
+  });
+  bindActionButtons("[data-cookie-save]", signal, () => {
+    commitConsentChoice(session, {
+      preferences: dom.prefToggle?.checked ?? false,
+      analytics: dom.analyticsToggle?.checked ?? false,
+      announcement: "Your cookie preferences were saved.",
+    });
+  });
+  bindActionButtons("[data-cookie-close]", signal, () => {
+    closeConsentDialog(session);
+  });
+  bindActionButtons("[data-open-cookie-settings]", signal, (btn) => {
+    openConsentDialog(session, btn);
+  });
+  bindActionButtons("[data-reset-cookie-consent]", signal, () => {
+    clearConsent();
+    hydrateControls(dom, null);
+    dom.banner.hidden = false;
+  });
+
+  dom.dialog.addEventListener(
+    "click",
+    (event) => {
+      if (event.target === dom.dialog) {
+        closeConsentDialog(session);
+      }
+    },
+    { signal },
+  );
+
+  dom.dialog.addEventListener(
+    "cancel",
+    () => {
+      const triggerToRestore = session.lastTrigger;
+      session.lastTrigger = null;
+      queueMicrotask(() => {
+        restoreFocus(triggerToRestore);
+      });
+    },
+    { signal },
+  );
+}
+
+function queryConsentDom(): ConsentDom | null {
   const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
   const dialog = document.querySelector<HTMLDialogElement>("[data-cookie-dialog]");
-  if (!banner || !dialog || banner.dataset["cookieInit"] === "true") {
-    return;
+  if (!banner || !dialog) {
+    return null;
   }
-  banner.dataset["cookieInit"] = "true";
-
-  const dom: ConsentDom = {
+  return {
     banner,
     dialog,
     statusEl: document.querySelector<HTMLOutputElement>("[data-cookie-status]"),
@@ -208,45 +336,21 @@ function initCookieConsent(): void {
     prefLabel: document.querySelector<HTMLElement>('[data-cookie-label="preferences"]'),
     analyticsLabel: document.querySelector<HTMLElement>('[data-cookie-label="analytics"]'),
   };
+}
 
-  let lastTrigger: HTMLElement | null = null;
+function initCookieConsent(): void {
+  if (typeof document === "undefined") {
+    return;
+  }
+  const dom = queryConsentDom();
+  if (!dom) {
+    return;
+  }
 
-  const closeDialog = (): void => {
-    if (dom.dialog.open) {
-      dom.dialog.close();
-    }
-    restoreFocus(lastTrigger);
-    lastTrigger = null;
-  };
+  consentController?.abort();
+  consentController = new AbortController();
 
-  const openDialog = (trigger: HTMLElement | null): void => {
-    lastTrigger = trigger;
-    hydrateControls(dom, readConsent());
-    if (dom.statusEl) {
-      dom.statusEl.hidden = true;
-      dom.statusEl.textContent = "";
-    }
-    if (!dom.dialog.open) {
-      dom.dialog.showModal();
-    }
-  };
-
-  const commitChoice = (preferences: boolean, analytics: boolean, announcement: string): void => {
-    const { persisted } = writeConsent(preferences, analytics);
-    dom.banner.hidden = true;
-    if (dom.statusEl) {
-      dom.statusEl.hidden = false;
-      dom.statusEl.textContent =
-        persisted ? announcement : (
-          (dom.banner.dataset["statusStorageError"]
-          ?? "Applied for this visit only; browser storage is unavailable.")
-        );
-    }
-    if (dom.dialog.open) {
-      closeDialog();
-    }
-  };
-
+  const session: ConsentSession = { dom, lastTrigger: null };
   const existing = readConsent();
   if (existing) {
     applyConsentState(existing);
@@ -257,47 +361,7 @@ function initCookieConsent(): void {
     dom.banner.hidden = false;
   }
 
-  const onToggleChange = (): void => {
-    syncToggleLabels(dom);
-  };
-  dom.prefToggle?.addEventListener("change", onToggleChange);
-  dom.analyticsToggle?.addEventListener("change", onToggleChange);
-
-  bindButtons("[data-cookie-accept]", () => {
-    commitChoice(true, true, "All cookie categories saved.");
-  });
-  bindButtons("[data-cookie-essential]", () => {
-    commitChoice(false, false, "Essential-only storage saved.");
-  });
-  bindButtons("[data-cookie-save]", () => {
-    commitChoice(
-      dom.prefToggle?.checked ?? false,
-      dom.analyticsToggle?.checked ?? false,
-      "Your cookie preferences were saved.",
-    );
-  });
-  bindButtons("[data-cookie-close]", closeDialog);
-  bindButtons("[data-open-cookie-settings]", openDialog);
-  bindButtons("[data-reset-cookie-consent]", () => {
-    clearConsent();
-    hydrateControls(dom, null);
-    syncLiveSummaries(null);
-    dom.banner.hidden = false;
-  });
-
-  dom.dialog.addEventListener("click", (event) => {
-    if (event.target === dom.dialog) {
-      closeDialog();
-    }
-  });
-
-  dom.dialog.addEventListener("cancel", () => {
-    const triggerToRestore = lastTrigger;
-    lastTrigger = null;
-    queueMicrotask(() => {
-      restoreFocus(triggerToRestore);
-    });
-  });
+  bindConsentEvents(session, consentController.signal);
 }
 
 if (typeof document !== "undefined") {

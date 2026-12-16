@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { localizePath, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
   copy: TranslationDictionary["fleetShowcase"];
@@ -29,6 +30,12 @@ const stages = computed(() => [
   { id: 1, code: "02", label: props.copy.stageSide },
   { id: 2, code: "03", label: props.copy.stageCabin },
 ]);
+
+const STAGE_RATIOS = [0, 0.52, 1] as const;
+
+function stageToRatio(stageId: number): number {
+  return STAGE_RATIOS[stageId] ?? 0;
+}
 
 /* Perlin C2 smootherstep for zero acceleration snaps during scroll transitions */
 function smootherstep(edge0: number, edge1: number, x: number): number {
@@ -185,19 +192,14 @@ let motionQuery: MediaQueryList | null = null;
 
 function stepLerp(now: number) {
   animRaf = 0;
-  const target =
-    reducedMotion.value ?
-      manualStage.value === 0 ? 0
-      : manualStage.value === 1 ? 0.52
-      : 1
-    : scrollProgress.value;
+  const target = reducedMotion.value ? stageToRatio(manualStage.value) : scrollProgress.value;
 
   if (reducedMotion.value) {
     smoothProgress.value = target;
     return;
   }
 
-  const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+  const dt = lastFrameTime ? Math.max(0, Math.min(0.05, (now - lastFrameTime) / 1000)) : 0.016;
   lastFrameTime = now;
 
   // Frame-rate-independent exponential smoothing (identical buttery feel at 60Hz and 144Hz)
@@ -252,10 +254,7 @@ function onWindowScroll() {
 
 function selectStage(stageId: number) {
   manualStage.value = stageId;
-  const targetRatio =
-    stageId === 0 ? 0
-    : stageId === 1 ? 0.52
-    : 1;
+  const targetRatio = stageToRatio(stageId);
 
   if (reducedMotion.value) {
     scrollProgress.value = targetRatio;
@@ -530,37 +529,7 @@ onBeforeUnmount(() => {
                       class="button_wrap is-compact"
                     >
                       <span class="button_text text-style-trim">Reserve This Vehicle</span>
-                      <span
-                        class="button_badge"
-                        aria-hidden="true"
-                      >
-                        <span class="button_arrows">
-                          <svg
-                            aria-hidden="true"
-                            class="button_arrow button_arrow-default"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                          </svg>
-                          <svg
-                            aria-hidden="true"
-                            class="button_arrow button_arrow-hover"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                          </svg>
-                        </span>
-                      </span>
+                      <ButtonArrowBadge />
                     </a>
                   </footer>
                 </div>

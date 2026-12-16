@@ -163,7 +163,10 @@ const breadcrumbs = [
 const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildTravelAgencySchema(Astro.site),
-  buildTransferServiceSchema({ routes: transferRoutes, locale, transfersPath, site: Astro.site }),
+  buildTransferServiceSchema(
+    { routes: transferRoutes, inLanguage: locale, transfersPath },
+    Astro.site,
+  ),
 ];
 ---
 
@@ -280,31 +283,37 @@ const schema = [
         >
           <Input
             label={transferCopy.nameLabel}
+            name="fullName"
             required
             variant="first-name"
           />
           <Input
             label={transferCopy.emailLabel}
+            name="email"
             required
             variant="email"
           />
           <Input
             label={transferCopy.phoneLabel}
+            name="phone"
             required
             variant="phone"
           />
           <Select
             label={transferCopy.corridorLabel}
+            name="corridor"
             options={[...transferRoutes.map((r) => r.route), transferCopy.otherRoute]}
             required
           />
           <Input
             label={transferCopy.dateLabel}
+            name="pickupDate"
             required
             variant="date"
           />
           <Textarea
             label={transferCopy.notesLabel}
+            name="notes"
             placeholder={transferCopy.notesPlaceholder}
           />
           <Button

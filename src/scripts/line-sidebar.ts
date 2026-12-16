@@ -1,29 +1,12 @@
-type Falloff = "linear" | "sharp" | "smooth";
-
 const MS_PER_SECOND = 1000;
 const MAX_DT_SECONDS = 0.05;
 const SETTLE_EPSILON = 0.0015;
 const CLICK_SPY_SUPPRESS_MS = 600;
+const PROXIMITY_RADIUS_PX = 100;
+const SMOOTHING_TAU_SECONDS = 0.1;
 
-const FALLOFF_CURVES: Record<Falloff, (progress: number) => number> = {
-  linear: (progress) => progress,
-  sharp: (progress) => progress * progress * progress,
-  smooth: (progress) => progress * progress * (3 - 2 * progress),
-};
-
-export function parsePositiveNumber(raw: string | undefined): number {
-  if (!raw) {
-    return 100;
-  }
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? Math.max(parsed, 1) : 100;
-}
-
-export function parseFalloff(raw: string | undefined): Falloff {
-  if (raw === "linear" || raw === "sharp" || raw === "smooth") {
-    return raw;
-  }
-  return "smooth";
+function smoothstep(progress: number): number {
+  return progress * progress * (3 - 2 * progress);
 }
 
 export function parseLineIndex(raw: string | undefined): number | null {
@@ -32,14 +15,6 @@ export function parseLineIndex(raw: string | undefined): number | null {
   }
   const parsed = Math.trunc(Number(raw));
   return Number.isSafeInteger(parsed) ? parsed : null;
-}
-
-export function parseDefaultActive(raw: string | undefined, length: number): number | null {
-  const parsed = parseLineIndex(raw);
-  if (parsed === null || parsed < 0 || parsed >= length) {
-    return null;
-  }
-  return parsed;
 }
 
 function closestSidebarLink(target: EventTarget | null): HTMLAnchorElement | null {
@@ -83,225 +58,233 @@ function pickTopmostVisibleSection(
   return bestIndex;
 }
 
-export class LineSidebarNavElement extends HTMLElement {
-  private controller: AbortController | null = null;
-  private observer: IntersectionObserver | null = null;
-  private rafId: number | null = null;
-
-  private teardown(): void {
-    this.controller?.abort();
-    this.controller = null;
-    this.observer?.disconnect();
-    this.observer = null;
-    if (this.rafId !== null) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
-    }
+export function registerLineSidebar(): void {
+  if (
+    typeof HTMLElement === "undefined"
+    || typeof customElements === "undefined"
+    || customElements.get("line-sidebar-nav")
+  ) {
+    return;
   }
 
-  public connectedCallback(): void {
-    this.teardown();
+  class LineSidebarNavElement extends HTMLElement {
+    private activeIndex: number | null = 0;
+    private controller: AbortController | null = null;
+    private currentEffects: number[] = [];
+    private items: HTMLLIElement[] = [];
+    private lastFrameTime = 0;
+    private links: HTMLAnchorElement[] = [];
+    private observer: IntersectionObserver | null = null;
+    private rafId: number | null = null;
+    private reducedMotionQuery: MediaQueryList | null = null;
+    private suppressSpyUntil = 0;
+    private targets: number[] = [];
 
-    const controller = new AbortController();
-    this.controller = controller;
-    const { signal } = controller;
-
-    const listEl = this.querySelector<HTMLUListElement>("ul.line-sidebar_list");
-    const items = [...this.querySelectorAll<HTMLLIElement>("li.line-sidebar_item")];
-    const links = [...this.querySelectorAll<HTMLAnchorElement>("a.line-sidebar_link")];
-
-    if (!listEl || items.length === 0 || links.length === 0) {
-      return;
+    private teardown(): void {
+      this.controller?.abort();
+      this.controller = null;
+      this.observer?.disconnect();
+      this.observer = null;
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
     }
 
-    const proximityRadius = parsePositiveNumber(this.dataset["proximityRadius"]);
-    const smoothingMs = parsePositiveNumber(this.dataset["smoothing"]);
-    const ease = FALLOFF_CURVES[parseFalloff(this.dataset["falloff"])];
-    const reducedMotionQuery = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const targets = Array.from({ length: items.length }, () => 0);
-    const current = Array.from({ length: items.length }, () => 0);
-    let activeIndex = parseDefaultActive(this.dataset["defaultActive"], items.length);
-    let lastFrameTime = 0;
-    let suppressSpyUntil = 0;
-
-    const syncAriaCurrent = (): void => {
-      for (const [index, link] of links.entries()) {
+    private syncAriaCurrent(): void {
+      for (const [index, link] of this.links.entries()) {
         link.removeAttribute("aria-current");
-        if (activeIndex === index) {
+        if (this.activeIndex === index) {
           link.setAttribute("aria-current", "location");
         }
       }
-    };
+    }
 
-    const applyEffectsImmediately = (): void => {
-      for (const [index, item] of items.entries()) {
-        const target = Math.max(targets[index] ?? 0, activeIndex === index ? 1 : 0);
-        current[index] = target;
+    private applyEffectsImmediately(): void {
+      for (const [index, item] of this.items.entries()) {
+        const target = Math.max(this.targets[index] ?? 0, this.activeIndex === index ? 1 : 0);
+        this.currentEffects[index] = target;
         item.style.setProperty("--effect", target.toFixed(4));
       }
-    };
+    }
 
-    const runFrame = (now: number): void => {
-      const dt = Math.min(Math.max(0, (now - lastFrameTime) / MS_PER_SECOND), MAX_DT_SECONDS);
-      lastFrameTime = now;
-      const tau = smoothingMs / MS_PER_SECOND;
-      const k = 1 - Math.exp(-dt / tau);
+    private readonly runFrame = (now: number): void => {
+      const dt = Math.min(Math.max(0, (now - this.lastFrameTime) / MS_PER_SECOND), MAX_DT_SECONDS);
+      this.lastFrameTime = now;
+      const k = 1 - Math.exp(-dt / SMOOTHING_TAU_SECONDS);
 
       let moving = false;
-      for (const [index, item] of items.entries()) {
-        const target = Math.max(targets[index] ?? 0, activeIndex === index ? 1 : 0);
-        const cur = current[index] ?? 0;
+      for (const [index, item] of this.items.entries()) {
+        const target = Math.max(this.targets[index] ?? 0, this.activeIndex === index ? 1 : 0);
+        const cur = this.currentEffects[index] ?? 0;
         const next = cur + (target - cur) * k;
         const settled = Math.abs(target - next) < SETTLE_EPSILON;
         const value = settled ? target : next;
-        current[index] = value;
+        this.currentEffects[index] = value;
         item.style.setProperty("--effect", value.toFixed(4));
         if (!settled) {
           moving = true;
         }
       }
 
-      this.rafId = moving ? requestAnimationFrame(runFrame) : null;
+      this.rafId = moving ? requestAnimationFrame(this.runFrame) : null;
     };
 
-    const startLoop = (): void => {
-      if (reducedMotionQuery.matches) {
+    private startLoop(): void {
+      if (this.reducedMotionQuery?.matches) {
         if (this.rafId !== null) {
           cancelAnimationFrame(this.rafId);
           this.rafId = null;
         }
-        applyEffectsImmediately();
+        this.applyEffectsImmediately();
         return;
       }
       if (this.rafId !== null) {
         return;
       }
-      lastFrameTime = performance.now();
-      this.rafId = requestAnimationFrame(runFrame);
-    };
+      this.lastFrameTime = performance.now();
+      this.rafId = requestAnimationFrame(this.runFrame);
+    }
 
-    const setActiveIndex = (nextIndex: number | null): void => {
-      if (activeIndex === nextIndex) {
+    private setActiveIndex(nextIndex: number | null): void {
+      if (this.activeIndex === nextIndex) {
         return;
       }
-      activeIndex = nextIndex;
-      syncAriaCurrent();
-      startLoop();
-    };
-
-    const clearProximityTargets = (): void => {
-      targets.fill(0);
-      startLoop();
-    };
-
-    listEl.addEventListener(
-      "pointermove",
-      (event) => {
-        const listRect = listEl.getBoundingClientRect();
-        const pointerY = event.clientY - listRect.top;
-        for (const [index, item] of items.entries()) {
-          const center = item.offsetTop + item.offsetHeight / 2;
-          const distance = Math.abs(pointerY - center);
-          targets[index] = ease(Math.max(0, 1 - distance / proximityRadius));
-        }
-        startLoop();
-      },
-      { signal },
-    );
-
-    listEl.addEventListener("pointerleave", clearProximityTargets, { signal });
-
-    listEl.addEventListener(
-      "focusin",
-      (event) => {
-        const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
-        if (idx === null) {
-          return;
-        }
-        targets.fill(0);
-        targets[idx] = 1;
-        startLoop();
-      },
-      { signal },
-    );
-
-    listEl.addEventListener(
-      "focusout",
-      (event) => {
-        if (event.relatedTarget instanceof Node && listEl.contains(event.relatedTarget)) {
-          return;
-        }
-        clearProximityTargets();
-      },
-      { signal },
-    );
-
-    listEl.addEventListener(
-      "click",
-      (event) => {
-        const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
-        if (idx === null) {
-          return;
-        }
-        suppressSpyUntil = performance.now() + CLICK_SPY_SUPPRESS_MS;
-        setActiveIndex(idx);
-      },
-      { signal },
-    );
-
-    this.setupScrollSpy(links, () => performance.now() < suppressSpyUntil, setActiveIndex);
-    syncAriaCurrent();
-    applyEffectsImmediately();
-  }
-
-  private setupScrollSpy(
-    links: readonly HTMLAnchorElement[],
-    isSuppressed: () => boolean,
-    onActiveChange: (index: number) => void,
-  ): void {
-    const sectionMap = collectSectionMap(links);
-    if (sectionMap.size === 0 || !("IntersectionObserver" in globalThis)) {
-      return;
+      this.activeIndex = nextIndex;
+      this.syncAriaCurrent();
+      this.startLoop();
     }
 
-    const visibleIndices = new Set<number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const index = sectionMap.get(entry.target);
-          if (index === undefined) {
-            continue;
-          }
-          if (entry.isIntersecting) {
-            visibleIndices.add(index);
-          } else {
-            visibleIndices.delete(index);
-          }
-        }
+    private readonly clearProximityTargets = (): void => {
+      this.targets.fill(0);
+      this.startLoop();
+    };
 
-        if (isSuppressed() || visibleIndices.size === 0) {
-          return;
-        }
-        const bestIndex = pickTopmostVisibleSection(sectionMap, visibleIndices);
-        if (bestIndex !== null) {
-          onActiveChange(bestIndex);
-        }
-      },
-      { rootMargin: "-18% 0px -62% 0px", threshold: [0, 0.25, 0.5] },
-    );
+    private bindListEvents(listEl: HTMLUListElement, signal: AbortSignal): void {
+      listEl.addEventListener(
+        "pointermove",
+        (event) => {
+          const listRect = listEl.getBoundingClientRect();
+          const pointerY = event.clientY - listRect.top;
+          for (const [index, item] of this.items.entries()) {
+            const center = item.offsetTop + item.offsetHeight / 2;
+            const distance = Math.abs(pointerY - center);
+            this.targets[index] = smoothstep(Math.max(0, 1 - distance / PROXIMITY_RADIUS_PX));
+          }
+          this.startLoop();
+        },
+        { signal },
+      );
 
-    for (const el of sectionMap.keys()) {
-      observer.observe(el);
+      listEl.addEventListener("pointerleave", this.clearProximityTargets, { signal });
+
+      listEl.addEventListener(
+        "focusin",
+        (event) => {
+          const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
+          if (idx === null) {
+            return;
+          }
+          this.targets.fill(0);
+          this.targets[idx] = 1;
+          this.startLoop();
+        },
+        { signal },
+      );
+
+      listEl.addEventListener(
+        "focusout",
+        (event) => {
+          if (event.relatedTarget instanceof Node && listEl.contains(event.relatedTarget)) {
+            return;
+          }
+          this.clearProximityTargets();
+        },
+        { signal },
+      );
+
+      listEl.addEventListener(
+        "click",
+        (event) => {
+          const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
+          if (idx === null) {
+            return;
+          }
+          this.suppressSpyUntil = performance.now() + CLICK_SPY_SUPPRESS_MS;
+          this.setActiveIndex(idx);
+        },
+        { signal },
+      );
     }
-    this.observer = observer;
+
+    private setupScrollSpy(): void {
+      const sectionMap = collectSectionMap(this.links);
+      if (sectionMap.size === 0 || !("IntersectionObserver" in globalThis)) {
+        return;
+      }
+
+      const visibleIndices = new Set<number>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const index = sectionMap.get(entry.target);
+            if (index === undefined) {
+              continue;
+            }
+            if (entry.isIntersecting) {
+              visibleIndices.add(index);
+            } else {
+              visibleIndices.delete(index);
+            }
+          }
+
+          if (performance.now() < this.suppressSpyUntil || visibleIndices.size === 0) {
+            return;
+          }
+          const bestIndex = pickTopmostVisibleSection(sectionMap, visibleIndices);
+          if (bestIndex !== null) {
+            this.setActiveIndex(bestIndex);
+          }
+        },
+        { rootMargin: "-18% 0px -62% 0px", threshold: [0, 0.25, 0.5] },
+      );
+
+      for (const el of sectionMap.keys()) {
+        observer.observe(el);
+      }
+      this.observer = observer;
+    }
+
+    public connectedCallback(): void {
+      this.teardown();
+
+      const listEl = this.querySelector<HTMLUListElement>("ul.line-sidebar_list");
+      this.items = [...this.querySelectorAll<HTMLLIElement>("li.line-sidebar_item")];
+      this.links = [...this.querySelectorAll<HTMLAnchorElement>("a.line-sidebar_link")];
+
+      if (!listEl || this.items.length === 0 || this.links.length === 0) {
+        return;
+      }
+
+      const controller = new AbortController();
+      this.controller = controller;
+      this.reducedMotionQuery = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+      this.targets = Array.from({ length: this.items.length }, () => 0);
+      this.currentEffects = Array.from({ length: this.items.length }, () => 0);
+      this.activeIndex = 0;
+
+      this.bindListEvents(listEl, controller.signal);
+      this.setupScrollSpy();
+      this.syncAriaCurrent();
+      this.applyEffectsImmediately();
+    }
+
+    public disconnectedCallback(): void {
+      this.teardown();
+    }
   }
 
-  public disconnectedCallback(): void {
-    this.teardown();
-  }
-}
-
-if (typeof customElements !== "undefined" && !customElements.get("line-sidebar-nav")) {
   customElements.define("line-sidebar-nav", LineSidebarNavElement);
 }
+
+registerLineSidebar();

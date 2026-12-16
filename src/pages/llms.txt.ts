@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
 
-export const GET: APIRoute = async ({ site }) => {
+export async function buildLlmsTxt(site?: URL): Promise<string> {
   const baseUrl = site ?? new URL(SITE_URL);
   const [tours, excursions, destinations, gateways, transfers, blogPosts] = await Promise.all([
     getCollection("tours"),
@@ -28,10 +28,10 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "## Core Pages",
     "",
-    `- [All Private Morocco Tours](${new URL("/tours", baseUrl).href}): 9 multi-day private circuits (3 to 10 days) starting from Marrakech, Fes, Casablanca, Tangier, and Agadir.`,
-    `- [Marrakech Day Excursions](${new URL("/excursions", baseUrl).href}): 6 single-day trips from Marrakech (Ouzoud Waterfalls, Essaouira, Imlil, Ourika Valley, Agafay Desert, Sunrise Hot Air Balloon).`,
-    `- [Morocco Regional Guides](${new URL("/destinations", baseUrl).href}): 6 regional destination guides with seasonal climate tables and local tips.`,
-    `- [Morocco City Travel Guides Blog](${new URL("/blog", baseUrl).href}): 7 practical city guides covering Marrakech, Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.`,
+    `- [All Private Morocco Tours](${new URL("/tours", baseUrl).href}): ${sortedTours.length} multi-day private circuits (3 to 10 days) starting from Marrakech, Fes, Casablanca, Tangier, and Agadir.`,
+    `- [Marrakech Day Excursions](${new URL("/excursions", baseUrl).href}): ${sortedExcursions.length} single-day trips from Marrakech (Ouzoud Waterfalls, Essaouira, Imlil, Ourika Valley, Agafay Desert, Sunrise Hot Air Balloon).`,
+    `- [Morocco Regional Guides](${new URL("/destinations", baseUrl).href}): ${sortedDestinations.length} regional destination guides with seasonal climate tables and local tips.`,
+    `- [Morocco City Travel Guides Blog](${new URL("/blog", baseUrl).href}): ${sortedBlogPosts.length} practical city guides covering Marrakech, Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.`,
     `- [Private Transfers & Touring Fleet](${new URL("/transfers", baseUrl).href}): Fixed per-vehicle EUR rates for inter-city transfers and airport pickups.`,
     `- [About Mediterany Atlantic Sud](${new URL("/about", baseUrl).href}): Local ground operator profile, licensed fleet standards, and transparent pricing policy.`,
     `- [Morocco Travel FAQ](${new URL("/faq", baseUrl).href}): Booking, EUR pricing, cancellation terms, seasons, licensing, visas, ATMs, and packing answers.`,
@@ -105,10 +105,13 @@ export const GET: APIRoute = async ({ site }) => {
     "",
   );
 
-  return new Response(lines.join("\n"), {
+  return lines.join("\n");
+}
+
+export const GET: APIRoute = async ({ site }) =>
+  new Response(await buildLlmsTxt(site), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=86400, s-maxage=604800",
     },
   });
-};

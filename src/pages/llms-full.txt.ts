@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
 import { FAQ_CATEGORIES } from "@/data/morocco.ts";
 
-export const GET: APIRoute = async ({ site }) => {
+export async function buildLlmsFullTxt(site?: URL): Promise<string> {
   const baseUrl = site ?? new URL(SITE_URL);
   const [tours, excursions, gateways, transfers, fleet] = await Promise.all([
     getCollection("tours"),
@@ -111,10 +111,13 @@ export const GET: APIRoute = async ({ site }) => {
   }
   lines.push("");
 
-  return new Response(lines.join("\n"), {
+  return lines.join("\n");
+}
+
+export const GET: APIRoute = async ({ site }) =>
+  new Response(await buildLlmsFullTxt(site), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=86400, s-maxage=604800",
     },
   });
-};

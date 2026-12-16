@@ -5,6 +5,7 @@ import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { isValidEmail } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
+import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
   copy: TranslationDictionary["bookingModal"];
@@ -26,6 +27,8 @@ const emit = defineEmits<{ close: [] }>();
 type InvalidField = "fullName" | "email" | "date" | null;
 
 const pickerUid = useId();
+const titleId = `${pickerUid}-title`;
+const errorId = `${pickerUid}-error`;
 const dateLabelId = `${pickerUid}-date-label`;
 const datePopoverId = `${pickerUid}-calendar`;
 
@@ -42,11 +45,11 @@ const emailRef = ref<HTMLInputElement | null>(null);
 const dateTriggerRef = ref<{ focus: () => void } | null>(null);
 const statusRef = ref<HTMLElement | null>(null);
 const submitted = ref(false);
-const isSubmitting = ref(false);
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const copied = ref(false);
-const dialogRef = ref<HTMLDialogElement | null>(null);
+const copyStatus = ref("");
+const dialogRef = ref<HTMLElement | null>(null);
 const closeBtnRef = ref<HTMLButtonElement | null>(null);
 
 const readyStatusText = computed(() =>
@@ -107,66 +110,65 @@ watch(
 watch(
   () => props.open,
   async (isOpen) => {
+    if (props.inline) {
+      return;
+    }
     const dialog = dialogRef.value;
     if (isOpen) {
       submitted.value = false;
       validationError.value = "";
       invalidField.value = null;
       copied.value = false;
+      copyStatus.value = "";
       await nextTick();
       const el = dialogRef.value;
-      if (el && !el.open) {
+      if (el instanceof HTMLDialogElement && !el.open) {
         el.showModal();
       }
       closeBtnRef.value?.focus();
-    } else if (dialog?.open) {
+    } else if (dialog instanceof HTMLDialogElement && dialog.open) {
       dialog.close();
     }
   },
   { immediate: true },
 );
 
-// TODO: POST inquiry payload to backend endpoint when server dispatch is connected.
 async function handleSubmit() {
-  if (isSubmitting.value) {
+  validationError.value = "";
+  invalidField.value = null;
+  const normalizedTravelers = Number.isFinite(travelers.value) ? Math.round(travelers.value) : 2;
+  travelers.value = Math.min(14, Math.max(1, normalizedTravelers));
+  if (!fullName.value.trim()) {
+    invalidField.value = "fullName";
+    validationError.value = props.copy.errName;
+    fullNameRef.value?.focus();
     return;
   }
-  isSubmitting.value = true;
-  try {
-    validationError.value = "";
-    invalidField.value = null;
-    if (!fullName.value.trim()) {
-      invalidField.value = "fullName";
-      validationError.value = props.copy.errName;
-      fullNameRef.value?.focus();
-      return;
-    }
-    if (!isValidEmail(email.value)) {
-      invalidField.value = "email";
-      validationError.value = props.copy.errEmail;
-      emailRef.value?.focus();
-      return;
-    }
-    if (!date.value) {
-      invalidField.value = "date";
-      validationError.value = props.copy.errDate;
-      dateTriggerRef.value?.focus();
-      return;
-    }
-    submitted.value = true;
-    await nextTick();
-    statusRef.value?.focus();
-  } finally {
-    isSubmitting.value = false;
+  if (!isValidEmail(email.value)) {
+    invalidField.value = "email";
+    validationError.value = props.copy.errEmail;
+    emailRef.value?.focus();
+    return;
   }
+  if (!date.value) {
+    invalidField.value = "date";
+    validationError.value = props.copy.errDate;
+    dateTriggerRef.value?.focus();
+    return;
+  }
+  submitted.value = true;
+  await nextTick();
+  statusRef.value?.focus();
 }
 
 async function copySummary() {
   try {
     await navigator.clipboard.writeText(summaryText.value);
     copied.value = true;
+    copyStatus.value = props.copy.copied;
   } catch {
     copied.value = false;
+    copyStatus.value = props.copy.openEmail;
   }
 }
 
@@ -184,36 +186,41 @@ function handleBackdropClick(event: MouseEvent) {
 }
 
 onMounted(() => {
+  if (props.inline) {
+    return;
+  }
   const supportsClosedBy =
     typeof HTMLDialogElement !== "undefined" && "closedBy" in HTMLDialogElement.prototype;
-  if (!supportsClosedBy) {
-    dialogRef.value?.addEventListener("mousedown", handleBackdropMouseDown);
-    dialogRef.value?.addEventListener("click", handleBackdropClick);
+  if (!supportsClosedBy && dialogRef.value instanceof HTMLDialogElement) {
+    dialogRef.value.addEventListener("mousedown", handleBackdropMouseDown);
+    dialogRef.value.addEventListener("click", handleBackdropClick);
   }
 });
 
 onBeforeUnmount(() => {
-  dialogRef.value?.removeEventListener("mousedown", handleBackdropMouseDown);
-  dialogRef.value?.removeEventListener("click", handleBackdropClick);
+  if (dialogRef.value instanceof HTMLDialogElement) {
+    dialogRef.value.removeEventListener("mousedown", handleBackdropMouseDown);
+    dialogRef.value.removeEventListener("click", handleBackdropClick);
+  }
 });
 </script>
 
 <template>
   <component
     :is="inline ? 'section' : 'dialog'"
-    id="booking"
+    :id="inline ? undefined : 'booking'"
     ref="dialogRef"
     class="booking-modal_wrap"
     :class="{ 'is-inline': inline }"
     :closedby="inline ? undefined : 'any'"
-    aria-labelledby="booking-modal-title"
+    :aria-labelledby="titleId"
     @cancel.prevent="emit('close')"
     @close="if (open) emit('close');"
   >
     <div class="booking-modal_card theme-light">
       <div class="booking-modal_header">
         <h2
-          id="booking-modal-title"
+          :id="titleId"
           class="text-style-h4"
         >
           {{ copy.headerTitle }}
@@ -265,74 +272,14 @@ onBeforeUnmount(() => {
             class="button_wrap is-full"
           >
             <span class="button_text text-style-trim">{{ copy.sendWhatsapp }}</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </a>
           <a
             :href="mailtoHref"
             class="button_wrap secondary is-full"
           >
             <span class="button_text text-style-trim">{{ copy.openEmail }}</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </a>
           <button
             type="button"
@@ -342,50 +289,28 @@ onBeforeUnmount(() => {
             <span class="button_text text-style-trim">
               {{ copied ? copy.copied : copy.copyBrief }}
             </span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </button>
+          <p
+            v-if="copyStatus"
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+          >
+            {{ copyStatus }}
+          </p>
         </div>
       </div>
 
       <form
         v-else
         class="booking-modal_form"
-        aria-labelledby="booking-modal-title"
+        :aria-labelledby="titleId"
         novalidate
         @submit.prevent="handleSubmit"
       >
         <div
-          id="booking-modal-error"
+          :id="errorId"
           role="alert"
           aria-atomic="true"
           :class="validationError ? 'booking-modal_error text-style-small' : 'sr-only'"
@@ -405,7 +330,7 @@ onBeforeUnmount(() => {
               autocomplete="name"
               :placeholder="copy.fullNamePlaceholder"
               :aria-invalid="invalidField === 'fullName' ? 'true' : undefined"
-              :aria-describedby="invalidField === 'fullName' ? 'booking-modal-error' : undefined"
+              :aria-describedby="invalidField === 'fullName' ? errorId : undefined"
               required
               @input="clearFieldError('fullName')"
             />
@@ -422,7 +347,7 @@ onBeforeUnmount(() => {
                 inputmode="email"
                 :placeholder="copy.emailPlaceholder"
                 :aria-invalid="invalidField === 'email' ? 'true' : undefined"
-                :aria-describedby="invalidField === 'email' ? 'booking-modal-error' : undefined"
+                :aria-describedby="invalidField === 'email' ? errorId : undefined"
                 required
                 @input="clearFieldError('email')"
               />
@@ -468,7 +393,7 @@ onBeforeUnmount(() => {
                 :popover-id="datePopoverId"
                 :label-id="dateLabelId"
                 :invalid="invalidField === 'date'"
-                :described-by="invalidField === 'date' ? 'booking-modal-error' : undefined"
+                :described-by="invalidField === 'date' ? errorId : undefined"
                 @save="clearFieldError('date')"
               />
             </div>
@@ -488,40 +413,9 @@ onBeforeUnmount(() => {
           <button
             type="submit"
             class="button_wrap is-full"
-            :disabled="isSubmitting"
           >
             <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </button>
           <a
             :href="whatsappHref"
@@ -530,37 +424,7 @@ onBeforeUnmount(() => {
             class="button_wrap secondary is-full"
           >
             <span class="button_text text-style-trim">{{ copy.orWhatsapp }}</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </a>
         </div>
       </form>

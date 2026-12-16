@@ -2,10 +2,11 @@ const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
 const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
+const activeRevealTimers = new Set<ReturnType<typeof globalThis.setTimeout>>();
 
 function isReducedMotionPreferred(): boolean {
   return (
-    typeof window !== "undefined"
+    typeof globalThis.matchMedia === "function"
     && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
@@ -20,13 +21,16 @@ function markVisible(el: HTMLElement, batchIdx?: number): void {
   el.classList.add("is-visible");
 
   const cleanupTimer = globalThis.setTimeout(() => {
+    activeRevealTimers.delete(cleanupTimer);
     el.classList.add("is-done");
   }, REVEAL_CLEANUP_TIMEOUT_MS);
+  activeRevealTimers.add(cleanupTimer);
 
   el.addEventListener(
     "animationend",
     () => {
-      clearTimeout(cleanupTimer);
+      globalThis.clearTimeout(cleanupTimer);
+      activeRevealTimers.delete(cleanupTimer);
       el.classList.add("is-done");
     },
     { once: true },
@@ -66,7 +70,6 @@ function startObserving(): void {
 
   revealObserver = createRevealObserver();
 
-  // Observe children of [data-stagger] containers (outside hydrated islands)
   const staggerGroups = document.querySelectorAll<HTMLElement>("[data-stagger]");
   for (const group of staggerGroups) {
     const children = [...group.children].filter(
@@ -79,7 +82,6 @@ function startObserving(): void {
     }
   }
 
-  // Observe standalone [data-animate] elements (outside hydrated islands and stagger parents)
   const revealElements = document.querySelectorAll<HTMLElement>("[data-animate]");
   for (const el of revealElements) {
     if (el.closest("astro-island")) {
@@ -96,6 +98,10 @@ function startObserving(): void {
 function cleanup(): void {
   revealObserver?.disconnect();
   revealObserver = undefined;
+  for (const timer of activeRevealTimers) {
+    globalThis.clearTimeout(timer);
+  }
+  activeRevealTimers.clear();
   document.documentElement.classList.remove("scroll-init");
 }
 
@@ -123,7 +129,12 @@ if (typeof document !== "undefined") {
     init();
   }
 
-  globalThis.addEventListener("pagehide", cleanup, { once: true });
+  globalThis.addEventListener("pagehide", cleanup);
+  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      init();
+    }
+  });
 }
 
 export { init as initScrollAnimations };

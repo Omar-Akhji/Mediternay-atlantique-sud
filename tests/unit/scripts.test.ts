@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  clearConsent,
   initCookieConsent,
   isConsentRecord,
   readConsent,
   resolveConsentMode,
+  writeConsent,
 } from "@/scripts/cookie-consent.ts";
 import { initLegalPrint } from "@/scripts/legal-print.ts";
 import { initNavIndicators } from "@/scripts/nav-indicator.ts";
@@ -99,6 +101,25 @@ describe("cookie-consent record validation and storage reads", () => {
 
     store.set("mas_cookie_consent", "{broken-json");
     expect(readConsent()).toBeNull();
+
+    const saved = writeConsent(true, false, Date.UTC(2026, 11, 15));
+    expect(saved.persisted).toBe(true);
+    expect(saved.record.preferences).toBe(true);
+    expect(readConsent(Date.UTC(2026, 11, 15))?.preferences).toBe(true);
+    expect(clearConsent()).toEqual({ cleared: true });
+    expect(removeItem).toHaveBeenCalledWith("mas_cookie_consent");
+
+    vi.stubGlobal("localStorage", {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+      removeItem: () => {
+        throw new Error("SecurityError");
+      },
+    });
+    expect(writeConsent(false, false, Date.UTC(2026, 11, 15)).persisted).toBe(false);
+    expect(clearConsent()).toEqual({ cleared: false });
   });
 });
 
@@ -124,24 +145,16 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
     }).not.toThrow();
   });
 
-  it("parses line-sidebar attributes and registers Custom Elements safely when HTMLElement exists", async () => {
-    class StubElement {
-      public readonly tagName = "DIV";
-    }
-    vi.stubGlobal("HTMLElement", StubElement);
-    const { parseDefaultActive, parseFalloff, parseLineIndex, parsePositiveNumber } =
-      await import("@/scripts/line-sidebar.ts");
-    const { BlogAtlasFilter } = await import("@/scripts/blog-filter.ts");
+  it("imports Custom Element modules safely without HTMLElement and parses line indices", async () => {
+    const { parseLineIndex, registerLineSidebar } = await import("@/scripts/line-sidebar.ts");
+    const { registerBlogAtlasFilter } = await import("@/scripts/blog-filter.ts");
 
-    expect(parsePositiveNumber("240")).toBe(240);
-    expect(parsePositiveNumber("-5")).toBe(1);
-    expect(parsePositiveNumber("")).toBe(100);
-    expect(parseFalloff("sharp")).toBe("sharp");
-    expect(parseFalloff("invalid")).toBe("smooth");
     expect(parseLineIndex("3")).toBe(3);
     expect(parseLineIndex("abc")).toBeNull();
-    expect(parseDefaultActive("2", 5)).toBe(2);
-    expect(parseDefaultActive("9", 5)).toBeNull();
-    expect(BlogAtlasFilter).toBeDefined();
+    expect(parseLineIndex("")).toBeNull();
+    expect(() => {
+      registerLineSidebar();
+      registerBlogAtlasFilter();
+    }).not.toThrow();
   });
 });

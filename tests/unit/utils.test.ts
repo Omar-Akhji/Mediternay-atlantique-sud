@@ -66,12 +66,17 @@ describe("Lumos core utilities (slots, style, slug, uid)", () => {
 });
 
 describe("Inquiry date and email validation utilities", () => {
-  it("formats, parses, and diffs YYYY-MM-DD dates safely", () => {
+  it("formats, parses, and diffs YYYY-MM-DD dates safely while rejecting overflow/malformed dates", () => {
     const date = new Date(2026, 11, 15);
     expect(toIsoDate(date)).toBe("2026-12-15");
+    expect(toIsoDate(new Date("invalid"))).toBe("");
     expect(formatDotDate("2026-12-15")).toBe("15.12.2026");
     expect(formatDotDate("")).toBe("");
     expect(parseIsoDate("not-a-date")).toBeNull();
+    expect(parseIsoDate("2026-02-31")).toBeNull();
+    expect(parseIsoDate("2026-13-01")).toBeNull();
+    expect(parseIsoDate("2026--01")).toBeNull();
+    expect(parseIsoDate("2026-05-10-extra")).toBeNull();
     expect(diffDays("2026-12-15", "2026-12-18")).toBe(3);
     expect(diffDays("", "2026-12-18")).toBe(0);
   });

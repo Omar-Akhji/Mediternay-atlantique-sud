@@ -17,11 +17,8 @@ interface DayCell {
   day: number;
   dayOfWeek: number;
   isDisabled: boolean;
-  isEnd: boolean;
-  isInRange: boolean;
   isLastOfMonth: boolean;
   iso: string;
-  isStart: boolean;
   isToday: boolean;
   label: string;
 }
@@ -102,25 +99,18 @@ function buildMonthBlock(year: number, month: number): MonthBlock {
   const firstDay = new Date(year, month, 1);
   const startOffset = firstDay.getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const { start, end } = effectiveRange.value;
   const cells: (DayCell | null)[] = Array.from({ length: startOffset }, () => null);
 
   const formatDay = dayLabelFormatter.value;
   for (let day = 1; day <= daysInMonth; day += 1) {
     const cellDate = new Date(year, month, day);
     const iso = toIsoDate(cellDate);
-    const isStart = Boolean(start && iso === start);
-    const isEnd = Boolean(end && iso === end);
-    const isInRange = Boolean(start && end && iso > start && iso < end);
 
     cells.push({
       day,
       dayOfWeek: cellDate.getDay(),
       isDisabled: iso < todayIso,
-      isEnd,
-      isInRange,
       isLastOfMonth: day === daysInMonth,
-      isStart,
       isToday: iso === todayIso,
       iso,
       label: formatDay.format(cellDate),
@@ -198,21 +188,30 @@ function handleDayClick(iso: string) {
   }
   hoveredIso.value = "";
 
-  if (!draftStart.value || draftEnd.value || iso < draftStart.value) {
-    draftStart.value = iso;
-    draftEnd.value = "";
-    activeField.value = "end";
+  if (activeField.value === "end" && draftStart.value) {
+    if (iso > draftStart.value) {
+      draftEnd.value = iso;
+      activeField.value = "start";
+      return;
+    }
+    if (iso === draftStart.value) {
+      draftEnd.value = "";
+      activeField.value = "start";
+      return;
+    }
+  }
+
+  if (draftStart.value && !draftEnd.value && iso > draftStart.value) {
+    draftEnd.value = iso;
+    activeField.value = "start";
     return;
   }
 
-  if (iso === draftStart.value) {
+  draftStart.value = iso;
+  if (draftEnd.value && draftEnd.value <= iso) {
     draftEnd.value = "";
-    activeField.value = activeField.value === "end" ? "start" : "end";
-    return;
   }
-
-  draftEnd.value = iso;
-  activeField.value = "start";
+  activeField.value = "end";
 }
 
 function handleDayEnter(iso: string) {
@@ -269,22 +268,29 @@ async function handleToggle(event: Event) {
   }
 }
 
+function isCellPressed(iso: string): boolean {
+  const { start, end } = effectiveRange.value;
+  return Boolean((start && iso === start) || (end && iso === end));
+}
+
 function getDayCellClasses(cell: DayCell) {
   const { start, end } = effectiveRange.value;
-  const hasRange = Boolean(start && end && end > start);
+  const isStart = start !== "" && cell.iso === start;
+  const isEnd = end !== "" && cell.iso === end;
+  const hasRange = start !== "" && end !== "" && end > start;
+  const isInRange = hasRange && cell.iso > start && cell.iso < end;
+  const isRowStart = cell.dayOfWeek === 0 || cell.day === 1;
+  const isRowEnd = cell.dayOfWeek === 6 || cell.isLastOfMonth;
   return {
     "is-disabled": cell.isDisabled,
-    "is-end": cell.isEnd,
-    "is-in-range": cell.isInRange,
-    "is-range-cap-end":
-      hasRange && (cell.isEnd || (cell.isInRange && (cell.dayOfWeek === 6 || cell.isLastOfMonth))),
-    "is-range-cap-start":
-      hasRange && (cell.isStart || (cell.isInRange && (cell.dayOfWeek === 0 || cell.day === 1))),
-    "is-range-end-connected": hasRange && cell.isEnd && cell.dayOfWeek !== 0 && cell.day !== 1,
-    "is-range-start-connected":
-      hasRange && cell.isStart && cell.dayOfWeek !== 6 && !cell.isLastOfMonth,
-    "is-selected": cell.isStart || cell.isEnd,
-    "is-start": cell.isStart,
+    "is-end": isEnd,
+    "is-in-range": isInRange,
+    "is-range-cap-end": hasRange && (isEnd || (isInRange && isRowEnd)),
+    "is-range-cap-start": hasRange && (isStart || (isInRange && isRowStart)),
+    "is-range-end-connected": hasRange && isEnd && !isRowStart,
+    "is-range-start-connected": hasRange && isStart && !isRowEnd,
+    "is-selected": isStart || isEnd,
+    "is-start": isStart,
     "is-today": cell.isToday,
   };
 }
@@ -556,7 +562,7 @@ defineExpose({
                     class="date-picker_day"
                     :disabled="cell.isDisabled"
                     :aria-label="cell.label"
-                    :aria-pressed="cell.isStart || cell.isEnd"
+                    :aria-pressed="isCellPressed(cell.iso)"
                     :aria-current="cell.isToday ? 'date' : undefined"
                     @click="handleDayClick(cell.iso)"
                     @mouseenter="handleDayEnter(cell.iso)"
@@ -645,7 +651,7 @@ defineExpose({
                     class="date-picker_day"
                     :disabled="cell.isDisabled"
                     :aria-label="cell.label"
-                    :aria-pressed="cell.isStart || cell.isEnd"
+                    :aria-pressed="isCellPressed(cell.iso)"
                     :aria-current="cell.isToday ? 'date' : undefined"
                     @click="handleDayClick(cell.iso)"
                   >
@@ -728,7 +734,7 @@ defineExpose({
             <button
               type="button"
               class="date-picker_save-btn"
-              :disabled="!draftStart"
+              :disabled="!draftStart && !props.startDate"
               @click="saveDates"
             >
               Save dates

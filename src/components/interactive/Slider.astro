@@ -285,8 +285,14 @@ const slides = await slotContent(Astro.slots);
       }
       pressed = false;
       const step = stride();
-      if (dragged && step > 0) {
+      const wasDragged = dragged;
+      if (wasDragged && step > 0) {
         list.scrollTo({ left: Math.round(list.scrollLeft / step) * step, behavior: behavior() });
+      }
+      if (wasDragged) {
+        setTimeout(() => {
+          dragged = false;
+        }, 0);
       }
       list.addEventListener("scrollend", restore, { once: true });
       setTimeout(restore, 400);
@@ -304,6 +310,7 @@ const slides = await slotContent(Astro.slots);
         if (!dragged) {
           return;
         }
+        dragged = false;
         event.preventDefault();
         event.stopPropagation();
       },

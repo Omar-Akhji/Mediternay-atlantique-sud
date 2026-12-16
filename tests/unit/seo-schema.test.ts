@@ -100,14 +100,16 @@ describe("Schema.org JSON-LD builders", () => {
   });
 
   it("builds TransferService, ItemList, TouristTrip, TouristDestination, and FAQPage schemas", () => {
-    const transfer = buildTransferServiceSchema({
-      routes: [
-        { route: "Marrakech to Essaouira", distance: "180 km", duration: "2h 45m", sedanEur: 95 },
-      ],
-      locale: "es",
-      transfersPath: "/es/transfers/",
+    const transfer = buildTransferServiceSchema(
+      {
+        routes: [
+          { route: "Marrakech to Essaouira", distance: "180 km", duration: "2h 45m", sedanEur: 95 },
+        ],
+        inLanguage: "es",
+        transfersPath: "/es/transfers/",
+      },
       site,
-    });
+    );
     expect(transfer["@type"]).toBe("Service");
     expect(transfer["inLanguage"]).toBe("es");
     expect(transfer["url"]).toBe("https://mediterany-atlanticsud.ma/es/transfers");

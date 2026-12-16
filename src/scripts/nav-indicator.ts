@@ -6,7 +6,13 @@ interface MenuIndicatorState {
   hoveredLink: HTMLAnchorElement | null;
   isVisible: boolean;
   leaveTimer: ReturnType<typeof globalThis.setTimeout> | null;
-  resizeRaf: number;
+}
+
+interface MenuIndicatorContext {
+  readonly indicator: HTMLElement;
+  readonly links: readonly HTMLAnchorElement[];
+  readonly menu: HTMLElement;
+  readonly state: MenuIndicatorState;
 }
 
 function supportsNativeAnchor(): boolean {
@@ -15,13 +21,6 @@ function supportsNativeAnchor(): boolean {
     && CSS.supports("left", "anchor(left)")
     && CSS.supports("selector(:has(*))")
   );
-}
-
-interface MenuIndicatorContext {
-  readonly indicator: HTMLElement;
-  readonly links: readonly HTMLAnchorElement[];
-  readonly menu: HTMLElement;
-  readonly state: MenuIndicatorState;
 }
 
 function getRootFontSize(): number {
@@ -34,6 +33,17 @@ function findActiveLink(menu: HTMLElement): HTMLAnchorElement | null {
   return menu.querySelector<HTMLAnchorElement>(
     'a.nav_link[aria-current="page"], a.nav_link[aria-current="true"], a.nav_link[data-active="section"]',
   );
+}
+
+function findClosestNavLink(target: EventTarget | null): HTMLAnchorElement | null {
+  return target instanceof Element ? target.closest<HTMLAnchorElement>("a.nav_link") : null;
+}
+
+function clearLeaveTimer(state: MenuIndicatorState): void {
+  if (state.leaveTimer !== null) {
+    globalThis.clearTimeout(state.leaveTimer);
+    state.leaveTimer = null;
+  }
 }
 
 function moveIndicatorTo(
@@ -74,156 +84,170 @@ function moveIndicatorTo(
   state.isVisible = true;
 }
 
-function findClosestNavLink(target: EventTarget | null): HTMLAnchorElement | null {
-  return target instanceof Element ? target.closest<HTMLAnchorElement>("a.nav_link") : null;
+function handlePointerOver(ctx: MenuIndicatorContext, event: PointerEvent): void {
+  if (event.pointerType === "touch") {
+    return;
+  }
+  clearLeaveTimer(ctx.state);
+  const link = findClosestNavLink(event.target);
+  if (!link || link === ctx.state.hoveredLink) {
+    return;
+  }
+  ctx.state.hoveredLink = link;
+  moveIndicatorTo(ctx, link, false);
 }
 
-function bindMenuIndicator(menu: HTMLElement, signal: AbortSignal): void {
+function handlePointerLeave(ctx: MenuIndicatorContext, event: PointerEvent): void {
+  if (event.pointerType === "touch") {
+    return;
+  }
+  clearLeaveTimer(ctx.state);
+  ctx.state.leaveTimer = globalThis.setTimeout(() => {
+    ctx.state.hoveredLink = null;
+    moveIndicatorTo(ctx, ctx.state.activeLink, false);
+  }, LEAVE_DELAY_MS);
+}
+
+function handleFocusIn(ctx: MenuIndicatorContext, event: FocusEvent): void {
+  const link = findClosestNavLink(event.target);
+  if (link) {
+    moveIndicatorTo(ctx, link, false);
+  }
+}
+
+function handleFocusOut(ctx: MenuIndicatorContext): void {
+  if (!ctx.menu.matches(":focus-within")) {
+    moveIndicatorTo(ctx, ctx.state.hoveredLink ?? ctx.state.activeLink, false);
+  }
+}
+
+function handleMenuClick(ctx: MenuIndicatorContext, event: MouseEvent): void {
+  const link = findClosestNavLink(event.target);
+  if (!link) {
+    return;
+  }
+  ctx.state.activeLink = link;
+  ctx.state.hoveredLink = link;
+  moveIndicatorTo(ctx, link, false);
+}
+
+function bindMenuIndicator(menu: HTMLElement, signal: AbortSignal): MenuIndicatorContext | null {
   const indicator = menu.querySelector<HTMLElement>("[data-nav-indicator]");
   if (!indicator || menu.dataset["navBound"] === "true") {
-    return;
+    return null;
   }
   menu.dataset["navBound"] = "true";
 
-  const links = [...menu.querySelectorAll<HTMLAnchorElement>("a.nav_link")];
-  const state: MenuIndicatorState = {
-    activeLink: findActiveLink(menu),
-    hoveredLink: null,
-    isVisible: false,
-    leaveTimer: null,
-    resizeRaf: 0,
+  const ctx: MenuIndicatorContext = {
+    menu,
+    indicator,
+    links: [...menu.querySelectorAll<HTMLAnchorElement>("a.nav_link")],
+    state: {
+      activeLink: findActiveLink(menu),
+      hoveredLink: null,
+      isVisible: false,
+      leaveTimer: null,
+    },
   };
 
-  const ctx: MenuIndicatorContext = { menu, indicator, links, state };
-  const move = (target: HTMLAnchorElement | null, immediate = false): void => {
-    moveIndicatorTo(ctx, target, immediate);
-  };
-
-  move(state.activeLink, true);
+  moveIndicatorTo(ctx, ctx.state.activeLink, true);
 
   menu.addEventListener(
     "pointerover",
     (event) => {
-      if (event.pointerType === "touch") {
-        return;
-      }
-      if (state.leaveTimer !== null) {
-        globalThis.clearTimeout(state.leaveTimer);
-        state.leaveTimer = null;
-      }
-      const link = findClosestNavLink(event.target);
-      if (!link || link === state.hoveredLink) {
-        return;
-      }
-      state.hoveredLink = link;
-      move(link, false);
+      handlePointerOver(ctx, event);
     },
     { signal },
   );
-
   menu.addEventListener(
     "pointerleave",
     (event) => {
-      if (event.pointerType === "touch") {
-        return;
-      }
-      if (state.leaveTimer !== null) {
-        globalThis.clearTimeout(state.leaveTimer);
-      }
-      state.leaveTimer = globalThis.setTimeout(() => {
-        state.hoveredLink = null;
-        move(state.activeLink, false);
-      }, LEAVE_DELAY_MS);
+      handlePointerLeave(ctx, event);
     },
     { signal },
   );
-
   menu.addEventListener(
     "focusin",
     (event) => {
-      const link = findClosestNavLink(event.target);
-      if (link) {
-        move(link, false);
-      }
+      handleFocusIn(ctx, event);
     },
     { signal },
   );
-
   menu.addEventListener(
     "focusout",
     () => {
-      if (!menu.matches(":focus-within")) {
-        move(state.hoveredLink ?? state.activeLink, false);
-      }
+      handleFocusOut(ctx);
     },
     { signal },
   );
-
-  for (const link of links) {
-    link.addEventListener(
-      "click",
-      () => {
-        state.activeLink = link;
-        state.hoveredLink = link;
-        move(link, false);
-      },
-      { signal },
-    );
-  }
-
-  globalThis.addEventListener(
-    "resize",
-    () => {
-      if (state.resizeRaf) {
-        globalThis.cancelAnimationFrame(state.resizeRaf);
-      }
-      state.resizeRaf = globalThis.requestAnimationFrame(() => {
-        move(state.hoveredLink ?? state.activeLink, true);
-      });
+  menu.addEventListener(
+    "click",
+    (event) => {
+      handleMenuClick(ctx, event);
     },
-    { passive: true, signal },
+    { signal },
   );
 
   signal.addEventListener(
     "abort",
     () => {
-      if (state.leaveTimer !== null) {
-        globalThis.clearTimeout(state.leaveTimer);
-        state.leaveTimer = null;
-      }
-      if (state.resizeRaf) {
-        globalThis.cancelAnimationFrame(state.resizeRaf);
-        state.resizeRaf = 0;
-      }
+      clearLeaveTimer(ctx.state);
       delete menu.dataset["navBound"];
     },
     { once: true },
   );
+
+  return ctx;
 }
 
 let navController: AbortController | null = null;
+let sharedResizeRaf = 0;
+
+function cancelSharedResize(): void {
+  if (sharedResizeRaf) {
+    globalThis.cancelAnimationFrame(sharedResizeRaf);
+    sharedResizeRaf = 0;
+  }
+}
+
+function teardownNavIndicators(): void {
+  cancelSharedResize();
+  navController?.abort();
+  navController = null;
+}
 
 /** Initialize the sliding pill indicator fallback for all `[data-nav-menu]` instances. */
 export function initNavIndicators(): void {
   if (typeof document === "undefined" || supportsNativeAnchor()) {
     return;
   }
-  navController?.abort();
+  teardownNavIndicators();
   navController = new AbortController();
   const { signal } = navController;
 
+  const contexts: MenuIndicatorContext[] = [];
   for (const menu of document.querySelectorAll<HTMLElement>("[data-nav-menu]")) {
-    bindMenuIndicator(menu, signal);
+    const ctx = bindMenuIndicator(menu, signal);
+    if (ctx) {
+      contexts.push(ctx);
+    }
   }
 
-  globalThis.addEventListener(
-    "pagehide",
-    () => {
-      navController?.abort();
-      navController = null;
-    },
-    { once: true, signal },
-  );
+  if (contexts.length > 0) {
+    globalThis.addEventListener(
+      "resize",
+      () => {
+        cancelSharedResize();
+        sharedResizeRaf = globalThis.requestAnimationFrame(() => {
+          sharedResizeRaf = 0;
+          for (const ctx of contexts) {
+            moveIndicatorTo(ctx, ctx.state.hoveredLink ?? ctx.state.activeLink, true);
+          }
+        });
+      },
+      { passive: true, signal },
+    );
+  }
 }
 
 if (typeof document !== "undefined" && !supportsNativeAnchor()) {
@@ -232,4 +256,11 @@ if (typeof document !== "undefined" && !supportsNativeAnchor()) {
   } else {
     initNavIndicators();
   }
+
+  globalThis.addEventListener("pagehide", teardownNavIndicators);
+  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      initNavIndicators();
+    }
+  });
 }

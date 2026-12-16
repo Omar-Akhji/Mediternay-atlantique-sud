@@ -16,6 +16,11 @@ type Props = SeoProps & {
   theme?: "inherit" | "light" | "dark" | "brand";
   /** Fix the nav over the page. */
   navOverlap?: boolean;
+  /**
+   * Render the floating top navigation bar; set `false` when the hero mounts `<Nav
+   * variant="hero">`.
+   */
+  showNav?: boolean;
   /** Active page locale; defaults to `Astro.currentLocale`. */
   locale?: Locale;
 };
@@ -23,6 +28,7 @@ type Props = SeoProps & {
 const {
   theme = "inherit",
   navOverlap = false,
+  showNav = true,
   schemaType = "WebPage",
   locale: localeProp,
   ...seo
@@ -54,6 +60,7 @@ const dir = LOCALE_META[locale].dir;
       <Nav
         {locale}
         {navOverlap}
+        render={showNav}
       />
       <main
         id="main"

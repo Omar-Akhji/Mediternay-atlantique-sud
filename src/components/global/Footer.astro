@@ -1,12 +1,10 @@
 ---
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import Button from "@/components/Button.astro";
-import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
 import CompassIcon from "@/components/icons/CompassIcon.astro";
 import LetterIcon from "@/components/icons/LetterIcon.astro";
-import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
 import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
 import Img from "@/components/media/Img.astro";
@@ -127,15 +125,8 @@ const primaryFooterGroups = [
       <div class="footer_card">
         <div class="footer_inner">
           <div class="footer_grid">
-            <!-- Column 1: Logo + Brand Card -->
+            <!-- Column 1: Brand Card -->
             <div class="footer_brand-col">
-              <a
-                aria-label={SITE_NAME}
-                class="footer_logo"
-                href={localizePath("/", locale)}
-              >
-                <BrandLogo variant="footer" />
-              </a>
               <div class="footer_brand-card">
                 <p class="footer_tagline text-style-small">
                   {t.site.tagline}. {t.footer.taglinePrefix}
@@ -212,20 +203,6 @@ const primaryFooterGroups = [
                 class="footer_contact-list"
                 role="list"
               >
-                <li class="footer_contact-item">
-                  <span
-                    aria-hidden="true"
-                    class="footer_contact-icon"
-                  >
-                    <PointOnMapIcon />
-                  </span>
-                  <span class="footer_contact-text text-style-small">
-                    {BUSINESS_INFO.streetAddress}
-                    <br />
-                    {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city}, {BUSINESS_INFO.countryName}
-                  </span>
-                </li>
-
                 <li>
                   <a
                     class="footer_contact-row"
@@ -284,6 +261,14 @@ const primaryFooterGroups = [
         </div>
       </div>
 
+      <!-- Oversized decorative wordmark; the copyright line carries the brand text. -->
+      <div
+        aria-hidden="true"
+        class="footer_wordmark"
+      >
+        <span class="footer_wordmark-text">Waba Trips</span>
+      </div>
+
       <!-- Separated Under-Footer Bar -->
       <div class="footer_under">
         <div class="footer_bottom">
@@ -295,7 +280,7 @@ const primaryFooterGroups = [
             >
               {currentYear}
             </time>
-            &#160;
+            &nbsp;
             {SITE_NAME}
           </small>
           <LanguageSwitcher
@@ -448,6 +433,9 @@ const primaryFooterGroups = [
 
       @media (width >= 64rem) and (height >= 36rem) {
         transform: scale(calc(1 - var(--_stack) * 0.06));
+        /* Blur and fade the CTA as the footer card stacks over it, so it never reads through the wordmark. */
+        filter: blur(calc(var(--_stack) * 0.75rem));
+        opacity: calc(1 - var(--_stack) * 0.9);
       }
     }
 
@@ -565,7 +553,7 @@ const primaryFooterGroups = [
       }
     }
 
-    /* Column 1: Logo + Elevated Brand Card */
+    /* Column 1: Elevated Brand Card */
     .footer_brand-col {
       display: flex;
       flex-direction: column;
@@ -590,32 +578,6 @@ const primaryFooterGroups = [
         &:hover {
           border-color: var(--card-border-hover);
           background-color: color-mix(in sRGB, var(--dark-700) 55%, var(--dark-800));
-        }
-      }
-    }
-
-    .footer_logo {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-end;
-      gap: 0.625rem;
-      inline-size: fit-content;
-      max-inline-size: 100%;
-      color: var(--light-100);
-      text-decoration: none;
-      transition: opacity var(--hover-duration) var(--ease-snappy);
-
-      &::after {
-        content: "";
-        inline-size: 100%;
-        block-size: 0.1875rem;
-        background-color: var(--sahara-400);
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          opacity: 0.82;
         }
       }
     }
@@ -745,7 +707,6 @@ const primaryFooterGroups = [
       gap: 1rem;
     }
 
-    .footer_contact-item,
     .footer_contact-row {
       display: flex;
       align-items: center;
@@ -753,10 +714,6 @@ const primaryFooterGroups = [
       text-decoration: none;
       color: var(--text-2);
       transition: color var(--hover-duration) var(--ease-snappy);
-    }
-
-    .footer_contact-item {
-      align-items: flex-start;
     }
 
     .footer_contact-icon {
@@ -860,6 +817,29 @@ const primaryFooterGroups = [
       }
     }
 
+    /* Oversized Wordmark */
+    .footer_wordmark {
+      container-type: inline-size;
+      inline-size: 100%;
+      max-inline-size: var(--max-width-main);
+      overflow: clip;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .footer_wordmark-text {
+      display: block;
+      font-family: var(--primary-family);
+      font-size: 17.5cqi;
+      font-weight: var(--primary-bold);
+      letter-spacing: -0.045em;
+      line-height: 0.9;
+      text-align: center;
+      white-space: nowrap;
+      color: color-mix(in oklch, var(--sahara-400) 60%, transparent);
+      mask-image: linear-gradient(to bottom, black 55%, rgb(0 0 0 / 0.45) 100%);
+    }
+
     .footer_cookie-btn {
       background: transparent;
       border: 0;
@@ -879,6 +859,11 @@ const primaryFooterGroups = [
       .footer_card,
       .footer_under {
         transform: none;
+      }
+
+      .footer_pre-content {
+        filter: none;
+        opacity: 1;
       }
 
       .footer_pre-eyebrow-tint,

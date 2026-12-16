@@ -8,8 +8,10 @@ import destFes from "@/assets/images/dest-fes-tanneries.webp";
 import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import BlogAtlasGrid from "@/components/content/BlogAtlasGrid.astro";
 import BookingSection from "@/components/content/BookingSection.astro";
+import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
 import Footer from "@/components/global/Footer.astro";
+import Nav from "@/components/global/Nav.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 
 describe("Astro Container API component rendering", () => {
@@ -214,5 +216,28 @@ describe("Astro Container API component rendering", () => {
       props: { render: false, destinations: sampleDestinations },
     });
     expect(hiddenHtml.trim()).toBe("");
+  });
+
+  it("renders Nav hero variant with /blog link and ChecklistCard in both items and rows modes", async () => {
+    const container = await AstroContainer.create();
+
+    const heroNavHtml = await container.renderToString(Nav, {
+      props: { locale: "en", variant: "hero" },
+    });
+    expect(heroNavHtml).toContain("travel-hero_header");
+    expect(heroNavHtml).toContain('href="/blog"');
+    expect(heroNavHtml).toContain('href="/tours"');
+
+    const itemsHtml = await container.renderToString(ChecklistCard, {
+      props: { heading: "Included", items: ["Private 4x4", "Licensed driver"] },
+    });
+    expect(itemsHtml).toContain("<ol");
+    expect(itemsHtml).toContain("Private 4x4");
+
+    const rowsHtml = await container.renderToString(ChecklistCard, {
+      props: { heading: "Specs", rows: [{ label: "Seats", value: "7 to 8" }] },
+    });
+    expect(rowsHtml).toContain("<dl");
+    expect(rowsHtml).toContain("7 to 8");
   });
 });

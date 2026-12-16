@@ -4,6 +4,7 @@ import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
 import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
+import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
   locale?: Locale;
@@ -96,7 +97,6 @@ const email = ref("");
 const phone = ref("");
 const notes = ref("");
 const submitted = ref(false);
-const isSubmitting = ref(false);
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const selectionHint = ref("");
@@ -261,39 +261,30 @@ function selectStep(next: number) {
   step.value = next;
 }
 
-// Submit hands off to email/WhatsApp dispatch cleanly until a backend endpoint is wired.
 async function handleSubmit() {
-  if (isSubmitting.value) {
+  validationError.value = "";
+  invalidField.value = null;
+  if (!fullName.value.trim()) {
+    invalidField.value = "fullName";
+    validationError.value = "Enter your full name before preparing your proposal.";
+    step.value = 4;
+    await nextTick();
+    fullNameRef.value?.focus();
     return;
   }
-  isSubmitting.value = true;
-  try {
-    validationError.value = "";
-    invalidField.value = null;
-    if (!fullName.value.trim()) {
-      invalidField.value = "fullName";
-      validationError.value = "Enter your full name before preparing your proposal.";
-      step.value = 4;
-      await nextTick();
-      fullNameRef.value?.focus();
-      return;
-    }
-    if (!isValidEmail(email.value)) {
-      invalidField.value = "email";
-      validationError.value = "Enter a valid email address so we can reply with a quote.";
-      step.value = 4;
-      await nextTick();
-      emailRef.value?.focus();
-      return;
-    }
-    copied.value = false;
-    copyStatus.value = "";
-    submitted.value = true;
+  if (!isValidEmail(email.value)) {
+    invalidField.value = "email";
+    validationError.value = "Enter a valid email address so we can reply with a quote.";
+    step.value = 4;
     await nextTick();
-    statusRef.value?.focus();
-  } finally {
-    isSubmitting.value = false;
+    emailRef.value?.focus();
+    return;
   }
+  copied.value = false;
+  copyStatus.value = "";
+  submitted.value = true;
+  await nextTick();
+  statusRef.value?.focus();
 }
 
 async function copyBlueprint() {
@@ -409,37 +400,7 @@ async function copyBlueprint() {
               class="button_wrap"
             >
               <span class="button_text text-style-trim">Open in email client</span>
-              <span
-                class="button_badge"
-                aria-hidden="true"
-              >
-                <span class="button_arrows">
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-default"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                  </svg>
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-hover"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                  </svg>
-                </span>
-              </span>
+              <ButtonArrowBadge />
             </a>
 
             <div class="trip-wizard_secondary-actions">
@@ -992,37 +953,7 @@ async function copyBlueprint() {
               @click="nextStep"
             >
               <span class="button_text text-style-trim">Continue</span>
-              <span
-                class="button_badge"
-                aria-hidden="true"
-              >
-                <span class="button_arrows">
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-default"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                  </svg>
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-hover"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                  </svg>
-                </span>
-              </span>
+              <ButtonArrowBadge />
             </button>
 
             <button
@@ -1031,37 +962,7 @@ async function copyBlueprint() {
               class="button_wrap trip-wizard_next-cta"
             >
               <span class="button_text text-style-trim">Prepare email brief</span>
-              <span
-                class="button_badge"
-                aria-hidden="true"
-              >
-                <span class="button_arrows">
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-default"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                  </svg>
-                  <svg
-                    aria-hidden="true"
-                    class="button_arrow button_arrow-hover"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                  </svg>
-                </span>
-              </span>
+              <ButtonArrowBadge />
             </button>
           </div>
         </form>
@@ -1147,37 +1048,7 @@ async function copyBlueprint() {
             class="button_wrap is-full"
           >
             <span class="button_text text-style-trim">Email this brief</span>
-            <span
-              class="button_badge"
-              aria-hidden="true"
-            >
-              <span class="button_arrows">
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-default"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  class="button_arrow button_arrow-hover"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-                </svg>
-              </span>
-            </span>
+            <ButtonArrowBadge />
           </a>
 
           <a

@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch 
 import { HERO_SLIDES } from "@/data/morocco.ts";
 import { localizePath, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface ResponsiveHeroImage {
   readonly avifSrcset: string;
@@ -29,14 +30,18 @@ const AUTOPLAY_INTERVAL_MS = 4000;
 const activeIndex = ref(0);
 const bookingOpen = ref(false);
 const hasOpenedBooking = ref(false);
+const bookingLoadFailed = ref(false);
 const userPaused = ref(false);
 const reducedMotion = ref(false);
 const documentHidden = ref(false);
+
+const contactHref = computed(() => localizePath("/contact", props.locale));
 
 const BookingModal = defineAsyncComponent({
   loader: async () => await import("./BookingModal.vue"),
   onError(error, _retry, fail) {
     console.error("Failed to load booking modal:", error);
+    bookingLoadFailed.value = true;
     bookingOpen.value = false;
     hasOpenedBooking.value = false;
     fail();
@@ -110,6 +115,7 @@ function nextSlide() {
 }
 
 function openBooking() {
+  bookingLoadFailed.value = false;
   hasOpenedBooking.value = true;
   bookingOpen.value = true;
 }
@@ -347,40 +353,15 @@ onBeforeUnmount(() => {
           @click="openBooking"
         >
           <span class="button_text text-style-trim">{{ activeSlide.ctaLabel }}</span>
-          <span
-            class="button_badge"
-            aria-hidden="true"
-          >
-            <span class="button_arrows">
-              <svg
-                aria-hidden="true"
-                class="button_arrow button_arrow-default"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                focusable="false"
-              >
-                <path d="M18 15V6H9M18 6L11.5 12.5M6 18L8.5 15.5" />
-              </svg>
-              <svg
-                aria-hidden="true"
-                class="button_arrow button_arrow-hover"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                focusable="false"
-              >
-                <path d="M14 18L20 12L14 6M20 12H9.5M4 12H6.5" />
-              </svg>
-            </span>
-          </span>
+          <ButtonArrowBadge />
         </button>
+        <p
+          v-if="bookingLoadFailed"
+          role="alert"
+          class="travel-hero_desc"
+        >
+          <a :href="contactHref">{{ props.bookingCopy.openEmail }}</a>
+        </p>
       </div>
     </div>
 

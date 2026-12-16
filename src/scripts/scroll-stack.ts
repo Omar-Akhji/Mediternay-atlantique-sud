@@ -336,6 +336,19 @@ function observeTarget(el: HTMLElement, onChange: (isIntersecting: boolean) => v
   visibilityObserver?.observe(el);
 }
 
+function observeVisibilityFlag(el: HTMLElement, state: { visible: boolean }): void {
+  observeTarget(el, (visible) => {
+    state.visible = visible;
+  });
+}
+
+function observeParallaxTarget(item: ParallaxState): void {
+  observeTarget(item.el, (visible) => {
+    item.visible = visible;
+    item.el.style.willChange = visible ? "transform" : "auto";
+  });
+}
+
 function setupObservers(): void {
   visibilityObserver?.disconnect();
   visibilityHandlers.clear();
@@ -346,25 +359,16 @@ function setupObservers(): void {
   });
 
   for (const footer of footerStates) {
-    observeTarget(footer.el, (visible) => {
-      footer.visible = visible;
-    });
+    observeVisibilityFlag(footer.el, footer);
   }
   for (const snake of snakeStates) {
-    observeTarget(snake.el, (visible) => {
-      snake.visible = visible;
-    });
+    observeVisibilityFlag(snake.el, snake);
   }
   for (const item of parallaxStates) {
-    observeTarget(item.el, (visible) => {
-      item.visible = visible;
-      item.el.style.willChange = visible ? "transform" : "auto";
-    });
+    observeParallaxTarget(item);
   }
   for (const marquee of marqueeStates) {
-    observeTarget(marquee.root, (visible) => {
-      marquee.visible = visible;
-    });
+    observeVisibilityFlag(marquee.root, marquee);
   }
 }
 
@@ -403,6 +407,12 @@ function bindMotionListener(onResume: () => void): void {
   );
 }
 
+function teardownAll(): void {
+  motionListenerController?.abort();
+  motionListenerController = null;
+  cleanup();
+}
+
 /**
  * Initialize sticky curtain stack, Golden Ratio serpentine 2x2 grid stack, parallax, and marquee
  * velocity controllers.
@@ -432,15 +442,6 @@ export function initScrollStack(): void {
 
   globalThis.addEventListener("scroll", onScroll, { passive: true, signal });
   globalThis.addEventListener("resize", scheduleFrame, { passive: true, signal });
-  globalThis.addEventListener(
-    "pagehide",
-    () => {
-      motionListenerController?.abort();
-      motionListenerController = null;
-      cleanup();
-    },
-    { once: true, signal },
-  );
 }
 
 if (typeof document !== "undefined") {
@@ -449,4 +450,11 @@ if (typeof document !== "undefined") {
   } else {
     initScrollStack();
   }
+
+  globalThis.addEventListener("pagehide", teardownAll);
+  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      initScrollStack();
+    }
+  });
 }

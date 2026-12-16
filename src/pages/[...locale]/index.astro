@@ -36,7 +36,7 @@ import {
   resolveLocale,
   type Locale,
 } from "@/i18n/index.ts";
-import LandingLayout from "@/layouts/LandingLayout.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildTravelAgencySchema, buildWebsiteSchema } from "@/utils/schema.ts";
 
 export function getStaticPaths() {
@@ -76,10 +76,12 @@ const homeSchema = [
 ];
 ---
 
-<LandingLayout
+<BaseLayout
   description={t.home.metaDescription}
   {locale}
   schema={homeSchema}
+  showNav={false}
+  theme="light"
   title={t.home.metaTitle}
 >
   <Fragment slot="head">
@@ -289,4 +291,4 @@ const homeSchema = [
       ))}
     </Grid>
   </Section>
-</LandingLayout>
+</BaseLayout>

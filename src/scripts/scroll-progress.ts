@@ -1,4 +1,4 @@
-let ticking = false;
+let progressRafId = 0;
 let progressController: AbortController | null = null;
 
 function supportsScrollTimeline(): boolean {
@@ -6,66 +6,73 @@ function supportsScrollTimeline(): boolean {
 }
 
 function updateProgress(): void {
+  progressRafId = 0;
   const bar = document.querySelector<HTMLElement>("#scroll-progress-bar");
   if (!bar) {
-    ticking = false;
     return;
   }
 
   const doc = document.documentElement;
-  const totalHeight = doc.scrollHeight - window.innerHeight;
+  const totalHeight = doc.scrollHeight - globalThis.innerHeight;
 
   if (totalHeight <= 0) {
     bar.style.transformOrigin = "top center";
     bar.style.transform = "scaleY(0)";
     bar.style.opacity = "0";
-    ticking = false;
     return;
   }
 
-  const scrollY = window.scrollY || doc.scrollTop || 0;
+  const scrollY = globalThis.scrollY || doc.scrollTop || 0;
   const progress = Math.min(Math.max(scrollY / totalHeight, 0), 1);
 
   bar.style.transformOrigin = "top center";
   bar.style.transform = `scaleY(${progress})`;
   bar.style.opacity = progress > 0.001 ? "1" : "0";
-  ticking = false;
 }
 
 function onScroll(): void {
-  if (ticking) {
+  if (progressRafId !== 0) {
     return;
   }
-  globalThis.requestAnimationFrame(updateProgress);
-  ticking = true;
+  progressRafId = globalThis.requestAnimationFrame(updateProgress);
 }
 
 function scrollToPointer(track: HTMLElement, clientY: number, smooth: boolean): void {
   const rect = track.getBoundingClientRect();
   const ratio = Math.min(Math.max((clientY - rect.top) / Math.max(1, rect.height), 0), 1);
   const doc = document.documentElement;
-  const targetScroll = ratio * Math.max(0, doc.scrollHeight - window.innerHeight);
+  const targetScroll = ratio * Math.max(0, doc.scrollHeight - globalThis.innerHeight);
   const prefersReduced = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: targetScroll, behavior: smooth && !prefersReduced ? "smooth" : "auto" });
+  globalThis.scrollTo({
+    top: targetScroll,
+    behavior: smooth && !prefersReduced ? "smooth" : "auto",
+  });
+}
+
+function releaseScrubbing(
+  track: HTMLElement,
+  state: { dragging: boolean },
+  event?: PointerEvent,
+): void {
+  if (!state.dragging) {
+    return;
+  }
+  state.dragging = false;
+  if (event && track.hasPointerCapture(event.pointerId)) {
+    track.releasePointerCapture(event.pointerId);
+  }
 }
 
 function bindTrackScrubbing(track: HTMLElement, signal: AbortSignal): void {
-  let dragging = false;
-
-  const stopDragging = (event?: PointerEvent): void => {
-    if (!dragging) {
-      return;
-    }
-    dragging = false;
-    if (event && track.hasPointerCapture(event.pointerId)) {
-      track.releasePointerCapture(event.pointerId);
-    }
+  const state = { dragging: false };
+  const onStop = (event?: PointerEvent): void => {
+    releaseScrubbing(track, state, event);
   };
 
   track.addEventListener(
     "pointerdown",
     (event: PointerEvent) => {
-      dragging = true;
+      state.dragging = true;
       track.setPointerCapture(event.pointerId);
       scrollToPointer(track, event.clientY, true);
     },
@@ -75,30 +82,39 @@ function bindTrackScrubbing(track: HTMLElement, signal: AbortSignal): void {
   track.addEventListener(
     "pointermove",
     (event: PointerEvent) => {
-      if (dragging) {
+      if (state.dragging) {
         scrollToPointer(track, event.clientY, false);
       }
     },
     { signal },
   );
 
-  track.addEventListener("pointerup", stopDragging, { signal });
-  track.addEventListener("pointercancel", stopDragging, { signal });
-  track.addEventListener("lostpointercapture", stopDragging, { signal });
-  window.addEventListener(
+  track.addEventListener("pointerup", onStop, { signal });
+  track.addEventListener("pointercancel", onStop, { signal });
+  track.addEventListener("lostpointercapture", onStop, { signal });
+  globalThis.addEventListener(
     "blur",
     () => {
-      stopDragging();
+      onStop();
     },
     { signal },
   );
+}
+
+function teardownScrollProgress(): void {
+  if (progressRafId !== 0) {
+    globalThis.cancelAnimationFrame(progressRafId);
+    progressRafId = 0;
+  }
+  progressController?.abort();
+  progressController = null;
 }
 
 function initScrollProgress(): void {
   if (typeof document === "undefined") {
     return;
   }
-  progressController?.abort();
+  teardownScrollProgress();
   progressController = new AbortController();
   const { signal } = progressController;
 
@@ -112,8 +128,8 @@ function initScrollProgress(): void {
   }
 
   updateProgress();
-  window.addEventListener("scroll", onScroll, { passive: true, signal });
-  window.addEventListener("resize", onScroll, { passive: true, signal });
+  globalThis.addEventListener("scroll", onScroll, { passive: true, signal });
+  globalThis.addEventListener("resize", onScroll, { passive: true, signal });
 }
 
 if (typeof document !== "undefined") {
@@ -123,15 +139,12 @@ if (typeof document !== "undefined") {
     initScrollProgress();
   }
 
-  globalThis.addEventListener(
-    "pagehide",
-    () => {
-      progressController?.abort();
-      progressController = null;
-      ticking = false;
-    },
-    { once: true },
-  );
+  globalThis.addEventListener("pagehide", teardownScrollProgress);
+  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      initScrollProgress();
+    }
+  });
 }
 
 export { initScrollProgress };

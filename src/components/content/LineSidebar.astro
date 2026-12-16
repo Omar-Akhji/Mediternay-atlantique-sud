@@ -12,35 +12,6 @@ interface Props extends HTMLAttributes<"nav"> {
   ariaLabel?: string;
   /** Horizontal placement inside wide parent containers. Defaults to `"start"`. */
   align?: "end" | "start";
-  /**
-   * Index highlighted on initial load before scroll or hover interaction (`null` for none).
-   * Defaults to `0`.
-   */
-  defaultActive?: number | null;
-  /** Proximity falloff curve from cursor distance. Defaults to `"smooth"`. */
-  falloff?: "linear" | "sharp" | "smooth";
-  /**
-   * Vertical pointer proximity influence radius in CSS pixels. Defaults to `100`.
-   *
-   * @min 20
-   * @max 400
-   * @int
-   */
-  proximityRadius?: number;
-  /**
-   * Exponential smoothing time constant in milliseconds. Defaults to `100`.
-   *
-   * @min 0
-   * @max 1000
-   * @int
-   */
-  smoothing?: number;
-  /** Whether intermediate ruler ticks scale with cursor proximity. Defaults to `true`. */
-  scaleTick?: boolean;
-  /** Whether two-digit monospace indices (`01`, `02`, ...) are shown. Defaults to `true`. */
-  showIndex?: boolean;
-  /** Whether left-side ruler markers and intermediate ticks are shown. Defaults to `true`. */
-  showMarker?: boolean;
 }
 
 export interface LineSidebarItem {
@@ -56,34 +27,16 @@ const {
   heading,
   ariaLabel = "Dossier sections",
   align = "start",
-  defaultActive = 0,
-  falloff = "smooth",
-  proximityRadius = 100,
-  smoothing = 100,
-  scaleTick = true,
-  showIndex = true,
-  showMarker = true,
   class: className,
   ...rest
 } = Astro.props;
 ---
 
 {render && items.length > 0 && (
-  <line-sidebar-nav
-    class:list={["line-sidebar_wrap", align === "end" && "end"]}
-    data-default-active={defaultActive === null ? "" : String(defaultActive)}
-    data-falloff={falloff}
-    data-proximity-radius={String(proximityRadius)}
-    data-smoothing={String(smoothing)}
-  >
+  <line-sidebar-nav class:list={["line-sidebar_wrap", align === "end" && "end"]}>
     <nav
       aria-label={ariaLabel}
-      class:list={[
-        "line-sidebar",
-        showMarker && "line-sidebar--markers",
-        scaleTick && "line-sidebar--scale-tick",
-        className,
-      ]}
+      class:list={["line-sidebar", "line-sidebar--markers", "line-sidebar--scale-tick", className]}
       {...rest}
     >
       {heading && <p class="line-sidebar_heading">{heading}</p>}
@@ -93,22 +46,18 @@ const {
       >
         {items.map((item, index) => (
           <li class="line-sidebar_item">
-            {showMarker && (
-              <span
-                aria-hidden="true"
-                class="line-sidebar_marker"
-              />
-            )}
+            <span
+              aria-hidden="true"
+              class="line-sidebar_marker"
+            />
             <a
-              aria-current={defaultActive === index ? "location" : undefined}
+              aria-current={index === 0 ? "location" : undefined}
               class="line-sidebar_link"
               data-line-index={String(index)}
               data-section-id={item.id}
               href={`#${item.id}`}
             >
-              {showIndex && (
-                <span class="line-sidebar_index">{String(index + 1).padStart(2, "0")}</span>
-              )}
+              <span class="line-sidebar_index">{String(index + 1).padStart(2, "0")}</span>
               <span class="line-sidebar_text">{item.label}</span>
             </a>
           </li>

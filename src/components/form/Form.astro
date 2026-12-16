@@ -195,7 +195,11 @@ const content = await slotContent(Astro.slots);
         await navigator.clipboard.writeText(lastBriefText);
         copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
       } catch {
-        // Clipboard API may be unavailable in insecure contexts.
+        copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy failed";
+        if (errorBox) {
+          form.dataset["state"] = "failed";
+          errorBox.focus();
+        }
       }
     });
 
@@ -216,6 +220,7 @@ const content = await slotContent(Astro.slots);
       const endpoint = form.dataset["endpoint"];
 
       if (!fields.checkValidity()) {
+        event.preventDefault();
         fields.reportValidity();
         return;
       }

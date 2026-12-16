@@ -229,7 +229,10 @@ const panels = await slotContent(Astro.slots);
     };
 
     const onLinkClick = (event: Event) => {
-      const idx = links.indexOf(event.currentTarget as HTMLButtonElement);
+      if (!(event.currentTarget instanceof HTMLButtonElement)) {
+        return;
+      }
+      const idx = links.indexOf(event.currentTarget);
       if (idx !== -1) {
         show(idx);
       }
@@ -251,8 +254,10 @@ const panels = await slotContent(Astro.slots);
     }
 
     const onStepClick = (event: Event) => {
-      const step = event.currentTarget as HTMLButtonElement;
-      show(current + Number(step.dataset["step"]));
+      if (!(event.currentTarget instanceof HTMLButtonElement)) {
+        return;
+      }
+      show(current + Number(event.currentTarget.dataset["step"]));
     };
 
     for (const step of tabs.querySelectorAll<HTMLButtonElement>("[data-step]")) {
@@ -283,13 +288,21 @@ const panels = await slotContent(Astro.slots);
     }
 
     const motion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
-    const holds = { motion: motion.matches, focus: false, offscreen: false, asked: wanted !== -1 };
+    const holds = {
+      motion: motion.matches,
+      focus: false,
+      offscreen: false,
+      asked: wanted !== -1,
+      userPaused: false,
+    };
+
+    const settle = () => setPaused(Object.values(holds).some(Boolean));
 
     toggle?.addEventListener("click", () => {
       holds.asked = false;
-      setPaused(!paused);
+      holds.userPaused = !paused;
+      settle();
     });
-    const settle = () => setPaused(Object.values(holds).some(Boolean));
 
     motion.addEventListener("change", (event) => {
       holds.motion = event.matches;
@@ -300,7 +313,7 @@ const panels = await slotContent(Astro.slots);
       settle();
     });
     tabs.addEventListener("focusout", (event) => {
-      if (tabs.contains(event.relatedTarget as Node)) {
+      if (event.relatedTarget instanceof Node && tabs.contains(event.relatedTarget)) {
         return;
       }
       holds.focus = false;

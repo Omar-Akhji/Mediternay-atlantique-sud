@@ -92,7 +92,7 @@ export function localizePath(path: string, locale: Locale): string {
 }
 
 /** Build reciprocal `hreflang` + `x-default` alternates for a localized page URL. */
-export function buildAlternates(pathname: string, site: URL | undefined): AlternateLocale[] {
+export function buildAlternates(pathname: string, site?: URL): AlternateLocale[] {
   const origin = site ?? new URL(SITE_URL);
   const barePath = stripLocalePrefix(pathname);
 

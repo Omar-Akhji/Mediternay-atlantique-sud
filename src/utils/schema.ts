@@ -20,7 +20,7 @@ export function absoluteUrl(path: string, site?: URL): string {
 
 /** WebSite JSON-LD linked to the primary TravelAgency entity. */
 export function buildWebsiteSchema(
-  locale: Locale,
+  inLanguage: Locale,
   localizedHomePath: string,
   site?: URL,
 ): Record<string, unknown> {
@@ -30,7 +30,7 @@ export function buildWebsiteSchema(
     "@id": `${rootHomeUrl}#website`,
     name: SITE_NAME,
     url: absoluteUrl(localizedHomePath, site),
-    inLanguage: locale,
+    inLanguage,
     publisher: { "@id": `${rootHomeUrl}#travel-agency` },
   };
 }
@@ -87,13 +87,15 @@ export function buildTravelAgencySchema(site?: URL): Record<string, unknown> {
 }
 
 /** Private Transfer Service JSON-LD matching visible per-vehicle EUR tariffs on /transfers. */
-export function buildTransferServiceSchema(options: {
-  routes: readonly { route: string; distance: string; duration: string; sedanEur: number }[];
-  locale: Locale;
-  transfersPath: string;
-  site?: URL | undefined;
-}): Record<string, unknown> {
-  const { routes, locale, transfersPath, site } = options;
+export function buildTransferServiceSchema(
+  options: {
+    routes: readonly { route: string; distance: string; duration: string; sedanEur: number }[];
+    inLanguage: Locale;
+    transfersPath: string;
+  },
+  site?: URL,
+): Record<string, unknown> {
+  const { routes, inLanguage, transfersPath } = options;
   const homeUrl = absoluteUrl("/", site);
   const serviceUrl = absoluteUrl(transfersPath, site);
   return {
@@ -101,7 +103,7 @@ export function buildTransferServiceSchema(options: {
     name: "Private Morocco Airport & Inter-City Chauffeur Transfers",
     serviceType: "Private Chauffeur Transfer",
     url: serviceUrl,
-    inLanguage: locale,
+    inLanguage,
     provider: { "@id": `${homeUrl}#travel-agency` },
     areaServed: { "@type": "Country", name: "Morocco" },
     hasOfferCatalog: {
@@ -124,7 +126,7 @@ export function buildTransferServiceSchema(options: {
 
 /** BreadcrumbList JSON-LD for multi-tier navigation hierarchy. */
 export function buildBreadcrumbSchema(
-  items: BreadcrumbItem[],
+  items: readonly BreadcrumbItem[],
   site?: URL,
 ): Record<string, unknown> {
   return {
@@ -141,7 +143,7 @@ export function buildBreadcrumbSchema(
 /** ItemList JSON-LD for catalog and gateway collection pages. */
 export function buildItemListSchema(
   name: string,
-  items: { name: string; path: string }[],
+  items: readonly { name: string; path: string }[],
   site?: URL,
 ): Record<string, unknown> {
   return {
