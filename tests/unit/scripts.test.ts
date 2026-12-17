@@ -8,15 +8,19 @@ import {
   resolveConsentMode,
   writeConsent,
 } from "@/scripts/cookie-consent.ts";
+import { initFooterStack } from "@/scripts/footer-stack.ts";
 import { initLegalPrint } from "@/scripts/legal-print.ts";
+import { initMarqueeVelocity } from "@/scripts/marquee-velocity.ts";
 import { initNavIndicators } from "@/scripts/nav-indicator.ts";
+import { initParallax } from "@/scripts/parallax.ts";
 import { initScrollAnimations } from "@/scripts/scroll-animate.ts";
+import { createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
 import { initScrollProgress } from "@/scripts/scroll-progress.ts";
-import { initScrollStack } from "@/scripts/scroll-stack.ts";
 import {
   clamp,
   getSlotPose,
   getSnakeLag,
+  initSnakeGrid,
   lerp,
   parsePx,
   resolveCardStateName,
@@ -141,7 +145,25 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
       initScrollProgress();
     }).not.toThrow();
     expect(() => {
-      initScrollStack();
+      initFooterStack();
+    }).not.toThrow();
+    expect(() => {
+      initMarqueeVelocity();
+    }).not.toThrow();
+    expect(() => {
+      initParallax();
+    }).not.toThrow();
+    expect(() => {
+      initSnakeGrid();
+    }).not.toThrow();
+    expect(isReducedMotionPreferred()).toBe(false);
+    const noopLoop = createScrollLoop({
+      collect: () => 0,
+      reset: () => {},
+      step: () => false,
+    });
+    expect(() => {
+      noopLoop();
     }).not.toThrow();
   });
 

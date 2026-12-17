@@ -1,12 +1,13 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import BookOpenIcon from "@/components/icons/BookOpenIcon.astro";
-import CompassIcon from "@/components/icons/CompassIcon.astro";
-import ExcursionsIcon from "@/components/icons/ExcursionsIcon.astro";
-import HomeIcon from "@/components/icons/HomeIcon.astro";
-import PointOnMapIcon from "@/components/icons/PointOnMapIcon.astro";
-import RouteIcon from "@/components/icons/RouteIcon.astro";
+import bookOpenIcon from "@/assets/icons/book-open.svg";
+import compassIcon from "@/assets/icons/compass.svg";
+import excursionsIcon from "@/assets/icons/excursions.svg";
+import homeIcon from "@/assets/icons/home.svg";
+import pointOnMapIcon from "@/assets/icons/point-on-map.svg";
+import routeIcon from "@/assets/icons/route.svg";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"nav"> {
@@ -70,17 +71,47 @@ const DOCK_ITEMS = [
                 />
               )}
 
-              {item.icon === "home" && <HomeIcon class="mobile-dock_icon" />}
+              {item.icon === "home" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={homeIcon}
+                />
+              )}
 
-              {item.icon === "tours" && <CompassIcon class="mobile-dock_icon" />}
+              {item.icon === "tours" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={compassIcon}
+                />
+              )}
 
-              {item.icon === "destinations" && <PointOnMapIcon class="mobile-dock_icon" />}
+              {item.icon === "destinations" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={pointOnMapIcon}
+                />
+              )}
 
-              {item.icon === "excursions" && <ExcursionsIcon class="mobile-dock_icon" />}
+              {item.icon === "excursions" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={excursionsIcon}
+                />
+              )}
 
-              {item.icon === "blog" && <BookOpenIcon class="mobile-dock_icon" />}
+              {item.icon === "blog" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={bookOpenIcon}
+                />
+              )}
 
-              {item.icon === "custom" && <RouteIcon class="mobile-dock_icon" />}
+              {item.icon === "custom" && (
+                <Icon
+                  class="mobile-dock_icon"
+                  src={routeIcon}
+                />
+              )}
 
               {active && <span class="mobile-dock_label">{item.label}</span>}
             </a>

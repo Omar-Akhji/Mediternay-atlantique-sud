@@ -1,8 +1,9 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
-import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
+import arrowDownIcon from "@/assets/icons/arrow.svg";
+import arrowUpIcon from "@/assets/icons/arrow-up.svg";
 import Heading from "@/components/typography/Heading.astro";
 import { slotContent } from "@/utils/slots.ts";
 
@@ -44,8 +45,16 @@ const content = await slotContent(Astro.slots);
       >
         {heading}
       </Heading>
-      <AltArrowDownIcon class="icon small accordion_icon accordion_icon-down" />
-      <AltArrowUpIcon class="icon small accordion_icon accordion_icon-up" />
+      <Icon
+        class="accordion_icon accordion_icon-down"
+        src={arrowDownIcon}
+        variant="small"
+      />
+      <Icon
+        class="accordion_icon accordion_icon-up"
+        src={arrowUpIcon}
+        variant="small"
+      />
     </summary>
 
     <div class="accordion_body margin-trim">

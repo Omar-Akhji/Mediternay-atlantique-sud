@@ -1,8 +1,9 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
-import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
+import arrowDownIcon from "@/assets/icons/arrow.svg";
+import arrowUpIcon from "@/assets/icons/arrow-up.svg";
 import { slotContent } from "@/utils/slots.ts";
 
 type Props = HTMLAttributes<"div"> & {
@@ -26,8 +27,16 @@ const content = await slotContent(Astro.slots);
   >
     <summary class="dropdown_toggle">
       <span class="dropdown_label text-style-trim">{label}</span>
-      <AltArrowDownIcon class="icon small dropdown_icon dropdown_icon-down" />
-      <AltArrowUpIcon class="icon small dropdown_icon dropdown_icon-up" />
+      <Icon
+        class="dropdown_icon dropdown_icon-down"
+        src={arrowDownIcon}
+        variant="small"
+      />
+      <Icon
+        class="dropdown_icon dropdown_icon-up"
+        src={arrowUpIcon}
+        variant="small"
+      />
     </summary>
 
     <div class="dropdown_content">

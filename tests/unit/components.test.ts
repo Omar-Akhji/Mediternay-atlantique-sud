@@ -215,7 +215,8 @@ describe("Astro Container API component rendering", () => {
     const hiddenHtml = await container.renderToString(GoldenSpiralShowcase, {
       props: { render: false, destinations: sampleDestinations },
     });
-    expect(hiddenHtml.trim()).toBe("");
+    expect(hiddenHtml).not.toContain("data-snake-grid");
+    expect(hiddenHtml).not.toContain("data-snake-card");
   });
 
   it("renders Nav hero variant with /blog link and ChecklistCard in both items and rows modes", async () => {

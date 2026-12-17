@@ -1,7 +1,8 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import CheckIcon from "@/components/icons/CheckIcon.astro";
+import checkIcon from "@/assets/icons/check.svg";
 import { resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -116,7 +117,10 @@ const hasTable = included.length > 0 || excluded.length > 0;
                   >
                     {included.map((item) => (
                       <li class="trip-folio_item">
-                        <CheckIcon class="trip-folio_mark" />
+                        <Icon
+                          class="trip-folio_mark"
+                          src={checkIcon}
+                        />
                         <span class="trip-folio_text">{item}</span>
                       </li>
                     ))}

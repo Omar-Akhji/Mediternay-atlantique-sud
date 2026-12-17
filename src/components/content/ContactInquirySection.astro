@@ -1,15 +1,16 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import Button from "@/components/Button.astro";
 import Form from "@/components/form/Form.astro";
-import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
-import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
-import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
-import CompassIcon from "@/components/icons/CompassIcon.astro";
-import LetterIcon from "@/components/icons/LetterIcon.astro";
-import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
+import arrowDownIcon from "@/assets/icons/arrow.svg";
+import arrowUpIcon from "@/assets/icons/arrow-up.svg";
+import clockCircleIcon from "@/assets/icons/clock-circle.svg";
+import compassIcon from "@/assets/icons/compass.svg";
+import letterIcon from "@/assets/icons/letter.svg";
+import smartphoneIcon from "@/assets/icons/smartphone.svg";
+import whatsAppIcon from "@/assets/icons/whatsapp.svg";
 import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
 import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -117,8 +118,16 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
                       <option value={topic}>{topic}</option>
                     ))}
                   </select>
-                  <AltArrowDownIcon class="icon small contact-form_select-mark contact-form_select-mark-down" />
-                  <AltArrowUpIcon class="icon small contact-form_select-mark contact-form_select-mark-up" />
+                  <Icon
+                    class="contact-form_select-mark contact-form_select-mark-down"
+                    src={arrowDownIcon}
+                    variant="small"
+                  />
+                  <Icon
+                    class="contact-form_select-mark contact-form_select-mark-up"
+                    src={arrowUpIcon}
+                    variant="small"
+                  />
                 </span>
               </label>
               <label class="contact-form_field">
@@ -174,7 +183,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
               aria-hidden="true"
               class="contact-section_stamp"
             >
-              <CompassIcon />
+              <Icon src={compassIcon} />
             </div>
           </div>
 
@@ -203,7 +212,10 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
                 href={BUSINESS_INFO.phoneHref}
               >
                 <span class="contact-section_tile-head">
-                  <SmartphoneIcon class="contact-section_tile-icon" />
+                  <Icon
+                    class="contact-section_tile-icon"
+                    src={smartphoneIcon}
+                  />
                   <span class="contact-section_tile-label">{copy.phoneLabel}</span>
                 </span>
                 <span class="contact-section_tile-value">
@@ -218,7 +230,10 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
                 target="_blank"
               >
                 <span class="contact-section_tile-head">
-                  <WhatsAppIcon class="contact-section_tile-icon" />
+                  <Icon
+                    class="contact-section_tile-icon"
+                    src={whatsAppIcon}
+                  />
                   <span class="contact-section_tile-label">{t.footer.whatsappLabel}</span>
                 </span>
                 <span class="contact-section_tile-value">
@@ -232,7 +247,10 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
               href={`mailto:${BUSINESS_INFO.email}`}
             >
               <span class="contact-section_tile-head">
-                <LetterIcon class="contact-section_tile-icon" />
+                <Icon
+                  class="contact-section_tile-icon"
+                  src={letterIcon}
+                />
                 <span class="contact-section_tile-label">{copy.emailLabel}</span>
               </span>
               <span class="contact-section_tile-value contact-section_tile-email">
@@ -242,7 +260,10 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
 
             <div class="contact-section_office">
               <div class="contact-section_office-row">
-                <ClockCircleIcon class="contact-section_office-icon" />
+                <Icon
+                  class="contact-section_office-icon"
+                  src={clockCircleIcon}
+                />
                 <div class="contact-section_office-body">
                   <span class="contact-section_tile-label">{copy.deskHours}</span>
                   <span class="contact-section_office-value">{t.site.hoursDisplay}</span>

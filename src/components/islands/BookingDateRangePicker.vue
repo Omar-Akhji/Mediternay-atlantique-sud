@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
-import { LOCALE_META, type Locale } from "@/i18n/config.ts";
+import { formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { diffDays, formatDotDate, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
 
 interface Props {
+  copy: TranslationDictionary["datePicker"];
   describedBy?: string;
   endDate?: string;
   invalid?: boolean;
@@ -364,14 +366,14 @@ defineExpose({
           />
         </svg>
         <span class="date-picker_trigger-value">
-          {{ triggerText || "Select travel dates" }}
+          {{ triggerText || copy.placeholder }}
         </span>
       </span>
       <span
         v-if="savedNightsCount > 0"
         class="date-picker_trigger-badge"
       >
-        {{ savedNightsCount }} {{ savedNightsCount === 1 ? "night" : "nights" }}
+        {{ formatPlural(locale, savedNightsCount, copy.nightsCount) }}
       </span>
     </button>
 
@@ -382,16 +384,16 @@ defineExpose({
       tabindex="-1"
       class="date-picker_popover theme-light"
       role="dialog"
-      aria-label="Select your travel dates"
+      :aria-label="copy.dialogAria"
       @toggle="handleToggle"
     >
       <div class="date-picker_shell">
-        <!-- Mobile Sheet Header & Floating Start/End Inputs (matches CALENDAR.webp shape) -->
+        <!-- Mobile sheet header and start/end date fields -->
         <div class="date-picker_mobile-head">
           <button
             type="button"
             class="date-picker_grabber-btn"
-            aria-label="Close calendar"
+            :aria-label="copy.closeAria"
             @click="closePopover"
           >
             <span
@@ -400,7 +402,7 @@ defineExpose({
             />
           </button>
 
-          <p class="date-picker_mobile-title">Select your travel dates</p>
+          <p class="date-picker_mobile-title">{{ copy.mobileTitle }}</p>
 
           <div class="date-picker_fields">
             <button
@@ -409,7 +411,7 @@ defineExpose({
               :class="{ 'is-active': activeField === 'start', 'is-filled': Boolean(draftStart) }"
               @click="activeField = 'start'"
             >
-              <span class="date-picker_field-label">Start date</span>
+              <span class="date-picker_field-label">{{ copy.startDateLabel }}</span>
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
@@ -433,7 +435,7 @@ defineExpose({
               :class="{ 'is-active': activeField === 'end', 'is-filled': Boolean(draftEnd) }"
               @click="activeField = 'end'"
             >
-              <span class="date-picker_field-label">End date</span>
+              <span class="date-picker_field-label">{{ copy.endDateLabel }}</span>
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
@@ -480,7 +482,7 @@ defineExpose({
                 type="button"
                 class="date-picker_nav-btn"
                 :disabled="!canShiftPrev"
-                aria-label="Previous month"
+                :aria-label="copy.prevMonthAria"
                 @click="shiftMonth(-1)"
               >
                 <svg
@@ -507,7 +509,7 @@ defineExpose({
                 v-if="idx === 1"
                 type="button"
                 class="date-picker_nav-btn"
-                aria-label="Next month"
+                :aria-label="copy.nextMonthAria"
                 @click="shiftMonth(1)"
               >
                 <svg
@@ -596,7 +598,7 @@ defineExpose({
                   type="button"
                   class="date-picker_nav-btn is-compact"
                   :disabled="!canShiftPrev"
-                  aria-label="Previous month"
+                  :aria-label="copy.prevMonthAria"
                   @click="shiftMonth(-1)"
                 >
                   <svg
@@ -614,7 +616,7 @@ defineExpose({
                 <button
                   type="button"
                   class="date-picker_nav-btn is-compact"
-                  aria-label="Next month"
+                  :aria-label="copy.nextMonthAria"
                   @click="shiftMonth(1)"
                 >
                   <svg
@@ -672,7 +674,7 @@ defineExpose({
               :class="{ 'is-active': activeField === 'start', 'is-filled': Boolean(draftStart) }"
               @click="activeField = 'start'"
             >
-              <span class="date-picker_field-label">Start date</span>
+              <span class="date-picker_field-label">{{ copy.startDateLabel }}</span>
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
@@ -696,7 +698,7 @@ defineExpose({
               :class="{ 'is-active': activeField === 'end', 'is-filled': Boolean(draftEnd) }"
               @click="activeField = 'end'"
             >
-              <span class="date-picker_field-label">End date</span>
+              <span class="date-picker_field-label">{{ copy.endDateLabel }}</span>
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
@@ -721,7 +723,7 @@ defineExpose({
               class="date-picker_nights-meta"
               aria-live="polite"
             >
-              {{ nightsCount }} {{ nightsCount === 1 ? "night" : "nights" }}
+              {{ formatPlural(locale, nightsCount, copy.nightsCount) }}
             </span>
             <button
               v-if="draftStart"
@@ -729,7 +731,7 @@ defineExpose({
               class="date-picker_clear-btn"
               @click="clearSelection"
             >
-              Clear
+              {{ copy.clearLabel }}
             </button>
             <button
               type="button"
@@ -737,7 +739,7 @@ defineExpose({
               :disabled="!draftStart && !props.startDate"
               @click="saveDates"
             >
-              Save dates
+              {{ copy.saveLabel }}
             </button>
           </div>
         </div>
@@ -884,7 +886,7 @@ defineExpose({
     }
   }
 
-  /* Mobile Sheet Header (matches CALENDAR.webp shape: centered grabber, clean title, slim Start/End boxes, borderless weekday row) */
+  /* Mobile sheet header: centered grabber, title, start/end boxes, borderless weekday row */
   .date-picker_mobile-head {
     display: flex;
     flex-direction: column;

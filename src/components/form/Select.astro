@@ -1,8 +1,9 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import AltArrowDownIcon from "@/components/icons/AltArrowDownIcon.astro";
-import AltArrowUpIcon from "@/components/icons/AltArrowUpIcon.astro";
+import arrowDownIcon from "@/assets/icons/arrow.svg";
+import arrowUpIcon from "@/assets/icons/arrow-up.svg";
 import { slug } from "@/utils/slug.ts";
 
 type SelectOption = string | { value: string; label: string };
@@ -199,8 +200,16 @@ const text = label ?? wording.label;
           </option>
         ))}
       </select>
-      <AltArrowDownIcon class="icon small form-select_mark form-select_mark-down" />
-      <AltArrowUpIcon class="icon small form-select_mark form-select_mark-up" />
+      <Icon
+        class="form-select_mark form-select_mark-down"
+        src={arrowDownIcon}
+        variant="small"
+      />
+      <Icon
+        class="form-select_mark form-select_mark-up"
+        src={arrowUpIcon}
+        variant="small"
+      />
     </span>
   </label>
 )}

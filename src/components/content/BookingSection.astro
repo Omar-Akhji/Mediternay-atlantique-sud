@@ -1,9 +1,10 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
-import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
-import TripAdvisorSealIcon from "@/components/icons/TripAdvisorSealIcon.astro";
+import arrowRightIcon from "@/assets/icons/arrow-right.svg";
+import arrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import tripAdvisorSealIcon from "@/assets/icons/tripadvisor-seal.svg";
 import BookingModal from "@/components/islands/BookingModal.vue";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -31,6 +32,7 @@ const aside = t.bookingAside;
       <BookingModal
         client:visible={{ rootMargin: "200px" }}
         copy={t.bookingModal}
+        datePickerCopy={t.datePicker}
         initialDestination={destination}
         inline
         {locale}
@@ -52,7 +54,7 @@ const aside = t.bookingAside;
           </div>
 
           <div class="booking-section_seal">
-            <TripAdvisorSealIcon />
+            <Icon src={tripAdvisorSealIcon} />
           </div>
 
           <div class="booking-section_rating">
@@ -93,8 +95,14 @@ const aside = t.bookingAside;
             class="button_badge"
           >
             <span class="button_arrows">
-              <ArrowUpRightIcon class="button_arrow button_arrow-default" />
-              <ArrowRightIcon class="button_arrow button_arrow-hover" />
+              <Icon
+                class="button_arrow button_arrow-default"
+                src={arrowUpRightIcon}
+              />
+              <Icon
+                class="button_arrow button_arrow-hover"
+                src={arrowRightIcon}
+              />
             </span>
           </span>
         </a>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import closeIconUrl from "@/assets/icons/close.svg?url";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
@@ -9,6 +10,7 @@ import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
   copy: TranslationDictionary["bookingModal"];
+  datePickerCopy: TranslationDictionary["datePicker"];
   initialDestination?: string;
   inline?: boolean;
   locale?: Locale;
@@ -233,17 +235,13 @@ onBeforeUnmount(() => {
           :aria-label="copy.closeAria"
           @click="emit('close')"
         >
-          <svg
-            viewBox="0 0 24 24"
+          <img
+            :src="closeIconUrl"
+            alt=""
             aria-hidden="true"
-          >
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-            />
-          </svg>
+            width="24"
+            height="24"
+          />
         </button>
       </div>
 
@@ -389,6 +387,7 @@ onBeforeUnmount(() => {
                 ref="dateTriggerRef"
                 v-model:start-date="date"
                 v-model:end-date="endDate"
+                :copy="props.datePickerCopy"
                 :locale="props.locale"
                 :popover-id="datePopoverId"
                 :label-id="dateLabelId"
@@ -543,7 +542,7 @@ onBeforeUnmount(() => {
     }
   }
 
-  .booking-modal_close svg {
+  .booking-modal_close img {
     width: 1.125rem;
     height: 1.125rem;
   }

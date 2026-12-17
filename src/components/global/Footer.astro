@@ -1,12 +1,13 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import Button from "@/components/Button.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
-import ClockCircleIcon from "@/components/icons/ClockCircleIcon.astro";
-import CompassIcon from "@/components/icons/CompassIcon.astro";
-import LetterIcon from "@/components/icons/LetterIcon.astro";
-import SmartphoneIcon from "@/components/icons/SmartphoneIcon.astro";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
+import clockCircleIcon from "@/assets/icons/clock-circle.svg";
+import compassIcon from "@/assets/icons/compass.svg";
+import letterIcon from "@/assets/icons/letter.svg";
+import smartphoneIcon from "@/assets/icons/smartphone.svg";
+import whatsAppIcon from "@/assets/icons/whatsapp.svg";
 import Img from "@/components/media/Img.astro";
 import { BUSINESS_INFO, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
@@ -142,28 +143,28 @@ const primaryFooterGroups = [
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <WhatsAppIcon />
+                    <Icon src={whatsAppIcon} />
                   </a>
                   <a
                     aria-label={`${t.nav.contact}: ${BUSINESS_INFO.email}`}
                     class="footer_channel-btn"
                     href={`mailto:${BUSINESS_INFO.email}`}
                   >
-                    <LetterIcon />
+                    <Icon src={letterIcon} />
                   </a>
                   <a
                     aria-label={`${t.nav.contact}: ${BUSINESS_INFO.phoneDisplay}`}
                     class="footer_channel-btn"
                     href={BUSINESS_INFO.phoneHref}
                   >
-                    <SmartphoneIcon />
+                    <Icon src={smartphoneIcon} />
                   </a>
                   <a
                     aria-label={t.footer.planCustomTrip}
                     class="footer_channel-btn"
                     href={`${localizePath("/contact", locale)}#custom-trip-planner`}
                   >
-                    <CompassIcon />
+                    <Icon src={compassIcon} />
                   </a>
                 </nav>
               </div>
@@ -212,7 +213,7 @@ const primaryFooterGroups = [
                       aria-hidden="true"
                       class="footer_contact-icon"
                     >
-                      <SmartphoneIcon />
+                      <Icon src={smartphoneIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
                       <bdi>{BUSINESS_INFO.phoneDisplay}</bdi>
@@ -229,7 +230,7 @@ const primaryFooterGroups = [
                       aria-hidden="true"
                       class="footer_contact-icon"
                     >
-                      <LetterIcon />
+                      <Icon src={letterIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
                       <bdi>{BUSINESS_INFO.email}</bdi>
@@ -248,7 +249,7 @@ const primaryFooterGroups = [
                       aria-hidden="true"
                       class="footer_contact-icon"
                     >
-                      <ClockCircleIcon />
+                      <Icon src={clockCircleIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
                       {t.footer.whatsappLabel} ({t.site.hoursDisplay})
@@ -348,6 +349,8 @@ const primaryFooterGroups = [
   </footer>
 )}
 
+<script src="../../scripts/footer-stack.ts"></script>
+
 <script>
   const yearEl = document.querySelector<HTMLTimeElement>("#year");
   if (yearEl) {
@@ -433,6 +436,7 @@ const primaryFooterGroups = [
 
       @media (width >= 64rem) and (height >= 36rem) {
         transform: scale(calc(1 - var(--_stack) * 0.06));
+
         /* Blur and fade the CTA as the footer card stacks over it, so it never reads through the wordmark. */
         filter: blur(calc(var(--_stack) * 0.75rem));
         opacity: calc(1 - var(--_stack) * 0.9);
@@ -830,14 +834,14 @@ const primaryFooterGroups = [
     .footer_wordmark-text {
       display: block;
       font-family: var(--primary-family);
-      font-size: 17.5cqi;
+      font-size: clamp(3.5rem, calc(1rem + 13.5vw), 14rem);
       font-weight: var(--primary-bold);
       letter-spacing: -0.045em;
       line-height: 0.9;
       text-align: center;
       white-space: nowrap;
       color: color-mix(in oklch, var(--sahara-400) 60%, transparent);
-      mask-image: linear-gradient(to bottom, black 55%, rgb(0 0 0 / 0.45) 100%);
+      mask-image: linear-gradient(to bottom, rgb(0 0 0) 55%, rgb(0 0 0 / 0.45) 100%);
     }
 
     .footer_cookie-btn {

@@ -414,6 +414,122 @@ const fleetShowcaseSchema = z.object({
   viewFront: nonEmpty,
   viewSide: nonEmpty,
   viewCabin: nonEmpty,
+  scrollHint: nonEmpty,
+  stage2Title: nonEmpty,
+  stage3Title: nonEmpty,
+  reserveCta: nonEmpty,
+});
+
+const formUiSchema = z.object({
+  copied: nonEmpty,
+  copyBrief: nonEmpty,
+  editDetails: nonEmpty,
+  errorFallback: nonEmpty,
+  openEmail: nonEmpty,
+  openWhatsapp: nonEmpty,
+  successFallback: nonEmpty,
+});
+
+const datePickerSchema = z.object({
+  placeholder: nonEmpty,
+  dialogAria: nonEmpty,
+  closeAria: nonEmpty,
+  mobileTitle: nonEmpty,
+  startDateLabel: nonEmpty,
+  endDateLabel: nonEmpty,
+  prevMonthAria: nonEmpty,
+  nextMonthAria: nonEmpty,
+  clearLabel: nonEmpty,
+  saveLabel: nonEmpty,
+  nightsCount: pluralFormsSchema,
+});
+
+const tripWizardSchema = z.object({
+  stepLabels: nonEmptyList.length(4),
+  step1Legend: nonEmpty,
+  step2Legend: nonEmpty,
+  step3Legend: nonEmpty,
+  step4Legend: nonEmpty,
+  backLabel: nonEmpty,
+  continueLabel: nonEmpty,
+  submitLabel: nonEmpty,
+  summaryTitle: nonEmpty,
+  emailBriefCta: nonEmpty,
+  whatsappCta: nonEmpty,
+  openEmailCta: nonEmpty,
+  copyBriefLabel: nonEmpty,
+  copiedLabel: nonEmpty,
+  editRouteLabel: nonEmpty,
+  flexibleDates: nonEmpty,
+  errName: nonEmpty,
+  errEmail: nonEmpty,
+  daysCount: pluralFormsSchema,
+  travelersCount: pluralFormsSchema,
+});
+
+const faqPageSchema = z.object({
+  breadcrumb: nonEmpty,
+  ctaContact: nonEmpty,
+  ctaTours: nonEmpty,
+  description: nonEmpty,
+  kicker: nonEmpty,
+  metaDescription: nonEmpty,
+  metaTitle: nonEmpty,
+  nextHeading: nonEmpty,
+  nextLead: nonEmpty,
+  title: nonEmpty,
+});
+
+const aboutPageSchema = z.object({
+  breadcrumb: nonEmpty,
+  ctaContact: nonEmpty,
+  ctaFaq: nonEmpty,
+  ctaTours: nonEmpty,
+  description: nonEmpty,
+  howEyebrow: nonEmpty,
+  howHeading: nonEmpty,
+  howParagraphs: nonEmptyList.min(2),
+  kicker: nonEmpty,
+  metaDescription: nonEmpty,
+  metaTitle: nonEmpty,
+  methodEyebrow: nonEmpty,
+  methodHeading: nonEmpty,
+  methodItems: nonEmptyList.min(3),
+  methodParagraphs: nonEmptyList.min(2),
+  operatorCaption: nonEmpty,
+  operatorEyebrow: nonEmpty,
+  operatorHeaders: nonEmptyList.length(2),
+  operatorHeading: nonEmpty,
+  operatorLabels: z.object({
+    category: nonEmpty,
+    dataProtection: nonEmpty,
+    entity: nonEmpty,
+    headquarters: nonEmpty,
+    hours: nonEmpty,
+    languages: nonEmpty,
+    license: nonEmpty,
+    register: nonEmpty,
+  }),
+  operatorValues: z.object({ hours: nonEmpty, languages: nonEmpty }),
+  standardsHeading: nonEmpty,
+  title: nonEmpty,
+});
+
+const transfersFormSchema = z.object({
+  cardEyebrow: nonEmpty,
+  cardHeading: nonEmpty,
+  cardText: nonEmpty,
+  corridorLabel: nonEmpty,
+  dateLabel: nonEmpty,
+  emailLabel: nonEmpty,
+  headers: nonEmptyList.length(5),
+  nameLabel: nonEmpty,
+  notesLabel: nonEmpty,
+  notesPlaceholder: nonEmpty,
+  otherRoute: nonEmpty,
+  phoneLabel: nonEmpty,
+  quoteIntro: nonEmpty,
+  submitLabel: nonEmpty,
 });
 
 export const translationDictionarySchema = z.object({
@@ -430,6 +546,12 @@ export const translationDictionarySchema = z.object({
   bookingAside: bookingAsideSchema,
   contactDesk: contactDeskSchema,
   fleetShowcase: fleetShowcaseSchema,
+  formUi: formUiSchema,
+  datePicker: datePickerSchema,
+  tripWizard: tripWizardSchema,
+  faqPage: faqPageSchema,
+  aboutPage: aboutPageSchema,
+  transfersForm: transfersFormSchema,
 });
 
 export type HeroSlideTranslation = z.infer<typeof heroSlideTranslationSchema>;

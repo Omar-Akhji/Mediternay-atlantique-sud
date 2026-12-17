@@ -452,6 +452,140 @@
     "stageCabin": "Inside Cabin",
     "viewFront": "Front 3/4 Studio",
     "viewSide": "Turned Rear-Side Profile",
-    "viewCabin": "6-Seat Perforated Leather Lounge"
+    "viewCabin": "6-Seat Perforated Leather Lounge",
+    "scrollHint": "Scroll to turn & step inside",
+    "stage2Title": "Built for long Moroccan corridors",
+    "stage3Title": "Step inside the passenger lounge",
+    "reserveCta": "Reserve This Vehicle"
+  },
+  "formUi": {
+    "copied": "Brief copied",
+    "copyBrief": "Copy Brief Text",
+    "editDetails": "Edit details",
+    "errorFallback": "Could not prepare your request. Please check the fields and try again.",
+    "openEmail": "Open in Email Client",
+    "openWhatsapp": "Send via WhatsApp",
+    "successFallback": "Your inquiry brief is ready. Send it to our Marrakech desk via Email or WhatsApp, or copy the text below."
+  },
+  "datePicker": {
+    "placeholder": "Select travel dates",
+    "dialogAria": "Select your travel dates",
+    "closeAria": "Close calendar",
+    "mobileTitle": "Select your travel dates",
+    "startDateLabel": "Start date",
+    "endDateLabel": "End date",
+    "prevMonthAria": "Previous month",
+    "nextMonthAria": "Next month",
+    "clearLabel": "Clear",
+    "saveLabel": "Save dates",
+    "nightsCount": { "one": "{count} night", "other": "{count} nights" }
+  },
+  "tripWizard": {
+    "stepLabels": ["Regions", "Dates & group", "Stay & pace", "Contact"],
+    "step1Legend": "Which regions belong on your route?",
+    "step2Legend": "Duration, group size, and dates",
+    "step3Legend": "Stay tier and travel priorities",
+    "step4Legend": "Where should we send your route brief?",
+    "backLabel": "Back",
+    "continueLabel": "Continue",
+    "submitLabel": "Prepare email brief",
+    "summaryTitle": "Private route estimate",
+    "emailBriefCta": "Email this brief",
+    "whatsappCta": "Or share directly on WhatsApp",
+    "openEmailCta": "Open in email client",
+    "copyBriefLabel": "Copy brief",
+    "copiedLabel": "Brief copied",
+    "editRouteLabel": "Edit route",
+    "flexibleDates": "Flexible dates",
+    "errName": "Enter your full name before preparing your proposal.",
+    "errEmail": "Enter a valid email address so we can reply with a quote.",
+    "daysCount": { "one": "{count} day", "other": "{count} days" },
+    "travelersCount": {
+      "one": "{count} traveler",
+      "other": "{count} travelers"
+    }
+  },
+  "faqPage": {
+    "breadcrumb": "FAQ",
+    "metaTitle": "Morocco Private Tours FAQ",
+    "metaDescription": "Clear answers on booking private Morocco tours, EUR pricing, deposits, best seasons for the Sahara and coasts, licensed vehicles, visas, ATMs, and packing.",
+    "kicker": "Traveler planning answers",
+    "title": "Morocco travel & booking FAQ",
+    "description": "Direct answers on private route customization, EUR tariffs, cancellation rules, licensed transport, visas, local cash, and desert packing.",
+    "nextHeading": "Still comparing dates or routes?",
+    "nextLead": "Send your arrival city, travel window, and group size to our Marrakech desk for a written day-by-day EUR estimate.",
+    "ctaContact": "Ask Our Marrakech Desk",
+    "ctaTours": "Browse All 9 Tours"
+  },
+  "aboutPage": {
+    "breadcrumb": "About",
+    "metaTitle": "About Mediterany Atlantic Sud | Local Operator",
+    "metaDescription": "Direct Moroccan ground operator in Marrakech planning private tours, day excursions, and licensed chauffeur transfers from Tangier to the Sahara.",
+    "kicker": "Direct Moroccan ground operator",
+    "title": "About Mediterany Atlantic Sud",
+    "description": "We plan and operate private overland routes directly from Marrakech with licensed vehicles, realistic driving schedules, and written EUR tariffs.",
+    "howEyebrow": "Who we are",
+    "howHeading": "One local planning desk from Tangier to the Sahara",
+    "howParagraphs": [
+      "Mediterany Atlantic Sud S.A.R.L. operates private road itineraries, single-day excursions, and inter-city transfers across Morocco with no overseas broker layer. When you send dates and your arrival city, the same Marrakech desk coordinates your vehicle, bilingual driver, medina riads, desert camp, and state-certified city guides.",
+      "Every published route states realistic driving hours, mountain pass timings, and seasonal weather realities before you commit. You receive an itemized written EUR proposal showing transport, accommodations, included dinners, and local taxes up front."
+    ],
+    "standardsHeading": "Operating & evidence standards",
+    "methodEyebrow": "How routes are verified",
+    "methodHeading": "First-hand road logs, licensed fleet standards, and honest disclosures",
+    "methodParagraphs": [
+      "Every driving estimate on this site reflects real Moroccan road conditions across the High Atlas Tizi n'Tichka pass, the Middle Atlas cedar corridor, and coastal highways rather than optimistic GPS times. We cap daily driving blocks so you reach medinas and desert camps before dark.",
+      "Before launch registration completes, our regulatory table below explicitly labels pending statutory numbers rather than printing placeholders as verified credentials. We publish zero invented testimonials or unverified star scores."
+    ],
+    "methodItems": [
+      "Road timings checked directly with local drivers across winter snow passes and summer heat",
+      "Ministry-licensed tourist vehicles with air conditioning, seatbelts, and child seats on request",
+      "State-certified local historians booked separately in Fes, Marrakech, Volubilis, and Tetouan",
+      "Written EUR quotes detailing private transport, lodging tier, half-board meals, and tourist tax",
+      "Zero forced commission stops at carpet or argan shops; artisan visits remain strictly optional"
+    ],
+    "operatorEyebrow": "Operator profile",
+    "operatorHeading": "Company facts & regulatory disclosure",
+    "operatorCaption": "Mediterany Atlantic Sud legal and operational profile",
+    "operatorHeaders": ["Detail", "Information"],
+    "operatorLabels": {
+      "entity": "Legal Entity",
+      "headquarters": "Headquarters",
+      "hours": "Operating Hours",
+      "languages": "Languages",
+      "category": "Category",
+      "license": "Ministry License",
+      "register": "Trade Register / ICE",
+      "dataProtection": "Data Protection"
+    },
+    "operatorValues": {
+      "hours": "Daily, 08:00 to 20:00 (GMT+1)",
+      "languages": "English, French, Spanish, German"
+    },
+    "ctaTours": "Browse Private Tours",
+    "ctaContact": "Plan a Custom Route",
+    "ctaFaq": "Read Travel FAQ"
+  },
+  "transfersForm": {
+    "cardEyebrow": "Zero Hidden Fees",
+    "cardHeading": "Flight Delay Protection Included",
+    "cardText": "We monitor real-time arrivals at CMN, RAK, TNG, FEZ, and AGA so your driver is waiting when you exit customs.",
+    "corridorLabel": "Preferred Corridor",
+    "dateLabel": "Pickup Date",
+    "emailLabel": "Email Address",
+    "headers": [
+      "Route",
+      "Duration / Distance",
+      "Executive Sedan / SUV (1–3 pax)",
+      "Mercedes V-Class (4–6 pax)",
+      "Highlights"
+    ],
+    "nameLabel": "Full Name",
+    "notesLabel": "Flight / Ferry Number, Passengers & Luggage Notes",
+    "notesPlaceholder": "e.g., Flight AT201 arriving 14:30, 3 travelers, 2 surfboards…",
+    "otherRoute": "Other Custom Route",
+    "phoneLabel": "WhatsApp / Phone",
+    "quoteIntro": "Include your flight or ferry number and luggage/surfboard count. We confirm fixed pricing and driver WhatsApp details before you land.",
+    "submitLabel": "Prepare Transfer Quote Request"
   }
 }

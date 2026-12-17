@@ -1,3 +1,5 @@
+import { createScrollLoop } from "./scroll-loop.ts";
+
 const DESKTOP_MIN_WIDTH = 1024;
 const SNAKE_MIN_HEIGHT = 672;
 const SNAKE_BEATS = 2;
@@ -312,3 +314,29 @@ export function bindSnakeInteractions(
     }
   }
 }
+
+const activeSnakeStates: SnakeGridState[] = [];
+
+/** Initialize the sticky Golden Ratio serpentine 2x2 grid stack on `[data-snake-grid]`. */
+export const initSnakeGrid = createScrollLoop({
+  collect(observe, signal) {
+    activeSnakeStates.length = 0;
+    activeSnakeStates.push(...collectSnakeStates());
+    for (const state of activeSnakeStates) {
+      observe(state.el, (visible) => {
+        state.visible = visible;
+      });
+    }
+    updateSnakeStates(activeSnakeStates, 1, true);
+    bindSnakeInteractions(activeSnakeStates, signal);
+    return activeSnakeStates.length;
+  },
+  reset() {
+    for (const state of activeSnakeStates) {
+      resetSnakeState(state);
+    }
+  },
+  step(alpha) {
+    return updateSnakeStates(activeSnakeStates, alpha);
+  },
+});

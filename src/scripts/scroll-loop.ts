@@ -1,0 +1,165 @@
+const MAX_DT_SECONDS = 0.05;
+const MS_PER_SECOND = 1000;
+const LERP_DECAY = 12;
+
+export interface ScrollLoopHooks {
+  readonly collect: (
+    observe: (el: HTMLElement, onVisible: (visible: boolean) => void) => void,
+    signal: AbortSignal,
+  ) => number;
+  readonly onScroll?: (scrollY: number, now: number) => void;
+  readonly reset: () => void;
+  readonly step: (alpha: number, dt: number) => boolean;
+}
+
+export function isReducedMotionPreferred(): boolean {
+  return (
+    typeof globalThis.matchMedia === "function"
+    && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/**
+ * Shared scroll-driven animation lifecycle (IntersectionObserver, rAF lerp, prefers-reduced-motion,
+ * and bfcache pagehide/pageshow recovery).
+ */
+export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
+  let lifecycleController: AbortController | null = null;
+  let motionController: AbortController | null = null;
+  let observer: IntersectionObserver | null = null;
+  let rafId = 0;
+  let lastFrameTime = 0;
+  const visibilityHandlers = new Map<HTMLElement, (visible: boolean) => void>();
+
+  function stepFrame(now: number): void {
+    rafId = 0;
+    const dt =
+      lastFrameTime ?
+        Math.min(MAX_DT_SECONDS, Math.max(0, (now - lastFrameTime) / MS_PER_SECOND))
+      : 0.016;
+    lastFrameTime = now;
+    const alpha = 1 - Math.exp(-LERP_DECAY * dt);
+
+    if (hooks.step(alpha, dt)) {
+      rafId = globalThis.requestAnimationFrame(stepFrame);
+    } else {
+      lastFrameTime = 0;
+    }
+  }
+
+  function schedule(): void {
+    if (rafId !== 0 || isReducedMotionPreferred()) {
+      return;
+    }
+    rafId = globalThis.requestAnimationFrame(stepFrame);
+  }
+
+  function cleanup(): void {
+    if (rafId !== 0) {
+      globalThis.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastFrameTime = 0;
+    observer?.disconnect();
+    observer = null;
+    visibilityHandlers.clear();
+    lifecycleController?.abort();
+    lifecycleController = null;
+    hooks.reset();
+  }
+
+  function teardownAll(): void {
+    motionController?.abort();
+    motionController = null;
+    cleanup();
+  }
+
+  function init(): void {
+    if (typeof document === "undefined") {
+      return;
+    }
+    cleanup();
+    lifecycleController = new AbortController();
+    const { signal } = lifecycleController;
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        let anyVisible = false;
+        for (const entry of entries) {
+          if (!(entry.target instanceof HTMLElement)) {
+            continue;
+          }
+          const handler = visibilityHandlers.get(entry.target);
+          if (!handler) {
+            continue;
+          }
+          handler(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            anyVisible = true;
+          }
+        }
+        if (anyVisible) {
+          schedule();
+        }
+      },
+      { root: null, rootMargin: "200px 0px", threshold: 0 },
+    );
+
+    const observe = (el: HTMLElement, onVisible: (visible: boolean) => void): void => {
+      visibilityHandlers.set(el, onVisible);
+      observer?.observe(el);
+    };
+
+    const count = hooks.collect(observe, signal);
+    hooks.reset();
+
+    if (typeof globalThis.matchMedia === "function") {
+      motionController?.abort();
+      motionController = new AbortController();
+      globalThis.matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+        "change",
+        (event: MediaQueryListEvent) => {
+          if (event.matches) {
+            cleanup();
+          } else {
+            init();
+          }
+        },
+        { signal: motionController.signal },
+      );
+    }
+
+    if (count === 0 || isReducedMotionPreferred()) {
+      return;
+    }
+
+    const handleScroll = (): void => {
+      if (hooks.onScroll) {
+        const scrollY = globalThis.scrollY || document.documentElement.scrollTop || 0;
+        hooks.onScroll(scrollY, performance.now());
+      }
+      schedule();
+    };
+
+    globalThis.addEventListener("scroll", handleScroll, { passive: true, signal });
+    globalThis.addEventListener("resize", schedule, { passive: true, signal });
+    schedule();
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+      init();
+    }
+
+    globalThis.addEventListener("pagehide", teardownAll);
+    globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        init();
+      }
+    });
+  }
+
+  return init;
+}

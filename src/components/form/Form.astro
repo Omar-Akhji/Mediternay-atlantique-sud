@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 import { BUSINESS_INFO } from "@/consts.ts";
-import { resolveLocale, type Locale } from "@/i18n/index.ts";
+import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 interface Props extends HTMLAttributes<"form"> {
@@ -20,49 +20,6 @@ interface Props extends HTMLAttributes<"form"> {
   locale?: Locale;
 }
 
-const UI_COPY = {
-  en: {
-    copied: "Brief copied",
-    copyBrief: "Copy Brief Text",
-    editDetails: "Edit details",
-    errorFallback: "Could not prepare your request. Please check the fields and try again.",
-    openEmail: "Open in Email Client",
-    openWhatsapp: "Send via WhatsApp",
-    successFallback:
-      "Your inquiry brief is ready. Send it to our Marrakech desk via Email or WhatsApp, or copy the text below.",
-  },
-  fr: {
-    copied: "Message copié",
-    copyBrief: "Copier le récapitulatif",
-    editDetails: "Modifier les détails",
-    errorFallback: "Impossible de préparer la demande. Veuillez vérifier les champs.",
-    openEmail: "Ouvrir dans votre messagerie",
-    openWhatsapp: "Envoyer sur WhatsApp",
-    successFallback:
-      "Votre demande est prête. Envoyez-la directement à notre bureau de Marrakech par e-mail ou WhatsApp.",
-  },
-  es: {
-    copied: "Resumen copiado",
-    copyBrief: "Copiar resumen",
-    editDetails: "Editar detalles",
-    errorFallback: "No se pudo preparar la consulta. Revise los campos e inténtelo de nuevo.",
-    openEmail: "Abrir en cliente de correo",
-    openWhatsapp: "Enviar por WhatsApp",
-    successFallback:
-      "Su consulta está lista. Envíela directamente a nuestra oficina en Marrakech por correo o WhatsApp.",
-  },
-  de: {
-    copied: "Text kopiert",
-    copyBrief: "Anfrage kopieren",
-    editDetails: "Angaben bearbeiten",
-    errorFallback: "Die Anfrage konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
-    openEmail: "Im E-Mail-Programm öffnen",
-    openWhatsapp: "Per WhatsApp senden",
-    successFallback:
-      "Ihre Anfrage ist bereit. Senden Sie sie direkt per E-Mail oder WhatsApp an unser Büro in Marrakesch.",
-  },
-} as const;
-
 const {
   render = true,
   name,
@@ -76,7 +33,7 @@ const {
 } = Astro.props;
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
-const ui = UI_COPY[locale];
+const ui = getTranslations(locale).formUi;
 const resolvedSuccess = successMessage ?? ui.successFallback;
 const resolvedError = errorMessage ?? ui.errorFallback;
 const resolvedAction = action ?? `mailto:${BUSINESS_INFO.email}`;

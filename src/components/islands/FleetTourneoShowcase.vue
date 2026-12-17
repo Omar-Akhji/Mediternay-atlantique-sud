@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
               >
                 <span class="tourneo-stack_chip">7 to 8 Leather Seats</span>
                 <span class="tourneo-stack_chip">Magnetic Grey Metallic</span>
-                <span class="tourneo-stack_hint">Scroll to turn &amp; step inside</span>
+                <span class="tourneo-stack_hint">{{ copy.scrollHint }}</span>
               </figcaption>
             </figure>
           </div>
@@ -435,7 +435,7 @@ onBeforeUnmount(() => {
                 <div class="tourneo-stack_card-panel">
                   <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
-                      Built for long Moroccan corridors
+                      {{ copy.stage2Title }}
                     </h3>
                     <p class="text-style-small tourneo-stack_card-desc">
                       Long-wheelbase stability across High Atlas mountain passes, quiet highway
@@ -485,7 +485,7 @@ onBeforeUnmount(() => {
                 <div class="tourneo-stack_card-panel">
                   <hgroup class="tourneo-stack_card-body">
                     <h3 class="text-style-h4 tourneo-stack_card-title">
-                      Step inside the passenger lounge
+                      {{ copy.stage3Title }}
                     </h3>
                     <p class="text-style-small tourneo-stack_card-desc">
                       Track-mounted perforated leather captain’s chairs that can face forward or
@@ -528,7 +528,7 @@ onBeforeUnmount(() => {
                       :href="resolvedReserveHref"
                       class="button_wrap is-compact"
                     >
-                      <span class="button_text text-style-trim">Reserve This Vehicle</span>
+                      <span class="button_text text-style-trim">{{ copy.reserveCta }}</span>
                       <ButtonArrowBadge />
                     </a>
                   </footer>

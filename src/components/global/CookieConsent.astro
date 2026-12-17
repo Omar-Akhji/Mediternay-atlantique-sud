@@ -1,7 +1,8 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import TactileSwitch from "@/components/form/TactileSwitch.astro";
-import CloseIcon from "@/components/icons/CloseIcon.astro";
-import CookieIcon from "@/components/icons/CookieIcon.astro";
+import closeIcon from "@/assets/icons/close.svg";
+import cookieIcon from "@/assets/icons/cookie.svg";
 import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props {
@@ -37,7 +38,10 @@ const t = getTranslations(locale);
             aria-hidden="true"
             class="cookie-consent_icon-badge"
           >
-            <CookieIcon class="cookie-consent_icon" />
+            <Icon
+              class="cookie-consent_icon"
+              src={cookieIcon}
+            />
           </span>
           <span>{t.cookie.bannerTitle}</span>
         </h2>
@@ -104,7 +108,7 @@ const t = getTranslations(locale);
             data-cookie-close
             type="button"
           >
-            <CloseIcon />
+            <Icon src={closeIcon} />
           </button>
         </div>
 

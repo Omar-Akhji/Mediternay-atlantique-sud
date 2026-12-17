@@ -517,21 +517,53 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         </footer>
       </div>
 
-      {/* Right Column on Desktop (Top on Mobile): Edge-to-Edge Live Google Maps Route Viewport */}
+      {/* Right Column on Desktop (Top on Mobile): Consent-Gated Google Maps Route Viewport */}
       <figure class="route-map_media">
+        <div
+          class="route-map_consent"
+          data-map-consent
+        >
+          <p class="route-map_consent-title text-style-h6">Interactive Google Maps Route</p>
+          <p class="route-map_consent-copy text-style-small">
+            Loading the embedded map connects to Google Maps. Accept experience preferences in
+            cookie settings or load this map once below.
+          </p>
+          <div class="route-map_consent-actions">
+            <button
+              class="button_wrap is-compact"
+              data-map-load
+              type="button"
+            >
+              <span class="button_text text-style-trim">Load Interactive Map</span>
+            </button>
+            <a
+              class="route-map_external-link"
+              data-map-directions-fallback
+              href={defaultCorridor.directionsUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
         <iframe
           allowfullscreen
           class="route-map_iframe"
           data-map-iframe
+          data-src={initialEmbedUrl}
+          hidden
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          src={initialEmbedUrl}
           title={caption}
         />
 
         <div
           aria-label="Google Map view style"
           class="route-map_layer-switch"
+          data-map-layer-switch
+          hidden
           role="group"
         >
           <button
@@ -557,6 +589,8 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 )}
 
 <script>
+  import { readConsent, type ConsentRecord } from "@/scripts/cookie-consent.ts";
+
   type MapLayer = "k" | "m";
 
   type MapTarget =
@@ -568,19 +602,29 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     }
   }
 
+  function setActiveButton(buttons: readonly HTMLButtonElement[], active: HTMLButtonElement): void {
+    for (const btn of buttons) {
+      const isMatch = btn === active;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    }
+  }
+
   function buildTargetEmbedUrl(target: MapTarget, layer: MapLayer): string {
     if (target.kind === "route" && target.places.length >= 2) {
       const [origin, ...stops] = target.places;
-      const params = new URLSearchParams({
-        daddr: stops.join(" to:"),
-        f: "d",
-        hl: "en",
-        output: "embed",
-        saddr: origin!,
-        source: "s_d",
-        t: layer,
-      });
-      return `https://maps.google.com/maps?${params.toString()}`;
+      if (origin) {
+        const params = new URLSearchParams({
+          daddr: stops.join(" to:"),
+          f: "d",
+          hl: "en",
+          output: "embed",
+          saddr: origin,
+          source: "s_d",
+          t: layer,
+        });
+        return `https://maps.google.com/maps?${params.toString()}`;
+      }
     }
 
     const query = target.kind === "place" ? target.query : (target.places[0] ?? "Morocco");
@@ -607,20 +651,17 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     if (!parentGroup) {
       return;
     }
-    const siblings = parentGroup.querySelectorAll<HTMLButtonElement>(
-      "[data-full-route-btn], [data-stop-btn]",
-    );
-    for (const sibling of siblings) {
-      const isTarget = sibling === chipBtn;
-      sibling.classList.toggle("is-active", isTarget);
-      sibling.setAttribute("aria-pressed", String(isTarget));
-    }
+    const siblings = [
+      ...parentGroup.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
+    ];
+    setActiveButton(siblings, chipBtn);
   }
 
   class MoroccoRouteMapElement extends HTMLElement {
     private controller: AbortController | null = null;
     private currentLayer: MapLayer = "m";
     private currentTarget: MapTarget = { kind: "place", query: "Morocco", zoom: 6 };
+    private mapAllowed = false;
 
     public connectedCallback(): void {
       this.controller?.abort();
@@ -633,6 +674,9 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         return;
       }
 
+      const consentBox = this.querySelector<HTMLElement>("[data-map-consent]");
+      const loadBtn = this.querySelector<HTMLButtonElement>("[data-map-load]");
+      const layerSwitch = this.querySelector<HTMLElement>("[data-map-layer-switch]");
       const corridorBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")];
       const stopGroups = [...this.querySelectorAll<HTMLElement>("[data-corridor-stops]")];
       const allChipBtns = [
@@ -648,6 +692,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       const hubEl = this.querySelector<HTMLElement>("[data-metric-hub]");
       const footnoteEl = this.querySelector<HTMLElement>("[data-map-footnote]");
       const directionsLink = this.querySelector<HTMLAnchorElement>("[data-map-directions]");
+      const fallbackLink = this.querySelector<HTMLAnchorElement>("[data-map-directions-fallback]");
 
       const activeBtn = corridorBtns.find((btn) => btn.classList.contains("is-active"));
       if (activeBtn) {
@@ -659,10 +704,43 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
       const syncIframe = (): void => {
         const nextUrl = buildTargetEmbedUrl(this.currentTarget, this.currentLayer);
+        iframe.dataset["src"] = nextUrl;
+        if (!this.mapAllowed) {
+          return;
+        }
         if (iframe.src !== nextUrl) {
           iframe.src = nextUrl;
         }
       };
+
+      const enableMap = (): void => {
+        this.mapAllowed = true;
+        if (consentBox) {
+          consentBox.hidden = true;
+        }
+        iframe.hidden = false;
+        if (layerSwitch) {
+          layerSwitch.hidden = false;
+        }
+        syncIframe();
+      };
+
+      if (readConsent()?.preferences === true) {
+        enableMap();
+      }
+
+      loadBtn?.addEventListener("click", enableMap, { signal });
+
+      globalThis.addEventListener(
+        "mas:consent-change",
+        (event: Event) => {
+          const detail = (event as CustomEvent<ConsentRecord | null>).detail;
+          if (detail?.preferences === true) {
+            enableMap();
+          }
+        },
+        { signal },
+      );
 
       const activateChip = (chipBtn: HTMLButtonElement, updateMap: boolean): void => {
         markChipActive(chipBtn);
@@ -688,12 +766,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
       const selectCorridor = (corridorBtn: HTMLButtonElement): void => {
         const corridorId = corridorBtn.dataset["corridorBtn"] ?? "";
-
-        for (const btn of corridorBtns) {
-          const isCurrent = btn === corridorBtn;
-          btn.classList.toggle("is-active", isCurrent);
-          btn.setAttribute("aria-pressed", String(isCurrent));
-        }
+        setActiveButton(corridorBtns, corridorBtn);
 
         for (const group of stopGroups) {
           const isMatch = group.dataset["corridorStops"] === corridorId;
@@ -714,8 +787,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         setText(durationEl, corridorBtn.dataset["corridorDuration"]);
         setText(distanceEl, corridorBtn.dataset["corridorDistance"]);
         setText(footnoteEl, corridorBtn.dataset["corridorNote"]);
-        if (directionsLink && corridorBtn.dataset["corridorDirections"]) {
-          directionsLink.href = corridorBtn.dataset["corridorDirections"];
+        const nextDirections = corridorBtn.dataset["corridorDirections"];
+        if (nextDirections) {
+          if (directionsLink) {
+            directionsLink.href = nextDirections;
+          }
+          if (fallbackLink) {
+            fallbackLink.href = nextDirections;
+          }
         }
 
         this.currentTarget = {
@@ -742,11 +821,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               return;
             }
             this.currentLayer = nextLayer;
-            for (const btn of layerBtns) {
-              const isMatch = btn === layerBtn;
-              btn.classList.toggle("is-active", isMatch);
-              btn.setAttribute("aria-pressed", String(isMatch));
-            }
+            setActiveButton(layerBtns, layerBtn);
             syncIframe();
           },
           { signal },
@@ -1272,6 +1347,48 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       flex: 1 1 16rem;
     }
 
+    .route-map_consent {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.875rem;
+      min-block-size: 22rem;
+      block-size: 100%;
+      padding: clamp(1.5rem, calc(1rem + 2vw), 2.5rem);
+      background-color: var(--dark-900);
+      color: var(--light-100);
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .route-map_consent-title {
+      margin: 0;
+      color: var(--light-100);
+    }
+
+    .route-map_consent-copy {
+      margin: 0;
+      max-inline-size: 38ch;
+      color: color-mix(in oklch, var(--light-100) 82%, transparent);
+    }
+
+    .route-map_consent-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .route-map_iframe[hidden],
+    .route-map_layer-switch[hidden] {
+      display: none;
+    }
+
     .route-map_cta-group {
       display: flex;
       flex-wrap: wrap;
@@ -1306,6 +1423,12 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
           color: var(--gold);
         }
       }
+    }
+
+    .route-map_consent-actions .route-map_external-link {
+      background-color: transparent;
+      color: var(--light-100);
+      border-color: color-mix(in oklch, var(--light-100) 28%, transparent);
     }
 
     @media (prefers-reduced-motion: reduce) {

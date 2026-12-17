@@ -1,9 +1,10 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry } from "astro:content";
 
-import ArrowRightIcon from "@/components/icons/ArrowRightIcon.astro";
-import ArrowUpRightIcon from "@/components/icons/ArrowUpRightIcon.astro";
+import arrowRightIcon from "@/assets/icons/arrow-right.svg";
+import arrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import Img from "@/components/media/Img.astro";
 import { localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -70,8 +71,14 @@ const cards = destinations.slice(0, 6);
                       class="button_badge"
                     >
                       <span class="button_arrows">
-                        <ArrowUpRightIcon class="button_arrow button_arrow-default" />
-                        <ArrowRightIcon class="button_arrow button_arrow-hover" />
+                        <Icon
+                          class="button_arrow button_arrow-default"
+                          src={arrowUpRightIcon}
+                        />
+                        <Icon
+                          class="button_arrow button_arrow-hover"
+                          src={arrowRightIcon}
+                        />
                       </span>
                     </span>
                   </span>
@@ -84,6 +91,8 @@ const cards = destinations.slice(0, 6);
     </div>
   </div>
 )}
+
+<script src="../../scripts/snake-grid.ts"></script>
 
 <style is:global>
   @layer components {

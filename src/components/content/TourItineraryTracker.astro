@@ -1,7 +1,8 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import RoadIcon from "@/components/icons/RoadIcon.astro";
+import roadIcon from "@/assets/icons/road.svg";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -87,7 +88,12 @@ const {
                 <h4 class="tour-log_stage-title text-style-h5">
                   {legs.map((leg, index) => (
                     <>
-                      {index > 0 && <RoadIcon class="tour-log_road-icon" />}
+                      {index > 0 && (
+                        <Icon
+                          class="tour-log_road-icon"
+                          src={roadIcon}
+                        />
+                      )}
                       <span>{leg}</span>
                     </>
                   ))}

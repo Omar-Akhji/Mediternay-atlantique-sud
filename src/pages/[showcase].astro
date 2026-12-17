@@ -36,6 +36,10 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import Layout from "@/layouts/BaseLayout.astro";
 
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { showcase: "example-components" } }] : [];
+}
+
 const heading = "We build things that help people work smarter";
 const text = "We build things that help people work smarter, move faster, and grow further.";
 const lorem =

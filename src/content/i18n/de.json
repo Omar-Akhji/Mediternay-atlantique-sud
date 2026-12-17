@@ -452,6 +452,140 @@
     "stageCabin": "Innenraum",
     "viewFront": "3/4-Frontansicht Studio",
     "viewSide": "Gedrehtes Seitenprofil",
-    "viewCabin": "6-Sitzer-Lounge aus perforiertem Leder"
+    "viewCabin": "6-Sitzer-Lounge aus perforiertem Leder",
+    "scrollHint": "Scrollen zum Drehen und Einsteigen",
+    "stage2Title": "Gebaut für lange marokkanische Strecken",
+    "stage3Title": "Einblick in die Passagier-Lounge",
+    "reserveCta": "Dieses Fahrzeug reservieren"
+  },
+  "formUi": {
+    "copied": "Text kopiert",
+    "copyBrief": "Anfrage kopieren",
+    "editDetails": "Angaben bearbeiten",
+    "errorFallback": "Die Anfrage konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
+    "openEmail": "Im E-Mail-Programm öffnen",
+    "openWhatsapp": "Per WhatsApp senden",
+    "successFallback": "Ihre Anfrage ist bereit. Senden Sie sie direkt per E-Mail oder WhatsApp an unser Büro in Marrakesch."
+  },
+  "datePicker": {
+    "placeholder": "Reisedaten auswählen",
+    "dialogAria": "Reisedaten auswählen",
+    "closeAria": "Kalender schließen",
+    "mobileTitle": "Reisedaten auswählen",
+    "startDateLabel": "Startdatum",
+    "endDateLabel": "Enddatum",
+    "prevMonthAria": "Vorheriger Monat",
+    "nextMonthAria": "Nächster Monat",
+    "clearLabel": "Löschen",
+    "saveLabel": "Daten speichern",
+    "nightsCount": { "one": "{count} Nacht", "other": "{count} Nächte" }
+  },
+  "tripWizard": {
+    "stepLabels": ["Regionen", "Daten & Gruppe", "Komfort & Tempo", "Kontakt"],
+    "step1Legend": "Welche Regionen sollen auf Ihrer Route liegen?",
+    "step2Legend": "Reisedauer, Gruppengröße und Daten",
+    "step3Legend": "Unterkunftskategorie und Prioritäten",
+    "step4Legend": "Wohin dürfen wir Ihr Routen-Briefing senden?",
+    "backLabel": "Zurück",
+    "continueLabel": "Weiter",
+    "submitLabel": "E-Mail-Briefing erstellen",
+    "summaryTitle": "Private Routen-Schätzung",
+    "emailBriefCta": "Briefing per E-Mail senden",
+    "whatsappCta": "Oder direkt per WhatsApp teilen",
+    "openEmailCta": "Im E-Mail-Programm öffnen",
+    "copyBriefLabel": "Briefing kopieren",
+    "copiedLabel": "Briefing kopiert",
+    "editRouteLabel": "Route bearbeiten",
+    "flexibleDates": "Flexible Daten",
+    "errName": "Bitte geben Sie Ihren vollständigen Namen an.",
+    "errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+    "daysCount": { "one": "{count} Tag", "other": "{count} Tage" },
+    "travelersCount": {
+      "one": "{count} Reisender",
+      "other": "{count} Reisende"
+    }
+  },
+  "faqPage": {
+    "breadcrumb": "FAQ",
+    "metaTitle": "Marokko-Privatrundreisen FAQ",
+    "metaDescription": "Klare Antworten zu privaten Marokko-Touren, Euro-Preisen, Anzahlung, bester Reisezeit für Sahara und Küste, lizenzierten Fahrzeugen, Visum und Gepäck.",
+    "kicker": "Praktische Antworten zur Reiseplanung",
+    "title": "Häufige Fragen zu Marokko-Reisen",
+    "description": "Direkte Antworten zu individueller Routenplanung, Euro-Preisen, Stornobedingungen, lizenziertem Transport, Visum, Bargeld und Wüstenpackliste.",
+    "nextHeading": "Noch unsicher bei Route oder Reisedauer?",
+    "nextLead": "Senden Sie Ankunftsort, Reisedaten und Gruppengröße an unser Büro in Marrakesch für ein schriftliches Euro-Angebot.",
+    "ctaContact": "Büro in Marrakesch fragen",
+    "ctaTours": "Alle 9 Rundreisen ansehen"
+  },
+  "aboutPage": {
+    "breadcrumb": "Über uns",
+    "metaTitle": "Über uns | Mediterany Atlantic Sud",
+    "metaDescription": "Direkter marokkanischer Veranstalter mit Sitz in Marrakesch für private Rundreisen, Tagesausflüge und lizenzierte Transfers von Tanger bis in die Sahara.",
+    "kicker": "Direkter lokaler Veranstalter in Marokko",
+    "title": "Über Mediterany Atlantic Sud",
+    "description": "Wir planen und fahren private Marokko-Routen direkt ab Marrakesch mit lizenzierten Fahrzeugen, realistischen Fahrzeiten und schriftlichen Euro-Angeboten.",
+    "howEyebrow": "Wer wir sind",
+    "howHeading": "Ein lokales Planungsbüro von Tanger bis in die Sahara",
+    "howParagraphs": [
+      "Mediterany Atlantic Sud S.A.R.L. führt private Überlandreisen, Tagesausflüge und Städte-Transfers in Marokko ohne ausländische Zwischenhändler durch. Unser Büro in Marrakesch koordiniert Fahrzeug, zweisprachigen Fahrer, Riads, Wüstencamp und staatlich geprüfte Stadtführer direkt aus einer Hand.",
+      "Jede veröffentlichte Route nennt reale Fahrstunden, Bergpässe und saisonale Hinweise vorab. Sie erhalten ein schriftliches Euro-Angebot mit aufgeschlüsselten Leistungen für Transport, Unterkünfte, Mahlzeiten und lokale Kurtaxe."
+    ],
+    "standardsHeading": "Betriebs- und Transparenzstandards",
+    "methodEyebrow": "Routenprüfung",
+    "methodHeading": "Vor Ort geprüfte Fahrzeiten, lizenzierte Flotte und offene Angaben",
+    "methodParagraphs": [
+      "Alle Fahrzeiten basieren auf realen marokkanischen Straßenbedingungen über den Tizi-n'Tichka-Pass, den Mittleren Atlas und Küstenstrecken statt auf theoretischen Navigationswerten.",
+      "Noch ausstehende Registernummern sind in der Tabelle unten offen als ausstehend gekennzeichnet. Wir veröffentlichen keine erfundenen Kundenbewertungen."
+    ],
+    "methodItems": [
+      "Realistische Etappenzeiten direkt mit unseren Fahrern für Sommer und Winter abgestimmt",
+      "Ministeriell lizenzierte Touristenfahrzeuge mit Klimaanlage und Kindersitzen auf Wunsch",
+      "Staatlich geprüfte lokale Stadtführer in Fès, Marrakesch, Volubilis und Tétouan",
+      "Schriftliche Euro-Angebote mit klarer Aufschlüsselung aller Leistungen und Steuern",
+      "Keine aufgezwungenen Verkaufsstopps: Werkstattbesuche bleiben stets freiwillig"
+    ],
+    "operatorEyebrow": "Unternehmensprofil",
+    "operatorHeading": "Unternehmensdaten & rechtliche Angaben",
+    "operatorCaption": "Rechtliches und betriebliches Profil von Mediterany Atlantic Sud",
+    "operatorHeaders": ["Angabe", "Details"],
+    "operatorLabels": {
+      "entity": "Rechtsform",
+      "headquarters": "Bürostandort",
+      "hours": "Öffnungszeiten",
+      "languages": "Sprachen",
+      "category": "Kategorie",
+      "license": "Ministeriumslizenz",
+      "register": "Handelsregister / ICE",
+      "dataProtection": "Datenschutz"
+    },
+    "operatorValues": {
+      "hours": "Täglich, 08:00 bis 20:00 (GMT+1)",
+      "languages": "Deutsch, Englisch, Französisch, Spanisch"
+    },
+    "ctaTours": "Private Rundreisen ansehen",
+    "ctaContact": "Individuelle Route planen",
+    "ctaFaq": "Marokko-FAQ lesen"
+  },
+  "transfersForm": {
+    "cardEyebrow": "Keine versteckten Gebühren",
+    "cardHeading": "Flugverspätungsschutz inklusive",
+    "cardText": "Wir verfolgen Ankünfte in Echtzeit an CMN, RAK, TNG, FEZ und AGA, damit Ihr Fahrer pünktlich am Ausgang wartet.",
+    "corridorLabel": "Gewünschte Strecke",
+    "dateLabel": "Abholdatum",
+    "emailLabel": "E-Mail-Adresse",
+    "headers": [
+      "Strecke",
+      "Dauer / Distanz",
+      "Limousine / SUV (1–3 Pers.)",
+      "Mercedes V-Klasse (4–6 Pers.)",
+      "Hinweise"
+    ],
+    "nameLabel": "Vollständiger Name",
+    "notesLabel": "Flug- / Fährnummer, Personen & Gepäck",
+    "notesPlaceholder": "z. B. Flug AT201 Ankunft 14:30, 3 Reisende, 2 Surfbretter…",
+    "otherRoute": "Andere individuelle Strecke",
+    "phoneLabel": "WhatsApp / Telefon",
+    "quoteIntro": "Nennen Sie Flug- oder Fährnummer und Gepäckumfang. Wir bestätigen den Festpreis und den Fahrer-Kontakt vor Ihrer Landung.",
+    "submitLabel": "Transfer-Anfrage vorbereiten"
   }
 }

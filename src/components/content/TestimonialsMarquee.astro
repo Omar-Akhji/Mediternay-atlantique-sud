@@ -1,11 +1,12 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
-import PauseIcon from "@/components/icons/PauseIcon.astro";
-import PlayIcon from "@/components/icons/PlayIcon.astro";
-import StarIcon from "@/components/icons/StarIcon.astro";
+import pauseIcon from "@/assets/icons/pause.svg";
+import playIcon from "@/assets/icons/play.svg";
+import starIcon from "@/assets/icons/star.svg";
 
 interface TestimonialItem {
   readonly avatar: string;
@@ -150,8 +151,14 @@ const row2 = reviews.slice(midpoint);
           data-marquee-toggle
           type="button"
         >
-          <PauseIcon class="testimonials-marquee_icon-pause" />
-          <PlayIcon class="testimonials-marquee_icon-play" />
+          <Icon
+            class="testimonials-marquee_icon-pause"
+            src={pauseIcon}
+          />
+          <Icon
+            class="testimonials-marquee_icon-play"
+            src={playIcon}
+          />
           <span data-marquee-toggle-label>Pause</span>
         </button>
       </div>
@@ -184,7 +191,7 @@ const row2 = reviews.slice(midpoint);
                     role="img"
                   >
                     {Array.from({ length: review.rating }, () => (
-                      <StarIcon />
+                      <Icon src={starIcon} />
                     ))}
                   </div>
                   <span class="testimonials-marquee_badge">Guest Review</span>
@@ -216,7 +223,7 @@ const row2 = reviews.slice(midpoint);
                 <div class="testimonials-marquee_card-top">
                   <div class="testimonials-marquee_stars">
                     {Array.from({ length: review.rating }, () => (
-                      <StarIcon />
+                      <Icon src={starIcon} />
                     ))}
                   </div>
                   <span class="testimonials-marquee_badge">Guest Review</span>
@@ -250,7 +257,7 @@ const row2 = reviews.slice(midpoint);
                     role="img"
                   >
                     {Array.from({ length: review.rating }, () => (
-                      <StarIcon />
+                      <Icon src={starIcon} />
                     ))}
                   </div>
                   <span class="testimonials-marquee_badge">Guest Review</span>
@@ -282,7 +289,7 @@ const row2 = reviews.slice(midpoint);
                 <div class="testimonials-marquee_card-top">
                   <div class="testimonials-marquee_stars">
                     {Array.from({ length: review.rating }, () => (
-                      <StarIcon />
+                      <Icon src={starIcon} />
                     ))}
                   </div>
                   <span class="testimonials-marquee_badge">Guest Review</span>
@@ -305,6 +312,8 @@ const row2 = reviews.slice(midpoint);
     </div>
   </div>
 )}
+
+<script src="../../scripts/marquee-velocity.ts"></script>
 
 <script>
   for (const root of document.querySelectorAll<HTMLElement>("[data-testimonials-marquee]")) {

@@ -452,6 +452,142 @@
     "stageCabin": "Interior cabina",
     "viewFront": "Estudio frontal 3/4",
     "viewSide": "Perfil lateral trasero",
-    "viewCabin": "Salón de cuero perforado de 6 plazas"
+    "viewCabin": "Salón de cuero perforado de 6 plazas",
+    "scrollHint": "Desplázate para girar y ver el interior",
+    "stage2Title": "Pensado para largos trayectos por Marruecos",
+    "stage3Title": "Descubre el salón de pasajeros",
+    "reserveCta": "Reservar este vehículo"
+  },
+  "formUi": {
+    "copied": "Resumen copiado",
+    "copyBrief": "Copiar resumen",
+    "editDetails": "Editar detalles",
+    "errorFallback": "No se pudo preparar la consulta. Revise los campos e inténtelo de nuevo.",
+    "openEmail": "Abrir en cliente de correo",
+    "openWhatsapp": "Enviar por WhatsApp",
+    "successFallback": "Su consulta está lista. Envíela directamente a nuestra oficina en Marrakech por correo o WhatsApp."
+  },
+  "datePicker": {
+    "placeholder": "Seleccionar fechas de viaje",
+    "dialogAria": "Seleccionar fechas de viaje",
+    "closeAria": "Cerrar calendario",
+    "mobileTitle": "Seleccionar fechas de viaje",
+    "startDateLabel": "Fecha de inicio",
+    "endDateLabel": "Fecha de fin",
+    "prevMonthAria": "Mes anterior",
+    "nextMonthAria": "Mes siguiente",
+    "clearLabel": "Borrar",
+    "saveLabel": "Guardar fechas",
+    "nightsCount": { "one": "{count} noche", "other": "{count} noches" }
+  },
+  "tripWizard": {
+    "stepLabels": [
+      "Regiones",
+      "Fechas y grupo",
+      "Estancia y ritmo",
+      "Contacto"
+    ],
+    "step1Legend": "¿Qué regiones deseas incluir en tu ruta?",
+    "step2Legend": "Duración, tamaño del grupo y fechas",
+    "step3Legend": "Categoría de alojamiento y prioridades",
+    "step4Legend": "¿Dónde enviamos tu propuesta de ruta?",
+    "backLabel": "Atrás",
+    "continueLabel": "Continuar",
+    "submitLabel": "Preparar resumen por correo",
+    "summaryTitle": "Estimación de ruta privada",
+    "emailBriefCta": "Enviar resumen por correo",
+    "whatsappCta": "O compartir directamente por WhatsApp",
+    "openEmailCta": "Abrir en cliente de correo",
+    "copyBriefLabel": "Copiar resumen",
+    "copiedLabel": "Resumen copiado",
+    "editRouteLabel": "Editar ruta",
+    "flexibleDates": "Fechas flexibles",
+    "errName": "Introduce tu nombre completo antes de preparar la propuesta.",
+    "errEmail": "Introduce un correo electrónico válido para responder con presupuesto.",
+    "daysCount": { "one": "{count} día", "other": "{count} días" },
+    "travelersCount": { "one": "{count} viajero", "other": "{count} viajeros" }
+  },
+  "faqPage": {
+    "breadcrumb": "Preguntas frecuentes",
+    "metaTitle": "Preguntas Frecuentes Marruecos",
+    "metaDescription": "Respuestas claras sobre reservas privadas en Marruecos, precios en euros, mejores temporadas, transporte autorizado, visados, efectivo y equipaje.",
+    "kicker": "Respuestas prácticas de viaje",
+    "title": "Preguntas frecuentes sobre Marruecos",
+    "description": "Información directa sobre rutas privadas, tarifas en euros, cancelación, vehículos con licencia, visados, cajeros y qué llevar al desierto.",
+    "nextHeading": "¿Aún comparando fechas o rutas?",
+    "nextLead": "Envía tu ciudad de llegada, fechas y número de viajeros a nuestro equipo en Marrakech para recibir una propuesta escrita en euros.",
+    "ctaContact": "Escribir a nuestro equipo",
+    "ctaTours": "Ver los 9 circuitos"
+  },
+  "aboutPage": {
+    "breadcrumb": "Nosotros",
+    "metaTitle": "Sobre nosotros | Mediterany Atlantic Sud",
+    "metaDescription": "Operador marroquí directo en Marrakech para circuitos privados, excursiones y traslados autorizados desde Tánger y el Rif hasta el Sáhara.",
+    "kicker": "Operador local directo en Marruecos",
+    "title": "Sobre Mediterany Atlantic Sud",
+    "description": "Diseñamos y operamos rutas privadas por carretera directamente desde Marrakech con vehículos autorizados, tiempos reales de conducción y presupuestos escritos en euros.",
+    "howEyebrow": "Quiénes somos",
+    "howHeading": "Un solo equipo local de Tánger al Sáhara",
+    "howParagraphs": [
+      "Mediterany Atlantic Sud S.A.R.L. opera circuitos privados, excursiones de un día y traslados entre ciudades en Marruecos sin intermediarios extranjeros. El mismo equipo en Marrakech coordina tu vehículo, conductor bilingüe, riads, campamento en el desierto y guías oficiales en las medinas.",
+      "Cada ruta publicada muestra horas reales de carretera, puertos de montaña y recomendaciones de temporada antes de confirmar. Recibes una propuesta escrita detallada en euros con transporte, alojamientos, cenas incluidas e impuestos locales."
+    ],
+    "standardsHeading": "Estándares de operación y transparencia",
+    "methodEyebrow": "Verificación de rutas",
+    "methodHeading": "Tiempos reales en carretera, flota autorizada y datos transparentes",
+    "methodParagraphs": [
+      "Cada estimación de viaje refleja las condiciones reales de las carreteras marroquíes en el puerto de Tizi n'Tichka, el Atlas Medio y las rutas costeras, evitando jornadas maratonianas y llegadas nocturnas.",
+      "Los números registrales pendientes de verificación figuran marcados claramente en la tabla inferior. Nunca publicamos reseñas ficticias ni puntuaciones inventadas."
+    ],
+    "methodItems": [
+      "Tiempos de conducción comprobados directamente con nuestros chóferes locales",
+      "Vehículos turísticos con licencia ministerial, climatización y sillas infantiles bajo petición",
+      "Guías oficiales certificados contratados en Fez, Marrakech, Volubilis y Tetuán",
+      "Presupuestos escritos en euros con transporte, riads, cenas y tasas detallados",
+      "Sin paradas comerciales obligatorias: cualquier visita artesanal es siempre opcional"
+    ],
+    "operatorEyebrow": "Perfil del operador",
+    "operatorHeading": "Datos de la empresa y marco regulatorio",
+    "operatorCaption": "Perfil legal y operativo de Mediterany Atlantic Sud",
+    "operatorHeaders": ["Dato", "Información"],
+    "operatorLabels": {
+      "entity": "Razón social",
+      "headquarters": "Sede operativa",
+      "hours": "Horario",
+      "languages": "Idiomas",
+      "category": "Categoría",
+      "license": "Licencia ministerial",
+      "register": "Registro mercantil / ICE",
+      "dataProtection": "Protección de datos"
+    },
+    "operatorValues": {
+      "hours": "Todos los días, 08:00 a 20:00 (GMT+1)",
+      "languages": "Español, inglés, francés, alemán"
+    },
+    "ctaTours": "Ver circuitos privados",
+    "ctaContact": "Diseñar ruta a medida",
+    "ctaFaq": "Leer preguntas frecuentes"
+  },
+  "transfersForm": {
+    "cardEyebrow": "Sin costes ocultos",
+    "cardHeading": "Seguimiento de retrasos de vuelo incluido",
+    "cardText": "Seguimos en tiempo real las llegadas en CMN, RAK, TNG, FEZ y AGA para que su conductor le espere al salir.",
+    "corridorLabel": "Ruta preferida",
+    "dateLabel": "Fecha de recogida",
+    "emailLabel": "Correo electrónico",
+    "headers": [
+      "Ruta",
+      "Duración / Distancia",
+      "Sedán / SUV (1–3 pax)",
+      "Mercedes Clase V (4–6 pax)",
+      "Destacados"
+    ],
+    "nameLabel": "Nombre completo",
+    "notesLabel": "Número de vuelo / ferry, pasajeros y equipaje",
+    "notesPlaceholder": "ej. Vuelo AT201 llegada 14:30, 3 viajeros, 2 tablas de surf…",
+    "otherRoute": "Otra ruta personalizada",
+    "phoneLabel": "WhatsApp / Teléfono",
+    "quoteIntro": "Incluya su número de vuelo o ferry y el equipaje. Confirmamos la tarifa fija y el WhatsApp de su conductor antes de aterrizar.",
+    "submitLabel": "Preparar solicitud de traslado"
   }
 }

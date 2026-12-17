@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
 import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
-import { formatLocalePrice, LOCALE_META, type Locale } from "@/i18n/config.ts";
+import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
+import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
+  copy: TranslationDictionary["tripWizard"];
+  datePickerCopy: TranslationDictionary["datePicker"];
   locale?: Locale;
 }
 
@@ -31,12 +34,12 @@ type InvalidField = "fullName" | "email" | null;
 
 const step = ref(1);
 
-const wizardSteps = [
-  { id: 1, num: "01", label: "Regions" },
-  { id: 2, num: "02", label: "Dates & group" },
-  { id: 3, num: "03", label: "Stay & pace" },
-  { id: 4, num: "04", label: "Contact" },
-] as const;
+const wizardSteps = computed(() => [
+  { id: 1, num: "01", label: props.copy.stepLabels[0] },
+  { id: 2, num: "02", label: props.copy.stepLabels[1] },
+  { id: 3, num: "03", label: props.copy.stepLabels[2] },
+  { id: 4, num: "04", label: props.copy.stepLabels[3] },
+]);
 
 const regionOptions: readonly RegionOption[] = [
   { id: "mediterranean", name: "Mediterranean North", stops: "Tangier, Tetouan, Al Hoceima" },
@@ -130,12 +133,12 @@ function formatIsoDay(iso: string): string {
 
 const formattedDateRange = computed(() => {
   if (!startDate.value) {
-    return "Flexible dates";
+    return props.copy.flexibleDates;
   }
   if (!endDate.value) {
-    return `From ${formatIsoDay(startDate.value)}`;
+    return formatIsoDay(startDate.value);
   }
-  return `${formatIsoDay(startDate.value)} to ${formatIsoDay(endDate.value)}`;
+  return `${formatIsoDay(startDate.value)} – ${formatIsoDay(endDate.value)}`;
 });
 
 const safeDays = computed(() => {
@@ -266,7 +269,7 @@ async function handleSubmit() {
   invalidField.value = null;
   if (!fullName.value.trim()) {
     invalidField.value = "fullName";
-    validationError.value = "Enter your full name before preparing your proposal.";
+    validationError.value = props.copy.errName;
     step.value = 4;
     await nextTick();
     fullNameRef.value?.focus();
@@ -274,7 +277,7 @@ async function handleSubmit() {
   }
   if (!isValidEmail(email.value)) {
     invalidField.value = "email";
-    validationError.value = "Enter a valid email address so we can reply with a quote.";
+    validationError.value = props.copy.errEmail;
     step.value = 4;
     await nextTick();
     emailRef.value?.focus();
@@ -399,7 +402,7 @@ async function copyBlueprint() {
               :href="mailtoHref"
               class="button_wrap"
             >
-              <span class="button_text text-style-trim">Open in email client</span>
+              <span class="button_text text-style-trim">{{ copy.openEmailCta }}</span>
               <ButtonArrowBadge />
             </a>
 
@@ -417,7 +420,7 @@ async function copyBlueprint() {
                 class="trip-wizard_util-btn"
                 @click="copyBlueprint"
               >
-                {{ copied ? "Brief copied" : "Copy brief" }}
+                {{ copied ? copy.copiedLabel : copy.copyBriefLabel }}
               </button>
               <button
                 type="button"
@@ -427,7 +430,7 @@ async function copyBlueprint() {
                   step = 1;
                 "
               >
-                Edit route
+                {{ copy.editRouteLabel }}
               </button>
             </div>
           </div>
@@ -451,7 +454,7 @@ async function copyBlueprint() {
             v-show="step === 1"
             class="trip-wizard_stage"
           >
-            <legend class="trip-wizard_legend">Which regions belong on your route?</legend>
+            <legend class="trip-wizard_legend">{{ copy.step1Legend }}</legend>
             <p class="trip-wizard_hint">
               Select all corridors you want to link, from Mediterranean coves to the Sahara and
               Atlantic South.
@@ -571,7 +574,7 @@ async function copyBlueprint() {
             v-show="step === 2"
             class="trip-wizard_stage"
           >
-            <legend class="trip-wizard_legend">Duration, group size, and dates</legend>
+            <legend class="trip-wizard_legend">{{ copy.step2Legend }}</legend>
             <p class="trip-wizard_hint">
               Adjust trip length and party size to calculate your indicative EUR tariff.
             </p>
@@ -580,7 +583,9 @@ async function copyBlueprint() {
               <div class="trip-wizard_control-card">
                 <div class="trip-wizard_control-head">
                   <span class="trip-wizard_field-label">Trip length</span>
-                  <strong class="trip-wizard_readout">{{ safeDays }} days</strong>
+                  <strong class="trip-wizard_readout">{{
+                    formatPlural(safeDays, copy.daysCount, props.locale)
+                  }}</strong>
                 </div>
 
                 <div class="trip-wizard_range-row">
@@ -712,6 +717,7 @@ async function copyBlueprint() {
               <BookingDateRangePicker
                 v-model:start-date="startDate"
                 v-model:end-date="endDate"
+                :copy="props.datePickerCopy"
                 :locale="props.locale"
                 :popover-id="wizardDatePopoverId"
                 :label-id="wizardDateLabelId"
@@ -727,7 +733,7 @@ async function copyBlueprint() {
             v-show="step === 3"
             class="trip-wizard_stage"
           >
-            <legend class="trip-wizard_legend">Stay tier and travel priorities</legend>
+            <legend class="trip-wizard_legend">{{ copy.step3Legend }}</legend>
             <p class="trip-wizard_hint">
               Choose your riad standard and what matters most along the road.
             </p>
@@ -810,7 +816,7 @@ async function copyBlueprint() {
             v-show="step === 4"
             class="trip-wizard_stage"
           >
-            <legend class="trip-wizard_legend">Where should we send your written quote?</legend>
+            <legend class="trip-wizard_legend">{{ copy.step4Legend }}</legend>
             <p class="trip-wizard_hint">
               Our Marrakech and Tangier planners reply by email within 12 hours.
             </p>
@@ -941,10 +947,10 @@ async function copyBlueprint() {
               >
                 <path d="M19 12H5M11 6l-6 6 6 6" />
               </svg>
-              <span>Back</span>
+              <span>{{ copy.backLabel }}</span>
             </button>
 
-            <span class="trip-wizard_nav-count">Step 0{{ step }} / 04</span>
+            <span class="trip-wizard_nav-count">0{{ step }} / 04</span>
 
             <button
               v-if="step < 4"
@@ -952,7 +958,7 @@ async function copyBlueprint() {
               class="button_wrap trip-wizard_next-cta"
               @click="nextStep"
             >
-              <span class="button_text text-style-trim">Continue</span>
+              <span class="button_text text-style-trim">{{ copy.continueLabel }}</span>
               <ButtonArrowBadge />
             </button>
 
@@ -961,7 +967,7 @@ async function copyBlueprint() {
               type="submit"
               class="button_wrap trip-wizard_next-cta"
             >
-              <span class="button_text text-style-trim">Prepare email brief</span>
+              <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
               <ButtonArrowBadge />
             </button>
           </div>
@@ -973,7 +979,7 @@ async function copyBlueprint() {
         aria-label="Live trip estimate summary"
       >
         <div class="trip-wizard_summary-head">
-          <h2 class="trip-wizard_summary-title">Private route estimate</h2>
+          <h2 class="trip-wizard_summary-title">{{ copy.summaryTitle }}</h2>
           <span class="trip-wizard_draft-tag">0{{ step }} / 04</span>
         </div>
 
@@ -998,7 +1004,9 @@ async function copyBlueprint() {
         <div class="trip-wizard_telemetry">
           <div class="trip-wizard_telemetry-cell">
             <span class="trip-wizard_telemetry-label">Duration</span>
-            <span class="trip-wizard_telemetry-val">{{ safeDays }} days</span>
+            <span class="trip-wizard_telemetry-val">{{
+              formatPlural(safeDays, copy.daysCount, props.locale)
+            }}</span>
           </div>
           <div class="trip-wizard_telemetry-cell">
             <span class="trip-wizard_telemetry-label">Vehicle</span>
@@ -1047,7 +1055,7 @@ async function copyBlueprint() {
             :href="mailtoHref"
             class="button_wrap is-full"
           >
-            <span class="button_text text-style-trim">Email this brief</span>
+            <span class="button_text text-style-trim">{{ copy.emailBriefCta }}</span>
             <ButtonArrowBadge />
           </a>
 
@@ -1057,7 +1065,7 @@ async function copyBlueprint() {
             rel="noopener noreferrer"
             class="trip-wizard_stub-link"
           >
-            Or share directly on WhatsApp
+            {{ copy.whatsappCta }}
           </a>
         </div>
       </aside>

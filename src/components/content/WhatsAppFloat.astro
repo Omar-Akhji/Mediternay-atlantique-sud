@@ -1,7 +1,8 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon.astro";
+import whatsAppIcon from "@/assets/icons/whatsapp.svg";
 import { buildWhatsAppUrl } from "@/consts.ts";
 import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
 
@@ -41,7 +42,10 @@ const href = buildWhatsAppUrl(messageProp ?? t.whatsapp.defaultMessage);
       aria-hidden="true"
       class="whatsapp-float_badge"
     >
-      <WhatsAppIcon class="whatsapp-float_icon" />
+      <Icon
+        class="whatsapp-float_icon"
+        src={whatsAppIcon}
+      />
     </span>
   </a>
 )}
