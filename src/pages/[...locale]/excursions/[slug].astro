@@ -167,7 +167,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
 
   <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <TripDossier
-      dossierCode={`Excursion log ${String(excursion.data.order).padStart(2, "0")} · ${formatLocalePrice(excursion.data.priceEur, locale)}`}
+      dossierCode={`${t.pages.detail.excursionIndex} · ${formatLocalePrice(excursion.data.priceEur, locale)}`}
       dossierTitle={excursion.data.location}
       headingId="excursion-title"
     >
@@ -177,7 +177,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
           <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
-            Excursion brief
+            {t.pages.detail.overview}
           </h3>
         </div>
 
@@ -201,14 +201,14 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
         idPrefix="excursion"
         items={excursion.data.highlights}
         note={`${excursion.data.distanceLabel} (${excursion.data.driveTime.toLowerCase()}).`}
-        title="Day trip highlights"
+        title={t.pages.detail.highlights}
       />
 
       <div class="trip-dossier_chapter" id="day-plan">
         <ExcursionProgram
           chapterNumber="03"
           lead={`${excursion.data.durationLabel} door to door, pickup ${excursion.data.pickupLabel.toLowerCase()}.`}
-          programTitle="Day trip schedule"
+          programTitle={t.pages.detail.schedule}
           stages={excursion.data.program}
         />
       </div>
@@ -232,7 +232,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
           <h3 class="trip-dossier_chapter-title text-style-h4" id="excursion-faq-heading">
-            Common excursion questions
+            {t.pages.detail.faq}
           </h3>
         </div>
         <Accordion openFirst={true}>

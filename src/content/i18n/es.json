@@ -56,9 +56,9 @@
     "preFooterCta": "Diseñar un viaje a medida"
   },
   "whatsapp": {
-    "floatLabel": "Atención WhatsApp",
-    "floatAria": "Chatear con Mediterany Atlantic Sud en WhatsApp",
-    "defaultMessage": "Hola Mediterany Atlantic Sud, me gustaría planificar un viaje privado por Marruecos."
+    "floatLabel": "Escribe a nuestro equipo",
+    "floatAria": "Escribir a nuestro equipo en Marruecos por WhatsApp",
+    "defaultMessage": "Hola, quiero organizar un viaje privado por Marruecos."
   },
   "cookie": {
     "bannerAria": "Consentimiento de cookies",
@@ -169,20 +169,20 @@
     "metaDescription": "Circuitos privados por Marruecos desde las calas mediterráneas de Tánger por Fez, Marrakech y Erg Chebbi hasta Esauira, Legzira y Dajla.",
     "trustPillars": [
       {
-        "label": "Reserva directa con equipo local",
-        "detail": "Planificamos y operamos cada viaje desde nuestras oficinas en Marruecos, sin comisiones de intermediarios extranjeros."
+        "label": "Planificación desde Marruecos",
+        "detail": "Nuestros equipos de Marrakech y Tánger preparan tu ruta y te envían un presupuesto detallado en euros."
       },
       {
-        "label": "Cobertura completa de norte a sur",
-        "detail": "Trabajamos en el Norte mediterráneo, el Rif, las Ciudades Imperiales, el Alto Atlas, el Sahara y el Sur atlántico."
+        "label": "Rutas por todo Marruecos",
+        "detail": "Nuestros viajes conectan la costa mediterránea, el Rif, las ciudades imperiales, el Alto Atlas, el Sáhara y la costa atlántica."
       },
       {
-        "label": "Flota oficial y guías acreditados",
-        "detail": "Cada viaje cuenta con furgonetas Mercedes, 4x4 Land Cruiser autorizados por el Ministerio y guías historiadores titulados."
+        "label": "Vehículos autorizados y guías locales",
+        "detail": "Viajamos en furgonetas Mercedes autorizadas y 4x4 Land Cruiser, con guías locales acreditados."
       },
       {
-        "label": "Ritmo privado y horarios flexibles",
-        "detail": "Eliges tu hora de salida cada mañana y te alojas en riads seleccionados, sin depender de horarios de autobús turístico."
+        "label": "Elige el ritmo del viaje",
+        "detail": "Decide la hora de salida de cada día y alójate en un riad seleccionado."
       }
     ],
     "aboutHeading": "Circuitos privados por Marruecos entre dos costas, dunas del Sáhara y doce siglos de historia",
@@ -336,11 +336,11 @@
       "heroImageAlt": "Horizonte de Marrakech y cordillera del Alto Atlas en la hora dorada"
     },
     "detail": {
-      "routeIndex": "Índice de ruta",
-      "excursionIndex": "Índice de excursión",
+      "routeIndex": "Ruta",
+      "excursionIndex": "Excursión",
       "overview": "Resumen",
       "highlights": "Destacados",
-      "roadLog": "Cuaderno de ruta",
+      "roadLog": "Itinerario día a día",
       "schedule": "Programa",
       "coverage": "Incluye / No incluye",
       "tariffs": "Tarifas",

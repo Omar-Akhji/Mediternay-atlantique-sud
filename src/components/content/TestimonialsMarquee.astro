@@ -23,7 +23,7 @@ interface Props extends HTMLAttributes<"div"> {
   heading?: string;
   /** Short supporting subtitle below the heading. */
   subtitle?: string;
-  /** Guest reviews to display. Defaults to the built-in showcase set; pass `[]` to omit rendering. */
+  /** Guest reviews to display. Empty by default until sourced reviews are provided. */
   reviews?: readonly TestimonialItem[];
 }
 
@@ -121,9 +121,11 @@ const row2 = reviews.slice(midpoint);
         <Heading class="testimonials-marquee_heading" tag="h2" variant="h2">
           {heading}
         </Heading>
-        <Paragraph class="testimonials-marquee_subtitle" maxWidth={62}>
-          {subtitle}
-        </Paragraph>
+        {subtitle && (
+          <Paragraph class="testimonials-marquee_subtitle" maxWidth={62}>
+            {subtitle}
+          </Paragraph>
+        )}
       </div>
       <div class="testimonials-marquee_controls">
         <span aria-hidden="true" class="testimonials-marquee_rule" />

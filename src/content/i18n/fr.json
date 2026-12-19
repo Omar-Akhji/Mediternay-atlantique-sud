@@ -56,8 +56,8 @@
     "preFooterCta": "Créer un voyage sur mesure"
   },
   "whatsapp": {
-    "floatLabel": "Bureau WhatsApp",
-    "floatAria": "Discuter avec Mediterany Atlantic Sud sur WhatsApp",
+    "floatLabel": "Écrire à notre équipe",
+    "floatAria": "Écrire à notre équipe au Maroc sur WhatsApp",
     "defaultMessage": "Bonjour Mediterany Atlantic Sud, je souhaite organiser un voyage privé au Maroc."
   },
   "cookie": {
@@ -169,20 +169,20 @@
     "metaDescription": "Circuits privés au Maroc des criques méditerranéennes de Tanger à Fès, Marrakech et aux dunes d’Erg Chebbi jusqu’à Essaouira, Legzira et Dakhla.",
     "trustPillars": [
       {
-        "label": "Réservation directe sur place",
-        "detail": "Nous préparons et opérons chaque voyage depuis nos bureaux au Maroc, sans frais d’intermédiaire étranger."
+        "label": "Une équipe au Maroc",
+        "detail": "Nos équipes de Marrakech et Tanger préparent votre itinéraire et vous envoient un devis détaillé en euros."
       },
       {
-        "label": "Couverture intégrale Nord-Sud",
-        "detail": "Nous intervenons du Nord méditerranéen et du Rif jusqu’aux Villes impériales, au Haut Atlas, au Sahara et au Sud atlantique."
+        "label": "Des itinéraires dans tout le Maroc",
+        "detail": "Nos circuits relient la côte méditerranéenne, le Rif, les villes impériales, le Haut Atlas, le Sahara et la côte atlantique."
       },
       {
-        "label": "Flotte agréée et guides diplômés",
-        "detail": "Chaque circuit repose sur des vans Mercedes, des 4x4 Land Cruiser agréés par le Ministère et des guides historiens diplômés d’État."
+        "label": "Véhicules agréés et guides locaux",
+        "detail": "Vous voyagez en van Mercedes ou en 4x4 agréé, accompagné d’un guide local diplômé d’État."
       },
       {
-        "label": "Rythme privé et horaires souples",
-        "detail": "Vous choisissez vos heures de départ et séjournez dans des riads sélectionnés, sans suivre les horaires d’un bus collectif."
+        "label": "Vous choisissez le rythme",
+        "detail": "Choisissez l’heure de départ de chaque journée et séjournez dans un riad sélectionné."
       }
     ],
     "aboutHeading": "Circuits privés au Maroc entre deux côtes, dunes du Sahara et douze siècles de villes",
@@ -336,11 +336,11 @@
       "heroImageAlt": "Toits de Marrakech et chaîne du Haut Atlas à l’heure dorée"
     },
     "detail": {
-      "routeIndex": "Index du parcours",
-      "excursionIndex": "Index de l’excursion",
+      "routeIndex": "Itinéraire",
+      "excursionIndex": "Excursion",
       "overview": "Présentation",
       "highlights": "Points forts",
-      "roadLog": "Carnet de route",
+      "roadLog": "Itinéraire jour par jour",
       "schedule": "Programme",
       "coverage": "Inclus & Exclus",
       "tariffs": "Tarifs",

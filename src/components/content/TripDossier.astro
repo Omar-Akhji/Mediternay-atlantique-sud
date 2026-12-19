@@ -1,7 +1,15 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import { type Locale, resolveLocale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
+
+const COPY = {
+  en: { asideLabel: "Trip details", navLabel: "On this page" },
+  fr: { asideLabel: "Détails du voyage", navLabel: "Sur cette page" },
+  es: { asideLabel: "Detalles del viaje", navLabel: "En esta página" },
+  de: { asideLabel: "Reisedetails", navLabel: "Auf dieser Seite" },
+} as const;
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -14,6 +22,8 @@ interface Props extends HTMLAttributes<"div"> {
   dossierTitle?: string;
   /** Accessible landmark label for the sticky sidebar column. */
   asideLabel?: string;
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale;
   /** HTML ID for the dossier heading. Defaults to `dossier-title`. */
   headingId?: string;
 }
@@ -23,12 +33,16 @@ const {
   anchors = [],
   dossierCode,
   dossierTitle,
-  asideLabel = "Route navigation and details",
+  asideLabel: asideLabelProp,
+  locale: localeProp,
   headingId = "dossier-title",
   class: className,
   ...rest
 } = Astro.props;
 
+const locale = localeProp ?? resolveLocale(Astro.currentLocale);
+const copy = COPY[locale];
+const asideLabel = asideLabelProp ?? copy.asideLabel;
 const main = await slotContent(Astro.slots);
 const aside = await slotContent(Astro.slots, "aside");
 ---
@@ -36,7 +50,7 @@ const aside = await slotContent(Astro.slots, "aside");
 {render && main && (
   <div class:list={["trip-dossier_wrap", className]} {...rest}>
     {anchors.length > 0 && (
-      <nav aria-label="Route sections" class="trip-dossier_nav">
+      <nav aria-label={copy.navLabel} class="trip-dossier_nav">
         <ol class="trip-dossier_nav-list" role="list">
           {anchors.map((anchor, idx) => (
             <li>

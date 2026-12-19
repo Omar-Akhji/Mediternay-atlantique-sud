@@ -182,7 +182,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
 
   <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <TripDossier
-      dossierCode={`Route dossier, ${tour.data.durationLabel}`}
+      dossierCode={`${t.pages.detail.routeIndex} · ${tour.data.durationLabel}`}
       dossierTitle={tour.data.title}
       headingId="tour-title"
     >
@@ -192,7 +192,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
           <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
-            Route brief
+            {t.pages.detail.overview}
           </h3>
         </div>
 
@@ -214,15 +214,15 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         id="highlights"
         idPrefix="tour"
         items={tour.data.highlights}
-        note={`${tour.data.startCityLabel} to ${tour.data.endCityLabel} across ${tour.data.routeStops.length} mapped corridor waypoints.`}
-        title="Key route highlights"
+        note={`${tour.data.startCityLabel} to ${tour.data.endCityLabel}, with ${tour.data.routeStops.length} stops along the way.`}
+        title={t.pages.detail.highlights}
       />
 
       <section aria-labelledby="tour-itinerary-heading" class="trip-dossier_chapter" id="itinerary">
         <TourItineraryTracker
           chapterNumber="03"
           days={tour.data.itinerary}
-          heading="Stage-by-stage road log"
+          heading={t.pages.detail.roadLog}
         />
       </section>
 

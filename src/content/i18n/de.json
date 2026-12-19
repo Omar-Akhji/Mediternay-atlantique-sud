@@ -56,8 +56,8 @@
     "preFooterCta": "Individuelle Reise planen"
   },
   "whatsapp": {
-    "floatLabel": "WhatsApp-Beratung",
-    "floatAria": "Mit Mediterany Atlantic Sud über WhatsApp chatten",
+    "floatLabel": "Nachricht senden",
+    "floatAria": "Unser Team in Marokko über WhatsApp kontaktieren",
     "defaultMessage": "Hallo Mediterany Atlantic Sud, ich möchte gerne eine private Rundreise durch Marokko planen."
   },
   "cookie": {
@@ -169,20 +169,20 @@
     "metaDescription": "Private Marokko-Rundreisen von Tangers Mittelmeerbuchten über Fès, Marrakesch und Erg Chebbi bis nach Essaouira, Legzira und Dakhla.",
     "trustPillars": [
       {
-        "label": "Direktbuchung vor Ort",
-        "detail": "Wir planen und betreuen jede Reise aus unseren Büros in Marokko, ohne internationale Vermittlergebühren."
+        "label": "Planung vor Ort",
+        "detail": "Unsere Teams in Marrakesch und Tanger planen Ihre Route und erstellen ein Angebot mit Einzelposten in Euro."
       },
       {
-        "label": "Komplette Nord-Süd-Abdeckung",
-        "detail": "Wir organisieren Reisen vom Mittelmeer-Norden und dem Rif über Königsstädte, Hohen Atlas und Sahara bis in den Atlantik-Süden."
+        "label": "Routen durch ganz Marokko",
+        "detail": "Unsere Routen verbinden die Mittelmeerküste, den Rif, die Königsstädte, den Hohen Atlas, die Sahara und die Atlantikküste."
       },
       {
-        "label": "Lizenzierte Flotte & geprüfte Guides",
-        "detail": "Jede Tour nutzt staatlich lizenzierte Mercedes-Vans, 4x4-Geländewagen und geprüfte lokale Kulturführer."
+        "label": "Lizenzierte Fahrzeuge und lokale Guides",
+        "detail": "Sie reisen in einem lizenzierten Mercedes-Van oder Geländewagen mit einem staatlich anerkannten lokalen Guide."
       },
       {
-        "label": "Privates Tempo & flexible Zeiten",
-        "detail": "Sie bestimmen Ihre Abfahrtszeiten selbst und übernachten in ausgewählten Boutique-Riads statt nach einem Gruppenbus-Plan."
+        "label": "Reisen im eigenen Tempo",
+        "detail": "Sie bestimmen die Abfahrtszeit für jeden Tag und übernachten in einem ausgewählten Riad."
       }
     ],
     "aboutHeading": "Private Marokko-Rundreisen zwischen zwei Küsten, Sahara-Dünen und zwölf Jahrhunderten Geschichte",
@@ -336,11 +336,11 @@
       "heroImageAlt": "Skyline von Marrakesch und Hoher Atlas in der goldenen Stunde"
     },
     "detail": {
-      "routeIndex": "Routenindex",
-      "excursionIndex": "Ausflugsindex",
+      "routeIndex": "Route",
+      "excursionIndex": "Tagesausflug",
       "overview": "Überblick",
       "highlights": "Höhepunkte",
-      "roadLog": "Etappenplan",
+      "roadLog": "Reiseverlauf",
       "schedule": "Tagesablauf",
       "coverage": "Leistungen",
       "tariffs": "Preise",

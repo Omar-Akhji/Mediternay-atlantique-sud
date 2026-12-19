@@ -56,9 +56,9 @@
     "preFooterCta": "Plan a Custom Trip"
   },
   "whatsapp": {
-    "floatLabel": "WhatsApp Desk",
-    "floatAria": "Chat with Mediterany Atlantic Sud on WhatsApp",
-    "defaultMessage": "Hello Mediterany Atlantic Sud, I would like to plan a private journey in Morocco."
+    "floatLabel": "Message our team",
+    "floatAria": "Message our Morocco team on WhatsApp",
+    "defaultMessage": "Hi, I’d like help planning a private trip in Morocco."
   },
   "cookie": {
     "bannerAria": "Cookie consent",
@@ -169,20 +169,20 @@
     "metaDescription": "Private Morocco tours from Tangier’s Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla.",
     "trustPillars": [
       {
-        "label": "Book direct with local planners",
-        "detail": "We plan and run every trip from our offices in Morocco, with no overseas broker fees."
+        "label": "Plan with our local teams",
+        "detail": "Our Marrakech and Tangier teams plan your route and send an itemized quote in euros."
       },
       {
-        "label": "Full north-to-south coverage",
-        "detail": "We operate across the Mediterranean North, Rif, Imperial Cities, High Atlas, Sahara, and Atlantic South."
+        "label": "Routes across Morocco",
+        "detail": "Our routes connect the Mediterranean coast, the Rif, the imperial cities, the High Atlas, the Sahara, and the Atlantic coast."
       },
       {
-        "label": "Licensed fleet & certified guides",
-        "detail": "Every trip uses Ministry-licensed Mercedes vans, 4x4 Land Cruisers, and state-certified local historians."
+        "label": "Licensed vehicles and local guides",
+        "detail": "Travel in a licensed Mercedes van or 4x4 with a state-certified local guide."
       },
       {
-        "label": "Private pace & flexible hours",
-        "detail": "You choose your daily departure times and stay in vetted boutique riads instead of following a group bus schedule."
+        "label": "Choose your own pace",
+        "detail": "Set each day’s departure time and stay in a selected riad."
       }
     ],
     "aboutHeading": "Private Morocco tours across two coasts, Sahara dunes, and twelve centuries of cities",
@@ -336,11 +336,11 @@
       "heroImageAlt": "Marrakech skyline and High Atlas mountain range at golden hour"
     },
     "detail": {
-      "routeIndex": "Route index",
-      "excursionIndex": "Excursion index",
+      "routeIndex": "Route",
+      "excursionIndex": "Day trip",
       "overview": "Overview",
       "highlights": "Highlights",
-      "roadLog": "Road Log",
+      "roadLog": "Day-by-day itinerary",
       "schedule": "Schedule",
       "coverage": "Coverage",
       "tariffs": "Tariffs",
