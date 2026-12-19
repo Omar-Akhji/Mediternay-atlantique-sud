@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import Button from "@/components/Button.astro";
 import BlogGuideCards from "@/components/content/BlogGuideCards.astro";
@@ -19,12 +19,12 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import {
   DEFAULT_LOCALE,
-  SUPPORTED_LOCALES,
   formatMessage,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
+  SUPPORTED_LOCALES,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { absoluteUrl, buildBlogPostingSchema, buildBreadcrumbSchema } from "@/utils/schema.ts";
@@ -100,9 +100,9 @@ const pageNumber = String(post.data.order).padStart(2, "0");
 
 const attractionRows = post.data.attractions.map((item) => {
   const bulletNotes =
-    item.bullets && item.bullets.length > 0 ?
-      item.bullets.map((bullet) => `${bullet.label}: ${bullet.text}`).join(" ")
-    : "";
+    item.bullets && item.bullets.length > 0
+      ? item.bullets.map((bullet) => `${bullet.label}: ${bullet.text}`).join(" ")
+      : "";
   const details = bulletNotes ? `${item.description} ${bulletNotes}` : item.description;
   return [item.title, details] as const;
 });
@@ -135,51 +135,30 @@ const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.te
     variant="dossier"
   />
 
-  <Section
-    paddingBottom="small"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="small" paddingTop="small" theme="dark">
     <TripMetricsGrid metrics={quickMetrics} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <TripDossier
       asideLabel={t.pages.blog.tocTitle}
       dossierCode={`${pageNumber} · ${post.data.coordinates} · ${readTimeLabel}`}
       dossierTitle={post.data.title}
     >
-      <section
-        aria-labelledby="overview-heading"
-        class="trip-dossier_chapter-first"
-        id="overview"
-      >
+      <section aria-labelledby="overview-heading" class="trip-dossier_chapter-first" id="overview">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="overview-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
             {t.pages.detail.overview}
           </h3>
         </div>
 
-        <RichText
-          maxWidth={56}
-          variant="large"
-        >
+        <RichText maxWidth={56} variant="large">
           <p>{post.data.intro}</p>
         </RichText>
 
         {post.data.tags.length > 0 && (
-          <ul
-            class="trip-dossier_tags"
-            role="list"
-          >
+          <ul class="trip-dossier_tags" role="list">
             {post.data.tags.map((tag) => (
               <li class="trip-dossier_tag">{tag}</li>
             ))}
@@ -187,17 +166,10 @@ const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.te
         )}
       </section>
 
-      <section
-        aria-labelledby="attractions-heading"
-        class="trip-dossier_chapter"
-        id="attractions"
-      >
+      <section aria-labelledby="attractions-heading" class="trip-dossier_chapter" id="attractions">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">02</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="attractions-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="attractions-heading">
             {post.data.attractionsHeading}
           </h3>
         </div>
@@ -216,10 +188,7 @@ const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.te
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">03</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="practical-tips-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="practical-tips-heading">
             {post.data.tipsHeading}
           </h3>
         </div>
@@ -231,17 +200,10 @@ const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.te
         />
       </section>
 
-      <section
-        aria-labelledby="field-notes-heading"
-        class="trip-dossier_chapter"
-        id="field-notes"
-      >
+      <section aria-labelledby="field-notes-heading" class="trip-dossier_chapter" id="field-notes">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">04</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="field-notes-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="field-notes-heading">
             {t.pages.blog.labelTopSights}
           </h3>
         </div>
@@ -264,26 +226,15 @@ const practicalTipRows = post.data.practicalTips.map((tip) => [tip.label, tip.te
     </TripDossier>
   </Section>
 
-  <Section
-    id="more-guides"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section id="more-guides" paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
       <Eyebrow>{t.pages.blog.relatedEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.blog.relatedHeading}
       </Heading>
     </ContentWrapper>
 
-    <Grid
-      large={3}
-      medium={2}
-    >
+    <Grid large={3} medium={2}>
       {relatedPosts.map((related) => (
         <Card
           buttonHref={localizePath(`/blog/${related.id}`, locale)}

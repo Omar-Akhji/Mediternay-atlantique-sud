@@ -2,11 +2,7 @@
   "title": "3-Day Fes to Marrakech One-Way Sahara Desert Traverse",
   "shortTitle": "Fes to Marrakech Sahara Crossing",
   "region": "Sahara Desert",
-  "regionsCovered": [
-    "Imperial Cities",
-    "Sahara Desert",
-    "Marrakech & High Atlas"
-  ],
+  "regionsCovered": ["Imperial Cities", "Sahara Desert", "Marrakech & High Atlas"],
   "style": "Desert Expedition",
   "departureCity": "fes",
   "startCityLabel": "Fes",
@@ -38,27 +34,11 @@
     "Ait Benhaddou",
     "Marrakech"
   ],
-  "touristTypes": [
-    "Point-to-Point Travelers",
-    "Couples",
-    "Small Groups Linking Fes & Marrakech"
-  ],
+  "touristTypes": ["Point-to-Point Travelers", "Couples", "Small Groups Linking Fes & Marrakech"],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 365,
-      "luxuryEur": 495
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 310,
-      "luxuryEur": 420
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 275,
-      "luxuryEur": 370
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 365, "luxuryEur": 495 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 310, "luxuryEur": 420 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 275, "luxuryEur": 370 }
   ],
   "itinerary": [
     {

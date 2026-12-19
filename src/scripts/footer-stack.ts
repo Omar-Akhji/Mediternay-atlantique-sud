@@ -75,9 +75,9 @@ export const initFooterStack = createScrollLoop({
       const dCard = cardEnterTarget - state.cardEnter;
 
       if (
-        Math.abs(dPre) > SETTLE_EPSILON
-        || Math.abs(dStack) > SETTLE_EPSILON
-        || Math.abs(dCard) > SETTLE_EPSILON
+        Math.abs(dPre) > SETTLE_EPSILON ||
+        Math.abs(dStack) > SETTLE_EPSILON ||
+        Math.abs(dCard) > SETTLE_EPSILON
       ) {
         state.preEnter += dPre * alpha;
         state.stack += dStack * alpha;

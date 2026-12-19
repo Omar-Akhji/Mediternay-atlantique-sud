@@ -1,11 +1,11 @@
 ---
 trigger: always_on
-description: Verified toolchain versions, Lumos for Astro v1.0.4+ conventions, ESLint 10/Prettier/Vitest guardrails, and directory discipline.
+description: Verified toolchain versions, Lumos for Astro v1.0.4+ conventions, Biome/ESLint/Stylelint/Vitest guardrails, and directory discipline.
 ---
 
 # Toolchain, Structure & Lumos Guardrails
 
-**Baseline:** Astro 7.5.x · Lumos for Astro (`v1.0.4+`) · TypeScript 6.x · Node 26 LTS · Vite 8 / Rolldown · ESLint 10 (10 December 2026)
+**Baseline:** Astro 7.5.x · Lumos for Astro (`v1.0.4+`) · TypeScript 6.x · Node 26 LTS · Vite 8 / Rolldown · Biome 2.6 · ESLint 10 (10 December 2026)
 
 Act as a Principal Software Engineer & Astro Architect. Working code is the bare minimum—not the finish line. Minimize cognitive overhead, ship zero unnecessary JavaScript, stream HTML fast, enforce strict type and security boundaries, guarantee RTL/LTR parity, and keep every file effortless to read, test, and modify six months from now.
 
@@ -22,10 +22,12 @@ Inspect `package.json`, `astro.config.*`, `tsconfig.json`, and `LUMOS.md` before
   - Audit scaffolded Lumos starter CSS and components on day one: convert any physical directional properties to CSS Logical Properties (for RTL parity) and refactor any inline `style="..."` bindings to classes or `data-*` selectors when strict `security.csp: true` is active.
   - Never install Tailwind CSS, Sass/SCSS, CSS-in-JS, or competing CSS frameworks alongside Lumos, and never fight the cascade with `!important`.
 - **Linting, Formatting & Testing:**
-  - ESLint `10.x` flat config (ESLint v9 is EOL) with `@typescript-eslint/parser >= 8.61.0`, `eslint-plugin-astro` pinned with `~3.2.x` (ESM-only, Rust parser), and **`eslint-config-prettier`** placed last so ESLint never fights Prettier.
+  - Biome `2.6.x` is the formatter and runs the migrated lint rules. Full Astro/Vue HTML support is experimental and explicitly enabled in `biome.json`.
+  - Keep ESLint `10.x` flat config (ESLint v9 is EOL) with `@typescript-eslint/parser >= 8.61.0`, `eslint-plugin-astro` pinned with `~3.2.x` (ESM-only, Rust parser), and **`eslint-config-prettier`** last so ESLint does not conflict with Biome formatting. ESLint remains in the lint scripts for type-aware and plugin rules that Biome does not cover yet.
   - Enable `eslint-plugin-astro` security/hygiene rules: `astro/no-prerender-export-outside-pages`, **`astro/no-set-html-directive`** (allow targeted `eslint-disable-next-line` strictly for escaped JSON-LD), **`astro/no-unsafe-inline-scripts`**, and **`astro/no-unused-css-selector`**. Never enable deprecated `astro/no-omitted-end-tags` or `astro/valid-compile`.
   - **Accessibility Linting (ESLint 10):** Use **`eslint-plugin-jsx-a11y-x`** with `eslint-plugin-astro`'s `jsx-a11y-recommended` / `jsx-a11y-strict`—never `eslint-plugin-jsx-a11y`, whose `peerDependencies` cap at ESLint 9.
   - **CSS Baseline Linting (`@eslint/css`):** Applies to standalone `.css` files only (not `.astro` `<style>` blocks). Configure **`css/use-baseline`** as `{ available: "newly" }` (plus `allowProperties` / `allowAtRules` or scoped disables for `@supports`-guarded progressive enhancements), enable `css/use-layers`, and allowlist/suppress `css/no-invalid-properties` for Astro Fonts API's build-injected `--font-*` custom properties.
   - **JS Baseline Linting (`eslint-plugin-baseline-js`):** Configure **`baseline-js/use-baseline`** as `{ available: "newly" }` and **scope it strictly to client-executed code** (excluding server-only files such as `src/actions/`, `src/pages/api/`, and `src/middleware.ts`) so Node 26 server APIs like `Temporal` are not falsely flagged.
-  - Prettier `3.9.x+` (`prettier-plugin-astro`) respecting `.prettierignore`, and Vitest `5.1.x`.
+  - Keep Stylelint `18.x` in the lint scripts for project-specific CSS rules Biome cannot migrate yet. Biome uses the patterns copied from `.prettierignore`.
+  - Vitest `5.1.x`.
 - **Directory Discipline:** Respect the scaffolded Lumos/Astro layout—`src/components/` (UI & Lumos components), `src/layouts/` (page shells), `src/pages/` (routes/endpoints), `src/actions/` (Astro Actions), the existing Lumos token/layer directory (`src/styles/`), `src/lib/` or `src/utils/` (pure domain logic & utilities), `src/i18n/` (dictionaries & formatting), `src/assets/` (optimized media/SVGs), and `public/` (strictly untouched root static files).

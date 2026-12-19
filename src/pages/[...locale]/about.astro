@@ -17,9 +17,9 @@ import { REVIEW_STANDARDS } from "@/data/morocco.ts";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
@@ -86,31 +86,18 @@ const operatorRows = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="small"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="small" paddingTop="small" theme="dark">
     <TrustStrip items={t.home.trustPillars} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <Grid variant="golden">
       <ContentWrapper data-stagger="creative-slide-right">
         <Eyebrow>{copy.howEyebrow}</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
+        <Heading tag="h2" variant="h3">
           {copy.howHeading}
         </Heading>
-        {copy.howParagraphs.map((paragraph) => (
-          <Paragraph maxWidth={64}>{paragraph}</Paragraph>
-        ))}
+        {copy.howParagraphs.map((paragraph) => <Paragraph maxWidth={64}>{paragraph}</Paragraph>)}
         <ButtonWrapper>
           <Button href={localizePath("/tours", locale)}>{copy.ctaTours}</Button>
           <Button
@@ -119,10 +106,7 @@ const operatorRows = [
           >
             {copy.ctaContact}
           </Button>
-          <Button
-            emphasis="secondary"
-            href={localizePath("/faq", locale)}
-          >
+          <Button emphasis="secondary" href={localizePath("/faq", locale)}>
             {copy.ctaFaq}
           </Button>
         </ButtonWrapper>
@@ -136,51 +120,26 @@ const operatorRows = [
     </Grid>
   </Section>
 
-  <Section
-    id="route-verification"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="route-verification" paddingBottom="medium" paddingTop="medium" theme="light">
     <Grid variant="golden">
       <ContentWrapper data-stagger="creative-slide-right">
         <Eyebrow>{copy.methodEyebrow}</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
+        <Heading tag="h2" variant="h3">
           {copy.methodHeading}
         </Heading>
-        {copy.methodParagraphs.map((paragraph) => (
-          <Paragraph maxWidth={64}>{paragraph}</Paragraph>
-        ))}
+        {copy.methodParagraphs.map((paragraph) => <Paragraph maxWidth={64}>{paragraph}</Paragraph>)}
       </ContentWrapper>
-      <ChecklistCard
-        heading={copy.methodEyebrow}
-        headingTag="h3"
-        items={[...copy.methodItems]}
-      />
+      <ChecklistCard heading={copy.methodEyebrow} headingTag="h3" items={[...copy.methodItems]} />
     </Grid>
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{copy.operatorEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {copy.operatorHeading}
       </Heading>
     </ContentWrapper>
-    <InfoTable
-      caption={copy.operatorCaption}
-      headers={copy.operatorHeaders}
-      rows={operatorRows}
-    />
+    <InfoTable caption={copy.operatorCaption} headers={copy.operatorHeaders} rows={operatorRows} />
   </Section>
 </BaseLayout>

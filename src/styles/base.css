@@ -18,18 +18,32 @@
   --sahara-500: oklch(68.4% 0.128 60deg);
   --sahara-600: oklch(50.2% 0.118 57deg);
   --sahara-sheen: oklch(98% 0.015 80deg / 0.75);
-  --sahara-gradient: linear-gradient(135deg, oklch(82% 0.095 72deg) 0%, var(--sahara-400) 58%, var(--sahara-500) 100%);
+  --sahara-gradient: linear-gradient(
+    135deg,
+    oklch(82% 0.095 72deg) 0%,
+    var(--sahara-400) 58%,
+    var(--sahara-500) 100%
+  );
   --brand-text: var(--light-100);
 
   /* Tinted neutral shadow, highlight, mask, and tactile switch tokens */
   --shadow-color: oklch(18% 0.025 214deg);
   --highlight-color: oklch(99% 0.004 210deg);
   --mask-opaque: var(--dark-950);
-  --shadow-button-light: 0 0.0625rem 0.1875rem color-mix(in oklch, var(--shadow-color) 8%, transparent), 0 0.5rem 1.25rem -0.25rem color-mix(in oklch, var(--shadow-color) 14%, transparent);
-  --shadow-button-light-hover: 0 0.25rem 0.75rem color-mix(in oklch, var(--shadow-color) 12%, transparent), 0 0.75rem 1.5rem -0.25rem color-mix(in oklch, var(--shadow-color) 18%, transparent);
-  --shadow-button-dark: 0 0.0625rem 0.1875rem color-mix(in oklch, var(--shadow-color) 14%, transparent), 0 0.5rem 1.25rem -0.25rem color-mix(in oklch, var(--shadow-color) 18%, transparent);
-  --shadow-button-dark-hover: 0 0.25rem 0.75rem color-mix(in oklch, var(--shadow-color) 18%, transparent), 0 0.75rem 1.5rem -0.25rem color-mix(in oklch, var(--shadow-color) 24%, transparent);
-  --shadow-badge-inset: inset 0 0.0625rem 0 color-mix(in oklch, var(--highlight-color) 32%, transparent);
+  --shadow-button-light:
+    0 0.0625rem 0.1875rem color-mix(in oklch, var(--shadow-color) 8%, transparent),
+    0 0.5rem 1.25rem -0.25rem color-mix(in oklch, var(--shadow-color) 14%, transparent);
+  --shadow-button-light-hover:
+    0 0.25rem 0.75rem color-mix(in oklch, var(--shadow-color) 12%, transparent),
+    0 0.75rem 1.5rem -0.25rem color-mix(in oklch, var(--shadow-color) 18%, transparent);
+  --shadow-button-dark:
+    0 0.0625rem 0.1875rem color-mix(in oklch, var(--shadow-color) 14%, transparent),
+    0 0.5rem 1.25rem -0.25rem color-mix(in oklch, var(--shadow-color) 18%, transparent);
+  --shadow-button-dark-hover:
+    0 0.25rem 0.75rem color-mix(in oklch, var(--shadow-color) 18%, transparent),
+    0 0.75rem 1.5rem -0.25rem color-mix(in oklch, var(--shadow-color) 24%, transparent);
+  --shadow-badge-inset: inset 0 0.0625rem 0
+    color-mix(in oklch, var(--highlight-color) 32%, transparent);
   --shadow-nav-pill: 0 0.75rem 2.25rem color-mix(in oklch, var(--shadow-color) 14%, transparent);
   --shadow-picker: 0 1rem 2.5rem color-mix(in oklch, var(--dark-900) 16%, transparent);
   --shadow-elevated: 0 1.25rem 3rem color-mix(in oklch, var(--shadow-color) 32%, transparent);
@@ -131,7 +145,28 @@
   --rail-width: 3.5rem;
 
   /* Typography styles: Root-Phi (1.272) and Golden Ratio (1.618) modular scale */
-  --display: clamp(var(--display-min) / 16 * 1rem, ((var(--display-min) - ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--display-max) / 16 * 1rem);
+  --display: clamp(
+    var(--display-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--display-min) -
+        (
+          (var(--display-max) - var(--display-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--display-max) - var(--display-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--display-max) /
+    16 *
+    1rem
+  );
   --display-min: 44;
   --display-max: 109.67;
   --display-line-height: var(--line-height-small);
@@ -142,7 +177,28 @@
   --display-font-family: var(--primary-family);
   --display-font-weight: var(--primary-medium);
   --display-text-wrap: balance;
-  --h1: clamp(var(--h1-min) / 16 * 1rem, ((var(--h1-min) - ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h1-max) / 16 * 1rem);
+  --h1: clamp(
+    var(--h1-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h1-min) -
+        (
+          (var(--h1-max) - var(--h1-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h1-max) - var(--h1-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h1-max) /
+    16 *
+    1rem
+  );
   --h1-min: 34;
   --h1-max: 67.78;
   --h1-line-height: var(--line-height-small);
@@ -153,7 +209,28 @@
   --h1-font-family: var(--primary-family);
   --h1-font-weight: var(--primary-medium);
   --h1-text-wrap: balance;
-  --h2: clamp(var(--h2-min) / 16 * 1rem, ((var(--h2-min) - ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h2-max) / 16 * 1rem);
+  --h2: clamp(
+    var(--h2-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h2-min) -
+        (
+          (var(--h2-max) - var(--h2-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h2-max) - var(--h2-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h2-max) /
+    16 *
+    1rem
+  );
   --h2-min: 28;
   --h2-max: 53.28;
   --h2-line-height: var(--line-height-small);
@@ -164,7 +241,28 @@
   --h2-font-family: var(--primary-family);
   --h2-font-weight: var(--primary-medium);
   --h2-text-wrap: balance;
-  --h3: clamp(var(--h3-min) / 16 * 1rem, ((var(--h3-min) - ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h3-max) / 16 * 1rem);
+  --h3: clamp(
+    var(--h3-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h3-min) -
+        (
+          (var(--h3-max) - var(--h3-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h3-max) - var(--h3-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h3-max) /
+    16 *
+    1rem
+  );
   --h3-min: 24;
   --h3-max: 41.89;
   --h3-line-height: var(--line-height-medium);
@@ -175,7 +273,28 @@
   --h3-font-family: var(--primary-family);
   --h3-font-weight: var(--primary-medium);
   --h3-text-wrap: balance;
-  --h4: clamp(var(--h4-min) / 16 * 1rem, ((var(--h4-min) - ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h4-max) / 16 * 1rem);
+  --h4: clamp(
+    var(--h4-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h4-min) -
+        (
+          (var(--h4-max) - var(--h4-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h4-max) - var(--h4-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h4-max) /
+    16 *
+    1rem
+  );
   --h4-min: 20;
   --h4-max: 32.93;
   --h4-line-height: var(--line-height-medium);
@@ -186,7 +305,28 @@
   --h4-font-family: var(--primary-family);
   --h4-font-weight: var(--primary-medium);
   --h4-text-wrap: balance;
-  --h5: clamp(var(--h5-min) / 16 * 1rem, ((var(--h5-min) - ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h5-max) / 16 * 1rem);
+  --h5: clamp(
+    var(--h5-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h5-min) -
+        (
+          (var(--h5-max) - var(--h5-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h5-max) - var(--h5-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h5-max) /
+    16 *
+    1rem
+  );
   --h5-min: 20.35;
   --h5-max: 25.89;
   --h5-line-height: var(--line-height-medium);
@@ -197,7 +337,28 @@
   --h5-font-family: var(--primary-family);
   --h5-font-weight: var(--primary-medium);
   --h5-text-wrap: balance;
-  --h6: clamp(var(--h6-min) / 16 * 1rem, ((var(--h6-min) - ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--h6-max) / 16 * 1rem);
+  --h6: clamp(
+    var(--h6-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--h6-min) -
+        (
+          (var(--h6-max) - var(--h6-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      ((var(--h6-max) - var(--h6-min)) / (var(--viewport-max) - var(--viewport-min))) *
+      100vw
+    ),
+    var(--h6-max) /
+    16 *
+    1rem
+  );
   --h6-min: 16;
   --h6-max: 20.35;
   --h6-line-height: var(--line-height-large);
@@ -208,7 +369,31 @@
   --h6-font-family: var(--primary-family);
   --h6-font-weight: var(--primary-medium);
   --h6-text-wrap: balance;
-  --text-large: clamp(var(--text-large-min) / 16 * 1rem, ((var(--text-large-min) - ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-large-max) - var(--text-large-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-large-max) / 16 * 1rem);
+  --text-large: clamp(
+    var(--text-large-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--text-large-min) -
+        (
+          (var(--text-large-max) - var(--text-large-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      (
+        (var(--text-large-max) - var(--text-large-min)) /
+        (var(--viewport-max) - var(--viewport-min))
+      ) *
+      100vw
+    ),
+    var(--text-large-max) /
+    16 *
+    1rem
+  );
   --text-large-min: 18;
   --text-large-max: 20.35;
   --text-large-line-height: var(--line-height-huge);
@@ -219,7 +404,31 @@
   --text-large-font-family: var(--primary-family);
   --text-large-font-weight: var(--primary-regular);
   --text-large-text-wrap: pretty;
-  --text-main: clamp(var(--text-main-min) / 16 * 1rem, ((var(--text-main-min) - ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-main-max) - var(--text-main-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-main-max) / 16 * 1rem);
+  --text-main: clamp(
+    var(--text-main-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--text-main-min) -
+        (
+          (var(--text-main-max) - var(--text-main-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      (
+        (var(--text-main-max) - var(--text-main-min)) /
+        (var(--viewport-max) - var(--viewport-min))
+      ) *
+      100vw
+    ),
+    var(--text-main-max) /
+    16 *
+    1rem
+  );
   --text-main-min: 16;
   --text-main-max: 17.5;
   --text-main-line-height: var(--line-height-huge);
@@ -230,7 +439,31 @@
   --text-main-font-family: var(--primary-family);
   --text-main-font-weight: var(--primary-regular);
   --text-main-text-wrap: pretty;
-  --text-small: clamp(var(--text-small-min) / 16 * 1rem, ((var(--text-small-min) - ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--text-small-max) - var(--text-small-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--text-small-max) / 16 * 1rem);
+  --text-small: clamp(
+    var(--text-small-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--text-small-min) -
+        (
+          (var(--text-small-max) - var(--text-small-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      (
+        (var(--text-small-max) - var(--text-small-min)) /
+        (var(--viewport-max) - var(--viewport-min))
+      ) *
+      100vw
+    ),
+    var(--text-small-max) /
+    16 *
+    1rem
+  );
   --text-small-min: 14;
   --text-small-max: 15.5;
   --text-small-line-height: var(--line-height-huge);
@@ -285,7 +518,31 @@
   --section-space-large: clamp(5.5rem, calc(3.8rem + 4.5vw), 8.25rem);
   --section-space-large-min: 88;
   --section-space-large-max: 132;
-  --section-space-nav-overlap: clamp(var(--section-space-nav-overlap-min) / 16 * 1rem, ((var(--section-space-nav-overlap-min) - ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min)) * var(--viewport-min))) / 16 * 1rem + ((var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) / (var(--viewport-max) - var(--viewport-min))) * 100vw), var(--section-space-nav-overlap-max) / 16 * 1rem);
+  --section-space-nav-overlap: clamp(
+    var(--section-space-nav-overlap-min) /
+    16 *
+    1rem,
+    (
+      (
+        var(--section-space-nav-overlap-min) -
+        (
+          (var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) /
+          (var(--viewport-max) - var(--viewport-min)) *
+          var(--viewport-min)
+        )
+      ) /
+      16 *
+      1rem +
+      (
+        (var(--section-space-nav-overlap-max) - var(--section-space-nav-overlap-min)) /
+        (var(--viewport-max) - var(--viewport-min))
+      ) *
+      100vw
+    ),
+    var(--section-space-nav-overlap-max) /
+    16 *
+    1rem
+  );
   --section-space-nav-overlap-min: 80;
   --section-space-nav-overlap-max: 176;
 }
@@ -565,15 +822,8 @@ button {
   border: 0;
 }
 
-a[href],
-button:not(:disabled),
-summary,
-select:not(:disabled),
-label[for],
-[role="button"],
-[role="tab"],
-[role="option"] {
-  cursor: pointer;
+label {
+  font-weight: inherit;
 }
 
 button,
@@ -595,6 +845,17 @@ textarea,
 select {
   font: inherit;
   letter-spacing: inherit;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"],
+[role="tab"],
+[role="option"] {
+  cursor: pointer;
 }
 
 ul,
@@ -625,10 +886,6 @@ h6 {
 
 p {
   text-wrap: pretty;
-}
-
-label {
-  font-weight: inherit;
 }
 
 select:has(option[value=""]:checked) {

@@ -1,6 +1,6 @@
 ---
 import Button from "@/components/Button.astro";
-import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -19,26 +19,23 @@ const label = labelProp ?? getTranslations(locale).nav.skipToContent;
 ---
 
 {render && (
-  <Button
-    class="skip-link"
-    href={`#${target}`}
-  >
+  <Button class="skip-link" href={`#${target}`}>
     {label}
   </Button>
 )}
 
 <style is:global>
-  @layer components {
-    .skip-link {
-      position: fixed;
-      top: var(--space-2);
-      inset-inline-start: var(--space-2);
-      z-index: 100;
-      translate: 0 calc(-100% - var(--space-2) * 2);
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 100;
+    translate: 0 calc(-100% - var(--space-2) * 2);
 
-      &:focus {
-        translate: 0 0;
-      }
+    &:focus {
+      translate: 0 0;
     }
   }
+}
 </style>

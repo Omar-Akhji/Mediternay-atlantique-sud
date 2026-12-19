@@ -1,9 +1,9 @@
 ---
-import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import arrowDownIcon from "@/assets/icons/arrow.svg";
 import arrowUpIcon from "@/assets/icons/arrow-up.svg";
+import Icon from "@/components/media/Icon.astro";
 import { slug } from "@/utils/slug.ts";
 
 type SelectOption = string | { value: string; label: string };
@@ -25,9 +25,9 @@ type Base = {
   labelHidden?: boolean;
 };
 
-type Props = HTMLAttributes<"select">
-  & Base
-  & (
+type Props = HTMLAttributes<"select"> &
+  Base &
+  (
     | {
         /** Option source. */
         variant?: "list";
@@ -55,8 +55,8 @@ type Props = HTMLAttributes<"select">
       }
   );
 
-type AllProps = HTMLAttributes<"select">
-  & Base & {
+type AllProps = HTMLAttributes<"select"> &
+  Base & {
     variant?: "list" | "month" | "day" | "year" | "state";
     options?: SelectOption[];
     from?: number;
@@ -148,11 +148,15 @@ const latest = to ?? new Date().getFullYear();
 const earliest = from ?? latest - 100;
 
 const choices: SelectOption[] =
-  variant === "state" ? STATES
-  : variant === "month" ? span(1, 12).map((n) => pad(n))
-  : variant === "day" ? span(1, 31).map((n) => pad(n))
-  : variant === "year" ? span(earliest, latest).toReversed().map(String)
-  : (options ?? []);
+  variant === "state"
+    ? STATES
+    : variant === "month"
+      ? span(1, 12).map((n) => pad(n))
+      : variant === "day"
+        ? span(1, 31).map((n) => pad(n))
+        : variant === "year"
+          ? span(earliest, latest).toReversed().map(String)
+          : (options ?? []);
 
 const entries = choices.map((choice) =>
   typeof choice === "string" ? { value: choice, label: choice } : choice,
@@ -167,10 +171,7 @@ const text = label ?? wording.label;
     <span class:list={["field-label text-style-main", labelHidden && "sr-only"]}>
       <span>{text}</span>
       {required && (
-        <span
-          aria-hidden="true"
-          class="field-star"
-        >
+        <span aria-hidden="true" class="field-star">
           *
         </span>
       )}
@@ -183,176 +184,160 @@ const text = label ?? wording.label;
         required={required || undefined}
         {...rest}
       >
-        <option
-          disabled
-          hidden
-          selected={value === undefined}
-          value=""
-        >
+        <option disabled hidden selected={value === undefined} value="">
           {placeholder ?? wording.placeholder}
         </option>
         {entries.map((entry) => (
-          <option
-            selected={entry.value === value}
-            value={entry.value}
-          >
+          <option selected={entry.value === value} value={entry.value}>
             {entry.label}
           </option>
         ))}
       </select>
-      <Icon
-        class="form-select_mark form-select_mark-down"
-        src={arrowDownIcon}
-        variant="small"
-      />
-      <Icon
-        class="form-select_mark form-select_mark-up"
-        src={arrowUpIcon}
-        variant="small"
-      />
+      <Icon class="form-select_mark form-select_mark-down" src={arrowDownIcon} variant="small" />
+      <Icon class="form-select_mark form-select_mark-up" src={arrowUpIcon} variant="small" />
     </span>
   </label>
 )}
 
 <style is:global>
-  @layer components {
-    .form-select_control {
-      position: relative;
-      display: block;
-      inline-size: 100%;
-      max-inline-size: 100%;
-      min-inline-size: 0;
-    }
+@layer components {
+  .form-select_control {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
 
-    .form-select_field {
-      appearance: none;
-      max-inline-size: 100%;
-      min-inline-size: 0;
-      padding-inline-end: 2.75rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
+  .form-select_field {
+    appearance: none;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding-inline-end: 2.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
-      &:has(option[value=""]:checked) {
-        color: var(--text-2);
-      }
-    }
-
-    .form-select_mark {
-      position: absolute;
-      inset-inline-end: 1em;
-      top: 50%;
-      translate: 0 -50%;
-      inline-size: 1em;
-      block-size: 1em;
-      flex: none;
-      pointer-events: none;
+    &:has(option[value=""]:checked) {
       color: var(--text-2);
     }
+  }
 
-    .form-select_mark-up {
+  .form-select_mark {
+    position: absolute;
+    inset-inline-end: 1em;
+    top: 50%;
+    translate: 0 -50%;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    pointer-events: none;
+    color: var(--text-2);
+  }
+
+  .form-select_mark-up {
+    display: none;
+  }
+
+  /* The list the browser draws itself, where it will */
+  @supports (appearance: base-select) {
+    .form-select_field,
+    .form-select_field::picker(select) {
+      appearance: base-select;
+    }
+
+    .form-select_field::picker-icon {
       display: none;
     }
 
-    /* The list the browser draws itself, where it will */
-    @supports (appearance: base-select) {
-      .form-select_field,
-      .form-select_field::picker(select) {
-        appearance: base-select;
-      }
+    .form-select_field {
+      display: flex;
+      align-items: center;
 
-      .form-select_field::picker-icon {
-        display: none;
-      }
-
-      .form-select_field {
-        display: flex;
-        align-items: center;
-
-        &::before,
-        &::after {
-          content: none;
-        }
-      }
-
-      .form-select_field:open ~ .form-select_mark-down {
-        display: none;
-      }
-
-      .form-select_field:open ~ .form-select_mark-up {
-        display: block;
-      }
-
-      .form-select_field:open {
-        background-color: var(--background-3);
-        border-color: var(--gold);
-      }
-
-      .form-select_field::picker(select) {
-        margin-block-start: 0.25rem;
-        padding: 0.375rem;
-        max-block-size: min(18rem, calc(100dvh - 6rem));
-        position-try-order: normal;
-        overscroll-behavior: contain;
-        background-color: var(--background-3);
-        border: var(--border-width) solid var(--border);
-        border-radius: var(--radius-small);
-        box-shadow: var(--shadow-picker);
-        opacity: 0;
-        scale: 0.98;
-        transition:
-          opacity var(--open-duration) var(--open-ease),
-          scale var(--open-duration) var(--open-ease),
-          overlay var(--open-duration) var(--open-ease) allow-discrete,
-          display var(--open-duration) var(--open-ease) allow-discrete;
-      }
-
-      .form-select_field:open::picker(select) {
-        opacity: 1;
-        scale: 1;
-      }
-
-      @starting-style {
-        .form-select_field:open::picker(select) {
-          opacity: 0;
-          scale: 0.98;
-        }
-      }
-
-      .form-select_field option {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        min-block-size: 2.5rem;
-        padding: 0.5rem 0.75rem;
-        font-size: var(--text-small);
-        line-height: 1.35;
-        color: var(--text);
-        background-color: transparent;
-        border-radius: calc(var(--radius-small) - 0.125rem);
-        cursor: pointer;
-        transition: background-color var(--hover-duration) var(--hover-ease);
-
-        &:hover,
-        &:focus {
-          background-color: var(--background);
-          outline: 0;
-        }
-
-        &:checked {
-          background-color: color-mix(in oklch, var(--brand-500) 10%, transparent);
-          font-weight: var(--primary-semibold);
-        }
-      }
-
-      .form-select_field option[hidden] {
-        display: none;
-      }
-
-      .form-select_field option::checkmark {
-        order: 1;
-        margin-inline-start: auto;
-        color: var(--gold);
+      &::before,
+      &::after {
+        content: none;
       }
     }
+
+    .form-select_field:open ~ .form-select_mark-down {
+      display: none;
+    }
+
+    .form-select_field:open ~ .form-select_mark-up {
+      display: block;
+    }
+
+    .form-select_field:open {
+      background-color: var(--background-3);
+      border-color: var(--gold);
+    }
+
+    .form-select_field::picker(select) {
+      margin-block-start: 0.25rem;
+      padding: 0.375rem;
+      max-block-size: min(18rem, calc(100dvh - 6rem));
+      position-try-order: normal;
+      overscroll-behavior: contain;
+      background-color: var(--background-3);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      box-shadow: var(--shadow-picker);
+      opacity: 0;
+      scale: 0.98;
+      transition:
+        opacity var(--open-duration) var(--open-ease),
+        scale var(--open-duration) var(--open-ease),
+        overlay var(--open-duration) var(--open-ease) allow-discrete,
+        display var(--open-duration) var(--open-ease) allow-discrete;
+    }
+
+    .form-select_field:open::picker(select) {
+      opacity: 1;
+      scale: 1;
+    }
+
+    @starting-style {
+      .form-select_field:open::picker(select) {
+        opacity: 0;
+        scale: 0.98;
+      }
+    }
+
+    .form-select_field option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-block-size: 2.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: var(--text-small);
+      line-height: 1.35;
+      color: var(--text);
+      background-color: transparent;
+      border-radius: calc(var(--radius-small) - 0.125rem);
+      cursor: pointer;
+      transition: background-color var(--hover-duration) var(--hover-ease);
+
+      &:hover,
+      &:focus {
+        background-color: var(--background);
+        outline: 0;
+      }
+
+      &:checked {
+        background-color: color-mix(in oklch, var(--brand-500) 10%, transparent);
+        font-weight: var(--primary-semibold);
+      }
+    }
+
+    .form-select_field option[hidden] {
+      display: none;
+    }
+
+    .form-select_field option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--gold);
+    }
   }
+}
 </style>

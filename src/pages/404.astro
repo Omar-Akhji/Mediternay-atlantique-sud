@@ -11,48 +11,24 @@ import Layout from "@/layouts/BaseLayout.astro";
 const t = getTranslations("en");
 ---
 
-<Layout
-  description={t.pages.notFound.body}
-  navOverlap={true}
-  title={t.pages.notFound.metaTitle}
->
-  <Section
-    class="flex-grow"
-    paddingBottom="navoverlap"
-    paddingTop="navoverlap"
-  >
+<Layout description={t.pages.notFound.body} navOverlap={true} title={t.pages.notFound.metaTitle}>
+  <Section class="flex-grow" paddingBottom="navoverlap" paddingTop="navoverlap">
     <ContentWrapper centered={true}>
-      <Heading
-        maxWidth={17}
-        tag="h1"
-        variant="h3"
-      >
+      <Heading maxWidth={17} tag="h1" variant="h3">
         {t.pages.notFound.heading}
       </Heading>
-      <Paragraph
-        maxWidth={36}
-        variant="large"
-      >
+      <Paragraph maxWidth={36} variant="large">
         {t.pages.notFound.body}
       </Paragraph>
       <ButtonWrapper>
         <Button href="/">{LOCALE_META.en.nativeName}</Button>
-        <Button
-          emphasis="secondary"
-          href="/fr"
-        >
+        <Button emphasis="secondary" href="/fr">
           {LOCALE_META.fr.nativeName}
         </Button>
-        <Button
-          emphasis="secondary"
-          href="/es"
-        >
+        <Button emphasis="secondary" href="/es">
           {LOCALE_META.es.nativeName}
         </Button>
-        <Button
-          emphasis="secondary"
-          href="/de"
-        >
+        <Button emphasis="secondary" href="/de">
           {LOCALE_META.de.nativeName}
         </Button>
       </ButtonWrapper>

@@ -23,35 +23,16 @@
     "Full guided day through Fes El Bali covering Bou Inania Madrasa, tanneries, and craft quarters",
     "Short daily driving legs suited to travelers who prefer cities and history over long desert stretches"
   ],
-  "routeStops": [
-    "Casablanca",
-    "Rabat",
-    "Chefchaouen",
-    "Volubilis",
-    "Meknes",
-    "Fes"
-  ],
+  "routeStops": ["Casablanca", "Rabat", "Chefchaouen", "Volubilis", "Meknes", "Fes"],
   "touristTypes": [
     "Architecture & History Travelers",
     "Couples & Seniors",
     "Short-Stay Northern Morocco Visitors"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 575,
-      "luxuryEur": 790
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 490,
-      "luxuryEur": 675
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 430,
-      "luxuryEur": 595
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 575, "luxuryEur": 790 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 490, "luxuryEur": 675 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 430, "luxuryEur": 595 }
   ],
   "itinerary": [
     {

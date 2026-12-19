@@ -40,18 +40,18 @@ export function isConsentRecord(value: unknown): value is ConsentRecord {
     return false;
   }
   return (
-    "version" in value
-    && value.version === 1
-    && "essential" in value
-    && value.essential === true
-    && "preferences" in value
-    && typeof value.preferences === "boolean"
-    && "analytics" in value
-    && typeof value.analytics === "boolean"
-    && "updatedAt" in value
-    && typeof value.updatedAt === "string"
-    && "expiresAt" in value
-    && typeof value.expiresAt === "number"
+    "version" in value &&
+    value.version === 1 &&
+    "essential" in value &&
+    value.essential === true &&
+    "preferences" in value &&
+    typeof value.preferences === "boolean" &&
+    "analytics" in value &&
+    typeof value.analytics === "boolean" &&
+    "updatedAt" in value &&
+    typeof value.updatedAt === "string" &&
+    "expiresAt" in value &&
+    typeof value.expiresAt === "number"
   );
 }
 
@@ -73,11 +73,11 @@ function getConsentLabels(banner: HTMLElement | null): {
 } {
   return {
     emptyTemplate:
-      banner?.dataset["summaryEmpty"]
-      ?? "No consent choice saved yet. Only essential storage is active until you choose an option.",
+      banner?.dataset["summaryEmpty"] ??
+      "No consent choice saved yet. Only essential storage is active until you choose an option.",
     savedTemplate:
-      banner?.dataset["summarySaved"]
-      ?? "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
+      banner?.dataset["summarySaved"] ??
+      "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
     onLabel: banner?.dataset["statusOn"] ?? "enabled",
     offLabel: banner?.dataset["statusOff"] ?? "off",
   };
@@ -229,11 +229,10 @@ function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): vo
   session.dom.banner.hidden = true;
   if (session.dom.statusEl) {
     session.dom.statusEl.hidden = false;
-    session.dom.statusEl.textContent =
-      persisted ?
-        choice.announcement
-      : (session.dom.banner.dataset["statusStorageError"]
-        ?? "Applied for this visit only; browser storage is unavailable.");
+    session.dom.statusEl.textContent = persisted
+      ? choice.announcement
+      : (session.dom.banner.dataset["statusStorageError"] ??
+        "Applied for this visit only; browser storage is unavailable.");
   }
   // Keep dialog open when storage failed so the user can read the persistence notice.
   if (persisted && session.dom.dialog.open) {

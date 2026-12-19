@@ -18,8 +18,8 @@ export function parseLineIndex(raw: string | undefined): number | null {
 }
 
 function closestSidebarLink(target: EventTarget | null): HTMLAnchorElement | null {
-  return target instanceof Element ?
-      target.closest<HTMLAnchorElement>("a.line-sidebar_link")
+  return target instanceof Element
+    ? target.closest<HTMLAnchorElement>("a.line-sidebar_link")
     : null;
 }
 
@@ -60,9 +60,9 @@ function pickTopmostVisibleSection(
 
 export function registerLineSidebar(): void {
   if (
-    typeof HTMLElement === "undefined"
-    || typeof customElements === "undefined"
-    || customElements.get("line-sidebar-nav")
+    typeof HTMLElement === "undefined" ||
+    typeof customElements === "undefined" ||
+    customElements.get("line-sidebar-nav")
   ) {
     return;
   }

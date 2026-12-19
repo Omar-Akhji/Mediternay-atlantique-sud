@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
 import HighlightsBox from "@/components/content/HighlightsBox.astro";
@@ -25,10 +25,10 @@ import {
   DEFAULT_LOCALE,
   formatLocalePrice,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
   SUPPORTED_LOCALES,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -165,11 +165,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
   {schema}
   title={pageTabTitle}
 >
-  <link
-    href="https://maps.google.com"
-    rel="dns-prefetch"
-    slot="head"
-  />
+  <link href="https://maps.google.com" rel="dns-prefetch" slot="head" />
 
   <PageHero
     {breadcrumbs}
@@ -184,11 +180,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
     variant="dossier"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <TripDossier
       dossierCode={`Route dossier, ${tour.data.durationLabel}`}
       dossierTitle={tour.data.title}
@@ -196,33 +188,20 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
     >
       <TripMetricsGrid metrics={tourMetrics} />
 
-      <section
-        aria-labelledby="overview-heading"
-        class="trip-dossier_chapter-first"
-        id="overview"
-      >
+      <section aria-labelledby="overview-heading" class="trip-dossier_chapter-first" id="overview">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="overview-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
             Route brief
           </h3>
         </div>
 
         <RichText maxWidth={78}>
-          {tour.data.overview.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
+          {tour.data.overview.map((paragraph) => <p>{paragraph}</p>)}
         </RichText>
 
         {tour.data.touristTypes.length > 0 && (
-          <ul
-            aria-label="Ideal traveler profiles"
-            class="trip-dossier_tags"
-            role="list"
-          >
+          <ul aria-label="Ideal traveler profiles" class="trip-dossier_tags" role="list">
             {tour.data.touristTypes.map((profile) => (
               <li class="trip-dossier_tag">{profile}</li>
             ))}
@@ -239,11 +218,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         title="Key route highlights"
       />
 
-      <section
-        aria-labelledby="tour-itinerary-heading"
-        class="trip-dossier_chapter"
-        id="itinerary"
-      >
+      <section aria-labelledby="tour-itinerary-heading" class="trip-dossier_chapter" id="itinerary">
         <TourItineraryTracker
           chapterNumber="03"
           days={tour.data.itinerary}
@@ -251,11 +226,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         />
       </section>
 
-      <section
-        aria-labelledby="tour-coverage-heading"
-        class="trip-dossier_chapter"
-        id="coverage"
-      >
+      <section aria-labelledby="tour-coverage-heading" class="trip-dossier_chapter" id="coverage">
         <TripInfoCards
           chapterNumber="04"
           excluded={tour.data.excluded}
@@ -266,11 +237,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         />
       </section>
 
-      <section
-        aria-labelledby="pricing-heading"
-        class="trip-dossier_chapter"
-        id="pricing"
-      >
+      <section aria-labelledby="pricing-heading" class="trip-dossier_chapter" id="pricing">
         <TourPricingFormats
           priceLabel={`${t.pages.detail.tariffs}: ${formatLocalePrice(tour.data.priceEur, locale)}`}
           priceNote={tour.data.priceNote}
@@ -297,26 +264,16 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         </div>
       </section>
 
-      <section
-        aria-labelledby="tour-faq-heading"
-        class="trip-dossier_chapter"
-        id="faq"
-      >
+      <section aria-labelledby="tour-faq-heading" class="trip-dossier_chapter" id="faq">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="tour-faq-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="tour-faq-heading">
             Common route questions
           </h3>
         </div>
         <Accordion openFirst={true}>
           {tour.data.faqs.map((faq) => (
-            <AccordionItem
-              heading={faq.question}
-              headingTag="h4"
-            >
+            <AccordionItem heading={faq.question} headingTag="h4">
               <Paragraph>{faq.answer}</Paragraph>
             </AccordionItem>
           ))}
@@ -332,32 +289,14 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
     </TripDossier>
   </Section>
 
-  <Section
-    id="booking"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
-    <BookingSection
-      destination={tour.data.shortTitle}
-      {locale}
-    />
+  <Section id="booking" paddingBottom="medium" paddingTop="medium" theme="dark">
+    <BookingSection destination={tour.data.shortTitle} {locale} />
   </Section>
 
-  <Section
-    id="corridor"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section id="corridor" paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
       <Eyebrow>Route Map</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h4"
-      >
-        Key stops along this itinerary
-      </Heading>
+      <Heading tag="h2" variant="h4"> Key stops along this itinerary </Heading>
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}
@@ -366,17 +305,10 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
     />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper>
       <Eyebrow>{t.pages.detail.relatedRoutesEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h4"
-      >
+      <Heading tag="h2" variant="h4">
         {t.pages.detail.relatedRoutesHeading}
       </Heading>
     </ContentWrapper>

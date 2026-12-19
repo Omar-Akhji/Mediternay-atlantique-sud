@@ -15,11 +15,7 @@
     "Local goat-cheese tasting, wool weaving cooperatives & mountain honey",
     "Historic Kasbah gardens in Plaza Uta el-Hammam"
   ],
-  "touristTypes": [
-    "Photographers",
-    "Nature & Hiking Travelers",
-    "Slow Cultural Travelers"
-  ],
+  "touristTypes": ["Photographers", "Nature & Hiking Travelers", "Slow Cultural Travelers"],
   "seasonalGuide": [
     {
       "season": "Spring (Mar to Jun)",

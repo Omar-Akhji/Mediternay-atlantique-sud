@@ -179,7 +179,20 @@
   gap: var(--_gap-size) var(--_gap-size);
   grid-template-rows: auto;
   grid-auto-columns: minmax(0, 1fr);
-  grid-template-columns: repeat(auto-fit, minmax(min(max(8rem, (100% - ((var(--_column-count) - 1) * var(--_gap-size))) / var(--_column-count)), 100%), 1fr));
+  grid-template-columns: repeat(
+      auto-fit,
+      minmax(
+        min(
+          max(
+            8rem,
+            (100% - ((var(--_column-count) - 1) * var(--_gap-size))) /
+            var(--_column-count)
+          ),
+          100%
+        ),
+        1fr
+      )
+    );
 }
 
 .grid-autofill {
@@ -190,7 +203,20 @@
   gap: var(--_gap-size) var(--_gap-size);
   grid-template-rows: auto;
   grid-auto-columns: minmax(0, 1fr);
-  grid-template-columns: repeat(auto-fill, minmax(min(max(8rem, (100% - ((var(--_column-count) - 1) * var(--_gap-size))) / var(--_column-count)), 100%), 1fr));
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          max(
+            8rem,
+            (100% - ((var(--_column-count) - 1) * var(--_gap-size))) /
+            var(--_column-count)
+          ),
+          100%
+        ),
+        1fr
+      )
+    );
 }
 
 /* Trim, clamp & cover */

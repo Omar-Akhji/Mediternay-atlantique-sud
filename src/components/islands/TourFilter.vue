@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+
 import {
   formatLocalePrice,
   formatMessage,
   formatPlural,
-  localizePath,
   type Locale,
+  localizePath,
 } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import type { SerializedTour } from "@/types.ts";
+
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface InitialFilter {
@@ -70,9 +72,9 @@ const selectedDeparture = ref<string>(props.initialFilter.departure ?? "All");
 const filteredTours = computed<SerializedTour[]>(() =>
   props.tours.filter((tour) => {
     const matchesRegion =
-      selectedRegion.value === "All"
-      || tour.region === selectedRegion.value
-      || (tour.regionsCovered?.includes(selectedRegion.value) ?? false);
+      selectedRegion.value === "All" ||
+      tour.region === selectedRegion.value ||
+      (tour.regionsCovered?.includes(selectedRegion.value) ?? false);
     const matchesDeparture =
       selectedDeparture.value === "All" || tour.departureCity === selectedDeparture.value;
     return matchesRegion && matchesDeparture;
@@ -87,16 +89,8 @@ function resetFilters() {
 
 <template>
   <div class="tour-filter_wrap">
-    <search
-      v-if="showControls"
-      class="tour-filter_controls"
-      :aria-label="copy.ariaFilter"
-    >
-      <div
-        class="tour-filter_tabs"
-        role="group"
-        :aria-label="copy.ariaGroup"
-      >
+    <search v-if="showControls" class="tour-filter_controls" :aria-label="copy.ariaFilter">
+      <div class="tour-filter_tabs" role="group" :aria-label="copy.ariaGroup">
         <button
           v-for="region in regions"
           :key="region"
@@ -111,47 +105,27 @@ function resetFilters() {
       </div>
     </search>
 
-    <div
-      v-if="filteredTours.length === 0"
-      class="tour-filter_empty"
-    >
+    <div v-if="filteredTours.length === 0" class="tour-filter_empty">
       <p class="text-style-main">
         {{ copy.emptyText }}
       </p>
       <div class="tour-filter_empty-actions">
-        <button
-          type="button"
-          class="button_wrap"
-          @click="resetFilters"
-        >
+        <button type="button" class="button_wrap" @click="resetFilters">
           <span class="button_text text-style-trim">{{ copy.resetFilters }}</span>
           <ButtonArrowBadge />
         </button>
-        <a
-          :href="customTripHref"
-          class="button_wrap secondary"
-        >
+        <a :href="customTripHref" class="button_wrap secondary">
           <span class="button_text text-style-trim">{{ copy.buildCustom }}</span>
           <ButtonArrowBadge />
         </a>
       </div>
     </div>
 
-    <div
-      v-else
-      class="tour-filter_list"
-    >
-      <article
-        v-for="tour in filteredTours"
-        :key="tour.slug"
-        class="tour-filter_card"
-      >
+    <div v-else class="tour-filter_list">
+      <article v-for="tour in filteredTours" :key="tour.slug" class="tour-filter_card">
         <!-- Outer Shell Header Bar -->
         <header class="tour-filter_bar-head">
-          <div
-            v-if="tour.durationDays !== undefined"
-            class="tour-filter_bar-title"
-          >
+          <div v-if="tour.durationDays !== undefined" class="tour-filter_bar-title">
             <span class="tour-filter_region">
               {{ copy.durationLabel }}:
               <data :value="tour.durationDays">
@@ -188,10 +162,7 @@ function resetFilters() {
 
           <!-- 2. Title & Description Band -->
           <hgroup class="tour-filter_body">
-            <component
-              :is="props.headingTag"
-              class="tour-filter_heading text-style-h6"
-            >
+            <component :is="props.headingTag" class="tour-filter_heading text-style-h6">
               {{ tour.shortTitle }}
             </component>
             <p class="tour-filter_summary text-style-small">{{ tour.summary }}</p>
@@ -216,10 +187,7 @@ function resetFilters() {
           <!-- 4. Footer Action Band -->
           <footer class="tour-filter_actions">
             <span class="tour-filter_footnote">{{ copy.defaultFootnote }}</span>
-            <a
-              :href="`${basePath}/${tour.slug}`"
-              class="button_wrap is-compact tour-filter_cta"
-            >
+            <a :href="`${basePath}/${tour.slug}`" class="button_wrap is-compact tour-filter_cta">
               <span class="button_text text-style-trim">{{ copy.defaultCta }}</span>
               <ButtonArrowBadge />
             </a>

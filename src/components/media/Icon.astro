@@ -28,29 +28,29 @@ if (render && !Svg && import.meta.env.DEV) {
 )}
 
 <style is:global>
-  @layer components {
-    :where(.icon) {
-      --_size: 1.5em;
+@layer components {
+  :where(.icon) {
+    --_size: 1.5em;
 
-      flex: none;
-      display: block;
-      inline-size: var(--_size);
-      block-size: auto;
-      aspect-ratio: 1 / 1;
-      max-inline-size: 100%;
-    }
-
-    :where(.icon.small) {
-      --_size: 1em;
-    }
-
-    :where(.icon.large) {
-      --_size: 2em;
-    }
-
-    :where(.icon.full-width) {
-      inline-size: 100%;
-      aspect-ratio: unset;
-    }
+    flex: none;
+    display: block;
+    inline-size: var(--_size);
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+    max-inline-size: 100%;
   }
+
+  :where(.icon.small) {
+    --_size: 1em;
+  }
+
+  :where(.icon.large) {
+    --_size: 2em;
+  }
+
+  :where(.icon.full-width) {
+    inline-size: 100%;
+    aspect-ratio: unset;
+  }
+}
 </style>

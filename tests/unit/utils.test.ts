@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { buildWhatsAppUrl, BUSINESS_INFO, NOINDEX_ROUTES, SITE_NAME, SITE_URL } from "@/consts.ts";
+import { BUSINESS_INFO, buildWhatsAppUrl, NOINDEX_ROUTES, SITE_NAME, SITE_URL } from "@/consts.ts";
 import { FAQ_CATEGORIES, HERO_SLIDES, REVIEW_STANDARDS, ROUTE_MAP_NODES } from "@/data/morocco.ts";
 import { diffDays, formatDotDate, isValidEmail, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
 import { slotContent } from "@/utils/slots.ts";

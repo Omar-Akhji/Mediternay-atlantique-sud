@@ -14,8 +14,8 @@ export interface ScrollLoopHooks {
 
 export function isReducedMotionPreferred(): boolean {
   return (
-    typeof globalThis.matchMedia === "function"
-    && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof globalThis.matchMedia === "function" &&
+    globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
@@ -33,9 +33,8 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
 
   function stepFrame(now: number): void {
     rafId = 0;
-    const dt =
-      lastFrameTime ?
-        Math.min(MAX_DT_SECONDS, Math.max(0, (now - lastFrameTime) / MS_PER_SECOND))
+    const dt = lastFrameTime
+      ? Math.min(MAX_DT_SECONDS, Math.max(0, (now - lastFrameTime) / MS_PER_SECOND))
       : 0.016;
     lastFrameTime = now;
     const alpha = 1 - Math.exp(-LERP_DECAY * dt);

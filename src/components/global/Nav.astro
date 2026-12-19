@@ -3,7 +3,7 @@ import BrandLogo from "@/components/global/BrandLogo.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import { SITE_NAME } from "@/consts.ts";
-import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -47,41 +47,19 @@ const langAriaLabel = variant === "hero" ? t.nav.ariaLanguageHero : t.nav.ariaLa
     <div
       class:list={[variant === "floating" && "nav_pill", variant === "hero" && "nav_pill-contents"]}
     >
-      <a
-        aria-label={SITE_NAME}
-        class="nav_logo"
-        href={localizePath("/", locale)}
-      >
+      <a aria-label={SITE_NAME} class="nav_logo" href={localizePath("/", locale)}>
         <BrandLogo variant="nav" />
       </a>
-      <span
-        aria-hidden="true"
-        class="nav_divider"
-      />
-      <nav
-        aria-label={t.nav.ariaMain}
-        class="nav_menu"
-        data-nav-menu
-      >
-        <span
-          aria-hidden="true"
-          class="nav_indicator"
-          data-nav-indicator
-        />
-        <ul
-          class="nav_links"
-          role="list"
-        >
+      <span aria-hidden="true" class="nav_divider" />
+      <nav aria-label={t.nav.ariaMain} class="nav_menu" data-nav-menu>
+        <span aria-hidden="true" class="nav_indicator" data-nav-indicator />
+        <ul class="nav_links" role="list">
           {topPillLinks.map((item) => (
             <NavLink href={item.href}>{item.label}</NavLink>
           ))}
         </ul>
       </nav>
-      <LanguageSwitcher
-        ariaLabel={langAriaLabel}
-        {locale}
-        variant="dropdown"
-      />
+      <LanguageSwitcher ariaLabel={langAriaLabel} {locale} variant="dropdown" />
     </div>
   </header>
 )}
@@ -89,9 +67,9 @@ const langAriaLabel = variant === "hero" ? t.nav.ariaLanguageHero : t.nav.ariaLa
 <script src="../../scripts/nav-indicator.ts"></script>
 
 <style is:global>
-  @layer components {
-    .nav_pill-contents {
-      display: contents;
-    }
+@layer components {
+  .nav_pill-contents {
+    display: contents;
   }
+}
 </style>

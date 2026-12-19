@@ -1,9 +1,9 @@
 ---
-import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import arrowDownIcon from "@/assets/icons/arrow.svg";
 import arrowUpIcon from "@/assets/icons/arrow-up.svg";
+import Icon from "@/components/media/Icon.astro";
 import Heading from "@/components/typography/Heading.astro";
 import { slotContent } from "@/utils/slots.ts";
 
@@ -31,30 +31,13 @@ const content = await slotContent(Astro.slots);
 ---
 
 {render && heading && content && (
-  <details
-    class:list={["accordion_item", className]}
-    data-accordion-group
-    {open}
-    {...rest}
-  >
+  <details class:list={["accordion_item", className]} data-accordion-group {open} {...rest}>
     <summary class="accordion_toggle">
-      <Heading
-        class="accordion_title"
-        tag={headingTag}
-        variant="h6"
-      >
+      <Heading class="accordion_title" tag={headingTag} variant="h6">
         {heading}
       </Heading>
-      <Icon
-        class="accordion_icon accordion_icon-down"
-        src={arrowDownIcon}
-        variant="small"
-      />
-      <Icon
-        class="accordion_icon accordion_icon-up"
-        src={arrowUpIcon}
-        variant="small"
-      />
+      <Icon class="accordion_icon accordion_icon-down" src={arrowDownIcon} variant="small" />
+      <Icon class="accordion_icon accordion_icon-up" src={arrowUpIcon} variant="small" />
     </summary>
 
     <div class="accordion_body margin-trim">
@@ -64,91 +47,91 @@ const content = await slotContent(Astro.slots);
 )}
 
 <style is:global>
-  @layer components {
-    .accordion_item {
-      interpolate-size: allow-keywords;
-      border-bottom: var(--border-width) solid var(--border);
-      transition: border-color var(--hover-duration) var(--hover-ease);
+@layer components {
+  .accordion_item {
+    interpolate-size: allow-keywords;
+    border-bottom: var(--border-width) solid var(--border);
+    transition: border-color var(--hover-duration) var(--hover-ease);
 
-      @media (hover: hover) {
-        &:hover {
-          border-bottom-color: currentColor;
-        }
+    @media (hover: hover) {
+      &:hover {
+        border-bottom-color: currentColor;
       }
-    }
-
-    .accordion_toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      min-block-size: 2.75rem;
-      padding-block: var(--space-3);
-      list-style: none;
-      cursor: pointer;
-
-      @media (width >= 48rem) {
-        padding-block: var(--space-4);
-      }
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-    }
-
-    .accordion_title {
-      margin-block: 0;
-      min-inline-size: 0;
-      font-size: clamp(0.9375rem, calc(0.88rem + 0.25vw), 1.0625rem);
-      line-height: 1.35;
-    }
-
-    .accordion_icon {
-      flex: none;
-      inline-size: 1em;
-      block-size: 1em;
-    }
-
-    .accordion_icon-up {
-      display: none;
-    }
-
-    .accordion_item:is([open], .stacki-opened) .accordion_icon-down,
-    .stacki-designer .accordion_wrap.preview .accordion_icon-down {
-      display: none;
-    }
-
-    .accordion_item:is([open], .stacki-opened) .accordion_icon-up,
-    .stacki-designer .accordion_wrap.preview .accordion_icon-up {
-      display: block;
-    }
-
-    .accordion_item::details-content {
-      block-size: 0;
-      overflow: hidden;
-      content-visibility: hidden;
-    }
-
-    @supports (interpolate-size: allow-keywords) {
-      .accordion_item::details-content {
-        transition:
-          block-size var(--open-duration) var(--open-ease),
-          content-visibility var(--open-duration) var(--open-ease) allow-discrete;
-      }
-    }
-
-    .accordion_item:is([open], .stacki-opened)::details-content,
-    .stacki-designer .accordion_wrap.preview .accordion_item::details-content {
-      block-size: auto;
-      content-visibility: visible;
-    }
-
-    .accordion_body {
-      padding-block-end: var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-      font-size: var(--text-small);
     }
   }
+
+  .accordion_toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-block-size: 2.75rem;
+    padding-block: var(--space-3);
+    list-style: none;
+    cursor: pointer;
+
+    @media (width >= 48rem) {
+      padding-block: var(--space-4);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .accordion_title {
+    margin-block: 0;
+    min-inline-size: 0;
+    font-size: clamp(0.9375rem, calc(0.88rem + 0.25vw), 1.0625rem);
+    line-height: 1.35;
+  }
+
+  .accordion_icon {
+    flex: none;
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  .accordion_icon-up {
+    display: none;
+  }
+
+  .accordion_item:is([open], .stacki-opened) .accordion_icon-down,
+  .stacki-designer .accordion_wrap.preview .accordion_icon-down {
+    display: none;
+  }
+
+  .accordion_item:is([open], .stacki-opened) .accordion_icon-up,
+  .stacki-designer .accordion_wrap.preview .accordion_icon-up {
+    display: block;
+  }
+
+  .accordion_item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    content-visibility: hidden;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .accordion_item::details-content {
+      transition:
+        block-size var(--open-duration) var(--open-ease),
+        content-visibility var(--open-duration) var(--open-ease) allow-discrete;
+    }
+  }
+
+  .accordion_item:is([open], .stacki-opened)::details-content,
+  .stacki-designer .accordion_wrap.preview .accordion_item::details-content {
+    block-size: auto;
+    content-visibility: visible;
+  }
+
+  .accordion_body {
+    padding-block-end: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    font-size: var(--text-small);
+  }
+}
 </style>

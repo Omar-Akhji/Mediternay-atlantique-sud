@@ -36,10 +36,7 @@ const {
   >
     <div class="pricing-formats_inner">
       <hgroup class="pricing-formats_head">
-        <h3
-          class="pricing-formats_title text-style-h4"
-          id="tour-pricing-formats-title"
-        >
+        <h3 class="pricing-formats_title text-style-h4" id="tour-pricing-formats-title">
           {pricingTitle}
         </h3>
         <p class="pricing-formats_note">{priceNote}</p>
@@ -52,19 +49,13 @@ const {
             <caption class="sr-only">{formatComparisonTitle}</caption>
             <tbody>
               <tr>
-                <th
-                  class="pricing-formats_cell pricing-formats_head-cell is-featured"
-                  scope="col"
-                >
+                <th class="pricing-formats_cell pricing-formats_head-cell is-featured" scope="col">
                   <div class="pricing-formats_card-head">
                     <span class="pricing-formats_card-title">Private departure</span>
                     <span class="pricing-formats_badge is-gold">Dedicated vehicle</span>
                   </div>
                 </th>
-                <th
-                  class="pricing-formats_cell pricing-formats_head-cell"
-                  scope="col"
-                >
+                <th class="pricing-formats_cell pricing-formats_head-cell" scope="col">
                   <div class="pricing-formats_card-head">
                     <span class="pricing-formats_card-title">Small-Group Shared</span>
                     <span class="pricing-formats_badge">Budget-Friendly</span>
@@ -109,155 +100,155 @@ const {
 )}
 
 <style is:global>
-  @layer components {
-    .pricing-formats_wrap {
-      padding: 0;
+@layer components {
+  .pricing-formats_wrap {
+    padding: 0;
+  }
+
+  .pricing-formats_inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .pricing-formats_head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .pricing-formats_title {
+    color: var(--text);
+    margin: 0;
+  }
+
+  .pricing-formats_note {
+    font-size: var(--text-small);
+    line-height: 1.62;
+    color: var(--text-2);
+    max-inline-size: 56ch;
+    margin: 0.25rem 0 0;
+  }
+
+  .pricing-formats_section {
+    border-block-start: var(--border-width) solid var(--border);
+    padding-block-start: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pricing-formats_subheading {
+    font-family: var(--primary-family);
+    font-size: 0.875rem;
+    font-weight: var(--primary-semibold);
+    letter-spacing: var(--letter-spacing-normal);
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .pricing-formats_table-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-block: var(--border-width) solid var(--border);
+  }
+
+  .pricing-formats_table {
+    inline-size: 100%;
+    min-inline-size: 32rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .pricing-formats_cell {
+    padding-block: var(--fib-sm);
+    padding-inline: var(--fib-sm);
+    border-block-end: var(--border-width) solid var(--border);
+    border-inline-start: var(--border-width) solid var(--border);
+    vertical-align: top;
+    text-align: start;
+    background-color: var(--background);
+
+    @media (width >= 48rem) {
+      padding-block: var(--fib-md);
+      padding-inline: var(--fib-md);
     }
 
-    .pricing-formats_inner {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+    &:first-child {
+      border-inline-start: 0;
     }
 
-    .pricing-formats_head {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .pricing-formats_title {
-      color: var(--text);
-      margin: 0;
-    }
-
-    .pricing-formats_note {
-      font-size: var(--text-small);
-      line-height: 1.62;
-      color: var(--text-2);
-      max-inline-size: 56ch;
-      margin: 0.25rem 0 0;
-    }
-
-    .pricing-formats_section {
-      border-block-start: var(--border-width) solid var(--border);
-      padding-block-start: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .pricing-formats_subheading {
-      font-family: var(--primary-family);
-      font-size: 0.875rem;
-      font-weight: var(--primary-semibold);
-      letter-spacing: var(--letter-spacing-normal);
-      color: var(--text-2);
-      margin: 0;
-    }
-
-    .pricing-formats_table-wrap {
-      inline-size: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-block: var(--border-width) solid var(--border);
-    }
-
-    .pricing-formats_table {
-      inline-size: 100%;
-      min-inline-size: 32rem;
-      table-layout: fixed;
-      border-collapse: collapse;
-      text-align: start;
-    }
-
-    .pricing-formats_cell {
-      padding-block: var(--fib-sm);
-      padding-inline: var(--fib-sm);
-      border-block-end: var(--border-width) solid var(--border);
-      border-inline-start: var(--border-width) solid var(--border);
-      vertical-align: top;
-      text-align: start;
-      background-color: var(--background);
-
-      @media (width >= 48rem) {
-        padding-block: var(--fib-md);
-        padding-inline: var(--fib-md);
-      }
-
-      &:first-child {
-        border-inline-start: 0;
-      }
-
-      &.is-featured {
-        background-color: var(--background-3);
-      }
-    }
-
-    .pricing-formats_table tbody tr:last-child .pricing-formats_cell {
-      border-block-end: 0;
-    }
-
-    .pricing-formats_card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .pricing-formats_card-title {
-      font-size: 0.9375rem;
-      font-weight: var(--primary-semibold);
-      color: var(--text);
-    }
-
-    .pricing-formats_badge {
-      padding-block: 0.2rem;
-      padding-inline: 0.625rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background-2);
-      font-family: var(--primary-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      color: var(--text-2);
-
-      &.is-gold {
-        border-color: color-mix(in sRGB, var(--gold) 40%, transparent);
-        background-color: color-mix(in sRGB, var(--gold) 12%, transparent);
-        color: var(--gold);
-      }
-    }
-
-    .pricing-formats_card-desc {
-      font-size: var(--text-small);
-      line-height: 1.55;
-      color: var(--text-2);
-      margin: 0;
-    }
-
-    .pricing-formats_card-foot {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-family: var(--mono-family);
-    }
-
-    .pricing-formats_foot-label {
-      font-size: 0.75rem;
-      color: var(--text-2);
-    }
-
-    .pricing-formats_foot-price {
-      font-size: 1rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-
-      &.is-gold {
-        color: var(--gold);
-      }
+    &.is-featured {
+      background-color: var(--background-3);
     }
   }
+
+  .pricing-formats_table tbody tr:last-child .pricing-formats_cell {
+    border-block-end: 0;
+  }
+
+  .pricing-formats_card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .pricing-formats_card-title {
+    font-size: 0.9375rem;
+    font-weight: var(--primary-semibold);
+    color: var(--text);
+  }
+
+  .pricing-formats_badge {
+    padding-block: 0.2rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-round);
+    border: var(--border-width) solid var(--border);
+    background-color: var(--background-2);
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    color: var(--text-2);
+
+    &.is-gold {
+      border-color: color-mix(in sRGB, var(--gold) 40%, transparent);
+      background-color: color-mix(in sRGB, var(--gold) 12%, transparent);
+      color: var(--gold);
+    }
+  }
+
+  .pricing-formats_card-desc {
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .pricing-formats_card-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-family: var(--mono-family);
+  }
+
+  .pricing-formats_foot-label {
+    font-size: 0.75rem;
+    color: var(--text-2);
+  }
+
+  .pricing-formats_foot-price {
+    font-size: 1rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+
+    &.is-gold {
+      color: var(--gold);
+    }
+  }
+}
 </style>

@@ -13,9 +13,9 @@ import Section from "@/components/wrapper/Section.astro";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
@@ -72,16 +72,8 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
-    <Grid
-      data-stagger="pillar-rise"
-      large={3}
-      medium={2}
-    >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
+    <Grid data-stagger="pillar-rise" large={3} medium={2}>
       {destinations.map((dest) => (
         <Card
           buttonHref={localizePath(`/destinations/${dest.id}`, locale)}
@@ -99,17 +91,10 @@ const schema = [
     </Grid>
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.destinations.mapEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.destinations.mapHeading}
       </Heading>
     </ContentWrapper>

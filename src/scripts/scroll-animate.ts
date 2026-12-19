@@ -6,8 +6,8 @@ const activeRevealTimers = new Set<ReturnType<typeof globalThis.setTimeout>>();
 
 function isReducedMotionPreferred(): boolean {
   return (
-    typeof globalThis.matchMedia === "function"
-    && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
+    typeof globalThis.matchMedia === "function" &&
+    globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 

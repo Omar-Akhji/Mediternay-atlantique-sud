@@ -30,18 +30,12 @@
       "title": "In-Situ Roman Floor Mosaics",
       "description": "Volubilis is best known for its Roman floor mosaics, which remain in place nearly 2,000 years after they were laid inside wealthy villas.",
       "bullets": [
-        {
-          "label": "House of Orpheus",
-          "text": "Featuring dolphins and Orpheus playing his lyre."
-        },
+        { "label": "House of Orpheus", "text": "Featuring dolphins and Orpheus playing his lyre." },
         {
           "label": "House of the Labors of Hercules",
           "text": "Depicting the twelve mythological tasks of Hercules."
         },
-        {
-          "label": "House of the Athlete",
-          "text": "Depicts an acrobat riding a donkey backward."
-        }
+        { "label": "House of the Athlete", "text": "Depicts an acrobat riding a donkey backward." }
       ]
     },
     {

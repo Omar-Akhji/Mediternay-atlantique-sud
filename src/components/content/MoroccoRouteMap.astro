@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 
 import Button from "@/components/Button.astro";
 import { ROUTE_MAP_NODES } from "@/data/morocco.ts";
-import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -182,14 +182,12 @@ function toWaypoints(ids: readonly RouteNode["id"][]): MapWaypoint[] {
 }
 
 const hasActiveTour = activeStops.length > 0;
-const tourRoutePlaces =
-  hasActiveTour ?
-    dedupeRoutePlaces(activeStops.map((stop: string) => resolveRoutePlace(stop)))
+const tourRoutePlaces = hasActiveTour
+  ? dedupeRoutePlaces(activeStops.map((stop: string) => resolveRoutePlace(stop)))
   : [];
 
-const tourCorridor: MapCorridor | null =
-  hasActiveTour ?
-    {
+const tourCorridor: MapCorridor | null = hasActiveTour
+  ? {
       id: "active-itinerary",
       title: "This Itinerary Route",
       summary: `Live Google Maps driving route from ${activeStops[0]} to ${activeStops.at(-1)}. Select any stop below to zoom in, or return to the full drawn route.`,
@@ -312,8 +310,9 @@ const NATIONAL_CORRIDORS: readonly MapCorridor[] = [
   },
 ];
 
-const CORRIDORS: readonly MapCorridor[] =
-  tourCorridor ? [tourCorridor, ...NATIONAL_CORRIDORS.slice(1)] : NATIONAL_CORRIDORS;
+const CORRIDORS: readonly MapCorridor[] = tourCorridor
+  ? [tourCorridor, ...NATIONAL_CORRIDORS.slice(1)]
+  : NATIONAL_CORRIDORS;
 
 const [firstCorridor] = CORRIDORS;
 if (!firstCorridor) {
@@ -336,18 +335,12 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         <span class="route-map_region">
           {hasActiveTour ? "Itinerary Corridor" : "Morocco Atlas"}
         </span>
-        <span
-          aria-hidden="true"
-          class="route-map_slash"
-        >
+        <span aria-hidden="true" class="route-map_slash">
           /
         </span>
         <span class="route-map_style">Google Maps Driving Routes</span>
       </div>
-      <span
-        class="route-map_status-tag"
-        data-map-status
-      >
+      <span class="route-map_status-tag" data-map-status>
         {defaultCorridor.statusTag}
       </span>
     </header>
@@ -358,11 +351,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       <div class="route-map_details theme-light">
         {/* 2. Signature Ticket-Stub Body Band */}
         <div class="route-map_body">
-          <div
-            aria-label="Select Morocco driving route"
-            class="route-map_tabs"
-            role="group"
-          >
+          <div aria-label="Select Morocco driving route" class="route-map_tabs" role="group">
             {CORRIDORS.map((corridor) => {
               const isSelected = corridor.id === defaultCorridor.id;
               return (
@@ -387,16 +376,10 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
           </div>
 
           <hgroup class="route-map_copy">
-            <h3
-              class="route-map_heading text-style-h6"
-              data-map-heading
-            >
+            <h3 class="route-map_heading text-style-h6" data-map-heading>
               {defaultCorridor.title}
             </h3>
-            <p
-              class="route-map_summary text-style-small"
-              data-map-summary
-            >
+            <p class="route-map_summary text-style-small" data-map-summary>
               {defaultCorridor.summary}
             </p>
           </hgroup>
@@ -422,10 +405,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
                     data-stop-places={corridor.routePlaces.join("|")}
                     type="button"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="route-map_stop-num"
-                    >
+                    <span aria-hidden="true" class="route-map_stop-num">
                       Route
                     </span>
                     <span class="route-map_stop-name">Full Driving Line</span>
@@ -441,10 +421,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
                       data-stop-zoom={String(wp.zoom)}
                       type="button"
                     >
-                      <span
-                        aria-hidden="true"
-                        class="route-map_stop-num"
-                      >
+                      <span aria-hidden="true" class="route-map_stop-num">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span class="route-map_stop-name">{wp.label}</span>
@@ -460,28 +437,19 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         <dl class="route-map_metrics">
           <div class="route-map_metric">
             <dt class="route-map_metric-label">drive benchmark</dt>
-            <dd
-              class="route-map_metric-val"
-              data-metric-duration
-            >
+            <dd class="route-map_metric-val" data-metric-duration>
               {defaultCorridor.duration}
             </dd>
           </div>
           <div class="route-map_metric is-accent">
             <dt class="route-map_metric-label">corridor span</dt>
-            <dd
-              class="route-map_metric-val"
-              data-metric-distance
-            >
+            <dd class="route-map_metric-val" data-metric-distance>
               {defaultCorridor.distance}
             </dd>
           </div>
           <div class="route-map_metric">
             <dt class="route-map_metric-label">map focus</dt>
-            <dd
-              class="route-map_metric-val"
-              data-metric-hub
-            >
+            <dd class="route-map_metric-val" data-metric-hub>
               Full Route
             </dd>
           </div>
@@ -489,11 +457,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
         {/* 4. Footer Action Band (matches TourFilter actions row) */}
         <footer class="route-map_actions">
-          <p
-            aria-live="polite"
-            class="route-map_footnote"
-            data-map-footnote
-          >
+          <p aria-live="polite" class="route-map_footnote" data-map-footnote>
             {defaultCorridor.routeNote}
           </p>
 
@@ -519,21 +483,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
       {/* Right Column on Desktop (Top on Mobile): Consent-Gated Google Maps Route Viewport */}
       <figure class="route-map_media">
-        <div
-          class="route-map_consent"
-          data-map-consent
-        >
+        <div class="route-map_consent" data-map-consent>
           <p class="route-map_consent-title text-style-h6">Interactive Google Maps Route</p>
           <p class="route-map_consent-copy text-style-small">
             Loading the embedded map connects to Google Maps. Accept experience preferences in
             cookie settings or load this map once below.
           </p>
           <div class="route-map_consent-actions">
-            <button
-              class="button_wrap is-compact"
-              data-map-load
-              type="button"
-            >
+            <button class="button_wrap is-compact" data-map-load type="button">
               <span class="button_text text-style-trim">Load Interactive Map</span>
             </button>
             <a
@@ -574,12 +531,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
           >
             Map
           </button>
-          <button
-            aria-pressed="false"
-            class="route-map_layer-btn"
-            data-map-layer="k"
-            type="button"
-          >
+          <button aria-pressed="false" class="route-map_layer-btn" data-map-layer="k" type="button">
             Satellite
           </button>
         </div>
@@ -589,908 +541,905 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 )}
 
 <script>
-  import { readConsent, type ConsentRecord } from "@/scripts/cookie-consent.ts";
+import { type ConsentRecord, readConsent } from "@/scripts/cookie-consent.ts";
 
-  type MapLayer = "k" | "m";
+type MapLayer = "k" | "m";
 
-  type MapTarget =
-    { kind: "route"; places: string[] } | { kind: "place"; query: string; zoom: number };
+type MapTarget =
+  { kind: "route"; places: string[] } | { kind: "place"; query: string; zoom: number };
 
-  function setText(el: HTMLElement | null, value: string | undefined): void {
-    if (el) {
-      el.textContent = value ?? "";
+function setText(el: HTMLElement | null, value: string | undefined): void {
+  if (el) {
+    el.textContent = value ?? "";
+  }
+}
+
+function setActiveButton(buttons: readonly HTMLButtonElement[], active: HTMLButtonElement): void {
+  for (const btn of buttons) {
+    const isMatch = btn === active;
+    btn.classList.toggle("is-active", isMatch);
+    btn.setAttribute("aria-pressed", String(isMatch));
+  }
+}
+
+function buildTargetEmbedUrl(target: MapTarget, layer: MapLayer): string {
+  if (target.kind === "route" && target.places.length >= 2) {
+    const [origin, ...stops] = target.places;
+    if (origin) {
+      const params = new URLSearchParams({
+        daddr: stops.join(" to:"),
+        f: "d",
+        hl: "en",
+        output: "embed",
+        saddr: origin,
+        source: "s_d",
+        t: layer,
+      });
+      return `https://maps.google.com/maps?${params.toString()}`;
     }
   }
 
-  function setActiveButton(buttons: readonly HTMLButtonElement[], active: HTMLButtonElement): void {
-    for (const btn of buttons) {
-      const isMatch = btn === active;
-      btn.classList.toggle("is-active", isMatch);
-      btn.setAttribute("aria-pressed", String(isMatch));
-    }
-  }
+  const query = target.kind === "place" ? target.query : (target.places[0] ?? "Morocco");
+  const zoom = target.kind === "place" ? target.zoom : 7;
+  const params = new URLSearchParams({
+    hl: "en",
+    output: "embed",
+    q: query,
+    t: layer,
+    z: String(zoom),
+  });
+  return `https://maps.google.com/maps?${params.toString()}`;
+}
 
-  function buildTargetEmbedUrl(target: MapTarget, layer: MapLayer): string {
-    if (target.kind === "route" && target.places.length >= 2) {
-      const [origin, ...stops] = target.places;
-      if (origin) {
-        const params = new URLSearchParams({
-          daddr: stops.join(" to:"),
-          f: "d",
-          hl: "en",
-          output: "embed",
-          saddr: origin,
-          source: "s_d",
-          t: layer,
-        });
-        return `https://maps.google.com/maps?${params.toString()}`;
+function parsePlaces(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split("|")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function markChipActive(chipBtn: HTMLButtonElement): void {
+  const parentGroup = chipBtn.closest("[data-corridor-stops]");
+  if (!parentGroup) {
+    return;
+  }
+  const siblings = [
+    ...parentGroup.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
+  ];
+  setActiveButton(siblings, chipBtn);
+}
+
+class MoroccoRouteMapElement extends HTMLElement {
+  private controller: AbortController | null = null;
+  private currentLayer: MapLayer = "m";
+  private currentTarget: MapTarget = { kind: "place", query: "Morocco", zoom: 6 };
+  private mapAllowed = false;
+
+  public connectedCallback(): void {
+    this.controller?.abort();
+    const controller = new AbortController();
+    this.controller = controller;
+    const { signal } = controller;
+
+    const iframe = this.querySelector<HTMLIFrameElement>("[data-map-iframe]");
+    if (!iframe) {
+      return;
+    }
+
+    const consentBox = this.querySelector<HTMLElement>("[data-map-consent]");
+    const loadBtn = this.querySelector<HTMLButtonElement>("[data-map-load]");
+    const layerSwitch = this.querySelector<HTMLElement>("[data-map-layer-switch]");
+    const corridorBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")];
+    const stopGroups = [...this.querySelectorAll<HTMLElement>("[data-corridor-stops]")];
+    const allChipBtns = [
+      ...this.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
+    ];
+    const layerBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-map-layer]")];
+
+    const statusEl = this.querySelector<HTMLElement>("[data-map-status]");
+    const headingEl = this.querySelector<HTMLElement>("[data-map-heading]");
+    const summaryEl = this.querySelector<HTMLElement>("[data-map-summary]");
+    const durationEl = this.querySelector<HTMLElement>("[data-metric-duration]");
+    const distanceEl = this.querySelector<HTMLElement>("[data-metric-distance]");
+    const hubEl = this.querySelector<HTMLElement>("[data-metric-hub]");
+    const footnoteEl = this.querySelector<HTMLElement>("[data-map-footnote]");
+    const directionsLink = this.querySelector<HTMLAnchorElement>("[data-map-directions]");
+    const fallbackLink = this.querySelector<HTMLAnchorElement>("[data-map-directions-fallback]");
+
+    const activeBtn = corridorBtns.find((btn) => btn.classList.contains("is-active"));
+    if (activeBtn) {
+      const places = parsePlaces(activeBtn.dataset["corridorPlaces"]);
+      if (places.length >= 2) {
+        this.currentTarget = { kind: "route", places };
       }
     }
 
-    const query = target.kind === "place" ? target.query : (target.places[0] ?? "Morocco");
-    const zoom = target.kind === "place" ? target.zoom : 7;
-    const params = new URLSearchParams({
-      hl: "en",
-      output: "embed",
-      q: query,
-      t: layer,
-      z: String(zoom),
-    });
-    return `https://maps.google.com/maps?${params.toString()}`;
-  }
+    const syncIframe = (): void => {
+      const nextUrl = buildTargetEmbedUrl(this.currentTarget, this.currentLayer);
+      iframe.dataset["src"] = nextUrl;
+      if (!this.mapAllowed) {
+        return;
+      }
+      if (iframe.src !== nextUrl) {
+        iframe.src = nextUrl;
+      }
+    };
 
-  function parsePlaces(raw: string | undefined): string[] {
-    return (raw ?? "")
-      .split("|")
-      .map((item) => item.trim())
-      .filter(Boolean);
-  }
+    const enableMap = (): void => {
+      this.mapAllowed = true;
+      if (consentBox) {
+        consentBox.hidden = true;
+      }
+      iframe.hidden = false;
+      if (layerSwitch) {
+        layerSwitch.hidden = false;
+      }
+      syncIframe();
+    };
 
-  function markChipActive(chipBtn: HTMLButtonElement): void {
-    const parentGroup = chipBtn.closest("[data-corridor-stops]");
-    if (!parentGroup) {
-      return;
+    if (readConsent()?.preferences === true) {
+      enableMap();
     }
-    const siblings = [
-      ...parentGroup.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
-    ];
-    setActiveButton(siblings, chipBtn);
-  }
 
-  class MoroccoRouteMapElement extends HTMLElement {
-    private controller: AbortController | null = null;
-    private currentLayer: MapLayer = "m";
-    private currentTarget: MapTarget = { kind: "place", query: "Morocco", zoom: 6 };
-    private mapAllowed = false;
+    loadBtn?.addEventListener("click", enableMap, { signal });
 
-    public connectedCallback(): void {
-      this.controller?.abort();
-      const controller = new AbortController();
-      this.controller = controller;
-      const { signal } = controller;
+    globalThis.addEventListener(
+      "mas:consent-change",
+      (event: Event) => {
+        const detail = (event as CustomEvent<ConsentRecord | null>).detail;
+        if (detail?.preferences === true) {
+          enableMap();
+        }
+      },
+      { signal },
+    );
 
-      const iframe = this.querySelector<HTMLIFrameElement>("[data-map-iframe]");
-      if (!iframe) {
+    const activateChip = (chipBtn: HTMLButtonElement, updateMap: boolean): void => {
+      markChipActive(chipBtn);
+      setText(hubEl, chipBtn.dataset["stopLabel"]);
+      setText(footnoteEl, chipBtn.dataset["stopNote"]);
+
+      if (!updateMap) {
         return;
       }
 
-      const consentBox = this.querySelector<HTMLElement>("[data-map-consent]");
-      const loadBtn = this.querySelector<HTMLButtonElement>("[data-map-load]");
-      const layerSwitch = this.querySelector<HTMLElement>("[data-map-layer-switch]");
-      const corridorBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")];
-      const stopGroups = [...this.querySelectorAll<HTMLElement>("[data-corridor-stops]")];
-      const allChipBtns = [
-        ...this.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
-      ];
-      const layerBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-map-layer]")];
+      if ("fullRouteBtn" in chipBtn.dataset) {
+        this.currentTarget = { kind: "route", places: parsePlaces(chipBtn.dataset["stopPlaces"]) };
+      } else {
+        const query = chipBtn.dataset["stopQuery"] ?? "Morocco";
+        const zoom = Number(chipBtn.dataset["stopZoom"] ?? "10") || 10;
+        this.currentTarget = { kind: "place", query, zoom };
+      }
+      syncIframe();
+    };
 
-      const statusEl = this.querySelector<HTMLElement>("[data-map-status]");
-      const headingEl = this.querySelector<HTMLElement>("[data-map-heading]");
-      const summaryEl = this.querySelector<HTMLElement>("[data-map-summary]");
-      const durationEl = this.querySelector<HTMLElement>("[data-metric-duration]");
-      const distanceEl = this.querySelector<HTMLElement>("[data-metric-distance]");
-      const hubEl = this.querySelector<HTMLElement>("[data-metric-hub]");
-      const footnoteEl = this.querySelector<HTMLElement>("[data-map-footnote]");
-      const directionsLink = this.querySelector<HTMLAnchorElement>("[data-map-directions]");
-      const fallbackLink = this.querySelector<HTMLAnchorElement>("[data-map-directions-fallback]");
+    const selectCorridor = (corridorBtn: HTMLButtonElement): void => {
+      const corridorId = corridorBtn.dataset["corridorBtn"] ?? "";
+      setActiveButton(corridorBtns, corridorBtn);
 
-      const activeBtn = corridorBtns.find((btn) => btn.classList.contains("is-active"));
-      if (activeBtn) {
-        const places = parsePlaces(activeBtn.dataset["corridorPlaces"]);
-        if (places.length >= 2) {
-          this.currentTarget = { kind: "route", places };
+      for (const group of stopGroups) {
+        const isMatch = group.dataset["corridorStops"] === corridorId;
+        group.classList.toggle("is-active", isMatch);
+        group.hidden = !isMatch;
+        if (!isMatch) {
+          continue;
+        }
+        const fullRouteChip = group.querySelector<HTMLButtonElement>("[data-full-route-btn]");
+        if (fullRouteChip) {
+          activateChip(fullRouteChip, false);
         }
       }
 
-      const syncIframe = (): void => {
-        const nextUrl = buildTargetEmbedUrl(this.currentTarget, this.currentLayer);
-        iframe.dataset["src"] = nextUrl;
-        if (!this.mapAllowed) {
-          return;
+      setText(statusEl, corridorBtn.dataset["corridorStatus"]);
+      setText(headingEl, corridorBtn.dataset["corridorTitle"]);
+      setText(summaryEl, corridorBtn.dataset["corridorSummary"]);
+      setText(durationEl, corridorBtn.dataset["corridorDuration"]);
+      setText(distanceEl, corridorBtn.dataset["corridorDistance"]);
+      setText(footnoteEl, corridorBtn.dataset["corridorNote"]);
+      const nextDirections = corridorBtn.dataset["corridorDirections"];
+      if (nextDirections) {
+        if (directionsLink) {
+          directionsLink.href = nextDirections;
         }
-        if (iframe.src !== nextUrl) {
-          iframe.src = nextUrl;
+        if (fallbackLink) {
+          fallbackLink.href = nextDirections;
         }
-      };
-
-      const enableMap = (): void => {
-        this.mapAllowed = true;
-        if (consentBox) {
-          consentBox.hidden = true;
-        }
-        iframe.hidden = false;
-        if (layerSwitch) {
-          layerSwitch.hidden = false;
-        }
-        syncIframe();
-      };
-
-      if (readConsent()?.preferences === true) {
-        enableMap();
       }
 
-      loadBtn?.addEventListener("click", enableMap, { signal });
+      this.currentTarget = {
+        kind: "route",
+        places: parsePlaces(corridorBtn.dataset["corridorPlaces"]),
+      };
+      syncIframe();
+    };
 
-      globalThis.addEventListener(
-        "mas:consent-change",
-        (event: Event) => {
-          const detail = (event as CustomEvent<ConsentRecord | null>).detail;
-          if (detail?.preferences === true) {
-            enableMap();
+    for (const btn of corridorBtns) {
+      btn.addEventListener("click", () => selectCorridor(btn), { signal });
+    }
+
+    for (const chipBtn of allChipBtns) {
+      chipBtn.addEventListener("click", () => activateChip(chipBtn, true), { signal });
+    }
+
+    for (const layerBtn of layerBtns) {
+      layerBtn.addEventListener(
+        "click",
+        () => {
+          const nextLayer: MapLayer = layerBtn.dataset["mapLayer"] === "k" ? "k" : "m";
+          if (nextLayer === this.currentLayer) {
+            return;
           }
+          this.currentLayer = nextLayer;
+          setActiveButton(layerBtns, layerBtn);
+          syncIframe();
         },
         { signal },
       );
-
-      const activateChip = (chipBtn: HTMLButtonElement, updateMap: boolean): void => {
-        markChipActive(chipBtn);
-        setText(hubEl, chipBtn.dataset["stopLabel"]);
-        setText(footnoteEl, chipBtn.dataset["stopNote"]);
-
-        if (!updateMap) {
-          return;
-        }
-
-        if ("fullRouteBtn" in chipBtn.dataset) {
-          this.currentTarget = {
-            kind: "route",
-            places: parsePlaces(chipBtn.dataset["stopPlaces"]),
-          };
-        } else {
-          const query = chipBtn.dataset["stopQuery"] ?? "Morocco";
-          const zoom = Number(chipBtn.dataset["stopZoom"] ?? "10") || 10;
-          this.currentTarget = { kind: "place", query, zoom };
-        }
-        syncIframe();
-      };
-
-      const selectCorridor = (corridorBtn: HTMLButtonElement): void => {
-        const corridorId = corridorBtn.dataset["corridorBtn"] ?? "";
-        setActiveButton(corridorBtns, corridorBtn);
-
-        for (const group of stopGroups) {
-          const isMatch = group.dataset["corridorStops"] === corridorId;
-          group.classList.toggle("is-active", isMatch);
-          group.hidden = !isMatch;
-          if (!isMatch) {
-            continue;
-          }
-          const fullRouteChip = group.querySelector<HTMLButtonElement>("[data-full-route-btn]");
-          if (fullRouteChip) {
-            activateChip(fullRouteChip, false);
-          }
-        }
-
-        setText(statusEl, corridorBtn.dataset["corridorStatus"]);
-        setText(headingEl, corridorBtn.dataset["corridorTitle"]);
-        setText(summaryEl, corridorBtn.dataset["corridorSummary"]);
-        setText(durationEl, corridorBtn.dataset["corridorDuration"]);
-        setText(distanceEl, corridorBtn.dataset["corridorDistance"]);
-        setText(footnoteEl, corridorBtn.dataset["corridorNote"]);
-        const nextDirections = corridorBtn.dataset["corridorDirections"];
-        if (nextDirections) {
-          if (directionsLink) {
-            directionsLink.href = nextDirections;
-          }
-          if (fallbackLink) {
-            fallbackLink.href = nextDirections;
-          }
-        }
-
-        this.currentTarget = {
-          kind: "route",
-          places: parsePlaces(corridorBtn.dataset["corridorPlaces"]),
-        };
-        syncIframe();
-      };
-
-      for (const btn of corridorBtns) {
-        btn.addEventListener("click", () => selectCorridor(btn), { signal });
-      }
-
-      for (const chipBtn of allChipBtns) {
-        chipBtn.addEventListener("click", () => activateChip(chipBtn, true), { signal });
-      }
-
-      for (const layerBtn of layerBtns) {
-        layerBtn.addEventListener(
-          "click",
-          () => {
-            const nextLayer: MapLayer = layerBtn.dataset["mapLayer"] === "k" ? "k" : "m";
-            if (nextLayer === this.currentLayer) {
-              return;
-            }
-            this.currentLayer = nextLayer;
-            setActiveButton(layerBtns, layerBtn);
-            syncIframe();
-          },
-          { signal },
-        );
-      }
-    }
-
-    public disconnectedCallback(): void {
-      this.controller?.abort();
-      this.controller = null;
     }
   }
 
-  if (!customElements.get("morocco-route-map")) {
-    customElements.define("morocco-route-map", MoroccoRouteMapElement);
+  public disconnectedCallback(): void {
+    this.controller?.abort();
+    this.controller = null;
   }
+}
+
+if (!customElements.get("morocco-route-map")) {
+  customElements.define("morocco-route-map", MoroccoRouteMapElement);
+}
 </script>
 
 <style is:global>
-  @layer components {
-    /* Framed Shell + Hairline Inner Panel + Ticket Notches matching BookingSection */
-    .route-map_wrap {
-      --_shell-pad: var(--card-shell-padding);
-      --_radius: var(--card-radius);
-      --_inner-radius: max(0rem, calc(var(--_radius) - var(--_shell-pad)));
-      --_shell-bg: var(--light-300);
-      --_frame-border-width: 0rem;
-      --_frame-border: 0;
+@layer components {
+  /* Framed Shell + Hairline Inner Panel + Ticket Notches matching BookingSection */
+  .route-map_wrap {
+    --_shell-pad: var(--card-shell-padding);
+    --_radius: var(--card-radius);
+    --_inner-radius: max(0rem, calc(var(--_radius) - var(--_shell-pad)));
+    --_shell-bg: var(--light-300);
+    --_frame-border-width: 0rem;
+    --_frame-border: 0;
 
-      container-type: inline-size;
-      container-name: route-map-card;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      inline-size: 100%;
-      min-inline-size: 0;
-      padding: var(--_shell-pad);
-      border-radius: var(--_radius);
+    container-type: inline-size;
+    container-name: route-map-card;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: var(--_shell-pad);
+    border-radius: var(--_radius);
+    background-color: var(--_shell-bg);
+    color: var(--dark-900);
+    border: 0.125rem solid var(--gold);
+    transition: border-color var(--hover-duration) var(--ease-snappy);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--sahara-300);
+      }
+    }
+  }
+
+  .route-map_bar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.5rem 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .route-map_bar-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-inline-size: 0;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .route-map_region {
+    font-weight: var(--primary-semibold);
+    color: var(--dark-900);
+    white-space: nowrap;
+  }
+
+  .route-map_slash {
+    color: color-mix(in oklch, var(--dark-900) 28%, transparent);
+  }
+
+  .route-map_style {
+    color: color-mix(in oklch, var(--dark-900) 78%, transparent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .route-map_status-tag {
+    flex: none;
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--sahara-600);
+    white-space: nowrap;
+  }
+
+  /* Golden Spiral (φ = 1.618) Horizontal Boarding Pass: Details Left (major), Google Map Right (minor) */
+  .route-map_panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: var(--_inner-radius);
+    background-color: transparent;
+
+    @media (width >= 48rem) {
+      grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Details Column (Top on Mobile, Major φ Left Column on Tablet+) with Boarding-Pass Ticket Notches */
+  .route-map_details {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background-color: var(--light-100);
+    background-image: linear-gradient(to right, var(--border) 0 50%, transparent 50% 100%);
+    background-size: 0.75rem var(--border-width);
+    background-position: bottom;
+    background-repeat: repeat-x;
+    color: var(--dark-900);
+    border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
+      calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0;
+
+    /* Sub-pixel-immune semicircular notches along the dashed tear line (matching BookingSection) */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-end: calc(var(--_frame-border-width) * -0.5);
+      inline-size: 0.625rem;
+      block-size: 1.25rem;
       background-color: var(--_shell-bg);
-      color: var(--dark-900);
-      border: 0.125rem solid var(--gold);
-      transition: border-color var(--hover-duration) var(--ease-snappy);
+      border: var(--_frame-border);
+      transform: translateY(50%);
+      pointer-events: none;
 
-      @media (hover: hover) {
-        &:hover {
-          border-color: var(--sahara-300);
-        }
+      @media (width >= 30rem) {
+        inline-size: 0.875rem;
+        block-size: 1.75rem;
       }
     }
 
-    .route-map_bar-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-block: 0.5rem 0.75rem;
-      padding-inline: 0.75rem;
+    &::before {
+      inset-inline-start: 0;
+      border-inline-start: 0;
+      border-radius: 0 var(--radius-round) var(--radius-round) 0;
+      box-shadow: -0.1875rem 0 0 0 var(--_shell-bg);
     }
 
-    .route-map_bar-title {
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-      min-inline-size: 0;
-      font-size: 0.8125rem;
-      line-height: 1.2;
+    &::after {
+      inset-inline-end: 0;
+      border-inline-end: 0;
+      border-radius: var(--radius-round) 0 0 var(--radius-round);
+      box-shadow: 0.1875rem 0 0 0 var(--_shell-bg);
     }
 
-    .route-map_region {
-      font-weight: var(--primary-semibold);
-      color: var(--dark-900);
-      white-space: nowrap;
-    }
+    @media (width >= 48rem) {
+      border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0
+        calc(var(--_inner-radius) - var(--_frame-border-width));
+      background-image: linear-gradient(to bottom, var(--border) 0 50%, transparent 50% 100%);
+      background-size: var(--border-width) 0.75rem;
+      background-position: right top;
+      background-repeat: repeat-y;
 
-    .route-map_slash {
-      color: color-mix(in oklch, var(--dark-900) 28%, transparent);
-    }
-
-    .route-map_style {
-      color: color-mix(in oklch, var(--dark-900) 78%, transparent);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .route-map_status-tag {
-      flex: none;
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      color: var(--sahara-600);
-      white-space: nowrap;
-    }
-
-    /* Golden Spiral (φ = 1.618) Horizontal Boarding Pass: Details Left (major), Google Map Right (minor) */
-    .route-map_panel {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      border-radius: var(--_inner-radius);
-      background-color: transparent;
-
-      @media (width >= 48rem) {
-        grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
-        align-items: stretch;
+      [dir="rtl"] & {
+        background-position: left top;
       }
 
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
-      }
-    }
-
-    /* Details Column (Top on Mobile, Major φ Left Column on Tablet+) with Boarding-Pass Ticket Notches */
-    .route-map_details {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      min-inline-size: 0;
-      background-color: var(--light-100);
-      background-image: linear-gradient(to right, var(--border) 0 50%, transparent 50% 100%);
-      background-size: 0.75rem var(--border-width);
-      background-position: bottom;
-      background-repeat: repeat-x;
-      color: var(--dark-900);
-      border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
-        calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0;
-
-      /* Sub-pixel-immune semicircular notches along the dashed tear line (matching BookingSection) */
       &::before,
       &::after {
-        content: "";
-        position: absolute;
-        inset-block-end: calc(var(--_frame-border-width) * -0.5);
-        inline-size: 0.625rem;
-        block-size: 1.25rem;
-        background-color: var(--_shell-bg);
-        border: var(--_frame-border);
-        transform: translateY(50%);
-        pointer-events: none;
-
-        @media (width >= 30rem) {
-          inline-size: 0.875rem;
-          block-size: 1.75rem;
-        }
+        inline-size: 1.75rem;
+        block-size: 0.875rem;
+        inset-inline: auto calc(-0.875rem - var(--_frame-border-width) * 0.5);
+        transform: none;
       }
 
       &::before {
-        inset-inline-start: 0;
-        border-inline-start: 0;
-        border-radius: 0 var(--radius-round) var(--radius-round) 0;
-        box-shadow: -0.1875rem 0 0 0 var(--_shell-bg);
+        inset-block: 0 auto;
+        border: var(--_frame-border);
+        border-block-start: 0;
+        border-radius: 0 0 var(--radius-round) var(--radius-round);
+        box-shadow: 0 -0.1875rem 0 0 var(--_shell-bg);
       }
 
       &::after {
-        inset-inline-end: 0;
-        border-inline-end: 0;
-        border-radius: var(--radius-round) 0 0 var(--radius-round);
-        box-shadow: 0.1875rem 0 0 0 var(--_shell-bg);
-      }
-
-      @media (width >= 48rem) {
-        border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) 0 0
-          calc(var(--_inner-radius) - var(--_frame-border-width));
-        background-image: linear-gradient(to bottom, var(--border) 0 50%, transparent 50% 100%);
-        background-size: var(--border-width) 0.75rem;
-        background-position: right top;
-        background-repeat: repeat-y;
-
-        [dir="rtl"] & {
-          background-position: left top;
-        }
-
-        &::before,
-        &::after {
-          inline-size: 1.75rem;
-          block-size: 0.875rem;
-          inset-inline: auto calc(-0.875rem - var(--_frame-border-width) * 0.5);
-          transform: none;
-        }
-
-        &::before {
-          inset-block: 0 auto;
-          border: var(--_frame-border);
-          border-block-start: 0;
-          border-radius: 0 0 var(--radius-round) var(--radius-round);
-          box-shadow: 0 -0.1875rem 0 0 var(--_shell-bg);
-        }
-
-        &::after {
-          inset-block: auto 0;
-          border: var(--_frame-border);
-          border-block-end: 0;
-          border-radius: var(--radius-round) var(--radius-round) 0 0;
-          box-shadow: 0 0.1875rem 0 0 var(--_shell-bg);
-        }
+        inset-block: auto 0;
+        border: var(--_frame-border);
+        border-block-end: 0;
+        border-radius: var(--radius-round) var(--radius-round) 0 0;
+        box-shadow: 0 0.1875rem 0 0 var(--_shell-bg);
       }
     }
+  }
 
-    /* 1. Edge-to-Edge Google Maps Route Frame (Golden Aspect on Mobile, Minor φ Right Column on Tablet+) */
-    .route-map_media {
-      position: relative;
-      margin: 0;
-      inline-size: 100%;
-      aspect-ratio: var(--aspect-golden);
-      min-block-size: 19rem;
-      max-block-size: 28rem;
-      border-radius: 0 0 calc(var(--_inner-radius) - var(--_frame-border-width))
-        calc(var(--_inner-radius) - var(--_frame-border-width));
-      background-color: var(--background-3);
-      overflow: clip;
+  /* 1. Edge-to-Edge Google Maps Route Frame (Golden Aspect on Mobile, Minor φ Right Column on Tablet+) */
+  .route-map_media {
+    position: relative;
+    margin: 0;
+    inline-size: 100%;
+    aspect-ratio: var(--aspect-golden);
+    min-block-size: 19rem;
+    max-block-size: 28rem;
+    border-radius: 0 0 calc(var(--_inner-radius) - var(--_frame-border-width))
+      calc(var(--_inner-radius) - var(--_frame-border-width));
+    background-color: var(--background-3);
+    overflow: clip;
 
-      @media (width >= 48rem) {
-        aspect-ratio: auto;
-        min-block-size: 28rem;
-        max-block-size: none;
-        block-size: 100%;
-        border-radius: 0 calc(var(--_inner-radius) - var(--_frame-border-width))
-          calc(var(--_inner-radius) - var(--_frame-border-width)) 0;
-      }
-
-      @media (width >= 64rem) {
-        min-block-size: 31rem;
-      }
-    }
-
-    .route-map_iframe {
-      display: block;
-      inline-size: 100%;
+    @media (width >= 48rem) {
+      aspect-ratio: auto;
+      min-block-size: 28rem;
+      max-block-size: none;
       block-size: 100%;
-      border: 0;
+      border-radius: 0 calc(var(--_inner-radius) - var(--_frame-border-width))
+        calc(var(--_inner-radius) - var(--_frame-border-width)) 0;
     }
 
-    /* Compact Floating Map / Satellite Toggle */
-    .route-map_layer-switch {
-      position: absolute;
-      inset-block-start: 0.75rem;
-      inset-inline-end: 0.75rem;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.25rem;
-      border-radius: var(--radius-round);
-      background-color: var(--light-100);
-      border: var(--border-width) solid color-mix(in oklch, var(--dark-900) 14%, transparent);
-      box-shadow: 0 0.375rem 1rem -0.25rem color-mix(in oklch, var(--dark-900) 28%, transparent);
+    @media (width >= 64rem) {
+      min-block-size: 31rem;
+    }
+  }
+
+  .route-map_iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  /* Compact Floating Map / Satellite Toggle */
+  .route-map_layer-switch {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-round);
+    background-color: var(--light-100);
+    border: var(--border-width) solid color-mix(in oklch, var(--dark-900) 14%, transparent);
+    box-shadow: 0 0.375rem 1rem -0.25rem color-mix(in oklch, var(--dark-900) 28%, transparent);
+  }
+
+  .route-map_layer-btn {
+    min-block-size: 2.25rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-round);
+    border: 0;
+    background-color: transparent;
+    color: var(--dark-900);
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 180ms var(--ease-snappy),
+      color 180ms var(--ease-snappy),
+      transform 150ms var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
     }
 
-    .route-map_layer-btn {
-      min-block-size: 2.25rem;
-      padding-block: 0.375rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-round);
-      border: 0;
-      background-color: transparent;
-      color: var(--dark-900);
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      cursor: pointer;
-      touch-action: manipulation;
-      transition:
-        background-color 180ms var(--ease-snappy),
-        color 180ms var(--ease-snappy),
-        transform 150ms var(--ease-snappy);
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-      }
-
-      &:not(:disabled):active {
-        transform: scale(0.96);
-      }
-
-      &.is-active {
-        background-color: var(--dark-900);
-        color: var(--light-100);
-      }
-
-      @media (hover: hover) {
-        &:hover:not(.is-active) {
-          background-color: var(--light-200);
-        }
-      }
+    &:not(:disabled):active {
+      transform: scale(0.96);
     }
 
-    /* 2. Boarding-Pass Body Band (Fibonacci Golden Spacing) */
-    .route-map_body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: var(--fib-md);
-      padding: var(--fib-md);
-
-      @container route-map-card (width >= 40rem) {
-        padding: var(--fib-lg);
-      }
-    }
-
-    /* Corridor Switcher Tabs (matches TourFilter.vue tabs) */
-    .route-map_tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .route-map_tab {
-      min-block-size: 2.375rem;
-      padding-block: 0.4375rem;
-      padding-inline: 1rem;
-      border-radius: var(--radius-round);
-      border: var(--card-border);
-      background-color: var(--background-3);
-      color: var(--text);
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy),
-        transform 150ms var(--ease-snappy);
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-      }
-
-      &:not(:disabled):active {
-        transform: scale(0.96);
-      }
-
-      &.is-active {
-        background-color: var(--text);
-        border-color: var(--text);
-        color: var(--background);
-      }
-
-      @media (hover: hover) {
-        &:hover:not(.is-active) {
-          border-color: var(--card-border-hover);
-        }
-      }
-    }
-
-    .route-map_copy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-
-    .route-map_heading {
-      margin: 0;
-      font-size: clamp(1rem, calc(0.92rem + 0.35vw), 1.1875rem);
-      color: var(--text);
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-
-    .route-map_summary {
-      margin: 0;
-      font-size: 0.8125rem;
-      color: var(--text-2);
-      max-inline-size: 68ch;
-      line-height: 1.55;
-    }
-
-    /* Full Route + Numbered Waypoint Chips */
-    .route-map_stops-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .route-map_stops {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-
-      &[hidden] {
-        display: none;
-      }
-    }
-
-    .route-map_stop-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4375rem;
-      min-block-size: 2.125rem;
-      padding-block: 0.3125rem;
-      padding-inline: 0.625rem;
-      border-radius: var(--radius-small);
-      border: var(--card-border);
-      background-color: var(--background);
-      color: var(--text);
-      font-size: 0.75rem;
-      font-weight: var(--primary-medium);
-      cursor: pointer;
-      touch-action: manipulation;
-      transition:
-        background-color 180ms var(--ease-snappy),
-        border-color 180ms var(--ease-snappy),
-        color 180ms var(--ease-snappy),
-        transform 150ms var(--ease-snappy);
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-      }
-
-      &:not(:disabled):active {
-        transform: scale(0.96);
-      }
-
-      &.is-active {
-        border-color: var(--gold);
-        background-color: color-mix(in oklch, var(--gold) 12%, var(--background));
-      }
-
-      @media (hover: hover) {
-        &:hover:not(.is-active) {
-          border-color: var(--card-border-hover);
-        }
-      }
-    }
-
-    .route-map_stop-num {
-      font-family: var(--mono-family);
-      font-size: 0.6875rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      color: var(--gold);
-    }
-
-    .route-map_stop-name {
-      color: inherit;
-    }
-
-    /* 3. Golden Progression 3-Column Hairline Metrics Strip (1 : √φ : φ) */
-    .route-map_metrics {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.272fr) minmax(0, 1.618fr);
-      border-block-start: var(--card-border);
-      margin: 0;
-    }
-
-    .route-map_metric {
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 0.375rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.75rem;
-      min-inline-size: 0;
-
-      @container route-map-card (width >= 40rem) {
-        padding-block: 0.875rem;
-        padding-inline: 1.5rem;
-      }
-
-      & + .route-map_metric {
-        border-inline-start: var(--card-border);
-      }
-    }
-
-    .route-map_metric-val {
-      margin: 0;
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-
-      @container route-map-card (width >= 40rem) {
-        font-size: 0.8125rem;
-      }
-    }
-
-    .route-map_metric.is-accent .route-map_metric-val {
-      color: var(--gold);
-    }
-
-    .route-map_metric-label {
-      margin: 0;
-      font-size: 0.6875rem;
-      font-weight: var(--primary-regular);
-      color: var(--text-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-
-      @container route-map-card (width >= 40rem) {
-        font-size: 0.75rem;
-      }
-    }
-
-    /* 4. Footer Action Band (mirrors TourFilter.vue) */
-    .route-map_actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding-block: 0.875rem;
-      padding-inline: 1.25rem;
-      border-block-start: var(--card-border);
-
-      @container route-map-card (width >= 40rem) {
-        padding-block: 1rem;
-        padding-inline: 1.5rem;
-      }
-    }
-
-    .route-map_footnote {
-      margin: 0;
-      font-size: 0.75rem;
-      color: var(--text-2);
-      min-inline-size: 0;
-      flex: 1 1 16rem;
-    }
-
-    .route-map_consent {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.875rem;
-      min-block-size: 22rem;
-      block-size: 100%;
-      padding: clamp(1.5rem, calc(1rem + 2vw), 2.5rem);
+    &.is-active {
       background-color: var(--dark-900);
       color: var(--light-100);
+    }
 
-      &[hidden] {
-        display: none;
+    @media (hover: hover) {
+      &:hover:not(.is-active) {
+        background-color: var(--light-200);
       }
     }
+  }
 
-    .route-map_consent-title {
-      margin: 0;
-      color: var(--light-100);
+  /* 2. Boarding-Pass Body Band (Fibonacci Golden Spacing) */
+  .route-map_body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: var(--fib-md);
+    padding: var(--fib-md);
+
+    @container route-map-card (width >= 40rem) {
+      padding: var(--fib-lg);
+    }
+  }
+
+  /* Corridor Switcher Tabs (matches TourFilter.vue tabs) */
+  .route-map_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .route-map_tab {
+    min-block-size: 2.375rem;
+    padding-block: 0.4375rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-round);
+    border: var(--card-border);
+    background-color: var(--background-3);
+    color: var(--text);
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy),
+      transform 150ms var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
     }
 
-    .route-map_consent-copy {
-      margin: 0;
-      max-inline-size: 38ch;
-      color: color-mix(in oklch, var(--light-100) 82%, transparent);
+    &:not(:disabled):active {
+      transform: scale(0.96);
     }
 
-    .route-map_consent-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
+    &.is-active {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--background);
     }
 
-    .route-map_iframe[hidden],
-    .route-map_layer-switch[hidden] {
+    @media (hover: hover) {
+      &:hover:not(.is-active) {
+        border-color: var(--card-border-hover);
+      }
+    }
+  }
+
+  .route-map_copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .route-map_heading {
+    margin: 0;
+    font-size: clamp(1rem, calc(0.92rem + 0.35vw), 1.1875rem);
+    color: var(--text);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .route-map_summary {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    max-inline-size: 68ch;
+    line-height: 1.55;
+  }
+
+  /* Full Route + Numbered Waypoint Chips */
+  .route-map_stops-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .route-map_stops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    &[hidden] {
       display: none;
     }
+  }
 
-    .route-map_cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1rem;
+  .route-map_stop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-block-size: 2.125rem;
+    padding-block: 0.3125rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-small);
+    border: var(--card-border);
+    background-color: var(--background);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: var(--primary-medium);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 180ms var(--ease-snappy),
+      border-color 180ms var(--ease-snappy),
+      color 180ms var(--ease-snappy),
+      transform 150ms var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
     }
 
-    .route-map_external-link {
-      display: inline-flex;
-      align-items: center;
-      min-block-size: 2.375rem;
-      padding-inline: 0.75rem;
-      border-radius: var(--radius-round);
-      font-family: var(--mono-family);
+    &:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    &.is-active {
+      border-color: var(--gold);
+      background-color: color-mix(in oklch, var(--gold) 12%, var(--background));
+    }
+
+    @media (hover: hover) {
+      &:hover:not(.is-active) {
+        border-color: var(--card-border-hover);
+      }
+    }
+  }
+
+  .route-map_stop-num {
+    font-family: var(--mono-family);
+    font-size: 0.6875rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+  }
+
+  .route-map_stop-name {
+    color: inherit;
+  }
+
+  /* 3. Golden Progression 3-Column Hairline Metrics Strip (1 : √φ : φ) */
+  .route-map_metrics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.272fr) minmax(0, 1.618fr);
+    border-block-start: var(--card-border);
+    margin: 0;
+  }
+
+  .route-map_metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.375rem;
+    padding-block: 0.75rem;
+    padding-inline: 0.75rem;
+    min-inline-size: 0;
+
+    @container route-map-card (width >= 40rem) {
+      padding-block: 0.875rem;
+      padding-inline: 1.5rem;
+    }
+
+    & + .route-map_metric {
+      border-inline-start: var(--card-border);
+    }
+  }
+
+  .route-map_metric-val {
+    margin: 0;
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @container route-map-card (width >= 40rem) {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .route-map_metric.is-accent .route-map_metric-val {
+    color: var(--gold);
+  }
+
+  .route-map_metric-label {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: var(--primary-regular);
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @container route-map-card (width >= 40rem) {
       font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      color: var(--text);
-      text-decoration: none;
-      border: var(--card-border);
-      background-color: var(--background);
-      transition:
-        border-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy);
+    }
+  }
 
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
+  /* 4. Footer Action Band (mirrors TourFilter.vue) */
+  .route-map_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.875rem;
+    padding-inline: 1.25rem;
+    border-block-start: var(--card-border);
+
+    @container route-map-card (width >= 40rem) {
+      padding-block: 1rem;
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .route-map_footnote {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-2);
+    min-inline-size: 0;
+    flex: 1 1 16rem;
+  }
+
+  .route-map_consent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.875rem;
+    min-block-size: 22rem;
+    block-size: 100%;
+    padding: clamp(1.5rem, calc(1rem + 2vw), 2.5rem);
+    background-color: var(--dark-900);
+    color: var(--light-100);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .route-map_consent-title {
+    margin: 0;
+    color: var(--light-100);
+  }
+
+  .route-map_consent-copy {
+    margin: 0;
+    max-inline-size: 38ch;
+    color: color-mix(in oklch, var(--light-100) 82%, transparent);
+  }
+
+  .route-map_consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .route-map_iframe[hidden],
+  .route-map_layer-switch[hidden] {
+    display: none;
+  }
+
+  .route-map_cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .route-map_external-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-round);
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    color: var(--text);
+    text-decoration: none;
+    border: var(--card-border);
+    background-color: var(--background);
+    transition:
+      border-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--card-border-hover);
+        color: var(--gold);
       }
+    }
+  }
 
-      @media (hover: hover) {
-        &:hover {
-          border-color: var(--card-border-hover);
-          color: var(--gold);
-        }
+  .route-map_consent-actions .route-map_external-link {
+    background-color: transparent;
+    color: var(--light-100);
+    border-color: color-mix(in oklch, var(--light-100) 28%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route-map_wrap,
+    .route-map_layer-btn,
+    .route-map_tab,
+    .route-map_stop-chip,
+    .route-map_external-link {
+      transition: none;
+    }
+  }
+
+  @supports (corner-shape: scoop) {
+    .route-map_panel {
+      --_notch-r: 0.625rem;
+
+      @media (width >= 30rem) {
+        --_notch-r: 0.875rem;
       }
     }
 
-    .route-map_consent-actions .route-map_external-link {
-      background-color: transparent;
-      color: var(--light-100);
-      border-color: color-mix(in oklch, var(--light-100) 28%, transparent);
-    }
+    .route-map_details {
+      border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
+        calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r) var(--_notch-r);
+      corner-shape: round round scoop scoop;
 
-    @media (prefers-reduced-motion: reduce) {
-      .route-map_wrap,
-      .route-map_layer-btn,
-      .route-map_tab,
-      .route-map_stop-chip,
-      .route-map_external-link {
-        transition: none;
-      }
-    }
-
-    @supports (corner-shape: scoop) {
-      .route-map_panel {
-        --_notch-r: 0.625rem;
-
-        @media (width >= 30rem) {
-          --_notch-r: 0.875rem;
-        }
+      &::before,
+      &::after {
+        display: none;
       }
 
-      .route-map_details {
-        border-radius: calc(var(--_inner-radius) - var(--_frame-border-width))
-          calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r) var(--_notch-r);
-        corner-shape: round round scoop scoop;
+      @media (width >= 48rem) {
+        border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
+          var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
+        corner-shape: round scoop scoop round;
 
-        &::before,
-        &::after {
-          display: none;
-        }
-
-        @media (width >= 48rem) {
-          border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
-            var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
-          corner-shape: round scoop scoop round;
-
-          [dir="rtl"] & {
-            border-radius: var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width))
-              calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r);
-            corner-shape: scoop round round scoop;
-          }
-        }
-      }
-
-      .route-map_media {
-        border-radius: var(--_notch-r) var(--_notch-r)
-          calc(var(--_inner-radius) - var(--_frame-border-width))
-          calc(var(--_inner-radius) - var(--_frame-border-width));
-        corner-shape: scoop scoop round round;
-
-        @media (width >= 48rem) {
+        [dir="rtl"] & {
           border-radius: var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width))
             calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r);
           corner-shape: scoop round round scoop;
+        }
+      }
+    }
 
-          [dir="rtl"] & {
-            border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
-              var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
-            corner-shape: round scoop scoop round;
-          }
+    .route-map_media {
+      border-radius: var(--_notch-r) var(--_notch-r)
+        calc(var(--_inner-radius) - var(--_frame-border-width))
+        calc(var(--_inner-radius) - var(--_frame-border-width));
+      corner-shape: scoop scoop round round;
+
+      @media (width >= 48rem) {
+        border-radius: var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width))
+          calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r);
+        corner-shape: scoop round round scoop;
+
+        [dir="rtl"] & {
+          border-radius: calc(var(--_inner-radius) - var(--_frame-border-width)) var(--_notch-r)
+            var(--_notch-r) calc(var(--_inner-radius) - var(--_frame-border-width));
+          corner-shape: round scoop scoop round;
         }
       }
     }
   }
+}
 </style>

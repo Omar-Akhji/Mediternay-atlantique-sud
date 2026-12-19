@@ -1,16 +1,16 @@
 ---
-import Icon from "@/components/media/Icon.astro";
-import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
-import Button from "@/components/Button.astro";
-import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import clockCircleIcon from "@/assets/icons/clock-circle.svg";
 import compassIcon from "@/assets/icons/compass.svg";
 import letterIcon from "@/assets/icons/letter.svg";
 import smartphoneIcon from "@/assets/icons/smartphone.svg";
 import whatsAppIcon from "@/assets/icons/whatsapp.svg";
+import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
+import Button from "@/components/Button.astro";
+import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
+import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
-import { BUSINESS_INFO, SITE_NAME, buildWhatsAppUrl } from "@/consts.ts";
-import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { BUSINESS_INFO, buildWhatsAppUrl, SITE_NAME } from "@/consts.ts";
+import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -74,21 +74,11 @@ const primaryFooterGroups = [
 ---
 
 {render && (
-  <footer
-    class="footer_shell theme-dark"
-    data-footer-stack
-  >
+  <footer class="footer_shell theme-dark" data-footer-stack>
     {showPreFooter && (
       <div class="footer_pre">
-        <div
-          aria-hidden="true"
-          class="footer_pre-media"
-        >
-          <Img
-            alt=""
-            class="footer_pre-img"
-            src={heroSahara}
-          />
+        <div aria-hidden="true" class="footer_pre-media">
+          <Img alt="" class="footer_pre-img" src={heroSahara} />
           <div class="footer_pre-scrim" />
         </div>
 
@@ -105,10 +95,7 @@ const primaryFooterGroups = [
 
           <div class="footer_pre-title-stack">
             <h2 class="footer_pre-title text-style-h1">{t.footer.preFooterHeading}</h2>
-            <span
-              aria-hidden="true"
-              class="footer_pre-title footer_pre-title-tint text-style-h1"
-            >
+            <span aria-hidden="true" class="footer_pre-title footer_pre-title-tint text-style-h1">
               {t.footer.preFooterHeading}
             </span>
           </div>
@@ -132,10 +119,7 @@ const primaryFooterGroups = [
                 <p class="footer_tagline text-style-small">
                   {t.site.tagline}. {t.footer.taglinePrefix}
                 </p>
-                <nav
-                  aria-label={t.footer.ariaChannels}
-                  class="footer_channels"
-                >
+                <nav aria-label={t.footer.ariaChannels} class="footer_channels">
                   <a
                     aria-label={t.whatsapp.floatAria}
                     class="footer_channel-btn"
@@ -173,21 +157,12 @@ const primaryFooterGroups = [
             <!-- Column 2: Journeys & Regions -->
             <div class="footer_nav-group">
               {primaryFooterGroups.map((col) => (
-                <nav
-                  aria-label={col.heading}
-                  class="footer_col"
-                >
+                <nav aria-label={col.heading} class="footer_col">
                   <h3 class="footer_col-title">{col.heading}</h3>
-                  <ul
-                    class="footer_links"
-                    role="list"
-                  >
+                  <ul class="footer_links" role="list">
                     {col.links.map((link) => (
                       <li>
-                        <a
-                          class="footer_link"
-                          href={link.href}
-                        >
+                        <a class="footer_link" href={link.href}>
                           {link.label}
                         </a>
                       </li>
@@ -200,19 +175,10 @@ const primaryFooterGroups = [
             <!-- Column 3: Contact Us with Circular Icon Badges -->
             <address class="footer_contact">
               <h3 class="footer_col-title">{t.footer.columnContact}</h3>
-              <ul
-                class="footer_contact-list"
-                role="list"
-              >
+              <ul class="footer_contact-list" role="list">
                 <li>
-                  <a
-                    class="footer_contact-row"
-                    href={BUSINESS_INFO.phoneHref}
-                  >
-                    <span
-                      aria-hidden="true"
-                      class="footer_contact-icon"
-                    >
+                  <a class="footer_contact-row" href={BUSINESS_INFO.phoneHref}>
+                    <span aria-hidden="true" class="footer_contact-icon">
                       <Icon src={smartphoneIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
@@ -222,14 +188,8 @@ const primaryFooterGroups = [
                 </li>
 
                 <li>
-                  <a
-                    class="footer_contact-row"
-                    href={`mailto:${BUSINESS_INFO.email}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      class="footer_contact-icon"
-                    >
+                  <a class="footer_contact-row" href={`mailto:${BUSINESS_INFO.email}`}>
+                    <span aria-hidden="true" class="footer_contact-icon">
                       <Icon src={letterIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
@@ -245,10 +205,7 @@ const primaryFooterGroups = [
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    <span
-                      aria-hidden="true"
-                      class="footer_contact-icon"
-                    >
+                    <span aria-hidden="true" class="footer_contact-icon">
                       <Icon src={clockCircleIcon} />
                     </span>
                     <span class="footer_contact-text text-style-small">
@@ -263,10 +220,7 @@ const primaryFooterGroups = [
       </div>
 
       <!-- Oversized decorative wordmark; the copyright line carries the brand text. -->
-      <div
-        aria-hidden="true"
-        class="footer_wordmark"
-      >
+      <div aria-hidden="true" class="footer_wordmark">
         <span class="footer_wordmark-text">Waba Trips</span>
       </div>
 
@@ -275,64 +229,33 @@ const primaryFooterGroups = [
         <div class="footer_bottom">
           <small class="footer_copyright text-style-small">
             &copy;{" "}
-            <time
-              datetime={String(currentYear)}
-              id="year"
-            >
+            <time datetime={String(currentYear)} id="year">
               {currentYear}
             </time>
             &nbsp;
             {SITE_NAME}
           </small>
-          <LanguageSwitcher
-            ariaLabel={t.nav.ariaLanguageFooter}
-            {locale}
-            variant="inline"
-          />
-          <nav
-            aria-label={t.footer.ariaLegal}
-            class="footer_bottom-links text-style-small"
-          >
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/about", locale)}
-            >
+          <LanguageSwitcher ariaLabel={t.nav.ariaLanguageFooter} {locale} variant="inline" />
+          <nav aria-label={t.footer.ariaLegal} class="footer_bottom-links text-style-small">
+            <a class="footer_bottom-link" href={localizePath("/about", locale)}>
               {aboutLabel}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/blog", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/blog", locale)}>
               {t.footer.travelBlog}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/faq", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/faq", locale)}>
               {t.pages.detail.faq}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/contact", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/contact", locale)}>
               {t.nav.contact}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/privacy-policy", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/privacy-policy", locale)}>
               {t.footer.privacyPolicy}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/cookie-policy", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/cookie-policy", locale)}>
               {t.footer.cookiePolicy}
             </a>
-            <a
-              class="footer_bottom-link"
-              href={localizePath("/terms-and-conditions", locale)}
-            >
+            <a class="footer_bottom-link" href={localizePath("/terms-and-conditions", locale)}>
               {t.footer.termsOfUse}
             </a>
             <button
@@ -352,521 +275,521 @@ const primaryFooterGroups = [
 <script src="../../scripts/footer-stack.ts"></script>
 
 <script>
-  const yearEl = document.querySelector<HTMLTimeElement>("#year");
-  if (yearEl) {
-    const current = new Date().getFullYear().toString();
-    yearEl.textContent = current;
-    yearEl.setAttribute("datetime", current);
-  }
+const yearEl = document.querySelector<HTMLTimeElement>("#year");
+if (yearEl) {
+  const current = new Date().getFullYear().toString();
+  yearEl.textContent = current;
+  yearEl.setAttribute("datetime", current);
+}
 </script>
 
 <style is:global>
-  @layer components {
-    .footer_shell {
-      --_pre-enter: 1;
-      --_stack: 0;
-      --_card-enter: 1;
+@layer components {
+  .footer_shell {
+    --_pre-enter: 1;
+    --_stack: 0;
+    --_card-enter: 1;
 
-      position: relative;
-      z-index: 1;
-      inline-size: 100%;
-      overflow: clip;
-      background-color: var(--dark-950);
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    overflow: clip;
+    background-color: var(--dark-950);
+    color: var(--light-100);
+  }
+
+  /* Sticky Pre-Footer Media Curtain */
+  .footer_pre {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: clamp(22rem, 52svb, 30rem);
+    overflow: hidden;
+    isolation: isolate;
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100svb;
+    }
+  }
+
+  .footer_pre-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .footer_pre-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      transform: translate3d(0, calc((1 - var(--_pre-enter)) * -20%), 0)
+        scale(calc(1 + (1 - var(--_pre-enter)) * 0.1));
+    }
+  }
+
+  .footer_pre-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--dark-950) 58%, transparent) 0%,
+      color-mix(in oklch, var(--dark-950) 68%, transparent) 55%,
+      color-mix(in oklch, var(--dark-950) 86%, transparent) 100%
+    );
+    opacity: calc(0.84 + var(--_stack) * 0.16);
+  }
+
+  .footer_pre-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    inline-size: min(var(--site-width), 58rem);
+    padding-block: var(--section-space-medium);
+    padding-inline: var(--site-margin);
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      transform: scale(calc(1 - var(--_stack) * 0.06));
+
+      /* Blur and fade the CTA as the footer card stacks over it, so it never reads through the wordmark. */
+      filter: blur(calc(var(--_stack) * 0.75rem));
+      opacity: calc(1 - var(--_stack) * 0.9);
+    }
+  }
+
+  .footer_pre-eyebrow-stack,
+  .footer_pre-title-stack {
+    display: grid;
+    place-items: center;
+  }
+
+  .footer_pre-eyebrow {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-family: var(--primary-family);
+    font-size: 0.8125rem;
+    font-weight: var(--primary-semibold);
+    letter-spacing: var(--letter-spacing-normal);
+    color: var(--sahara-300);
+  }
+
+  .footer_pre-title {
+    grid-area: 1 / 1;
+    margin: 0;
+    color: var(--light-100);
+    max-inline-size: 20ch;
+  }
+
+  .footer_pre-eyebrow-tint,
+  .footer_pre-title-tint {
+    pointer-events: none;
+    user-select: none;
+    color: var(--sahara-400);
+    opacity: var(--_stack);
+  }
+
+  .footer_pre-cta {
+    display: flex;
+    justify-content: center;
+    margin-block-start: var(--space-2);
+  }
+
+  /* Foreground Inset Frosted-Glass Footer Card */
+  .footer_foreground {
+    position: relative;
+    z-index: 2;
+    inline-size: 100%;
+    padding-inline: var(--site-margin);
+    padding-block: var(--space-5) calc(1.5rem + 3.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      padding-block-end: var(--space-5);
+    }
+  }
+
+  .footer_card {
+    position: relative;
+    z-index: 2;
+    inline-size: 100%;
+    max-inline-size: var(--max-width-main);
+    padding-block: var(--space-6);
+    padding-inline: var(--space-5);
+    border: var(--border-width) solid color-mix(in oklch, var(--light-100) 14%, transparent);
+    background-color: color-mix(in oklch, var(--dark-950) 88%, transparent);
+    box-shadow: var(--shadow-elevated);
+
+    @supports (backdrop-filter: blur(0.875rem)) {
+      background-color: color-mix(in oklch, var(--dark-950) 82%, transparent);
+      backdrop-filter: blur(0.875rem);
+    }
+
+    @media (width >= 48rem) {
+      padding-block: var(--space-7);
+      padding-inline: var(--space-6);
+    }
+
+    @media (width >= 64rem) {
+      padding-inline: var(--space-7);
+    }
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      transform-origin: center bottom;
+      transform: translate3d(0, calc((1 - var(--_card-enter)) * 5.5rem), 0)
+        scale(calc(1 + (1 - var(--_card-enter)) * 0.05));
+    }
+  }
+
+  .footer_inner {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .footer_grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    @media (width >= 80rem) {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  /* Column 1: Brand Group */
+  .footer_brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-md);
+    align-items: flex-start;
+  }
+
+  .footer_brand-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    border: var(--border-width) solid var(--border);
+    align-self: start;
+  }
+
+  .footer_tagline {
+    font-size: 0.8125rem;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .footer_channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .footer_channel-btn {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-round);
+    border: var(--border-width) solid var(--border);
+    background-color: var(--dark-900);
+    color: var(--text-2);
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy),
+      transform var(--hover-duration) var(--ease-snappy);
+
+    & svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--gold);
+        border-color: var(--gold);
+        color: var(--dark-900);
+        transform: translateY(-0.125rem);
+      }
+    }
+  }
+
+  /* Column 2: Experiences & Regions Links */
+  .footer_nav-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .footer_col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer_col-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: var(--primary-semibold);
+    color: var(--light-100);
+    margin: 0;
+
+    @media (width >= 64rem) {
+      min-block-size: 3rem;
+    }
+
+    &::after {
+      content: "";
+      inline-size: 2rem;
+      block-size: var(--border-width);
+      background-color: var(--sahara-400);
+    }
+  }
+
+  .footer_links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .footer_link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-2);
+    text-decoration: none;
+    transition:
+      color var(--hover-duration) var(--ease-snappy),
+      transform var(--hover-duration) var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--gold);
+        transform: translateX(0.25rem);
+      }
+    }
+  }
+
+  /* Column 3: Contact Us with Circular Icon Badges */
+  .footer_contact {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer_contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer_contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-2);
+    transition: color var(--hover-duration) var(--ease-snappy);
+  }
+
+  .footer_contact-icon {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-round);
+    background-color: var(--dark-800);
+    border: var(--border-width) solid color-mix(in sRGB, var(--gold) 28%, transparent);
+    color: var(--gold);
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy);
+
+    & svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+  }
+
+  .footer_contact-text {
+    font-size: 0.8125rem;
+    color: inherit;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    .footer_contact-row:hover {
       color: var(--light-100);
     }
 
-    /* Sticky Pre-Footer Media Curtain */
+    .footer_contact-row:hover .footer_contact-icon {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark-900);
+    }
+  }
+
+  /* Separated Under-Footer Bar */
+  .footer_under {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    max-inline-size: var(--max-width-main);
+    padding-block: var(--space-4);
+    padding-inline: var(--space-5);
+    background-color: color-mix(in oklch, var(--dark-950) 86%, transparent);
+    border: var(--border-width) solid color-mix(in oklch, var(--light-100) 10%, transparent);
+
+    @supports (backdrop-filter: blur(0.625rem)) {
+      background-color: color-mix(in oklch, var(--dark-950) 78%, transparent);
+      backdrop-filter: blur(0.625rem);
+    }
+
+    @media (width >= 64rem) and (height >= 36rem) {
+      transform: translate3d(0, calc((1 - var(--_card-enter)) * -2.25rem), 0);
+    }
+  }
+
+  .footer_bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer_copyright {
+    color: var(--text-2);
+    font-size: 0.75rem;
+  }
+
+  .footer_bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .footer_bottom-link {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--hover-duration) var(--ease-snappy);
+
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--gold);
+      }
+    }
+  }
+
+  /* Oversized Wordmark */
+  .footer_wordmark {
+    container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: var(--max-width-main);
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .footer_wordmark-text {
+    display: block;
+    font-family: var(--primary-family);
+    font-size: clamp(3.5rem, calc(1rem + 13.5vw), 14rem);
+    font-weight: var(--primary-bold);
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+    text-align: center;
+    white-space: nowrap;
+    color: color-mix(in oklch, var(--sahara-400) 60%, transparent);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0) 55%, rgb(0 0 0 / 0.45) 100%);
+  }
+
+  .footer_cookie-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     .footer_pre {
       position: relative;
-      display: grid;
-      place-items: center;
-      min-block-size: clamp(22rem, 52svb, 30rem);
-      overflow: hidden;
-      isolation: isolate;
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        position: sticky;
-        inset-block-start: 0;
-        block-size: 100svb;
-      }
+      block-size: auto;
     }
 
-    .footer_pre-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .footer_pre-img {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        transform: translate3d(0, calc((1 - var(--_pre-enter)) * -20%), 0)
-          scale(calc(1 + (1 - var(--_pre-enter)) * 0.1));
-      }
-    }
-
-    .footer_pre-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        180deg,
-        color-mix(in oklch, var(--dark-950) 58%, transparent) 0%,
-        color-mix(in oklch, var(--dark-950) 68%, transparent) 55%,
-        color-mix(in oklch, var(--dark-950) 86%, transparent) 100%
-      );
-      opacity: calc(0.84 + var(--_stack) * 0.16);
+    .footer_pre-img,
+    .footer_pre-content,
+    .footer_card,
+    .footer_under {
+      transform: none;
     }
 
     .footer_pre-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: var(--space-5);
-      inline-size: min(var(--site-width), 58rem);
-      padding-block: var(--section-space-medium);
-      padding-inline: var(--site-margin);
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        transform: scale(calc(1 - var(--_stack) * 0.06));
-
-        /* Blur and fade the CTA as the footer card stacks over it, so it never reads through the wordmark. */
-        filter: blur(calc(var(--_stack) * 0.75rem));
-        opacity: calc(1 - var(--_stack) * 0.9);
-      }
-    }
-
-    .footer_pre-eyebrow-stack,
-    .footer_pre-title-stack {
-      display: grid;
-      place-items: center;
-    }
-
-    .footer_pre-eyebrow {
-      grid-area: 1 / 1;
-      margin: 0;
-      font-family: var(--primary-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-semibold);
-      letter-spacing: var(--letter-spacing-normal);
-      color: var(--sahara-300);
-    }
-
-    .footer_pre-title {
-      grid-area: 1 / 1;
-      margin: 0;
-      color: var(--light-100);
-      max-inline-size: 20ch;
+      filter: none;
+      opacity: 1;
     }
 
     .footer_pre-eyebrow-tint,
     .footer_pre-title-tint {
-      pointer-events: none;
-      user-select: none;
-      color: var(--sahara-400);
-      opacity: var(--_stack);
+      display: none;
     }
 
-    .footer_pre-cta {
-      display: flex;
-      justify-content: center;
-      margin-block-start: var(--space-2);
-    }
-
-    /* Foreground Inset Frosted-Glass Footer Card */
-    .footer_foreground {
-      position: relative;
-      z-index: 2;
-      inline-size: 100%;
-      padding-inline: var(--site-margin);
-      padding-block: var(--space-5) calc(1.5rem + 3.75rem);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-4);
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        padding-block-end: var(--space-5);
-      }
-    }
-
-    .footer_card {
-      position: relative;
-      z-index: 2;
-      inline-size: 100%;
-      max-inline-size: var(--max-width-main);
-      padding-block: var(--space-6);
-      padding-inline: var(--space-5);
-      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 14%, transparent);
-      background-color: color-mix(in oklch, var(--dark-950) 88%, transparent);
-      box-shadow: var(--shadow-elevated);
-
-      @supports (backdrop-filter: blur(0.875rem)) {
-        background-color: color-mix(in oklch, var(--dark-950) 82%, transparent);
-        backdrop-filter: blur(0.875rem);
-      }
-
-      @media (width >= 48rem) {
-        padding-block: var(--space-7);
-        padding-inline: var(--space-6);
-      }
-
-      @media (width >= 64rem) {
-        padding-inline: var(--space-7);
-      }
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        transform-origin: center bottom;
-        transform: translate3d(0, calc((1 - var(--_card-enter)) * 5.5rem), 0)
-          scale(calc(1 + (1 - var(--_card-enter)) * 0.05));
-      }
-    }
-
-    .footer_inner {
-      inline-size: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 2.5rem;
-    }
-
-    .footer_grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-
-      @media (width >= 48rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2.5rem;
-      }
-
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, 1fr);
-        gap: 2.25rem;
-      }
-
-      @media (width >= 80rem) {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 3rem;
-      }
-    }
-
-    /* Column 1: Brand Group */
-    .footer_brand-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-md);
-      align-items: flex-start;
-    }
-
-    .footer_brand-content {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 1rem;
-      border: var(--border-width) solid var(--border);
-      align-self: start;
-    }
-
-    .footer_tagline {
-      font-size: 0.8125rem;
-      color: var(--text-2);
-      margin: 0;
-    }
-
-    .footer_channels {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block-start: 0.5rem;
-    }
-
-    .footer_channel-btn {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--dark-900);
-      color: var(--text-2);
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy),
-        transform var(--hover-duration) var(--ease-snappy);
-
-      & svg {
-        inline-size: 1rem;
-        block-size: 1rem;
-      }
-
-      &:active {
-        transform: scale(0.97);
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: var(--gold);
-          border-color: var(--gold);
-          color: var(--dark-900);
-          transform: translateY(-0.125rem);
-        }
-      }
-    }
-
-    /* Column 2: Experiences & Regions Links */
-    .footer_nav-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .footer_col {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .footer_col-title {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      font-size: 0.875rem;
-      font-weight: var(--primary-semibold);
-      color: var(--light-100);
-      margin: 0;
-
-      @media (width >= 64rem) {
-        min-block-size: 3rem;
-      }
-
-      &::after {
-        content: "";
-        inline-size: 2rem;
-        block-size: var(--border-width);
-        background-color: var(--sahara-400);
-      }
-    }
-
-    .footer_links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.8125rem;
-    }
-
-    .footer_link {
-      display: inline-flex;
-      align-items: center;
-      color: var(--text-2);
-      text-decoration: none;
-      transition:
-        color var(--hover-duration) var(--ease-snappy),
-        transform var(--hover-duration) var(--ease-snappy);
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--gold);
-          transform: translateX(0.25rem);
-        }
-      }
-    }
-
-    /* Column 3: Contact Us with Circular Icon Badges */
-    .footer_contact {
-      font-style: normal;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .footer_contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .footer_contact-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      text-decoration: none;
-      color: var(--text-2);
-      transition: color var(--hover-duration) var(--ease-snappy);
-    }
-
-    .footer_contact-icon {
-      inline-size: 2.5rem;
-      block-size: 2.5rem;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-round);
-      background-color: var(--dark-800);
-      border: var(--border-width) solid color-mix(in sRGB, var(--gold) 28%, transparent);
-      color: var(--gold);
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy);
-
-      & svg {
-        inline-size: 1rem;
-        block-size: 1rem;
-      }
-    }
-
-    .footer_contact-text {
-      font-size: 0.8125rem;
-      color: inherit;
-      line-height: 1.5;
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-    }
-
-    @media (hover: hover) {
-      .footer_contact-row:hover {
-        color: var(--light-100);
-      }
-
-      .footer_contact-row:hover .footer_contact-icon {
-        background-color: var(--gold);
-        border-color: var(--gold);
-        color: var(--dark-900);
-      }
-    }
-
-    /* Separated Under-Footer Bar */
-    .footer_under {
-      position: relative;
-      z-index: 1;
-      inline-size: 100%;
-      max-inline-size: var(--max-width-main);
-      padding-block: var(--space-4);
-      padding-inline: var(--space-5);
-      background-color: color-mix(in oklch, var(--dark-950) 86%, transparent);
-      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 10%, transparent);
-
-      @supports (backdrop-filter: blur(0.625rem)) {
-        background-color: color-mix(in oklch, var(--dark-950) 78%, transparent);
-        backdrop-filter: blur(0.625rem);
-      }
-
-      @media (width >= 64rem) and (height >= 36rem) {
-        transform: translate3d(0, calc((1 - var(--_card-enter)) * -2.25rem), 0);
-      }
-    }
-
-    .footer_bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .footer_copyright {
-      color: var(--text-2);
-      font-size: 0.75rem;
-    }
-
-    .footer_bottom-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.75rem;
-    }
-
-    .footer_bottom-link {
-      color: var(--text-2);
-      text-decoration: none;
-      transition: color var(--hover-duration) var(--ease-snappy);
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-        display: inline-flex;
-        align-items: center;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--gold);
-        }
-      }
-    }
-
-    /* Oversized Wordmark */
-    .footer_wordmark {
-      container-type: inline-size;
-      inline-size: 100%;
-      max-inline-size: var(--max-width-main);
-      overflow: clip;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .footer_wordmark-text {
-      display: block;
-      font-family: var(--primary-family);
-      font-size: clamp(3.5rem, calc(1rem + 13.5vw), 14rem);
-      font-weight: var(--primary-bold);
-      letter-spacing: -0.045em;
-      line-height: 0.9;
-      text-align: center;
-      white-space: nowrap;
-      color: color-mix(in oklch, var(--sahara-400) 60%, transparent);
-      mask-image: linear-gradient(to bottom, rgb(0 0 0) 55%, rgb(0 0 0 / 0.45) 100%);
-    }
-
-    .footer_cookie-btn {
-      background: transparent;
-      border: 0;
-      padding: 0;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .footer_pre {
-        position: relative;
-        block-size: auto;
-      }
-
-      .footer_pre-img,
-      .footer_pre-content,
-      .footer_card,
-      .footer_under {
-        transform: none;
-      }
-
-      .footer_pre-content {
-        filter: none;
-        opacity: 1;
-      }
-
-      .footer_pre-eyebrow-tint,
-      .footer_pre-title-tint {
-        display: none;
-      }
-
-      .footer_link:hover,
-      .footer_channel-btn:hover {
-        transform: none;
-      }
+    .footer_link:hover,
+    .footer_channel-btn:hover {
+      transform: none;
     }
   }
+}
 </style>

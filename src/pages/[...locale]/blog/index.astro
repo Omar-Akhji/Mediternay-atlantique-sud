@@ -14,9 +14,9 @@ import Section from "@/components/wrapper/Section.astro";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
@@ -77,39 +77,22 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper>
       <Eyebrow>{t.pages.blog.catalogEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.blog.catalogHeading}
       </Heading>
       <Paragraph maxWidth={62}>{t.pages.blog.catalogLead}</Paragraph>
     </ContentWrapper>
 
-    <BlogAtlasGrid
-      {locale}
-      {posts}
-    />
+    <BlogAtlasGrid {locale} {posts} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
       <Eyebrow>{t.pages.blog.planJourneyEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.blog.planJourneyHeading}
       </Heading>
       <Paragraph maxWidth={62}>{t.pages.blog.planJourneyLead}</Paragraph>
@@ -117,10 +100,7 @@ const schema = [
         <Button href={`${localizePath("/contact", locale)}#custom-trip-planner`}>
           {t.pages.blog.planJourneyCta}
         </Button>
-        <Button
-          emphasis="secondary"
-          href={localizePath("/destinations", locale)}
-        >
+        <Button emphasis="secondary" href={localizePath("/destinations", locale)}>
           {t.pages.blog.exploreRegionCta}
         </Button>
       </ButtonWrapper>

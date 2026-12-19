@@ -15,10 +15,9 @@ const declarations = (style: Style): string[] => {
   return Object.entries(style)
     .filter(([, value]) => !EMPTY_STYLE_VALUES.has(value))
     .map(([property, value]) => {
-      const name =
-        property.startsWith("--") ? property : (
-          property.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`)
-        );
+      const name = property.startsWith("--")
+        ? property
+        : property.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
       return `${name}: ${value}`;
     });
 };

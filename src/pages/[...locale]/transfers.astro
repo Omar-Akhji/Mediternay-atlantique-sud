@@ -25,9 +25,9 @@ import {
   formatLocalePrice,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -90,18 +90,10 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    id="transfer-rates"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="transfer-rates" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.transfers.tariffsEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.transfers.tariffsHeading}
       </Heading>
       <Paragraph maxWidth={60}>{t.pages.transfers.tariffsLead}</Paragraph>
@@ -119,11 +111,7 @@ const schema = [
     />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="small" theme="dark">
     <FleetTourneoShowcase
       client:visible={{ rootMargin: "300px" }}
       copy={t.fleetShowcase}
@@ -134,18 +122,11 @@ const schema = [
     />
     <ContentWrapper data-stagger="curtain-up">
       <Eyebrow>{t.pages.transfers.fleetEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {t.pages.transfers.fleetHeading}
       </Heading>
     </ContentWrapper>
-    <Grid
-      data-stagger="pillar-rise"
-      large={3}
-      medium={2}
-    >
+    <Grid data-stagger="pillar-rise" large={3} medium={2}>
       {fleetVehicles.map((v) => (
         <ChecklistCard
           heading={`${v.name} (${v.capacity})`}
@@ -155,19 +136,11 @@ const schema = [
     </Grid>
   </Section>
 
-  <Section
-    id="transfer-form"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="transfer-form" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper variant="columns">
       <ContentWrapper>
         <Eyebrow>{t.pages.transfers.quoteEyebrow}</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
+        <Heading tag="h2" variant="h3">
           {t.pages.transfers.quoteHeading}
         </Heading>
         <Paragraph>{transferCopy.quoteIntro}</Paragraph>
@@ -178,49 +151,23 @@ const schema = [
         />
       </ContentWrapper>
       <div slot="column2">
-        <Form
-          {locale}
-          name="transfer-inquiry"
-        >
-          <Input
-            label={transferCopy.nameLabel}
-            name="fullName"
-            required
-            variant="first-name"
-          />
-          <Input
-            label={transferCopy.emailLabel}
-            name="email"
-            required
-            variant="email"
-          />
-          <Input
-            label={transferCopy.phoneLabel}
-            name="phone"
-            required
-            variant="phone"
-          />
+        <Form {locale} name="transfer-inquiry">
+          <Input label={transferCopy.nameLabel} name="fullName" required variant="first-name" />
+          <Input label={transferCopy.emailLabel} name="email" required variant="email" />
+          <Input label={transferCopy.phoneLabel} name="phone" required variant="phone" />
           <Select
             label={transferCopy.corridorLabel}
             name="corridor"
             options={[...transferRoutes.map((r) => r.route), transferCopy.otherRoute]}
             required
           />
-          <Input
-            label={transferCopy.dateLabel}
-            name="pickupDate"
-            required
-            variant="date"
-          />
+          <Input label={transferCopy.dateLabel} name="pickupDate" required variant="date" />
           <Textarea
             label={transferCopy.notesLabel}
             name="notes"
             placeholder={transferCopy.notesPlaceholder}
           />
-          <Button
-            element="button"
-            type="submit"
-          >
+          <Button element="button" type="submit">
             {transferCopy.submitLabel}
           </Button>
         </Form>

@@ -9,9 +9,9 @@ import {
   formatLocaleDate,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
@@ -156,11 +156,7 @@ const rightsCards = [
     variant="compact"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <LegalDocument
       activePolicy="privacy"
       dossierCode="Privacy dossier, 9 clauses"
@@ -178,10 +174,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-controller-scope"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-controller-scope">
             Data controller and legal scope
           </h3>
         </div>
@@ -210,10 +203,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">02</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-data-collected"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-data-collected">
             Personal data we collect
           </h3>
         </div>
@@ -236,10 +226,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">03</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-how-we-use-data"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-how-we-use-data">
             How we use your data
           </h3>
         </div>
@@ -272,10 +259,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">04</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-sharing-transfers"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-sharing-transfers">
             Sharing and international transfers
           </h3>
         </div>
@@ -311,10 +295,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-retention"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-retention">
             Data retention schedule
           </h3>
         </div>
@@ -336,10 +317,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">06</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-security"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-security">
             Technical and organizational safeguards
           </h3>
         </div>
@@ -362,10 +340,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">07</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-your-rights"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-your-rights">
             Your rights under Law No. 09-08 and GDPR
           </h3>
         </div>
@@ -373,10 +348,7 @@ const rightsCards = [
           You hold full control over your personal information. We respond to verified privacy
           requests within 30 calendar days without charge.
         </p>
-        <DossierComparisonCards
-          cards={rightsCards}
-          headingTag="h4"
-        />
+        <DossierComparisonCards cards={rightsCards} headingTag="h4" />
       </section>
 
       <section
@@ -386,10 +358,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">08</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-children-privacy"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-children-privacy">
             Family travel and minors
           </h3>
         </div>
@@ -407,10 +376,7 @@ const rightsCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">09</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-privacy-contact"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-privacy-contact">
             Contact the data protection desk
           </h3>
         </div>
@@ -425,12 +391,8 @@ const rightsCards = [
             {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city},{" "}
             {BUSINESS_INFO.countryName}
           </span>
-          <span>
-            Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>
-          </span>
-          <span>
-            Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>
-          </span>
+          <span> Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a> </span>
+          <span> Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a> </span>
         </address>
       </section>
     </LegalDocument>

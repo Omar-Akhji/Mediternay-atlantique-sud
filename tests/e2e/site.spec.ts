@@ -33,8 +33,9 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
         globalThis.addEventListener("securitypolicyviolation", (event) => {
           const existing = document.documentElement.dataset["cspViolations"] ?? "";
           const entry = `${event.violatedDirective}: ${event.blockedURI}`;
-          document.documentElement.dataset["cspViolations"] =
-            existing ? `${existing}\n${entry}` : entry;
+          document.documentElement.dataset["cspViolations"] = existing
+            ? `${existing}\n${entry}`
+            : entry;
         });
       });
 

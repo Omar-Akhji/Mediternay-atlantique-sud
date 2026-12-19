@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 
 import { BUSINESS_INFO } from "@/consts.ts";
-import { getTranslations, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 interface Props extends HTMLAttributes<"form"> {
@@ -63,11 +63,7 @@ const content = await slotContent(Astro.slots);
       <Fragment set:html={content} />
     </form>
 
-    <div
-      class="form_note form_note-sent text-style-main"
-      role="status"
-      tabindex="-1"
-    >
+    <div class="form_note form_note-sent text-style-main" role="status" tabindex="-1">
       <p>{resolvedSuccess}</p>
       <div class="form_note-actions">
         <a
@@ -86,26 +82,15 @@ const content = await slotContent(Astro.slots);
         >
           {ui.openWhatsapp}
         </a>
-        <button
-          class="form_action-link form_copy-btn"
-          hidden
-          type="button"
-        >
+        <button class="form_action-link form_copy-btn" hidden type="button">
           {ui.copyBrief}
         </button>
-        <button
-          class="form_action-link form_edit-btn"
-          type="button"
-        >
+        <button class="form_action-link form_edit-btn" type="button">
           {ui.editDetails}
         </button>
       </div>
     </div>
-    <p
-      class="form_note form_note-failed text-style-main"
-      role="alert"
-      tabindex="-1"
-    >
+    <p class="form_note form_note-failed text-style-main" role="alert" tabindex="-1">
       {resolvedError}
     </p>
     <noscript>
@@ -125,217 +110,217 @@ const content = await slotContent(Astro.slots);
 )}
 
 <script>
-  for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
-    const fields = form.querySelector<HTMLFormElement>(".form_fields");
-    if (!fields) {
-      continue;
+for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
+  const fields = form.querySelector<HTMLFormElement>(".form_fields");
+  if (!fields) {
+    continue;
+  }
+
+  const submit = fields.querySelector<HTMLButtonElement | HTMLInputElement>(
+    'button:not([type]), button[type="submit"], input[type="submit"]',
+  );
+  const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
+  const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
+  const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
+  const whatsappLink = form.querySelector<HTMLAnchorElement>(".form_whatsapp-link");
+  const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
+  const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
+
+  let lastBriefText = "";
+  let isSending = false;
+
+  copyBtn?.addEventListener("click", async () => {
+    if (!lastBriefText) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(lastBriefText);
+      copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
+    } catch {
+      copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy failed";
+      if (errorBox) {
+        form.dataset["state"] = "failed";
+        errorBox.focus();
+      }
+    }
+  });
+
+  editBtn?.addEventListener("click", () => {
+    form.dataset["state"] = "idle";
+    if (submit) {
+      submit.disabled = false;
+    }
+    const firstInput = fields.querySelector<HTMLElement>("input, select, textarea");
+    firstInput?.focus();
+  });
+
+  fields.addEventListener("submit", async (event) => {
+    if (isSending) {
+      event.preventDefault();
+      return;
+    }
+    const endpoint = form.dataset["endpoint"];
+
+    if (!fields.checkValidity()) {
+      event.preventDefault();
+      fields.reportValidity();
+      return;
     }
 
-    const submit = fields.querySelector<HTMLButtonElement | HTMLInputElement>(
-      'button:not([type]), button[type="submit"], input[type="submit"]',
-    );
-    const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
-    const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
-    const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
-    const whatsappLink = form.querySelector<HTMLAnchorElement>(".form_whatsapp-link");
-    const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
-    const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
+    event.preventDefault();
+    isSending = true;
+    form.dataset["state"] = "sending";
+    if (submit) {
+      submit.disabled = true;
+    }
 
-    let lastBriefText = "";
-    let isSending = false;
+    try {
+      if (endpoint) {
+        const answer = await fetch(endpoint, {
+          method: fields.method || "post",
+          body: new FormData(fields),
+          headers: { Accept: "application/json" },
+          signal: AbortSignal.timeout(15_000),
+        });
+        if (!answer.ok) {
+          throw new Error(`Form endpoint responded with HTTP ${answer.status}`);
+        }
+        fields.reset();
+      } else {
+        const entries = [...new FormData(fields)]
+          .filter(([, val]) => String(val).trim().length > 0)
+          .map(([key, val]) => `${key}: ${String(val)}`);
+        lastBriefText = entries.join("\n");
+        const recipient = form.dataset["fallbackEmail"] ?? "";
+        const whatsappNumber = form.dataset["fallbackWhatsapp"] ?? "";
+        const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
+        const body = encodeURIComponent(lastBriefText);
 
-    copyBtn?.addEventListener("click", async () => {
-      if (!lastBriefText) {
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(lastBriefText);
-        copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
-      } catch {
-        copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy failed";
-        if (errorBox) {
-          form.dataset["state"] = "failed";
-          errorBox.focus();
+        if (mailtoLink) {
+          mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+          mailtoLink.hidden = false;
+        }
+        if (whatsappLink && whatsappNumber) {
+          whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${body}`;
+          whatsappLink.hidden = false;
+        }
+        if (copyBtn) {
+          copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";
+          copyBtn.hidden = false;
         }
       }
-    });
-
-    editBtn?.addEventListener("click", () => {
-      form.dataset["state"] = "idle";
+      form.dataset["state"] = "sent";
+      isSending = false;
       if (submit) {
         submit.disabled = false;
       }
-      const firstInput = fields.querySelector<HTMLElement>("input, select, textarea");
-      firstInput?.focus();
-    });
-
-    fields.addEventListener("submit", async (event) => {
-      if (isSending) {
-        event.preventDefault();
-        return;
-      }
-      const endpoint = form.dataset["endpoint"];
-
-      if (!fields.checkValidity()) {
-        event.preventDefault();
-        fields.reportValidity();
-        return;
-      }
-
-      event.preventDefault();
-      isSending = true;
-      form.dataset["state"] = "sending";
+      statusBox?.focus();
+    } catch (error) {
+      console.error("Form submission failed:", error);
+      form.dataset["state"] = "failed";
+      isSending = false;
       if (submit) {
-        submit.disabled = true;
+        submit.disabled = false;
       }
-
-      try {
-        if (endpoint) {
-          const answer = await fetch(endpoint, {
-            method: fields.method || "post",
-            body: new FormData(fields),
-            headers: { Accept: "application/json" },
-            signal: AbortSignal.timeout(15_000),
-          });
-          if (!answer.ok) {
-            throw new Error(`Form endpoint responded with HTTP ${answer.status}`);
-          }
-          fields.reset();
-        } else {
-          const entries = [...new FormData(fields)]
-            .filter(([, val]) => String(val).trim().length > 0)
-            .map(([key, val]) => `${key}: ${String(val)}`);
-          lastBriefText = entries.join("\n");
-          const recipient = form.dataset["fallbackEmail"] ?? "";
-          const whatsappNumber = form.dataset["fallbackWhatsapp"] ?? "";
-          const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
-          const body = encodeURIComponent(lastBriefText);
-
-          if (mailtoLink) {
-            mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-            mailtoLink.hidden = false;
-          }
-          if (whatsappLink && whatsappNumber) {
-            whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${body}`;
-            whatsappLink.hidden = false;
-          }
-          if (copyBtn) {
-            copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";
-            copyBtn.hidden = false;
-          }
-        }
-        form.dataset["state"] = "sent";
-        isSending = false;
-        if (submit) {
-          submit.disabled = false;
-        }
-        statusBox?.focus();
-      } catch (error) {
-        console.error("Form submission failed:", error);
-        form.dataset["state"] = "failed";
-        isSending = false;
-        if (submit) {
-          submit.disabled = false;
-        }
-        errorBox?.focus();
-      }
-    });
-  }
+      errorBox?.focus();
+    }
+  });
+}
 </script>
 
 <style is:global>
-  @layer components {
-    .form_wrap {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      inline-size: 100%;
-      min-inline-size: 0;
-    }
+@layer components {
+  .form_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
 
-    .form_fields {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(var(--space-4), calc(0.9rem + 1.25vw), var(--space-6));
-      min-inline-size: 0;
-    }
+  .form_fields {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(var(--space-4), calc(0.9rem + 1.25vw), var(--space-6));
+    min-inline-size: 0;
+  }
 
-    .form_note {
+  .form_note {
+    display: none;
+    padding: clamp(1rem, calc(0.8rem + 0.7vw), 1.375rem);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-main);
+    background-color: var(--background-2);
+  }
+
+  .form_note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin-block-start: var(--space-4);
+  }
+
+  .form_action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-round);
+    border: var(--border-width) solid var(--border);
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--primary-family);
+    font-size: 0.875rem;
+    font-weight: var(--primary-semibold);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy);
+
+    &[hidden] {
       display: none;
-      padding: clamp(1rem, calc(0.8rem + 0.7vw), 1.375rem);
-      border: var(--border-width) solid var(--border);
-      border-radius: var(--radius-main);
-      background-color: var(--background-2);
     }
 
-    .form_note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.625rem;
-      margin-block-start: var(--space-4);
+    &.is-primary {
+      background-color: var(--dark-900);
+      border-color: var(--dark-900);
+      color: var(--light-100);
     }
 
-    .form_action-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 2.75rem;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid var(--border);
-      background-color: var(--background);
-      color: var(--text);
-      font-family: var(--primary-family);
-      font-size: 0.875rem;
-      font-weight: var(--primary-semibold);
-      text-decoration: none;
-      cursor: pointer;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy);
-
-      &[hidden] {
-        display: none;
-      }
-
-      &.is-primary {
-        background-color: var(--dark-900);
-        border-color: var(--dark-900);
-        color: var(--light-100);
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          border-color: var(--gold);
-        }
-      }
-    }
-
-    .form_wrap[data-state="sent"] {
-      & .form_fields {
-        display: none;
-      }
-
-      & .form_note-sent {
-        display: block;
-      }
-    }
-
-    .form_wrap[data-state="failed"] .form_note-failed {
-      display: block;
-      color: var(--text);
-    }
-
-    .form_noscript {
-      margin-block-start: var(--space-3);
-      color: var(--text);
-
-      & a {
-        color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--gold);
       }
     }
   }
+
+  .form_wrap[data-state="sent"] {
+    & .form_fields {
+      display: none;
+    }
+
+    & .form_note-sent {
+      display: block;
+    }
+  }
+
+  .form_wrap[data-state="failed"] .form_note-failed {
+    display: block;
+    color: var(--text);
+  }
+
+  .form_noscript {
+    margin-block-start: var(--space-3);
+    color: var(--text);
+
+    & a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
 </style>

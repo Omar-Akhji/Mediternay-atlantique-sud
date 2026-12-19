@@ -44,92 +44,92 @@ const content = await slotContent(Astro.slots);
 )}
 
 <style is:global>
-  @layer components {
-    .rich-text {
-      & :is(p, ul, ol, blockquote, figure, pre, table) {
-        margin-block: var(--space-4);
-      }
+@layer components {
+  .rich-text {
+    & :is(p, ul, ol, blockquote, figure, pre, table) {
+      margin-block: var(--space-4);
+    }
 
-      & :is(p, ul, ol, blockquote) {
-        max-inline-size: var(--_mw, 65ch);
-      }
+    & :is(p, ul, ol, blockquote) {
+      max-inline-size: var(--_mw, 65ch);
+    }
 
-      /* Asymmetrical heading proximity: >= 2.5x larger above than below */
-      & :is(h2, h3, h4, h5, h6) {
-        margin-block: var(--space-6) var(--space-3);
-        text-wrap: balance;
-      }
+    /* Asymmetrical heading proximity: >= 2.5x larger above than below */
+    & :is(h2, h3, h4, h5, h6) {
+      margin-block: var(--space-6) var(--space-3);
+      text-wrap: balance;
+    }
 
-      & :is(h2, h3, h4, h5, h6) + * {
-        margin-block-start: 0;
-      }
+    & :is(h2, h3, h4, h5, h6) + * {
+      margin-block-start: 0;
+    }
 
-      & > :first-child,
-      & :is(blockquote, li) > :first-child:not(:is(ul, ol)) {
-        margin-top: 0;
-      }
+    & > :first-child,
+    & :is(blockquote, li) > :first-child:not(:is(ul, ol)) {
+      margin-top: 0;
+    }
 
-      & > :last-child,
-      & :is(blockquote, li) > :last-child {
-        margin-bottom: 0;
-      }
+    & > :last-child,
+    & :is(blockquote, li) > :last-child {
+      margin-bottom: 0;
+    }
 
-      & :is(ul, ol) {
-        padding-inline-start: var(--space-4);
-      }
+    & :is(ul, ol) {
+      padding-inline-start: var(--space-4);
+    }
 
-      & ul {
-        list-style-type: disc;
-      }
+    & ul {
+      list-style-type: disc;
+    }
 
-      & ul ul {
-        list-style-type: circle;
-      }
+    & ul ul {
+      list-style-type: circle;
+    }
 
-      & ul ul ul {
-        list-style-type: square;
-      }
+    & ul ul ul {
+      list-style-type: square;
+    }
 
-      & ol {
-        list-style-type: decimal;
-      }
+    & ol {
+      list-style-type: decimal;
+    }
 
-      & li::marker {
-        color: color-mix(in lab, currentColor 60%, transparent);
-      }
+    & li::marker {
+      color: color-mix(in lab, currentColor 60%, transparent);
+    }
 
-      & li + li {
-        margin-top: var(--space-2);
-      }
+    & li + li {
+      margin-top: var(--space-2);
+    }
 
-      & li > :is(ul, ol) {
-        margin-block: var(--space-2);
-      }
+    & li > :is(ul, ol) {
+      margin-block: var(--space-2);
+    }
 
-      & blockquote {
-        padding-inline-start: var(--space-4);
-        border-inline-start: var(--border-width) solid var(--border);
-      }
+    & blockquote {
+      padding-inline-start: var(--space-4);
+      border-inline-start: var(--border-width) solid var(--border);
+    }
 
-      & :is(pre, table) {
-        display: block;
-        max-width: 100%;
-        overflow-x: auto;
-      }
+    & :is(pre, table) {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
 
-      & table caption {
-        caption-side: top;
-        text-align: start;
-        font-size: 0.875rem;
-        font-weight: var(--primary-semibold);
-        color: var(--text-2);
-        margin-block-end: var(--space-2);
-      }
+    & table caption {
+      caption-side: top;
+      text-align: start;
+      font-size: 0.875rem;
+      font-weight: var(--primary-semibold);
+      color: var(--text-2);
+      margin-block-end: var(--space-2);
+    }
 
-      & :is(img, video, iframe) {
-        max-width: 100%;
-        height: auto;
-      }
+    & :is(img, video, iframe) {
+      max-width: 100%;
+      height: auto;
     }
   }
+}
 </style>

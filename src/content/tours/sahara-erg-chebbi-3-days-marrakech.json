@@ -34,27 +34,11 @@
     "Alnif",
     "Marrakech"
   ],
-  "touristTypes": [
-    "Couples",
-    "Small Private Groups",
-    "First-Time Sahara Travelers"
-  ],
+  "touristTypes": ["Couples", "Small Private Groups", "First-Time Sahara Travelers"],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 345,
-      "luxuryEur": 465
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 295,
-      "luxuryEur": 395
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 265,
-      "luxuryEur": 355
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 345, "luxuryEur": 465 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 295, "luxuryEur": 395 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 265, "luxuryEur": 355 }
   ],
   "itinerary": [
     {

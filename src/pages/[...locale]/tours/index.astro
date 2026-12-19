@@ -17,9 +17,9 @@ import {
   formatPlural,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
@@ -82,11 +82,7 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="small" theme="light">
     <TourFilter
       basePath={localizePath("/tours", locale)}
       client:visible={{ rootMargin: "200px" }}
@@ -97,30 +93,17 @@ const schema = [
     />
   </Section>
 
-  <Section
-    id="desert-comparison"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="desert-comparison" paddingBottom="medium" paddingTop="medium" theme="light">
     <DesertComparisonSection {locale} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.tours.gatewaysEyebrow}</Eyebrow>
       <Heading tag="h2">{t.pages.tours.gatewaysHeading}</Heading>
       <Paragraph maxWidth={58}>{t.pages.tours.gatewaysLead}</Paragraph>
     </ContentWrapper>
-    <Grid
-      data-stagger="card-fan-rise"
-      medium={2}
-      xlarge={4}
-    >
+    <Grid data-stagger="card-fan-rise" medium={2} xlarge={4}>
       {gateways.map((gw) => (
         <GatewayCard
           buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}

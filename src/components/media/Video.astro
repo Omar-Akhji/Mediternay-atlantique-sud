@@ -25,8 +25,8 @@ type Tail = {
   transparent?: boolean;
 };
 
-type Props = Head
-  & (
+type Props = Head &
+  (
     | {
         /** Aspect ratio. */
         variant?: VideoRatio;
@@ -38,8 +38,8 @@ type Props = Head
         ratio?: string;
       }
     | { variant: "auto"; ratio?: never }
-  )
-  & Tail;
+  ) &
+  Tail;
 
 type AllProps = Head & Tail & { variant?: VideoRatio | "custom" | "auto"; ratio?: string };
 

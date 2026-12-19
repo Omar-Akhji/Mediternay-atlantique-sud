@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
-import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
+
+import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
 import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
+
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
@@ -185,9 +187,9 @@ function toggleItem(list: string[], value: string, kind: "region" | "interest") 
     return;
   }
   selectionHint.value =
-    kind === "region" ?
-      "Keep at least one region selected."
-    : "Keep at least one priority selected.";
+    kind === "region"
+      ? "Keep at least one region selected."
+      : "Keep at least one priority selected.";
 }
 
 function clearFieldError(field: Exclude<InvalidField, null>) {
@@ -199,19 +201,18 @@ function clearFieldError(field: Exclude<InvalidField, null>) {
 
 const estimatedPerPersonEur = computed(() => {
   const dailyBase = comfortTier.value === "luxury" ? 310 : 195;
-  const groupFactor =
-    safeTravelers.value >= 5 ? 0.8
-    : safeTravelers.value >= 3 ? 0.88
-    : 1;
+  const groupFactor = safeTravelers.value >= 5 ? 0.8 : safeTravelers.value >= 3 ? 0.88 : 1;
   return Math.round(safeDays.value * dailyBase * groupFactor);
 });
 
 const estimatedTotalEur = computed(() => estimatedPerPersonEur.value * safeTravelers.value);
 
 const vehicleNote = computed(() =>
-  safeTravelers.value <= 3 ? "Private SUV or sedan"
-  : safeTravelers.value <= 6 ? "Private Mercedes V-Class"
-  : "Private touring minibus",
+  safeTravelers.value <= 3
+    ? "Private SUV or sedan"
+    : safeTravelers.value <= 6
+      ? "Private Mercedes V-Class"
+      : "Private touring minibus",
 );
 
 const blueprintText = computed(() =>
@@ -307,18 +308,9 @@ async function copyBlueprint() {
     <div class="trip-wizard_wrap">
       <div class="trip-wizard_main">
         <div class="trip-wizard_stepper">
-          <nav
-            aria-label="Trip builder steps"
-            class="trip-wizard_stepper-nav"
-          >
-            <ol
-              class="trip-wizard_steps"
-              role="list"
-            >
-              <template
-                v-for="(s, idx) in wizardSteps"
-                :key="s.id"
-              >
+          <nav aria-label="Trip builder steps" class="trip-wizard_stepper-nav">
+            <ol class="trip-wizard_steps" role="list">
+              <template v-for="(s, idx) in wizardSteps" :key="s.id">
                 <li class="trip-wizard_step-item">
                   <button
                     type="button"
@@ -345,11 +337,7 @@ async function copyBlueprint() {
                         stroke-linejoin="round"
                         stroke="currentColor"
                       />
-                      <path
-                        d="M16.5 9.5L19 7"
-                        stroke-linecap="round"
-                        stroke="currentColor"
-                      />
+                      <path d="M16.5 9.5L19 7" stroke-linecap="round" stroke="currentColor" />
                     </svg>
                   </button>
                 </li>
@@ -362,27 +350,14 @@ async function copyBlueprint() {
             </ol>
           </nav>
 
-          <progress
-            class="sr-only"
-            aria-label="Trip builder progress"
-            :value="step"
-            max="4"
-          >
+          <progress class="sr-only" aria-label="Trip builder progress" :value="step" max="4">
             Step {{ step }} of 4
           </progress>
         </div>
 
-        <div
-          v-if="submitted"
-          class="trip-wizard_success"
-          role="status"
-        >
+        <div v-if="submitted" class="trip-wizard_success" role="status">
           <hgroup class="trip-wizard_success-head">
-            <h2
-              ref="statusRef"
-              tabindex="-1"
-              class="trip-wizard_legend"
-            >
+            <h2 ref="statusRef" tabindex="-1" class="trip-wizard_legend">
               Your route brief is ready to send
             </h2>
             <p class="trip-wizard_hint">
@@ -398,10 +373,7 @@ async function copyBlueprint() {
           </div>
 
           <div class="trip-wizard_success-actions">
-            <a
-              :href="mailtoHref"
-              class="button_wrap"
-            >
+            <a :href="mailtoHref" class="button_wrap">
               <span class="button_text text-style-trim">{{ copy.openEmailCta }}</span>
               <ButtonArrowBadge />
             </a>
@@ -415,11 +387,7 @@ async function copyBlueprint() {
               >
                 Send via WhatsApp
               </a>
-              <button
-                type="button"
-                class="trip-wizard_util-btn"
-                @click="copyBlueprint"
-              >
+              <button type="button" class="trip-wizard_util-btn" @click="copyBlueprint">
                 {{ copied ? copy.copiedLabel : copy.copyBriefLabel }}
               </button>
               <button
@@ -435,10 +403,7 @@ async function copyBlueprint() {
             </div>
           </div>
 
-          <p
-            class="sr-only"
-            role="status"
-          >
+          <p class="sr-only" role="status">
             {{ copyStatus }}
           </p>
         </div>
@@ -450,10 +415,7 @@ async function copyBlueprint() {
           novalidate
           @submit.prevent="handleSubmit"
         >
-          <fieldset
-            v-show="step === 1"
-            class="trip-wizard_stage"
-          >
+          <fieldset v-show="step === 1" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step1Legend }}</legend>
             <p class="trip-wizard_hint">
               Select all corridors you want to link, from Mediterranean coves to the Sahara and
@@ -480,10 +442,7 @@ async function copyBlueprint() {
                 >
                   <span class="trip-wizard_option-top">
                     <span class="trip-wizard_option-title">{{ region.name }}</span>
-                    <span
-                      class="trip-wizard_check"
-                      aria-hidden="true"
-                    >
+                    <span class="trip-wizard_check" aria-hidden="true">
                       <svg
                         v-if="selectedRegions.includes(region.name)"
                         class="solar solar-check-broken"
@@ -499,11 +458,7 @@ async function copyBlueprint() {
                           stroke-linejoin="round"
                           stroke="currentColor"
                         />
-                        <path
-                          d="M16.5 9.5L19 7"
-                          stroke-linecap="round"
-                          stroke="currentColor"
-                        />
+                        <path d="M16.5 9.5L19 7" stroke-linecap="round" stroke="currentColor" />
                       </svg>
                     </span>
                   </span>
@@ -513,22 +468,10 @@ async function copyBlueprint() {
             </div>
 
             <div class="trip-wizard_field">
-              <label
-                :for="arrivalSelectId"
-                class="trip-wizard_field-label"
-              >
-                Arrival city
-              </label>
+              <label :for="arrivalSelectId" class="trip-wizard_field-label"> Arrival city </label>
               <div class="trip-wizard_select-wrap">
-                <select
-                  :id="arrivalSelectId"
-                  v-model="arrivalCity"
-                >
-                  <option
-                    v-for="city in arrivalOptions"
-                    :key="city"
-                    :value="city"
-                  >
+                <select :id="arrivalSelectId" v-model="arrivalCity">
+                  <option v-for="city in arrivalOptions" :key="city" :value="city">
                     {{ city }}
                   </option>
                 </select>
@@ -570,10 +513,7 @@ async function copyBlueprint() {
             </div>
           </fieldset>
 
-          <fieldset
-            v-show="step === 2"
-            class="trip-wizard_stage"
-          >
+          <fieldset v-show="step === 2" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step2Legend }}</legend>
             <p class="trip-wizard_hint">
               Adjust trip length and party size to calculate your indicative EUR tariff.
@@ -724,10 +664,7 @@ async function copyBlueprint() {
             </div>
 
             <div class="trip-wizard_dates-block">
-              <span
-                :id="wizardDateLabelId"
-                class="trip-wizard_field-label"
-              >
+              <span :id="wizardDateLabelId" class="trip-wizard_field-label">
                 Preferred travel dates <span class="trip-wizard_opt">(optional)</span>
               </span>
               <BookingDateRangePicker
@@ -745,10 +682,7 @@ async function copyBlueprint() {
             </div>
           </fieldset>
 
-          <fieldset
-            v-show="step === 3"
-            class="trip-wizard_stage"
-          >
+          <fieldset v-show="step === 3" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step3Legend }}</legend>
             <p class="trip-wizard_hint">
               Choose your riad standard and what matters most along the road.
@@ -766,10 +700,7 @@ async function copyBlueprint() {
               >
                 <span class="trip-wizard_tier-top">
                   <strong class="trip-wizard_tier-title">{{ tier.title }}</strong>
-                  <span
-                    class="trip-wizard_radio"
-                    aria-hidden="true"
-                  />
+                  <span class="trip-wizard_radio" aria-hidden="true" />
                 </span>
                 <span class="trip-wizard_tier-desc">{{ tier.description }}</span>
                 <span class="trip-wizard_tier-rate">{{ tier.rateNote }}</span>
@@ -796,10 +727,7 @@ async function copyBlueprint() {
                 >
                   <span class="trip-wizard_option-top">
                     <span class="trip-wizard_option-title">{{ interest }}</span>
-                    <span
-                      class="trip-wizard_check"
-                      aria-hidden="true"
-                    >
+                    <span class="trip-wizard_check" aria-hidden="true">
                       <svg
                         v-if="selectedInterests.includes(interest)"
                         class="solar solar-check-broken"
@@ -815,11 +743,7 @@ async function copyBlueprint() {
                           stroke-linejoin="round"
                           stroke="currentColor"
                         />
-                        <path
-                          d="M16.5 9.5L19 7"
-                          stroke-linecap="round"
-                          stroke="currentColor"
-                        />
+                        <path d="M16.5 9.5L19 7" stroke-linecap="round" stroke="currentColor" />
                       </svg>
                     </span>
                   </span>
@@ -828,10 +752,7 @@ async function copyBlueprint() {
             </div>
           </fieldset>
 
-          <fieldset
-            v-show="step === 4"
-            class="trip-wizard_stage"
-          >
+          <fieldset v-show="step === 4" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step4Legend }}</legend>
             <p class="trip-wizard_hint">
               Our Marrakech and Tangier planners reply by email within 12 hours.
@@ -839,10 +760,7 @@ async function copyBlueprint() {
 
             <div class="trip-wizard_grid">
               <div class="trip-wizard_field">
-                <label
-                  :for="fullNameId"
-                  class="trip-wizard_field-label"
-                >
+                <label :for="fullNameId" class="trip-wizard_field-label">
                   Full name <abbr aria-hidden="true">*</abbr>
                 </label>
                 <input
@@ -868,10 +786,7 @@ async function copyBlueprint() {
               </div>
 
               <div class="trip-wizard_field">
-                <label
-                  :for="emailId"
-                  class="trip-wizard_field-label"
-                >
+                <label :for="emailId" class="trip-wizard_field-label">
                   Email address <abbr aria-hidden="true">*</abbr>
                 </label>
                 <input
@@ -899,10 +814,7 @@ async function copyBlueprint() {
             </div>
 
             <div class="trip-wizard_field">
-              <label
-                :for="phoneId"
-                class="trip-wizard_field-label"
-              >
+              <label :for="phoneId" class="trip-wizard_field-label">
                 WhatsApp or phone <span class="trip-wizard_opt">(optional)</span>
               </label>
               <input
@@ -916,10 +828,7 @@ async function copyBlueprint() {
             </div>
 
             <div class="trip-wizard_field">
-              <label
-                :for="notesId"
-                class="trip-wizard_field-label"
-              >
+              <label :for="notesId" class="trip-wizard_field-label">
                 Notes or occasion <span class="trip-wizard_opt">(optional)</span>
               </label>
               <textarea
@@ -932,26 +841,15 @@ async function copyBlueprint() {
             </div>
           </fieldset>
 
-          <p
-            v-if="selectionHint"
-            class="trip-wizard_inline-note"
-          >
+          <p v-if="selectionHint" class="trip-wizard_inline-note">
             {{ selectionHint }}
           </p>
-          <p
-            class="sr-only"
-            role="status"
-          >
+          <p class="sr-only" role="status">
             {{ selectionHint }}
           </p>
 
           <div class="trip-wizard_nav">
-            <button
-              v-if="step > 1"
-              type="button"
-              class="trip-wizard_back-btn"
-              @click="prevStep"
-            >
+            <button v-if="step > 1" type="button" class="trip-wizard_back-btn" @click="prevStep">
               <svg
                 aria-hidden="true"
                 class="solar solar-alt-arrow-left-broken"
@@ -979,11 +877,7 @@ async function copyBlueprint() {
               <ButtonArrowBadge />
             </button>
 
-            <button
-              v-else
-              type="submit"
-              class="button_wrap trip-wizard_next-cta"
-            >
+            <button v-else type="submit" class="button_wrap trip-wizard_next-cta">
               <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
               <ButtonArrowBadge />
             </button>
@@ -991,20 +885,14 @@ async function copyBlueprint() {
         </form>
       </div>
 
-      <aside
-        class="trip-wizard_summary theme-dark"
-        aria-label="Live trip estimate summary"
-      >
+      <aside class="trip-wizard_summary theme-dark" aria-label="Live trip estimate summary">
         <div class="trip-wizard_summary-head">
           <h2 class="trip-wizard_summary-title">{{ copy.summaryTitle }}</h2>
           <span class="trip-wizard_draft-tag">0{{ step }} / 04</span>
         </div>
 
         <div class="trip-wizard_tariff">
-          <output
-            class="trip-wizard_price"
-            aria-label="Estimated price per traveler"
-          >
+          <output class="trip-wizard_price" aria-label="Estimated price per traveler">
             <data :value="estimatedPerPersonEur">{{ formatPrice(estimatedPerPersonEur) }}</data>
             <span class="trip-wizard_price-unit">est. / traveler</span>
           </output>
@@ -1051,15 +939,8 @@ async function copyBlueprint() {
           <div class="trip-wizard_recap-corridors">
             <dt>Corridors ({{ selectedRegions.length }})</dt>
             <dd>
-              <ul
-                class="trip-wizard_tag-list"
-                role="list"
-              >
-                <li
-                  v-for="region in selectedRegions"
-                  :key="region"
-                  class="trip-wizard_tag"
-                >
+              <ul class="trip-wizard_tag-list" role="list">
+                <li v-for="region in selectedRegions" :key="region" class="trip-wizard_tag">
                   {{ region }}
                 </li>
               </ul>
@@ -1068,10 +949,7 @@ async function copyBlueprint() {
         </dl>
 
         <div class="trip-wizard_stub-actions">
-          <a
-            :href="mailtoHref"
-            class="button_wrap is-full"
-          >
+          <a :href="mailtoHref" class="button_wrap is-full">
             <span class="button_text text-style-trim">{{ copy.emailBriefCta }}</span>
             <ButtonArrowBadge />
           </a>

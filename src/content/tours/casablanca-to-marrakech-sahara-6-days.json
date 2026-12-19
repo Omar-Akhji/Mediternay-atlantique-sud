@@ -47,21 +47,9 @@
     "Casablanca Airport Arrivals"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 695,
-      "luxuryEur": 945
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 590,
-      "luxuryEur": 810
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 520,
-      "luxuryEur": 715
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 695, "luxuryEur": 945 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 590, "luxuryEur": 810 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 520, "luxuryEur": 715 }
   ],
   "itinerary": [
     {

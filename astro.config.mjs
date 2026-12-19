@@ -1,5 +1,7 @@
 // @ts-check
+
 import { defineConfig, fontProviders } from "astro/config";
+
 import { napiImageService } from "@astrojs/image-napi";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";

@@ -30,8 +30,7 @@ export interface SeoProps {
    */
   schema?: Record<string, unknown> | Record<string, unknown>[] | false;
   /** What kind of page this is, so search engines can describe it correctly. */
-  schemaType?:
-    /** A standard page. The safe default. */
+  schemaType?: /** A standard page. The safe default. */
     | "WebPage"
     /** Tells search engines this page is about your company or team. */
     | "AboutPage"

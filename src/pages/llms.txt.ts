@@ -1,5 +1,5 @@
-import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import type { APIRoute } from "astro";
 
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
 

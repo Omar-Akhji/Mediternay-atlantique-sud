@@ -1,6 +1,7 @@
 // eslint.config.mjs
 import css from "@eslint/css";
 import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import eslintConfigPrettier from "eslint-config-prettier";
 import { configs as astroConfigs } from "eslint-plugin-astro";
 import baselineJs from "eslint-plugin-baseline-js";
@@ -12,7 +13,6 @@ import securityPlugin from "eslint-plugin-security";
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
 import eslintPluginVue from "eslint-plugin-vue";
 import pluginVueA11y from "eslint-plugin-vuejs-accessibility";
-import { defineConfig } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import vueParser from "vue-eslint-parser";

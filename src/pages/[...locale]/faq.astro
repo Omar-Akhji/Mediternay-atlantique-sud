@@ -15,9 +15,9 @@ import { FAQ_CATEGORIES } from "@/data/morocco.ts";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildFaqPageSchema } from "@/utils/schema.ts";
@@ -47,12 +47,7 @@ const schema = [
 ];
 ---
 
-<BaseLayout
-  description={copy.metaDescription}
-  {locale}
-  {schema}
-  title={copy.metaTitle}
->
+<BaseLayout description={copy.metaDescription} {locale} {schema} title={copy.metaTitle}>
   <PageHero
     {breadcrumbs}
     ctaHref={`${localizePath("/contact", locale)}#custom-trip-planner`}
@@ -75,19 +70,13 @@ const schema = [
     >
       <ContentWrapper data-stagger="creative-slide-right">
         <Eyebrow>{`0${idx + 1}`}</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
+        <Heading tag="h2" variant="h3">
           {category.title}
         </Heading>
       </ContentWrapper>
       <Accordion openFirst={idx === 0}>
         {category.items.map((item) => (
-          <AccordionItem
-            heading={item.question}
-            headingTag="h3"
-          >
+          <AccordionItem heading={item.question} headingTag="h3">
             <Paragraph>{item.answer}</Paragraph>
           </AccordionItem>
         ))}
@@ -95,25 +84,13 @@ const schema = [
     </Section>
   ))}
 
-  <Section
-    id="desert-comparison"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section id="desert-comparison" paddingBottom="medium" paddingTop="medium" theme="dark">
     <DesertComparisonSection {locale} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {copy.nextHeading}
       </Heading>
       <Paragraph maxWidth={60}>{copy.nextLead}</Paragraph>
@@ -121,10 +98,7 @@ const schema = [
         <Button href={`${localizePath("/contact", locale)}#custom-trip-planner`}>
           {copy.ctaContact}
         </Button>
-        <Button
-          emphasis="secondary"
-          href={localizePath("/tours", locale)}
-        >
+        <Button emphasis="secondary" href={localizePath("/tours", locale)}>
           {copy.ctaTours}
         </Button>
       </ButtonWrapper>

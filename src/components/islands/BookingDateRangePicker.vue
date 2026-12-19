@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
+
 import { formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { diffDays, formatDotDate, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
@@ -327,11 +328,7 @@ defineExpose({
           fill="none"
           stroke-width="1.5"
         >
-          <path
-            d="M7 12.75H12M12 16.75H17"
-            stroke-linecap="round"
-            stroke="currentColor"
-          />
+          <path d="M7 12.75H12M12 16.75H17" stroke-linecap="round" stroke="currentColor" />
           <path
             d="M7 16.75H7.0001"
             stroke-linecap="round"
@@ -349,16 +346,8 @@ defineExpose({
             stroke-linecap="round"
             stroke="currentColor"
           />
-          <path
-            d="M7 3.78496V2.25"
-            stroke-linecap="round"
-            stroke="currentColor"
-          />
-          <path
-            d="M17 3.78496V2.25"
-            stroke-linecap="round"
-            stroke="currentColor"
-          />
+          <path d="M7 3.78496V2.25" stroke-linecap="round" stroke="currentColor" />
+          <path d="M17 3.78496V2.25" stroke-linecap="round" stroke="currentColor" />
           <path
             d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485"
             stroke-linecap="round"
@@ -369,10 +358,7 @@ defineExpose({
           {{ triggerText || copy.placeholder }}
         </span>
       </span>
-      <span
-        v-if="savedNightsCount > 0"
-        class="date-picker_trigger-badge"
-      >
+      <span v-if="savedNightsCount > 0" class="date-picker_trigger-badge">
         {{ formatPlural(locale, savedNightsCount, copy.nightsCount) }}
       </span>
     </button>
@@ -396,10 +382,7 @@ defineExpose({
             :aria-label="copy.closeAria"
             @click="closePopover"
           >
-            <span
-              aria-hidden="true"
-              class="date-picker_grabber"
-            />
+            <span aria-hidden="true" class="date-picker_grabber" />
           </button>
 
           <p class="date-picker_mobile-title">{{ copy.mobileTitle }}</p>
@@ -423,42 +406,19 @@ defineExpose({
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <g
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="1.5"
-                  >
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                     <path
                       d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
                     />
                     <path d="M7 3.78496V2.25" />
                     <path d="M17 3.78496V2.25" />
                     <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 12.75H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 12.75H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 12.75H7.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 16.7734H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 16.7734H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 16.7734H7.0001"
-                    />
+                    <path stroke-linejoin="round" d="M17 12.75H17.0001" />
+                    <path stroke-linejoin="round" d="M12 12.75H12.0001" />
+                    <path stroke-linejoin="round" d="M7 12.75H7.0001" />
+                    <path stroke-linejoin="round" d="M17 16.7734H17.0001" />
+                    <path stroke-linejoin="round" d="M12 16.7734H12.0001" />
+                    <path stroke-linejoin="round" d="M7 16.7734H7.0001" />
                   </g>
                 </svg>
                 <span>{{ formattedDraftStart }}</span>
@@ -483,42 +443,19 @@ defineExpose({
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <g
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="1.5"
-                  >
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                     <path
                       d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
                     />
                     <path d="M7 3.78496V2.25" />
                     <path d="M17 3.78496V2.25" />
                     <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 12.75H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 12.75H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 12.75H7.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 16.7734H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 16.7734H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 16.7734H7.0001"
-                    />
+                    <path stroke-linejoin="round" d="M17 12.75H17.0001" />
+                    <path stroke-linejoin="round" d="M12 12.75H12.0001" />
+                    <path stroke-linejoin="round" d="M7 12.75H7.0001" />
+                    <path stroke-linejoin="round" d="M17 16.7734H17.0001" />
+                    <path stroke-linejoin="round" d="M12 16.7734H12.0001" />
+                    <path stroke-linejoin="round" d="M7 16.7734H7.0001" />
                   </g>
                 </svg>
                 <span>{{ formattedDraftEnd }}</span>
@@ -526,10 +463,7 @@ defineExpose({
             </button>
           </div>
 
-          <div
-            class="date-picker_weekdays is-sticky"
-            aria-hidden="true"
-          >
+          <div class="date-picker_weekdays is-sticky" aria-hidden="true">
             <span
               v-for="weekday in WEEKDAY_LABELS"
               :key="`m-${weekday}`"
@@ -570,11 +504,7 @@ defineExpose({
                   <path d="M15 5L13 7.33333M15 19L9 12L10.5 10.25" />
                 </svg>
               </button>
-              <span
-                v-else
-                aria-hidden="true"
-                class="date-picker_nav-spacer"
-              />
+              <span v-else aria-hidden="true" class="date-picker_nav-spacer" />
 
               <strong class="date-picker_month-label">{{ monthBlock.label }}</strong>
 
@@ -598,17 +528,10 @@ defineExpose({
                   <path d="M9 5L11 7.33333M9 19L15 12L13.5 10.25" />
                 </svg>
               </button>
-              <span
-                v-else
-                aria-hidden="true"
-                class="date-picker_nav-spacer"
-              />
+              <span v-else aria-hidden="true" class="date-picker_nav-spacer" />
             </div>
 
-            <div
-              class="date-picker_weekdays"
-              aria-hidden="true"
-            >
+            <div class="date-picker_weekdays" aria-hidden="true">
               <span
                 v-for="weekday in WEEKDAY_LABELS"
                 :key="`${monthBlock.key}-${weekday}`"
@@ -623,16 +546,8 @@ defineExpose({
                 v-for="(cell, cellIdx) in monthBlock.cells"
                 :key="cell ? cell.iso : `${monthBlock.key}-blank-${cellIdx}`"
               >
-                <span
-                  v-if="cell === null"
-                  aria-hidden="true"
-                  class="date-picker_blank"
-                />
-                <div
-                  v-else
-                  class="date-picker_cell"
-                  :class="getDayCellClasses(cell)"
-                >
+                <span v-if="cell === null" aria-hidden="true" class="date-picker_blank" />
+                <div v-else class="date-picker_cell" :class="getDayCellClasses(cell)">
                   <button
                     type="button"
                     class="date-picker_day"
@@ -664,10 +579,7 @@ defineExpose({
           >
             <div class="date-picker_mobile-month-head">
               <strong class="date-picker_month-label is-left">{{ monthBlock.label }}</strong>
-              <div
-                v-if="idx === 0"
-                class="date-picker_mobile-nav"
-              >
+              <div v-if="idx === 0" class="date-picker_mobile-nav">
                 <button
                   type="button"
                   class="date-picker_nav-btn is-compact"
@@ -714,16 +626,8 @@ defineExpose({
                 v-for="(cell, cellIdx) in monthBlock.cells"
                 :key="cell ? `m-${cell.iso}` : `m-${monthBlock.key}-blank-${cellIdx}`"
               >
-                <span
-                  v-if="cell === null"
-                  aria-hidden="true"
-                  class="date-picker_blank"
-                />
-                <div
-                  v-else
-                  class="date-picker_cell"
-                  :class="getDayCellClasses(cell)"
-                >
+                <span v-if="cell === null" aria-hidden="true" class="date-picker_blank" />
+                <div v-else class="date-picker_cell" :class="getDayCellClasses(cell)">
                   <button
                     type="button"
                     class="date-picker_day"
@@ -762,42 +666,19 @@ defineExpose({
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <g
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="1.5"
-                  >
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                     <path
                       d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
                     />
                     <path d="M7 3.78496V2.25" />
                     <path d="M17 3.78496V2.25" />
                     <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 12.75H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 12.75H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 12.75H7.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 16.7734H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 16.7734H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 16.7734H7.0001"
-                    />
+                    <path stroke-linejoin="round" d="M17 12.75H17.0001" />
+                    <path stroke-linejoin="round" d="M12 12.75H12.0001" />
+                    <path stroke-linejoin="round" d="M7 12.75H7.0001" />
+                    <path stroke-linejoin="round" d="M17 16.7734H17.0001" />
+                    <path stroke-linejoin="round" d="M12 16.7734H12.0001" />
+                    <path stroke-linejoin="round" d="M7 16.7734H7.0001" />
                   </g>
                 </svg>
                 <span>{{ formattedDraftStart }}</span>
@@ -822,42 +703,19 @@ defineExpose({
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <g
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="1.5"
-                  >
+                  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5">
                     <path
                       d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
                     />
                     <path d="M7 3.78496V2.25" />
                     <path d="M17 3.78496V2.25" />
                     <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 12.75H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 12.75H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 12.75H7.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M17 16.7734H17.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M12 16.7734H12.0001"
-                    />
-                    <path
-                      stroke-linejoin="round"
-                      d="M7 16.7734H7.0001"
-                    />
+                    <path stroke-linejoin="round" d="M17 12.75H17.0001" />
+                    <path stroke-linejoin="round" d="M12 12.75H12.0001" />
+                    <path stroke-linejoin="round" d="M7 12.75H7.0001" />
+                    <path stroke-linejoin="round" d="M17 16.7734H17.0001" />
+                    <path stroke-linejoin="round" d="M12 16.7734H12.0001" />
+                    <path stroke-linejoin="round" d="M7 16.7734H7.0001" />
                   </g>
                 </svg>
                 <span>{{ formattedDraftEnd }}</span>
@@ -866,11 +724,7 @@ defineExpose({
           </div>
 
           <div class="date-picker_footer-actions">
-            <span
-              v-if="nightsCount > 0"
-              class="date-picker_nights-meta"
-              aria-live="polite"
-            >
+            <span v-if="nightsCount > 0" class="date-picker_nights-meta" aria-live="polite">
               {{ formatPlural(locale, nightsCount, copy.nightsCount) }}
             </span>
             <button

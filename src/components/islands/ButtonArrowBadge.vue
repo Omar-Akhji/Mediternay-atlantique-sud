@@ -1,8 +1,5 @@
 <template>
-  <span
-    class="button_badge"
-    aria-hidden="true"
-  >
+  <span class="button_badge" aria-hidden="true">
     <span class="button_arrows">
       <svg
         aria-hidden="true"

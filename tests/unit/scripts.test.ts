@@ -159,7 +159,9 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
     expect(isReducedMotionPreferred()).toBe(false);
     const noopLoop = createScrollLoop({
       collect: () => 0,
-      reset: () => {},
+      reset: () => {
+        throw new Error("The non-DOM guard must skip reset hooks");
+      },
       step: () => false,
     });
     expect(() => {

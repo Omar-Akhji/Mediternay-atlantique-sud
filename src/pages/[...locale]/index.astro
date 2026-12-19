@@ -1,7 +1,7 @@
 ---
-import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import { getCollection } from "astro:content";
+import type { ImageMetadata } from "astro";
 
 import fleetFront from "@/assets/images/fleet-ford-front.webp";
 import fleetInterior from "@/assets/images/fleet-ford-interior.webp";
@@ -32,9 +32,9 @@ import {
   formatPlural,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildTravelAgencySchema, buildWebsiteSchema } from "@/utils/schema.ts";
@@ -94,10 +94,7 @@ const homeSchema = [
       rel="preload"
       type="image/avif"
     />
-    <link
-      href="https://maps.google.com"
-      rel="dns-prefetch"
-    />
+    <link href="https://maps.google.com" rel="dns-prefetch" />
   </Fragment>
 
   <!-- Hero -->
@@ -114,50 +111,27 @@ const homeSchema = [
     }}
     {locale}
   >
-    <Nav
-      {locale}
-      slot="header"
-      variant="hero"
-    />
+    <Nav {locale} slot="header" variant="hero" />
   </HeroStage>
 
   <!-- Book Direct Trust Strip -->
-  <Section
-    paddingBottom="small"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="small" paddingTop="small" theme="dark">
     <TrustStrip items={t.home.trustPillars} />
   </Section>
 
   <!-- About Mediterany Atlantic Sud -->
-  <Section
-    id="about"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="about" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
-      <Heading
-        maxWidth={24}
-        tag="h1"
-        variant="h2"
-      >
+      <Heading maxWidth={24} tag="h1" variant="h2">
         {t.home.aboutHeading}
       </Heading>
-      <Paragraph
-        maxWidth={64}
-        variant="large"
-      >
+      <Paragraph maxWidth={64} variant="large">
         {t.home.aboutLead}
       </Paragraph>
       <Paragraph maxWidth={64}>{t.home.aboutBody}</Paragraph>
       <ButtonWrapper>
         <Button href={localizePath("/tours", locale)}>{t.home.explorePrivateTours}</Button>
-        <Button
-          emphasis="secondary"
-          href={localizePath("/contact", locale)}
-        >
+        <Button emphasis="secondary" href={localizePath("/contact", locale)}>
           {t.home.contactOurDesk}
         </Button>
       </ButtonWrapper>
@@ -170,38 +144,23 @@ const homeSchema = [
   </Section>
 
   <!-- Six Moroccan Regions -->
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper variant="auto-width">
       <ContentWrapper data-stagger="curtain-up">
         <Heading tag="h2">{t.home.regionsHeading}</Heading>
         <Paragraph maxWidth={56}>{t.home.regionsLead}</Paragraph>
       </ContentWrapper>
       <ButtonWrapper slot="column2">
-        <Button
-          emphasis="secondary"
-          href={localizePath("/destinations", locale)}
-        >
+        <Button emphasis="secondary" href={localizePath("/destinations", locale)}>
           {t.home.allDestinationGuides}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <GoldenSpiralShowcase
-      {destinations}
-      {locale}
-    />
+    <GoldenSpiralShowcase {destinations} {locale} />
   </Section>
 
   <!-- Interactive Morocco Corridor & Transit Map -->
-  <Section
-    class="cv-auto"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section class="cv-auto" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
       <Heading tag="h2">{t.home.corridorHeading}</Heading>
       <Paragraph maxWidth={60}>{t.home.corridorLead}</Paragraph>
@@ -221,12 +180,7 @@ const homeSchema = [
   </Section>
 
   <!-- Interactive 2025 Ford Tourneo Custom Sticky Stack Scroll Fleet Showcase -->
-  <Section
-    id="fleet"
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
+  <Section id="fleet" paddingBottom="medium" paddingTop="small" theme="light">
     <FleetTourneoShowcase
       client:visible={{ rootMargin: "300px" }}
       copy={t.fleetShowcase}
@@ -238,43 +192,24 @@ const homeSchema = [
   </Section>
 
   <!-- Guest Testimonials Marquee -->
-  <Section
-    class="cv-auto"
-    id="reviews"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section class="cv-auto" id="reviews" paddingBottom="medium" paddingTop="medium" theme="dark">
     <TestimonialsMarquee />
   </Section>
 
   <!-- Departure Gateways -->
-  <Section
-    class="cv-auto"
-    id="gateways"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section class="cv-auto" id="gateways" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper variant="auto-width">
       <ContentWrapper data-stagger="curtain-up">
         <Heading tag="h2">{t.home.gatewaysHeading}</Heading>
         <Paragraph maxWidth={56}>{t.home.gatewaysLead}</Paragraph>
       </ContentWrapper>
       <ButtonWrapper slot="column2">
-        <Button
-          emphasis="secondary"
-          href={localizePath("/transfers", locale)}
-        >
+        <Button emphasis="secondary" href={localizePath("/transfers", locale)}>
           {t.home.viewFleetTransfers}
         </Button>
       </ButtonWrapper>
     </ContentWrapper>
-    <Grid
-      data-stagger="card-fan-rise"
-      medium={2}
-      xlarge={4}
-    >
+    <Grid data-stagger="card-fan-rise" medium={2} xlarge={4}>
       {gateways.map((gw) => (
         <GatewayCard
           buttonHref={localizePath(`/tours/from/${gw.slug}`, locale)}

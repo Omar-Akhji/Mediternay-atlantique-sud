@@ -23,17 +23,17 @@ function updateFilterStatus(status: HTMLElement | null, visibleCount: number): v
     return;
   }
   const template =
-    visibleCount === 1 ?
-      (status.dataset["countOne"] ?? "Showing {count} city guide")
-    : (status.dataset["countOther"] ?? "Showing {count} city guides");
+    visibleCount === 1
+      ? (status.dataset["countOne"] ?? "Showing {count} city guide")
+      : (status.dataset["countOther"] ?? "Showing {count} city guides");
   status.textContent = template.replace("{count}", () => String(visibleCount));
 }
 
 export function registerBlogAtlasFilter(): void {
   if (
-    typeof HTMLElement === "undefined"
-    || typeof customElements === "undefined"
-    || customElements.get("blog-atlas-filter")
+    typeof HTMLElement === "undefined" ||
+    typeof customElements === "undefined" ||
+    customElements.get("blog-atlas-filter")
   ) {
     return;
   }

@@ -45,21 +45,9 @@
     "Families & Couples"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 795,
-      "luxuryEur": 1120
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 690,
-      "luxuryEur": 965
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 610,
-      "luxuryEur": 850
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 795, "luxuryEur": 1120 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 690, "luxuryEur": 965 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 610, "luxuryEur": 850 }
   ],
   "itinerary": [
     {

@@ -39,21 +39,9 @@
     "Photography Travelers"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 420,
-      "luxuryEur": 575
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 360,
-      "luxuryEur": 490
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 320,
-      "luxuryEur": 435
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 420, "luxuryEur": 575 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 360, "luxuryEur": 490 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 320, "luxuryEur": 435 }
   ],
   "itinerary": [
     {

@@ -6,10 +6,10 @@ import {
   buildAlternates,
   getTranslations,
   LOCALE_META,
+  type Locale,
   localizePath,
   resolveLocale,
   SUPPORTED_LOCALES,
-  type Locale,
 } from "@/i18n/index.ts";
 import type { SeoProps } from "@/types.ts";
 import { absoluteUrl } from "@/utils/schema.ts";
@@ -54,10 +54,11 @@ const socialImageAlt = imageAltProp ?? pageTitle;
 const isDefaultOg = image === "/og-image.jpg";
 const socialImageWidth = imageWidthProp ?? (isDefaultOg ? 1200 : undefined);
 const socialImageHeight = imageHeightProp ?? (isDefaultOg ? 630 : undefined);
-const socialImageType =
-  image.endsWith(".webp") ? "image/webp"
-  : image.endsWith(".png") ? "image/png"
-  : "image/jpeg";
+const socialImageType = image.endsWith(".webp")
+  ? "image/webp"
+  : image.endsWith(".png")
+    ? "image/png"
+    : "image/jpeg";
 
 const isArticle = schemaType === "Article" || schemaType === "BlogPosting";
 const isOrgPage = schemaType === "AboutPage" || schemaType === "ContactPage";
@@ -104,8 +105,9 @@ const buildSchemaPayload = (): Record<string, unknown> | null => {
   return { ...defaultSchema, ...schema };
 };
 const schemaPayload = buildSchemaPayload();
-const jsonLd =
-  schemaPayload ? [JSON.stringify(schemaPayload).replaceAll("<", String.raw`\u003c`)] : [];
+const jsonLd = schemaPayload
+  ? [JSON.stringify(schemaPayload).replaceAll("<", String.raw`\u003c`)]
+  : [];
 const speculationRules = JSON.stringify({
   prefetch: [
     {
@@ -139,143 +141,48 @@ const speculationRules = JSON.stringify({
   content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual"
   name="viewport"
 />
-<meta
-  content="light dark"
-  name="color-scheme"
-/>
-<meta
-  content="#0d5b71"
-  media="(prefers-color-scheme: light)"
-  name="theme-color"
-/>
-<meta
-  content="#062026"
-  media="(prefers-color-scheme: dark)"
-  name="theme-color"
-/>
-<meta
-  content="scale"
-  name="text-scale"
-/>
+<meta content="light dark" name="color-scheme" />
+<meta content="#0d5b71" media="(prefers-color-scheme: light)" name="theme-color" />
+<meta content="#062026" media="(prefers-color-scheme: dark)" name="theme-color" />
+<meta content="scale" name="text-scale" />
 <style is:inline>
-  @layer base, patterns, components, utilities;
+@layer base, patterns, components, utilities;
 </style>
-<Font
-  cssVariable="--font-montserrat"
-  preload
-/>
+<Font cssVariable="--font-montserrat" preload />
 <Font cssVariable="--font-jetbrains-mono" />
 <title>{pageTitle}</title>
+<meta content={metaDescription} name="description" />
+<link href={canonical} rel="canonical" />
 <meta
-  content={metaDescription}
-  name="description"
-/>
-<link
-  href={canonical}
-  rel="canonical"
-/>
-<meta
-  content={
-    isNoindex ? "noindex, nofollow" : (
-      "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    )
-  }
+  content={isNoindex
+    ? "noindex, nofollow"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
   name="robots"
 />
-{!isNoindex
-  && alternates?.map((alt) => (
-    <link
-      href={alt.href}
-      hreflang={alt.hreflang}
-      rel="alternate"
-    />
-  ))}
+{!isNoindex &&
+  alternates?.map((alt) => <link href={alt.href} hreflang={alt.hreflang} rel="alternate" />)}
 
-<meta
-  content={ogLocale}
-  property="og:locale"
-/>
-{ogAlternateLocales.map((altLocale) => (
-  <meta
-    content={altLocale}
-    property="og:locale:alternate"
-  />
-))}
-<meta
-  content={type}
-  property="og:type"
-/>
-<meta
-  content={SITE_NAME}
-  property="og:site_name"
-/>
-<meta
-  content={pageTitle}
-  property="og:title"
-/>
-<meta
-  content={metaDescription}
-  property="og:description"
-/>
-<meta
-  content={canonical}
-  property="og:url"
-/>
-<meta
-  content={socialImage}
-  property="og:image"
-/>
-<meta
-  content={socialImageType}
-  property="og:image:type"
-/>
-{socialImageWidth && (
-  <meta
-    content={String(socialImageWidth)}
-    property="og:image:width"
-  />
-)}
-{socialImageHeight && (
-  <meta
-    content={String(socialImageHeight)}
-    property="og:image:height"
-  />
-)}
-<meta
-  content={socialImageAlt}
-  property="og:image:alt"
-/>
+<meta content={ogLocale} property="og:locale" />
+{ogAlternateLocales.map((altLocale) => <meta content={altLocale} property="og:locale:alternate" />)}
+<meta content={type} property="og:type" />
+<meta content={SITE_NAME} property="og:site_name" />
+<meta content={pageTitle} property="og:title" />
+<meta content={metaDescription} property="og:description" />
+<meta content={canonical} property="og:url" />
+<meta content={socialImage} property="og:image" />
+<meta content={socialImageType} property="og:image:type" />
+{socialImageWidth && <meta content={String(socialImageWidth)} property="og:image:width" />}
+{socialImageHeight && <meta content={String(socialImageHeight)} property="og:image:height" />}
+<meta content={socialImageAlt} property="og:image:alt" />
 
-<meta
-  content="summary_large_image"
-  name="twitter:card"
-/>
-<meta
-  content={pageTitle}
-  name="twitter:title"
-/>
-<meta
-  content={metaDescription}
-  name="twitter:description"
-/>
-<meta
-  content={socialImage}
-  name="twitter:image"
-/>
-<meta
-  content={socialImageAlt}
-  name="twitter:image:alt"
-/>
+<meta content="summary_large_image" name="twitter:card" />
+<meta content={pageTitle} name="twitter:title" />
+<meta content={metaDescription} name="twitter:description" />
+<meta content={socialImage} name="twitter:image" />
+<meta content={socialImageAlt} name="twitter:image:alt" />
 
-<link
-  href="/favicon.svg"
-  rel="icon"
-  type="image/svg+xml"
-/>
-<link
-  href="/favicon.ico"
-  rel="icon"
-/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+<link href="/favicon.ico" rel="icon" />
 {jsonLd.map((json) => (
   <script
     /* eslint-disable-next-line astro/no-set-html-directive -- Escaped JSON-LD payload (`<` -> `\u003c`) */
@@ -291,7 +198,4 @@ const speculationRules = JSON.stringify({
     type="speculationrules"
   />
 )}
-<meta
-  content={Astro.generator}
-  name="generator"
-/>
+<meta content={Astro.generator} name="generator" />

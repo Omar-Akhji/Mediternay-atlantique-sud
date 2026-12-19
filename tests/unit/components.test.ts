@@ -1,7 +1,8 @@
-import { getContainerRenderer as getVueRenderer } from "@astrojs/vue/container-renderer";
+import { loadRenderers } from "astro:container";
 import type { CollectionEntry } from "astro:content";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { loadRenderers } from "astro:container";
+
+import { getContainerRenderer as getVueRenderer } from "@astrojs/vue/container-renderer";
 import { describe, expect, it } from "vitest";
 
 import destFes from "@/assets/images/dest-fes-tanneries.webp";

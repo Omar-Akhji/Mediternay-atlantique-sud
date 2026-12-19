@@ -9,9 +9,9 @@ import {
   formatLocaleDate,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
@@ -116,11 +116,7 @@ const siteUseCards = [
     variant="compact"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <LegalDocument
       activePolicy="terms"
       dossierCode="Terms dossier, 9 clauses"
@@ -138,10 +134,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-operator-identity"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-operator-identity">
             Acceptance and operator identity
           </h3>
         </div>
@@ -170,10 +163,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">02</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-website-use"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-website-use">
             Website terms of use and intellectual property
           </h3>
         </div>
@@ -183,10 +173,7 @@ const siteUseCards = [
           itineraries and indicative tariffs are presented for trip-planning guidance and do not
           constitute a binding offer until confirmed in a dated written proposal.
         </p>
-        <DossierComparisonCards
-          cards={siteUseCards}
-          headingTag="h4"
-        />
+        <DossierComparisonCards cards={siteUseCards} headingTag="h4" />
       </section>
 
       <section
@@ -196,10 +183,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">03</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-booking-deposits"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-booking-deposits">
             Booking confirmation, deposits, and balance
           </h3>
         </div>
@@ -231,10 +215,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">04</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-pricing-taxes"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-pricing-taxes">
             Pricing, written quotes, and local taxes
           </h3>
         </div>
@@ -258,10 +239,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-cancellation-refunds"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-cancellation-refunds">
             Cancellation, rescheduling, and refunds
           </h3>
         </div>
@@ -348,10 +326,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">08</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-insurance-liability"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-insurance-liability">
             Travel insurance and operator liability
           </h3>
         </div>
@@ -362,7 +337,8 @@ const siteUseCards = [
         </p>
         <p>
           All passenger vehicles operated on our routes carry mandatory Moroccan commercial tourist
-          transport liability insurance and authorizations under <strong>Law No. 11-16</strong>.{" "}
+          transport liability insurance and authorizations under
+          <strong>Law No. 11-16</strong>.{" "}
           {BUSINESS_INFO.legalName} is not liable for losses caused by international airline delays,
           ferry schedule cancellations, denied border entry due to missing traveler documents, or
           independent third-party activities booked outside our written contract.
@@ -376,10 +352,7 @@ const siteUseCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">09</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-governing-law"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-governing-law">
             Governing law and dispute resolution
           </h3>
         </div>
@@ -400,12 +373,8 @@ const siteUseCards = [
             {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city},{" "}
             {BUSINESS_INFO.countryName}
           </span>
-          <span>
-            Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>
-          </span>
-          <span>
-            Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>
-          </span>
+          <span> Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a> </span>
+          <span> Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a> </span>
         </address>
       </section>
     </LegalDocument>

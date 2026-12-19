@@ -1,10 +1,10 @@
 ---
-import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import checkIcon from "@/assets/icons/check.svg";
 import closeIcon from "@/assets/icons/close.svg";
-import { resolveLocale, type Locale } from "@/i18n/index.ts";
+import Icon from "@/components/media/Icon.astro";
+import { type Locale, resolveLocale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -68,16 +68,10 @@ const hasTable = included.length > 0 || excluded.length > 0;
 ---
 
 {render && (hasTable || goodToKnow.length > 0) && (
-  <div
-    class:list={["trip-folio_wrap", className]}
-    {...rest}
-  >
+  <div class:list={["trip-folio_wrap", className]} {...rest}>
     <div class="trip-folio_head">
       <span class="trip-folio_chapter-num">{chapterNumber}</span>
-      <h3
-        class="trip-folio_title text-style-h4"
-        id={`${idPrefix}-coverage-heading`}
-      >
+      <h3 class="trip-folio_title text-style-h4" id={`${idPrefix}-coverage-heading`}>
         {copy.heading}
       </h3>
     </div>
@@ -112,16 +106,10 @@ const hasTable = included.length > 0 || excluded.length > 0;
             <tr>
               {included.length > 0 && (
                 <td class="trip-folio_cell is-included theme-dark">
-                  <ul
-                    class="trip-folio_list"
-                    role="list"
-                  >
+                  <ul class="trip-folio_list" role="list">
                     {included.map((item) => (
                       <li class="trip-folio_item">
-                        <Icon
-                          class="trip-folio_mark"
-                          src={checkIcon}
-                        />
+                        <Icon class="trip-folio_mark" src={checkIcon} />
                         <span class="trip-folio_text">{item}</span>
                       </li>
                     ))}
@@ -130,16 +118,10 @@ const hasTable = included.length > 0 || excluded.length > 0;
               )}
               {excluded.length > 0 && (
                 <td class="trip-folio_cell">
-                  <ul
-                    class="trip-folio_list"
-                    role="list"
-                  >
+                  <ul class="trip-folio_list" role="list">
                     {excluded.map((item) => (
                       <li class="trip-folio_item">
-                        <Icon
-                          class="trip-folio_close"                           src={closeIcon}
-                          variant="small"
-                        />
+                        <Icon class="trip-folio_close" src={closeIcon} variant="small" />
                         <span class="trip-folio_text is-muted">{item}</span>
                       </li>
                     ))}
@@ -153,20 +135,11 @@ const hasTable = included.length > 0 || excluded.length > 0;
     )}
 
     {goodToKnow.length > 0 && (
-      <section
-        aria-labelledby={`${idPrefix}-advisories-heading`}
-        class="trip-folio_block is-notes"
-      >
-        <h4
-          class="trip-folio_sub-title text-style-h5"
-          id={`${idPrefix}-advisories-heading`}
-        >
+      <section aria-labelledby={`${idPrefix}-advisories-heading`} class="trip-folio_block is-notes">
+        <h4 class="trip-folio_sub-title text-style-h5" id={`${idPrefix}-advisories-heading`}>
           {copy.goodToKnowTitle}
         </h4>
-        <ul
-          class="trip-folio_list"
-          role="list"
-        >
+        <ul class="trip-folio_list" role="list">
           {goodToKnow.map((item) => (
             <li class="trip-folio_note-item">{item}</li>
           ))}
@@ -177,151 +150,151 @@ const hasTable = included.length > 0 || excluded.length > 0;
 )}
 
 <style is:global>
-  @layer components {
-    .trip-folio_wrap {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-md);
+@layer components {
+  .trip-folio_wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-md);
+  }
+
+  .trip-folio_head {
+    display: flex;
+    align-items: center;
+    gap: var(--fib-sm);
+  }
+
+  .trip-folio_chapter-num {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fib-sm);
+    font-family: var(--mono-family);
+    font-size: var(--h4);
+    font-weight: var(--h4-font-weight);
+    line-height: var(--h4-line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+    flex: none;
+
+    &::after {
+      content: "";
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--gold);
+    }
+  }
+
+  .trip-folio_title {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .trip-folio_table-wrap {
+    inline-size: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-block: var(--border-width) solid var(--border);
+  }
+
+  .trip-folio_table {
+    inline-size: 100%;
+    min-inline-size: 34rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+  }
+
+  .trip-folio_cell {
+    padding-block: var(--fib-sm);
+    padding-inline: var(--fib-sm);
+    border-block-end: var(--border-width) solid var(--border);
+    border-inline-start: var(--border-width) solid var(--border);
+    vertical-align: top;
+    text-align: start;
+    background-color: var(--background);
+
+    @media (width >= 48rem) {
+      padding-block: var(--fib-md);
+      padding-inline: var(--fib-md);
     }
 
-    .trip-folio_head {
-      display: flex;
-      align-items: center;
-      gap: var(--fib-sm);
+    &:first-child {
+      border-inline-start: 0;
     }
+  }
 
-    .trip-folio_chapter-num {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--fib-sm);
-      font-family: var(--mono-family);
-      font-size: var(--h4);
-      font-weight: var(--h4-font-weight);
-      line-height: var(--h4-line-height);
-      font-variant-numeric: tabular-nums;
-      color: var(--text-2);
-      flex: none;
+  .trip-folio_table tbody .trip-folio_cell {
+    border-block-end: 0;
+  }
 
-      &::after {
-        content: "";
-        inline-size: 0.375rem;
-        block-size: 0.375rem;
-        border-radius: var(--radius-round);
-        background-color: var(--gold);
-      }
+  .trip-folio_th {
+    font-size: 0.9375rem;
+    font-weight: var(--primary-semibold);
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .trip-folio_block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-sm);
+
+    &.is-notes {
+      padding-inline-start: var(--fib-md);
+      border-inline-start: 0.125rem solid var(--gold);
     }
+  }
 
-    .trip-folio_title {
-      margin: 0;
-      color: var(--text);
-    }
+  .trip-folio_sub-title {
+    margin: 0;
+    color: var(--text);
+  }
 
-    .trip-folio_table-wrap {
-      inline-size: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-block: var(--border-width) solid var(--border);
-    }
+  .trip-folio_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-sm);
+  }
 
-    .trip-folio_table {
-      inline-size: 100%;
-      min-inline-size: 34rem;
-      table-layout: fixed;
-      border-collapse: collapse;
-      text-align: start;
-    }
+  .trip-folio_item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fib-sm);
+  }
 
-    .trip-folio_cell {
-      padding-block: var(--fib-sm);
-      padding-inline: var(--fib-sm);
-      border-block-end: var(--border-width) solid var(--border);
-      border-inline-start: var(--border-width) solid var(--border);
-      vertical-align: top;
-      text-align: start;
-      background-color: var(--background);
+  .trip-folio_mark {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-block-start: 0.1875rem;
+    color: var(--gold);
+    flex: none;
+  }
 
-      @media (width >= 48rem) {
-        padding-block: var(--fib-md);
-        padding-inline: var(--fib-md);
-      }
+  .trip-folio_close {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin-block-start: 0.1875rem;
+    color: var(--text-2);
+    flex: none;
+  }
 
-      &:first-child {
-        border-inline-start: 0;
-      }
-    }
+  .trip-folio_text {
+    color: var(--text);
+    font-size: var(--text-small);
+    line-height: var(--line-height-huge);
 
-    .trip-folio_table tbody .trip-folio_cell {
-      border-block-end: 0;
-    }
-
-    .trip-folio_th {
-      font-size: 0.9375rem;
-      font-weight: var(--primary-semibold);
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .trip-folio_block {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
-
-      &.is-notes {
-        padding-inline-start: var(--fib-md);
-        border-inline-start: 0.125rem solid var(--gold);
-      }
-    }
-
-    .trip-folio_sub-title {
-      margin: 0;
-      color: var(--text);
-    }
-
-    .trip-folio_list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
-    }
-
-    .trip-folio_item {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--fib-sm);
-    }
-
-    .trip-folio_mark {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      margin-block-start: 0.1875rem;
-      color: var(--gold);
-      flex: none;
-    }
-
-    .trip-folio_close {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      margin-block-start: 0.1875rem;
-      color: var(--text-2);
-      flex: none;
-    }
-
-    .trip-folio_text {
-      color: var(--text);
-      font-size: var(--text-small);
-      line-height: var(--line-height-huge);
-
-      &.is-muted {
-        color: var(--text-2);
-      }
-    }
-
-    .trip-folio_note-item {
-      font-size: var(--text-small);
-      line-height: var(--line-height-huge);
+    &.is-muted {
       color: var(--text-2);
     }
   }
+
+  .trip-folio_note-item {
+    font-size: var(--text-small);
+    line-height: var(--line-height-huge);
+    color: var(--text-2);
+  }
+}
 </style>

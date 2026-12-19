@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import closeIconUrl from "@/assets/icons/close.svg?url";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { buildWhatsAppUrl, BUSINESS_INFO } from "@/consts.ts";
+
+import closeIconUrl from "@/assets/icons/close.svg?url";
+import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { isValidEmail } from "@/utils/inquiry.ts";
+
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
@@ -55,9 +57,9 @@ const dialogRef = ref<HTMLElement | null>(null);
 const closeBtnRef = ref<HTMLButtonElement | null>(null);
 
 const readyStatusText = computed(() =>
-  submitted.value ?
-    formatMessage(props.copy.readyStatusTemplate, { destination: destination.value })
-  : "",
+  submitted.value
+    ? formatMessage(props.copy.readyStatusTemplate, { destination: destination.value })
+    : "",
 );
 
 const readyDescText = computed(() =>
@@ -80,9 +82,9 @@ const summaryText = computed(() =>
     fullName.value ? `Name: ${fullName.value}` : null,
     phone.value ? `Phone: ${phone.value}` : null,
     `Travelers: ${travelers.value}`,
-    date.value ?
-      `Preferred Dates: ${date.value}${endDate.value ? ` to ${endDate.value}` : ""}`
-    : null,
+    date.value
+      ? `Preferred Dates: ${date.value}${endDate.value ? ` to ${endDate.value}` : ""}`
+      : null,
     email.value ? `Reply Email: ${email.value}` : null,
     notes.value ? `Notes: ${notes.value}` : null,
   ]
@@ -221,10 +223,7 @@ onBeforeUnmount(() => {
   >
     <div class="booking-modal_card theme-light">
       <div class="booking-modal_header">
-        <h2
-          :id="titleId"
-          class="text-style-h4"
-        >
+        <h2 :id="titleId" class="text-style-h4">
           {{ copy.headerTitle }}
         </h2>
         <button
@@ -235,31 +234,15 @@ onBeforeUnmount(() => {
           :aria-label="copy.closeAria"
           @click="emit('close')"
         >
-          <img
-            :src="closeIconUrl"
-            alt=""
-            aria-hidden="true"
-            width="24"
-            height="24"
-          />
+          <img :src="closeIconUrl" alt="" aria-hidden="true" width="24" height="24" />
         </button>
       </div>
 
-      <div
-        class="sr-only"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
+      <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {{ readyStatusText }}
       </div>
 
-      <div
-        v-if="submitted"
-        ref="statusRef"
-        tabindex="-1"
-        class="booking-modal_success"
-      >
+      <div v-if="submitted" ref="statusRef" tabindex="-1" class="booking-modal_success">
         <p class="text-style-h5">{{ copy.readyTitle }}</p>
         <p class="text-style-small">{{ readyDescText }}</p>
         <div class="booking-modal_actions">
@@ -272,29 +255,17 @@ onBeforeUnmount(() => {
             <span class="button_text text-style-trim">{{ copy.sendWhatsapp }}</span>
             <ButtonArrowBadge />
           </a>
-          <a
-            :href="mailtoHref"
-            class="button_wrap secondary is-full"
-          >
+          <a :href="mailtoHref" class="button_wrap secondary is-full">
             <span class="button_text text-style-trim">{{ copy.openEmail }}</span>
             <ButtonArrowBadge />
           </a>
-          <button
-            type="button"
-            class="button_wrap secondary is-full"
-            @click="copySummary"
-          >
+          <button type="button" class="button_wrap secondary is-full" @click="copySummary">
             <span class="button_text text-style-trim">
               {{ copied ? copy.copied : copy.copyBrief }}
             </span>
             <ButtonArrowBadge />
           </button>
-          <p
-            v-if="copyStatus"
-            class="sr-only"
-            role="status"
-            aria-live="polite"
-          >
+          <p v-if="copyStatus" class="sr-only" role="status" aria-live="polite">
             {{ copyStatus }}
           </p>
         </div>
@@ -409,10 +380,7 @@ onBeforeUnmount(() => {
         </fieldset>
 
         <div class="booking-modal_actions">
-          <button
-            type="submit"
-            class="button_wrap is-full"
-          >
+          <button type="submit" class="button_wrap is-full">
             <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
             <ButtonArrowBadge />
           </button>

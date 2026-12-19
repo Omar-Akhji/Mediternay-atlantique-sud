@@ -1,16 +1,15 @@
 ---
-import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import arrowDownIcon from "@/assets/icons/arrow.svg";
 import arrowUpIcon from "@/assets/icons/arrow-up.svg";
-
+import Icon from "@/components/media/Icon.astro";
 import {
   LOCALE_META,
+  type Locale,
   localizePath,
   resolveLocale,
   SUPPORTED_LOCALES,
-  type Locale,
 } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"nav"> {
@@ -47,11 +46,7 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
 ---
 
 {render && variant === "dropdown" && (
-  <nav
-    aria-label={ariaLabel}
-    class:list={["lang-switcher_wrap is-dropdown", className]}
-    {...rest}
-  >
+  <nav aria-label={ariaLabel} class:list={["lang-switcher_wrap is-dropdown", className]} {...rest}>
     <details class="lang-switcher_details">
       <summary
         aria-label={`${ariaLabel}: ${LOCALE_META[activeLocale].nativeName}`}
@@ -69,10 +64,7 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
           variant="small"
         />
       </summary>
-      <ul
-        class="lang-switcher_menu"
-        role="list"
-      >
+      <ul class="lang-switcher_menu" role="list">
         {links.map((item) => (
           <li>
             <a
@@ -93,24 +85,10 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
 )}
 
 {render && variant === "inline" && (
-  <nav
-    aria-label={ariaLabel}
-    class:list={["lang-switcher_wrap is-inline", className]}
-    {...rest}
-  >
-    <div
-      class="nav_menu lang-switcher_nav"
-      data-nav-menu
-    >
-      <span
-        aria-hidden="true"
-        class="nav_indicator"
-        data-nav-indicator
-      />
-      <ul
-        class="nav_links lang-switcher_inline-list"
-        role="list"
-      >
+  <nav aria-label={ariaLabel} class:list={["lang-switcher_wrap is-inline", className]} {...rest}>
+    <div class="nav_menu lang-switcher_nav" data-nav-menu>
+      <span aria-hidden="true" class="nav_indicator" data-nav-indicator />
+      <ul class="nav_links lang-switcher_inline-list" role="list">
         {links.map((item) => (
           <li>
             <a
@@ -132,155 +110,155 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
 <script src="../../scripts/nav-indicator.ts"></script>
 
 <style is:global>
-  @layer components {
-    .lang-switcher_wrap.is-dropdown {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      flex: none;
-    }
+@layer components {
+  .lang-switcher_wrap.is-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
 
-    .lang-switcher_chevron-up {
+  .lang-switcher_chevron-up {
+    display: none;
+  }
+
+  .lang-switcher_details[open] .lang-switcher_chevron-down {
+    display: none;
+  }
+
+  .lang-switcher_details[open] .lang-switcher_chevron-up {
+    display: block;
+    flex: none;
+  }
+
+  .lang-switcher_details {
+    position: relative;
+  }
+
+  .lang-switcher_trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-block-size: 2.25rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-round);
+    border: 0.0625rem solid color-mix(in oklch, var(--light-100) 20%, transparent);
+    background-color: color-mix(in oklch, var(--shadow-color) 30%, transparent);
+    backdrop-filter: blur(1.5rem);
+    color: var(--light-100);
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy);
+
+    &::-webkit-details-marker {
       display: none;
     }
 
-    .lang-switcher_details[open] .lang-switcher_chevron-down {
-      display: none;
+    @media (pointer: coarse) {
+      min-block-size: 2.75rem;
+      padding-inline: 0.875rem;
     }
 
-    .lang-switcher_details[open] .lang-switcher_chevron-up {
-      display: block;
-      flex: none;
-    }
-
-    .lang-switcher_details {
-      position: relative;
-    }
-
-    .lang-switcher_trigger {
-      list-style: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      min-block-size: 2.25rem;
-      padding-block: 0.375rem;
-      padding-inline: 0.75rem;
-      border-radius: var(--radius-round);
-      border: 0.0625rem solid color-mix(in oklch, var(--light-100) 20%, transparent);
-      background-color: color-mix(in oklch, var(--shadow-color) 30%, transparent);
-      backdrop-filter: blur(1.5rem);
-      color: var(--light-100);
-      font-family: var(--primary-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      line-height: 1;
-      white-space: nowrap;
-      cursor: pointer;
-      user-select: none;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy);
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      @media (pointer: coarse) {
-        min-block-size: 2.75rem;
-        padding-inline: 0.875rem;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          background-color: color-mix(in oklch, var(--light-100) 15%, transparent);
-          border-color: color-mix(in oklch, var(--light-100) 40%, transparent);
-        }
-      }
-    }
-
-    .lang-switcher_menu {
-      position: absolute;
-      inset-block-start: calc(100% + 0.5rem);
-      inset-inline-end: 0;
-      z-index: 160;
-      min-inline-size: 9.5rem;
-      padding: 0.375rem;
-      border-radius: var(--radius-main);
-      background-color: color-mix(in oklch, var(--dark-950) 95%, transparent);
-      backdrop-filter: blur(2.5rem);
-      color: var(--light-100);
-      border: 0.0625rem solid color-mix(in oklch, var(--light-100) 12%, transparent);
-      box-shadow:
-        0 1.25rem 2.8125rem -0.75rem color-mix(in oklch, var(--shadow-color) 70%, transparent),
-        0 0 0 0.0625rem color-mix(in oklch, var(--light-100) 6%, transparent);
-      display: flex;
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-
-    .lang-switcher_option-code {
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      color: var(--sahara-300);
-      min-inline-size: 1.5rem;
-    }
-
-    .lang-switcher_option {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      min-block-size: 2.375rem;
-      padding-block: 0.4375rem;
-      padding-inline: 0.75rem;
-      border-radius: var(--radius-small);
-      color: var(--light-100);
-      font-family: var(--primary-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      text-decoration: none;
-      white-space: nowrap;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy);
-
-      &.is-current {
-        background-color: var(--sahara-400);
-        color: var(--dark-900);
-
-        & .lang-switcher_option-code {
-          color: var(--dark-900);
-        }
-      }
-
-      @media (hover: hover) {
-        &:not(.is-current):hover {
-          background-color: color-mix(in oklch, var(--light-100) 14%, transparent);
-        }
-      }
-    }
-
-    /* Footer inline switcher wrapped like navbar .nav_menu + .nav_links */
-    .lang-switcher_wrap.is-inline {
-      display: inline-flex;
-      align-items: center;
-      max-inline-size: 100%;
-    }
-
-    .lang-switcher_nav {
-      display: inline-flex;
-      max-inline-size: 100%;
-
-      @media (width < 64rem) {
-        display: inline-flex;
-      }
-    }
-
-    .lang-switcher_inline-list {
-      flex-wrap: wrap;
-
-      @media (width >= 30rem) {
-        flex-wrap: nowrap;
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in oklch, var(--light-100) 15%, transparent);
+        border-color: color-mix(in oklch, var(--light-100) 40%, transparent);
       }
     }
   }
+
+  .lang-switcher_menu {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    z-index: 160;
+    min-inline-size: 9.5rem;
+    padding: 0.375rem;
+    border-radius: var(--radius-main);
+    background-color: color-mix(in oklch, var(--dark-950) 95%, transparent);
+    backdrop-filter: blur(2.5rem);
+    color: var(--light-100);
+    border: 0.0625rem solid color-mix(in oklch, var(--light-100) 12%, transparent);
+    box-shadow:
+      0 1.25rem 2.8125rem -0.75rem color-mix(in oklch, var(--shadow-color) 70%, transparent),
+      0 0 0 0.0625rem color-mix(in oklch, var(--light-100) 6%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .lang-switcher_option-code {
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    color: var(--sahara-300);
+    min-inline-size: 1.5rem;
+  }
+
+  .lang-switcher_option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 2.375rem;
+    padding-block: 0.4375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-small);
+    color: var(--light-100);
+    font-family: var(--primary-family);
+    font-size: 0.8125rem;
+    font-weight: var(--primary-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy);
+
+    &.is-current {
+      background-color: var(--sahara-400);
+      color: var(--dark-900);
+
+      & .lang-switcher_option-code {
+        color: var(--dark-900);
+      }
+    }
+
+    @media (hover: hover) {
+      &:not(.is-current):hover {
+        background-color: color-mix(in oklch, var(--light-100) 14%, transparent);
+      }
+    }
+  }
+
+  /* Footer inline switcher wrapped like navbar .nav_menu + .nav_links */
+  .lang-switcher_wrap.is-inline {
+    display: inline-flex;
+    align-items: center;
+    max-inline-size: 100%;
+  }
+
+  .lang-switcher_nav {
+    display: inline-flex;
+    max-inline-size: 100%;
+
+    @media (width < 64rem) {
+      display: inline-flex;
+    }
+  }
+
+  .lang-switcher_inline-list {
+    flex-wrap: wrap;
+
+    @media (width >= 30rem) {
+      flex-wrap: nowrap;
+    }
+  }
+}
 </style>

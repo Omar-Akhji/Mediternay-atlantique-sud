@@ -34,25 +34,13 @@ const aside = await slotContent(Astro.slots, "aside");
 ---
 
 {render && main && (
-  <div
-    class:list={["trip-dossier_wrap", className]}
-    {...rest}
-  >
+  <div class:list={["trip-dossier_wrap", className]} {...rest}>
     {anchors.length > 0 && (
-      <nav
-        aria-label="Route sections"
-        class="trip-dossier_nav"
-      >
-        <ol
-          class="trip-dossier_nav-list"
-          role="list"
-        >
+      <nav aria-label="Route sections" class="trip-dossier_nav">
+        <ol class="trip-dossier_nav-list" role="list">
           {anchors.map((anchor, idx) => (
             <li>
-              <a
-                class="trip-dossier_nav-link"
-                href={`#${anchor.id}`}
-              >
+              <a class="trip-dossier_nav-link" href={`#${anchor.id}`}>
                 <span class="trip-dossier_nav-num">{String(idx + 1).padStart(2, "0")}</span>
                 <span>{anchor.label}</span>
               </a>
@@ -63,16 +51,10 @@ const aside = await slotContent(Astro.slots, "aside");
     )}
 
     <div class="trip-dossier_layout">
-      <article
-        aria-labelledby={dossierTitle ? headingId : undefined}
-        class="trip-dossier_article"
-      >
+      <article aria-labelledby={dossierTitle ? headingId : undefined} class="trip-dossier_article">
         {dossierTitle && (
           <hgroup class="trip-dossier_article-head">
-            <h2
-              class="trip-dossier_article-title text-style-h2"
-              id={headingId}
-            >
+            <h2 class="trip-dossier_article-title text-style-h2" id={headingId}>
               {dossierTitle}
             </h2>
             {dossierCode && <p class="trip-dossier_code">{dossierCode}</p>}
@@ -86,10 +68,7 @@ const aside = await slotContent(Astro.slots, "aside");
       </article>
 
       {aside && (
-        <aside
-          aria-label={asideLabel}
-          class="trip-dossier_aside"
-        >
+        <aside aria-label={asideLabel} class="trip-dossier_aside">
           {/* eslint-disable-next-line astro/no-set-html-directive -- Lumos slotContent HTML */}
           <Fragment set:html={aside} />
         </aside>
@@ -99,272 +78,272 @@ const aside = await slotContent(Astro.slots, "aside");
 )}
 
 <style is:global>
-  @layer components {
-    .trip-dossier_wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
+@layer components {
+  .trip-dossier_wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-lg);
+  }
+
+  /* Hairline editorial index bar — no pill clutter */
+  .trip-dossier_nav {
+    width: 100%;
+    overflow-x: auto;
+    border-block: var(--border-width) solid var(--border);
+  }
+
+  .trip-dossier_nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--fib-md);
+
+    @media (width >= 48rem) {
+      flex-wrap: wrap;
       gap: var(--fib-lg);
     }
+  }
 
-    /* Hairline editorial index bar — no pill clutter */
-    .trip-dossier_nav {
-      width: 100%;
-      overflow-x: auto;
-      border-block: var(--border-width) solid var(--border);
-    }
+  .trip-dossier_nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fib-xs);
+    min-block-size: 2.75rem;
+    padding-block: var(--fib-xs);
+    color: var(--text-2);
+    font-family: var(--mono-family);
+    font-size: 0.8125rem;
+    font-weight: var(--primary-medium);
+    white-space: nowrap;
+    text-decoration: none;
+    border-bottom: 0.125rem solid transparent;
+    transition:
+      color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy);
 
-    .trip-dossier_nav-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: nowrap;
-      gap: var(--fib-md);
-
-      @media (width >= 48rem) {
-        flex-wrap: wrap;
-        gap: var(--fib-lg);
-      }
-    }
-
-    .trip-dossier_nav-link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--fib-xs);
-      min-block-size: 2.75rem;
-      padding-block: var(--fib-xs);
-      color: var(--text-2);
-      font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      white-space: nowrap;
-      text-decoration: none;
-      border-bottom: 0.125rem solid transparent;
-      transition:
-        color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy);
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--text);
-          border-color: var(--gold);
-        }
-      }
-    }
-
-    .trip-dossier_nav-num {
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-      font-weight: var(--primary-semibold);
-    }
-
-    /* Editorial details spread + compact sticky route index column */
-    .trip-dossier_layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--fib-xl);
-      align-items: start;
-
-      @media (width >= 64rem) {
-        grid-template-columns: minmax(0, 1fr) 15.5rem;
-        column-gap: var(--fib-lg);
-      }
-    }
-
-    .trip-dossier_article {
-      container-type: inline-size;
-      container-name: dossier;
-      min-width: 0;
-    }
-
-    .trip-dossier_article-head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
-      padding-bottom: var(--fib-md);
-      margin-bottom: var(--fib-lg);
-      border-bottom: var(--border-width) solid var(--border);
-    }
-
-    .trip-dossier_code {
-      margin: 0;
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.01em;
-      color: var(--gold);
-    }
-
-    .trip-dossier_article-title {
-      margin: 0;
-      color: var(--text);
-      text-wrap: balance;
-    }
-
-    .trip-dossier_main {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-xl);
-    }
-
-    .trip-dossier_chapter {
-      scroll-margin-top: calc(var(--nav-height) + var(--fib-md));
-      padding-top: var(--fib-lg);
-      border-top: var(--border-width) solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-md);
-    }
-
-    .trip-dossier_chapter-first {
-      scroll-margin-top: calc(var(--nav-height) + var(--fib-md));
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-md);
-    }
-
-    .trip-dossier_chapter-bar {
-      display: flex;
-      align-items: center;
-      gap: var(--fib-sm);
-    }
-
-    .trip-dossier_chapter-num {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--fib-sm);
-      font-family: var(--mono-family);
-      font-size: var(--h4);
-      font-weight: var(--h4-font-weight);
-      line-height: var(--h4-line-height);
-      font-variant-numeric: tabular-nums;
-      color: var(--text-2);
-      flex: none;
-
-      &::after {
-        content: "";
-        inline-size: 0.375rem;
-        block-size: 0.375rem;
-        border-radius: var(--radius-round);
-        background-color: var(--gold);
-      }
-    }
-
-    .trip-dossier_chapter-title {
-      margin: 0;
-      color: var(--text);
-    }
-
-    .trip-dossier_chapter-lead {
-      margin: 0;
-      max-inline-size: 56ch;
-      color: var(--text-2);
-      line-height: var(--line-height-huge);
-    }
-
-    /* Accommodation tiers share the same block design and spacing as the Not included / Good to know blocks */
-    .trip-dossier_tier-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--fib-lg);
-      padding-top: var(--fib-lg);
-      border-top: var(--border-width) solid var(--border);
-    }
-
-    .trip-dossier_tier-entry {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
-      padding-inline-start: var(--fib-md);
-      border-inline-start: 0.125rem solid var(--gold);
-    }
-
-    .trip-dossier_tier-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--fib-xs);
-    }
-
-    .trip-dossier_tier-name {
-      margin: 0;
-      font-family: var(--h5-font-family);
-      font-size: var(--h5);
-      font-weight: var(--h5-font-weight);
-      line-height: var(--h5-line-height);
-      letter-spacing: var(--h5-letter-spacing);
-      text-transform: var(--h5-text-transform);
-      color: var(--text);
-    }
-
-    .trip-dossier_tier-note {
-      font-family: var(--primary-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-medium);
-      color: var(--gold);
-    }
-
-    .trip-dossier_tier-copy {
-      margin: 0;
-      font-size: var(--text-small);
-      line-height: var(--line-height-huge);
-      color: var(--text-2);
-    }
-
-    .trip-dossier_tier-foot {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      color: var(--text-2);
-    }
-
-    .trip-dossier_tier-examples {
-      font-family: var(--primary-family);
-      font-size: var(--text-small);
-      font-weight: var(--primary-medium);
-      color: var(--text);
-    }
-
-    .trip-dossier_aside {
-      min-width: 0;
-
-      @media (width >= 64rem) and (height >= 44rem) {
-        position: sticky;
-        top: calc(var(--nav-height) + var(--fib-xs));
-      }
-    }
-
-    .trip-dossier_tags {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--fib-xs) var(--fib-md);
-    }
-
-    .trip-dossier_tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--primary-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-medium);
-      color: var(--text-2);
-
-      &::before {
-        content: "";
-        width: 0.375rem;
-        height: 0.375rem;
-        border-radius: var(--radius-round);
-        background-color: var(--gold);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text);
+        border-color: var(--gold);
       }
     }
   }
+
+  .trip-dossier_nav-num {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--primary-semibold);
+  }
+
+  /* Editorial details spread + compact sticky route index column */
+  .trip-dossier_layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fib-xl);
+    align-items: start;
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 1fr) 15.5rem;
+      column-gap: var(--fib-lg);
+    }
+  }
+
+  .trip-dossier_article {
+    container-type: inline-size;
+    container-name: dossier;
+    min-width: 0;
+  }
+
+  .trip-dossier_article-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-sm);
+    padding-bottom: var(--fib-md);
+    margin-bottom: var(--fib-lg);
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .trip-dossier_code {
+    margin: 0;
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--gold);
+  }
+
+  .trip-dossier_article-title {
+    margin: 0;
+    color: var(--text);
+    text-wrap: balance;
+  }
+
+  .trip-dossier_main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-xl);
+  }
+
+  .trip-dossier_chapter {
+    scroll-margin-top: calc(var(--nav-height) + var(--fib-md));
+    padding-top: var(--fib-lg);
+    border-top: var(--border-width) solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-md);
+  }
+
+  .trip-dossier_chapter-first {
+    scroll-margin-top: calc(var(--nav-height) + var(--fib-md));
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-md);
+  }
+
+  .trip-dossier_chapter-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--fib-sm);
+  }
+
+  .trip-dossier_chapter-num {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fib-sm);
+    font-family: var(--mono-family);
+    font-size: var(--h4);
+    font-weight: var(--h4-font-weight);
+    line-height: var(--h4-line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+    flex: none;
+
+    &::after {
+      content: "";
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--gold);
+    }
+  }
+
+  .trip-dossier_chapter-title {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .trip-dossier_chapter-lead {
+    margin: 0;
+    max-inline-size: 56ch;
+    color: var(--text-2);
+    line-height: var(--line-height-huge);
+  }
+
+  /* Accommodation tiers share the same block design and spacing as the Not included / Good to know blocks */
+  .trip-dossier_tier-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fib-lg);
+    padding-top: var(--fib-lg);
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .trip-dossier_tier-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-sm);
+    padding-inline-start: var(--fib-md);
+    border-inline-start: 0.125rem solid var(--gold);
+  }
+
+  .trip-dossier_tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--fib-xs);
+  }
+
+  .trip-dossier_tier-name {
+    margin: 0;
+    font-family: var(--h5-font-family);
+    font-size: var(--h5);
+    font-weight: var(--h5-font-weight);
+    line-height: var(--h5-line-height);
+    letter-spacing: var(--h5-letter-spacing);
+    text-transform: var(--h5-text-transform);
+    color: var(--text);
+  }
+
+  .trip-dossier_tier-note {
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-medium);
+    color: var(--gold);
+  }
+
+  .trip-dossier_tier-copy {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: var(--line-height-huge);
+    color: var(--text-2);
+  }
+
+  .trip-dossier_tier-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    color: var(--text-2);
+  }
+
+  .trip-dossier_tier-examples {
+    font-family: var(--primary-family);
+    font-size: var(--text-small);
+    font-weight: var(--primary-medium);
+    color: var(--text);
+  }
+
+  .trip-dossier_aside {
+    min-width: 0;
+
+    @media (width >= 64rem) and (height >= 44rem) {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--fib-xs));
+    }
+  }
+
+  .trip-dossier_tags {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fib-xs) var(--fib-md);
+  }
+
+  .trip-dossier_tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--primary-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-medium);
+    color: var(--text-2);
+
+    &::before {
+      content: "";
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--gold);
+    }
+  }
+}
 </style>

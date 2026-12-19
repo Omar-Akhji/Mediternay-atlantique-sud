@@ -12,9 +12,9 @@ import Section from "@/components/wrapper/Section.astro";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildTravelAgencySchema } from "@/utils/schema.ts";
@@ -61,36 +61,18 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="small"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="small" paddingTop="small" theme="dark">
     <TrustStrip items={t.home.trustPillars} />
   </Section>
 
-  <Section
-    id="contact-desk"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="contact-desk" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContactInquirySection {locale} />
   </Section>
 
-  <Section
-    id="custom-trip-planner"
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
+  <Section id="custom-trip-planner" paddingBottom="medium" paddingTop="none" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.customTrip.heroKicker}</Eyebrow>
-      <Heading
-        maxWidth={26}
-        tag="h2"
-        variant="h3"
-      >
+      <Heading maxWidth={26} tag="h2" variant="h3">
         {t.pages.customTrip.heroTitle}
       </Heading>
       <Paragraph maxWidth={64}>{t.pages.customTrip.heroDescription}</Paragraph>

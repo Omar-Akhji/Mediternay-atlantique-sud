@@ -8,7 +8,7 @@ import MobileBottomNav from "@/components/global/MobileBottomNav.astro";
 import Nav from "@/components/global/Nav.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
 import BaseHead from "@/components/utility/BaseHead.astro";
-import { LOCALE_META, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { LOCALE_META, type Locale, resolveLocale } from "@/i18n/index.ts";
 import type { SeoProps } from "@/types.ts";
 
 type Props = SeoProps & {
@@ -39,32 +39,17 @@ const dir = LOCALE_META[locale].dir;
 ---
 
 <!doctype html>
-<html
-  class:list={[theme !== "inherit" && `theme-${theme}`]}
-  {dir}
-  lang={locale}
->
+<html class:list={[theme !== "inherit" && `theme-${theme}`]} {dir} lang={locale}>
   <head>
-    <BaseHead
-      {...seo}
-      {locale}
-      {schemaType}
-    />
+    <BaseHead {...seo} {locale} {schemaType} />
     <slot name="head" />
   </head>
   <body>
     <script src="../scripts/scroll-animate.ts"></script>
     <SkipLink {locale} />
     <div class="site-shell_wrap">
-      <Nav
-        {locale}
-        {navOverlap}
-        render={showNav}
-      />
-      <main
-        id="main"
-        tabindex="-1"
-      >
+      <Nav {locale} {navOverlap} render={showNav} />
+      <main id="main" tabindex="-1">
         <slot />
       </main>
       <Footer {locale} />
@@ -79,20 +64,20 @@ const dir = LOCALE_META[locale].dir;
 </html>
 
 <style is:global>
-  @layer components {
-    .site-shell_wrap {
-      position: relative;
-      min-height: 100svh;
+@layer components {
+  .site-shell_wrap {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    & > main {
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-
-      & > main {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-        min-width: 0;
-      }
+      min-width: 0;
     }
   }
+}
 </style>

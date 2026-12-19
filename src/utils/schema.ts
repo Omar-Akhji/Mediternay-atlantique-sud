@@ -1,5 +1,5 @@
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
-import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config.ts";
+import { type Locale, SUPPORTED_LOCALES } from "@/i18n/config.ts";
 
 const SCHEMA_IN_STOCK = "https://schema.org/InStock";
 

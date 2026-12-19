@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { localizePath, type Locale } from "@/i18n/config.ts";
+
+import { type Locale, localizePath } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface Props {
@@ -306,11 +308,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div
-    ref="trackRef"
-    class="tourneo-stack_track"
-    :class="{ 'is-static': reducedMotion }"
-  >
+  <div ref="trackRef" class="tourneo-stack_track" :class="{ 'is-static': reducedMotion }">
     <div class="tourneo-stack_sticky">
       <div class="tourneo-stack_inner">
         <div class="tourneo-stack_header">
@@ -323,11 +321,7 @@ onBeforeUnmount(() => {
             <h2 class="text-style-h2 tourneo-stack_heading">Ford Tourneo Custom 2025</h2>
           </div>
 
-          <div
-            class="tourneo-stack_tabs"
-            role="group"
-            :aria-label="copy.tabsAria"
-          >
+          <div class="tourneo-stack_tabs" role="group" :aria-label="copy.tabsAria">
             <button
               v-for="st in stages"
               :key="st.id"
@@ -343,20 +337,13 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div
-          class="tourneo-stack_stage"
-          :style="stageStyle"
-        >
+        <div class="tourneo-stack_stage" :style="stageStyle">
           <!-- Stacked Studio Image Frame -->
           <div class="tourneo-stack_shell">
             <header class="tourneo-stack_bar-head">
               <div class="tourneo-stack_bar-title">
                 <span class="tourneo-stack_bar-name">Tourneo Custom LWB</span>
-                <span
-                  class="tourneo-stack_bar-slash"
-                  aria-hidden="true"
-                  >/</span
-                >
+                <span class="tourneo-stack_bar-slash" aria-hidden="true">/</span>
                 <span class="tourneo-stack_bar-view">{{ currentViewLabel }}</span>
               </div>
               <span class="tourneo-stack_bar-badge">2025 Edition</span>
@@ -388,11 +375,7 @@ onBeforeUnmount(() => {
               />
 
               <!-- Subtle Studio Softbox Light Pass During Turn -->
-              <span
-                class="tourneo-stack_sheen"
-                :style="sheenLayerStyle"
-                aria-hidden="true"
-              />
+              <span class="tourneo-stack_sheen" :style="sheenLayerStyle" aria-hidden="true" />
 
               <!-- Layer 3: 6-Seat Perforated Leather Cabin Interior -->
               <img
@@ -407,10 +390,7 @@ onBeforeUnmount(() => {
               />
 
               <!-- Stage 01 Bottom HUD -->
-              <figcaption
-                class="tourneo-stack_hud"
-                :style="hudStyle"
-              >
+              <figcaption class="tourneo-stack_hud" :style="hudStyle">
                 <span class="tourneo-stack_chip">7 to 8 Leather Seats</span>
                 <span class="tourneo-stack_chip">Magnetic Grey Metallic</span>
                 <span class="tourneo-stack_hint">{{ copy.scrollHint }}</span>
@@ -464,10 +444,7 @@ onBeforeUnmount(() => {
                     </div>
                   </dl>
 
-                  <ul
-                    class="tourneo-stack_list"
-                    role="list"
-                  >
+                  <ul class="tourneo-stack_list" role="list">
                     <li>Independent rear suspension tuned for Atlas switchbacks</li>
                     <li>Tinted privacy glazing with full-length rear sun blinds</li>
                     <li>On-board 4G Wi-Fi router and USB-C ports at every row</li>
@@ -514,20 +491,14 @@ onBeforeUnmount(() => {
                     </div>
                   </dl>
 
-                  <ul
-                    class="tourneo-stack_list"
-                    role="list"
-                  >
+                  <ul class="tourneo-stack_list" role="list">
                     <li>Individual reclining backrests, dual armrests, and ISOFIX mounts</li>
                     <li>Panoramic roof glass with warm perimeter ambient lighting</li>
                     <li>Chilled bottled water cooler and acoustic laminated glass</li>
                   </ul>
 
                   <footer class="tourneo-stack_card-footer">
-                    <a
-                      :href="resolvedReserveHref"
-                      class="button_wrap is-compact"
-                    >
+                    <a :href="resolvedReserveHref" class="button_wrap is-compact">
                       <span class="button_text text-style-trim">{{ copy.reserveCta }}</span>
                       <ButtonArrowBadge />
                     </a>
@@ -538,10 +509,7 @@ onBeforeUnmount(() => {
           </aside>
         </div>
 
-        <div
-          class="tourneo-stack_progress"
-          aria-hidden="true"
-        >
+        <div class="tourneo-stack_progress" aria-hidden="true">
           <span
             class="tourneo-stack_progress-fill"
             :style="{ transform: `scaleX(${Math.max(0.06, smoothProgress)})` }"

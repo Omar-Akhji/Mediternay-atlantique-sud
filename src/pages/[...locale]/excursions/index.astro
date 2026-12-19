@@ -12,9 +12,9 @@ import Section from "@/components/wrapper/Section.astro";
 import {
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
@@ -74,17 +74,10 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.excursions.listEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h2"
-      >
+      <Heading tag="h2" variant="h2">
         {t.pages.excursions.listHeading}
       </Heading>
       <Paragraph maxWidth={62}>{t.pages.excursions.listLead}</Paragraph>

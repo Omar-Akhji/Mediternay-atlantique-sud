@@ -24,10 +24,7 @@ const content = await slotContent(Astro.slots);
 ---
 
 {render && content && (
-  <div
-    class:list={["eyebrow_wrap", variant !== "default" && variant, className]}
-    {...rest}
-  >
+  <div class:list={["eyebrow_wrap", variant !== "default" && variant, className]} {...rest}>
     <Tag class="eyebrow_text text-style-small">
       <Fragment set:html={content} />
     </Tag>
@@ -35,27 +32,27 @@ const content = await slotContent(Astro.slots);
 )}
 
 <style is:global>
-  @layer components {
-    .eyebrow_wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: var(--_alignment, start);
+@layer components {
+  .eyebrow_wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: var(--_alignment, start);
+    color: var(--gold);
+
+    &.tag {
+      background-color: var(--gold-soft);
       color: var(--gold);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-round);
+      border: var(--border-width) solid color-mix(in sRGB, var(--gold) 28%, transparent);
+    }
 
-      &.tag {
-        background-color: var(--gold-soft);
-        color: var(--gold);
-        padding: var(--space-1) var(--space-2);
-        border-radius: var(--radius-round);
-        border: var(--border-width) solid color-mix(in sRGB, var(--gold) 28%, transparent);
-      }
-
-      .eyebrow_text {
-        font-family: var(--primary-family);
-        font-size: 0.8125rem;
-        font-weight: var(--primary-medium);
-        letter-spacing: var(--letter-spacing-normal);
-      }
+    .eyebrow_text {
+      font-family: var(--primary-family);
+      font-size: 0.8125rem;
+      font-weight: var(--primary-medium);
+      letter-spacing: var(--letter-spacing-normal);
     }
   }
+}
 </style>

@@ -3,7 +3,7 @@ import enJson from "@/content/i18n/en.json";
 import esJson from "@/content/i18n/es.json";
 import frJson from "@/content/i18n/fr.json";
 
-import { resolveLocale, type Locale } from "./config.ts";
+import { type Locale, resolveLocale } from "./config.ts";
 import type { TranslationDictionary } from "./schema.ts";
 
 const DICTIONARIES: Record<Locale, TranslationDictionary> = {
@@ -28,12 +28,12 @@ export {
   getLocaleStaticPaths,
   isSupportedLocale,
   LOCALE_META,
-  localizePath,
-  resolveLocale,
-  stripLocalePrefix,
-  SUPPORTED_LOCALES,
   type Locale,
   type LocaleMeta,
+  localizePath,
   type PluralForms,
+  resolveLocale,
+  SUPPORTED_LOCALES,
+  stripLocalePrefix,
 } from "./config.ts";
 export type { HeroSlideTranslation, TranslationDictionary } from "./schema.ts";

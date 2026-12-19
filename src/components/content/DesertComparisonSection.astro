@@ -6,7 +6,7 @@ import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import { localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+import { type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -213,21 +213,13 @@ const copy = COPY[locale];
   <div class="desert-compare_wrap">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{copy.eyebrow}</Eyebrow>
-      <Heading
-        maxWidth={34}
-        tag="h2"
-        variant="h3"
-      >
+      <Heading maxWidth={34} tag="h2" variant="h3">
         {copy.heading}
       </Heading>
       <Paragraph maxWidth={68}>{copy.lead}</Paragraph>
     </ContentWrapper>
 
-    <InfoTable
-      caption={copy.caption}
-      headers={copy.headers}
-      rows={copy.rows}
-    />
+    <InfoTable caption={copy.caption} headers={copy.headers} rows={copy.rows} />
 
     <ButtonWrapper>
       <Button href={localizePath("/tours/sahara-erg-chebbi-3-days-marrakech", locale)}>
@@ -250,12 +242,12 @@ const copy = COPY[locale];
 )}
 
 <style is:global>
-  @layer components {
-    .desert-compare_wrap {
-      inline-size: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-lg);
-    }
+@layer components {
+  .desert-compare_wrap {
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-lg);
   }
+}
 </style>

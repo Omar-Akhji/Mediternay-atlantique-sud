@@ -43,8 +43,8 @@ Project-wide Astro 7.5, Lumos, security, accessibility, i18n, and code-craft rul
 topic-specific rule file that applies to the task before making edits:
 
 - [`.agents/rules/01-toolchain-and-lumos.md`](.agents/rules/01-toolchain-and-lumos.md) — verified
-  toolchain baseline (Astro 7.5, Lumos `v1.0.4+`, TypeScript 6, `astro/zod`, ESLint 10) and
-  directory discipline.
+  toolchain baseline (Astro 7.5, Lumos `v1.0.4+`, TypeScript 6, `astro/zod`, ESLint 10, Biome 2.6)
+  and directory discipline.
 - [`.agents/rules/02-rendering-and-islands.md`](.agents/rules/02-rendering-and-islands.md) — static
   vs. SSR decision tree, Server Islands (`server:defer`), zero-JS interactivity ladder, streaming,
   and island boundaries.

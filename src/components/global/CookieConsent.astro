@@ -1,9 +1,9 @@
 ---
-import Icon from "@/components/media/Icon.astro";
-import TactileSwitch from "@/components/form/TactileSwitch.astro";
 import closeIcon from "@/assets/icons/close.svg";
 import cookieIcon from "@/assets/icons/cookie.svg";
-import { getTranslations, localizePath, resolveLocale, type Locale } from "@/i18n/index.ts";
+import TactileSwitch from "@/components/form/TactileSwitch.astro";
+import Icon from "@/components/media/Icon.astro";
+import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -30,59 +30,32 @@ const t = getTranslations(locale);
       hidden
     >
       <hgroup class="cookie-consent_copy">
-        <h2
-          class="cookie-consent_title"
-          id="cookie-consent-title"
-        >
-          <span
-            aria-hidden="true"
-            class="cookie-consent_icon-badge"
-          >
-            <Icon
-              class="cookie-consent_icon"
-              src={cookieIcon}
-            />
+        <h2 class="cookie-consent_title" id="cookie-consent-title">
+          <span aria-hidden="true" class="cookie-consent_icon-badge">
+            <Icon class="cookie-consent_icon" src={cookieIcon} />
           </span>
           <span>{t.cookie.bannerTitle}</span>
         </h2>
         <p class="cookie-consent_desc text-style-small">
           {t.cookie.bannerText}{" "}
-          <a
-            class="cookie-consent_link"
-            href={localizePath("/cookie-policy", locale)}
-          >
+          <a class="cookie-consent_link" href={localizePath("/cookie-policy", locale)}>
             {t.footer.cookiePolicy}
           </a>{" "}
           ·{" "}
-          <a
-            class="cookie-consent_link"
-            href={localizePath("/privacy-policy", locale)}
-          >
+          <a class="cookie-consent_link" href={localizePath("/privacy-policy", locale)}>
             {t.footer.privacyPolicy}
           </a>
         </p>
       </hgroup>
 
       <div class="cookie-consent_actions">
-        <button
-          class="cookie-consent_btn is-primary"
-          data-cookie-accept
-          type="button"
-        >
+        <button class="cookie-consent_btn is-primary" data-cookie-accept type="button">
           {t.cookie.acceptAll}
         </button>
-        <button
-          class="cookie-consent_btn is-secondary"
-          data-cookie-essential
-          type="button"
-        >
+        <button class="cookie-consent_btn is-secondary" data-cookie-essential type="button">
           {t.cookie.necessaryOnly}
         </button>
-        <button
-          class="cookie-consent_btn is-quiet"
-          data-open-cookie-settings
-          type="button"
-        >
+        <button class="cookie-consent_btn is-quiet" data-open-cookie-settings type="button">
           {t.cookie.customize}
         </button>
       </div>
@@ -96,10 +69,7 @@ const t = getTranslations(locale);
     >
       <div class="cookie-consent_card theme-light">
         <div class="cookie-consent_header">
-          <h2
-            class="text-style-h4"
-            id="cookie-dialog-title"
-          >
+          <h2 class="text-style-h4" id="cookie-dialog-title">
             {t.cookie.dialogTitle}
           </h2>
           <button
@@ -116,10 +86,7 @@ const t = getTranslations(locale);
         <div class="cookie-consent_scroll-shell">
           <div class="cookie-consent_scroll">
             <div class="cookie-consent_body">
-              <p
-                class="cookie-consent_dialog-desc text-style-small"
-                id="cookie-dialog-desc"
-              >
+              <p class="cookie-consent_dialog-desc text-style-small" id="cookie-dialog-desc">
                 {t.cookie.dialogIntro}
               </p>
 
@@ -150,10 +117,7 @@ const t = getTranslations(locale);
                   <div class="cookie-consent_category-head">
                     <div class="cookie-consent_category-meta">
                       <h3 class="cookie-consent_category-label">{t.cookie.preferences}</h3>
-                      <span
-                        class="cookie-consent_state-tag"
-                        data-cookie-label="preferences"
-                      >
+                      <span class="cookie-consent_state-tag" data-cookie-label="preferences">
                         Off
                       </span>
                     </div>
@@ -171,17 +135,11 @@ const t = getTranslations(locale);
                   <div class="cookie-consent_category-head">
                     <div class="cookie-consent_category-meta">
                       <h3 class="cookie-consent_category-label">{t.cookie.analytics}</h3>
-                      <span
-                        class="cookie-consent_state-tag"
-                        data-cookie-label="analytics"
-                      >
+                      <span class="cookie-consent_state-tag" data-cookie-label="analytics">
                         Off
                       </span>
                     </div>
-                    <TactileSwitch
-                      ariaLabel={t.cookie.analytics}
-                      id="cookie-toggle-analytics"
-                    />
+                    <TactileSwitch ariaLabel={t.cookie.analytics} id="cookie-toggle-analytics" />
                   </div>
                   <p class="cookie-consent_category-text text-style-small">
                     {t.cookie.analyticsDesc}
@@ -201,11 +159,7 @@ const t = getTranslations(locale);
           />
 
           <div class="cookie-consent_dialog-actions">
-            <button
-              class="cookie-consent_btn is-dark-primary"
-              data-cookie-save
-              type="button"
-            >
+            <button class="cookie-consent_btn is-dark-primary" data-cookie-save type="button">
               {t.cookie.savePreferences}
             </button>
             <button
@@ -215,11 +169,7 @@ const t = getTranslations(locale);
             >
               {t.cookie.necessaryOnly}
             </button>
-            <button
-              class="cookie-consent_btn is-light-secondary"
-              data-cookie-accept
-              type="button"
-            >
+            <button class="cookie-consent_btn is-light-secondary" data-cookie-accept type="button">
               {t.cookie.acceptAll}
             </button>
           </div>
@@ -236,83 +186,150 @@ const t = getTranslations(locale);
 )}
 
 <style is:global>
-  @layer components {
-    /* Bottom-start floating cookie notice, opposite WhatsAppFloat and above MobileBottomNav */
-    .cookie-consent_wrap {
-      position: fixed;
-      inset-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0rem));
-      inset-inline: var(--site-margin);
-      z-index: 95;
-      max-width: 36rem;
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      background-color: var(--dark-900);
+@layer components {
+  /* Bottom-start floating cookie notice, opposite WhatsAppFloat and above MobileBottomNav */
+  .cookie-consent_wrap {
+    position: fixed;
+    inset-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0rem));
+    inset-inline: var(--site-margin);
+    z-index: 95;
+    max-width: 36rem;
+    padding: var(--card-padding);
+    border-radius: var(--card-radius);
+    background-color: var(--dark-900);
+    color: var(--light-100);
+    border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 20%, transparent);
+    box-shadow: var(--shadow-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @media (width >= 48rem) {
+      inset-inline: max(1.25rem, var(--space-4)) auto;
+      padding: 1.75rem 2rem;
+    }
+
+    @media (width >= 64rem) {
+      inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
+    }
+  }
+
+  .cookie-consent_copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-consent_title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: var(--primary-semibold);
+    line-height: 1.3;
+    color: var(--light-100);
+    margin: 0;
+  }
+
+  .cookie-consent_icon-badge {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border: var(--border-width) solid color-mix(in oklch, var(--sahara-400) 45%, transparent);
+    border-radius: var(--radius-round);
+    background-color: color-mix(in oklch, var(--sahara-400) 20%, transparent);
+    color: var(--sahara-400);
+  }
+
+  .cookie-consent_icon {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  .cookie-consent_desc {
+    color: color-mix(in sRGB, var(--light-100) 88%, transparent);
+    margin: 0;
+  }
+
+  .cookie-consent_link {
+    color: var(--sahara-400);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    font-weight: var(--primary-medium);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--light-100);
+      }
+    }
+  }
+
+  .cookie-consent_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cookie-consent_btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: var(--radius-round);
+    border: var(--border-width) solid transparent;
+    font-family: var(--mono-family);
+    font-size: 0.8125rem;
+    font-weight: var(--primary-medium);
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color var(--hover-duration) var(--ease-snappy),
+      border-color var(--hover-duration) var(--ease-snappy),
+      color var(--hover-duration) var(--ease-snappy),
+      transform var(--hover-duration) var(--ease-snappy);
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &.is-primary {
+      background-color: var(--light-100);
+      color: var(--dark-900);
+      border-color: var(--light-100);
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--sahara-300);
+          border-color: var(--sahara-300);
+        }
+      }
+    }
+
+    &.is-secondary {
+      background-color: transparent;
       color: var(--light-100);
-      border: var(--border-width) solid color-mix(in sRGB, var(--light-100) 20%, transparent);
-      box-shadow: var(--shadow-elevated);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+      border-color: color-mix(in sRGB, var(--light-100) 42%, transparent);
 
-      &[hidden] {
-        display: none;
-      }
-
-      @media (width >= 48rem) {
-        inset-inline: max(1.25rem, var(--space-4)) auto;
-        padding: 1.75rem 2rem;
-      }
-
-      @media (width >= 64rem) {
-        inset-block-end: calc(max(1.25rem, var(--space-4)) + env(safe-area-inset-bottom, 0rem));
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--dark-800);
+          border-color: var(--light-100);
+        }
       }
     }
 
-    .cookie-consent_copy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .cookie-consent_title {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 1rem;
-      font-weight: var(--primary-semibold);
-      line-height: 1.3;
-      color: var(--light-100);
-      margin: 0;
-    }
-
-    .cookie-consent_icon-badge {
-      inline-size: 2.25rem;
-      block-size: 2.25rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-      border: var(--border-width) solid color-mix(in oklch, var(--sahara-400) 45%, transparent);
-      border-radius: var(--radius-round);
-      background-color: color-mix(in oklch, var(--sahara-400) 20%, transparent);
+    &.is-quiet {
+      background-color: transparent;
       color: var(--sahara-400);
-    }
-
-    .cookie-consent_icon {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-    }
-
-    .cookie-consent_desc {
-      color: color-mix(in sRGB, var(--light-100) 88%, transparent);
-      margin: 0;
-    }
-
-    .cookie-consent_link {
-      color: var(--sahara-400);
+      padding-inline: 0.75rem;
       text-decoration: underline;
-      text-underline-offset: 0.2em;
-      font-weight: var(--primary-medium);
+      text-underline-offset: 0.25em;
 
       @media (hover: hover) {
         &:hover {
@@ -321,367 +338,300 @@ const t = getTranslations(locale);
       }
     }
 
-    .cookie-consent_actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    &.is-dark-primary {
+      background-color: var(--dark-900);
+      color: var(--light-100);
+      border-color: var(--dark-900);
 
-    .cookie-consent_btn {
-      min-height: 2.75rem;
-      padding: 0.5rem 1.125rem;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid transparent;
-      font-family: var(--mono-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      transition:
-        background-color var(--hover-duration) var(--ease-snappy),
-        border-color var(--hover-duration) var(--ease-snappy),
-        color var(--hover-duration) var(--ease-snappy),
-        transform var(--hover-duration) var(--ease-snappy);
-
-      &:active:not(:disabled) {
-        transform: scale(0.98);
-      }
-
-      &.is-primary {
-        background-color: var(--light-100);
-        color: var(--dark-900);
-        border-color: var(--light-100);
-
-        @media (hover: hover) {
-          &:hover {
-            background-color: var(--sahara-300);
-            border-color: var(--sahara-300);
-          }
-        }
-      }
-
-      &.is-secondary {
-        background-color: transparent;
-        color: var(--light-100);
-        border-color: color-mix(in sRGB, var(--light-100) 42%, transparent);
-
-        @media (hover: hover) {
-          &:hover {
-            background-color: var(--dark-800);
-            border-color: var(--light-100);
-          }
-        }
-      }
-
-      &.is-quiet {
-        background-color: transparent;
-        color: var(--sahara-400);
-        padding-inline: 0.75rem;
-        text-decoration: underline;
-        text-underline-offset: 0.25em;
-
-        @media (hover: hover) {
-          &:hover {
-            color: var(--light-100);
-          }
-        }
-      }
-
-      &.is-dark-primary {
-        background-color: var(--dark-900);
-        color: var(--light-100);
-        border-color: var(--dark-900);
-
-        @media (hover: hover) {
-          &:hover {
-            background-color: var(--brand-500);
-            border-color: var(--brand-500);
-          }
-        }
-      }
-
-      &.is-light-secondary {
-        background-color: var(--light-200);
-        color: var(--dark-900);
-        border-color: color-mix(in sRGB, var(--dark-900) 24%, transparent);
-
-        @media (hover: hover) {
-          &:hover {
-            background-color: var(--light-300);
-            border-color: var(--dark-900);
-          }
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--brand-500);
+          border-color: var(--brand-500);
         }
       }
     }
 
-    /* Native Preferences Dialog */
-    .cookie-consent_dialog {
-      position: fixed;
-      inset: 0;
-      z-index: 210;
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      max-height: none;
-      margin: 0;
-      border: 0;
-      padding: var(--space-4);
-      background-color: transparent;
-      color: inherit;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-
-      &:not([open]) {
-        display: none;
-      }
-
-      &::backdrop {
-        background-color: color-mix(in sRGB, var(--dark-900) 76%, transparent);
-      }
-    }
-
-    .cookie-consent_card {
-      width: min(100%, 46rem);
-      max-height: min(46rem, calc(100dvh - 2rem));
-      border-radius: var(--card-radius);
-      background-color: var(--light-100);
-      color: var(--dark-900);
-      border: var(--border-width) solid var(--light-300);
-      box-shadow: var(--shadow-elevated);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-
-      @media (width >= 48rem) {
-        min-height: min(34rem, calc(100dvh - 4rem));
-        max-height: min(48rem, calc(100dvh - 3rem));
-      }
-    }
-
-    .cookie-consent_header {
-      flex: none;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.5rem 1.25rem 1.25rem;
+    &.is-light-secondary {
       background-color: var(--light-200);
-      border-bottom: var(--border-width) solid var(--light-300);
-
-      @media (width >= 48rem) {
-        padding: 1.5rem 1.5rem 1.375rem;
-      }
-    }
-
-    .cookie-consent_close {
-      width: 2.75rem;
-      height: 2.75rem;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border-radius: var(--radius-round);
-      border: var(--border-width) solid color-mix(in sRGB, var(--dark-900) 18%, transparent);
-      background-color: var(--light-100);
       color: var(--dark-900);
-      cursor: pointer;
-      transition: background-color var(--hover-duration) var(--ease-snappy);
-
-      & svg {
-        width: 1.125rem;
-        height: 1.125rem;
-      }
+      border-color: color-mix(in sRGB, var(--dark-900) 24%, transparent);
 
       @media (hover: hover) {
         &:hover {
           background-color: var(--light-300);
+          border-color: var(--dark-900);
         }
       }
     }
+  }
 
-    /* AmsirarTrip inset pill scrollbar inside cookie preferences dialog */
-    .cookie-consent_scroll-shell {
-      --scrollbar-space: 0.875rem;
-      --scrollbar-theme: var(--dark-900);
+  /* Native Preferences Dialog */
+  .cookie-consent_dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: var(--space-4);
+    background-color: transparent;
+    color: inherit;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
 
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      padding-inline-end: var(--scrollbar-space);
+    &:not([open]) {
+      display: none;
     }
 
-    .cookie-consent_scroll {
-      flex: 1;
-      min-height: 0;
-      overflow: hidden auto;
-      overscroll-behavior-y: contain;
+    &::backdrop {
+      background-color: color-mix(in sRGB, var(--dark-900) 76%, transparent);
+    }
+  }
 
-      &::-webkit-scrollbar {
-        width: 0.625rem;
-      }
+  .cookie-consent_card {
+    width: min(100%, 46rem);
+    max-height: min(46rem, calc(100dvh - 2rem));
+    border-radius: var(--card-radius);
+    background-color: var(--light-100);
+    color: var(--dark-900);
+    border: var(--border-width) solid var(--light-300);
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 
-      &::-webkit-scrollbar-button {
-        display: none;
-        width: 0;
-        height: 0;
-      }
+    @media (width >= 48rem) {
+      min-height: min(34rem, calc(100dvh - 4rem));
+      max-height: min(48rem, calc(100dvh - 3rem));
+    }
+  }
 
-      &::-webkit-scrollbar-track {
-        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 82%);
-        border-radius: var(--radius-round);
-        background-clip: padding-box;
-        margin-block: 1.25rem;
-      }
+  .cookie-consent_header {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background-color: var(--light-200);
+    border-bottom: var(--border-width) solid var(--light-300);
 
-      &::-webkit-scrollbar-thumb {
-        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%);
-        border-radius: var(--radius-round);
-      }
+    @media (width >= 48rem) {
+      padding: 1.5rem 1.5rem 1.375rem;
+    }
+  }
 
-      &::-webkit-scrollbar-thumb:hover {
-        background: color-mix(in sRGB, var(--scrollbar-theme), transparent 12%);
-      }
+  .cookie-consent_close {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-round);
+    border: var(--border-width) solid color-mix(in sRGB, var(--dark-900) 18%, transparent);
+    background-color: var(--light-100);
+    color: var(--dark-900);
+    cursor: pointer;
+    transition: background-color var(--hover-duration) var(--ease-snappy);
 
-      @supports (-moz-appearance: none) {
-        scrollbar-width: thin;
-        scrollbar-color: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%) transparent;
-      }
+    & svg {
+      width: 1.125rem;
+      height: 1.125rem;
     }
 
-    .cookie-consent_body {
-      padding: 1.25rem 0.625rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-
-      @media (width >= 48rem) {
-        padding: 1.5rem 0.625rem 1.5rem 1.5rem;
-      }
-    }
-
-    .cookie-consent_dialog-desc {
-      padding: 0.875rem 1rem;
-      border-radius: var(--radius-main);
-      border: var(--border-width) solid var(--light-300);
-      background-color: var(--light-200);
-      color: var(--dark-800);
-      margin: 0;
-    }
-
-    .cookie-consent_fieldset {
-      border: 0;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .cookie-consent_category {
-      padding: 1.125rem;
-      border-radius: var(--radius-main);
-      border: var(--border-width) solid var(--light-300);
-      background-color: var(--light-200);
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .cookie-consent_category-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .cookie-consent_category-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cookie-consent_category-label {
-      font-size: 0.9375rem;
-      font-weight: var(--primary-semibold);
-      color: var(--dark-900);
-      margin: 0;
-    }
-
-    .cookie-consent_state-tag {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-medium);
-      color: var(--sahara-600);
-
-      &.is-locked {
-        color: var(--brand-500);
-      }
-    }
-
-    .cookie-consent_category-text {
-      color: var(--dark-800);
-      margin: 0;
-
-      & code {
-        font-family: var(--mono-family);
-        font-size: 0.8125rem;
-      }
-    }
-
-    .cookie-consent_footer {
-      flex: none;
-      padding: 1rem 1.25rem 1.25rem;
-      background-color: var(--light-200);
-      border-top: var(--border-width) solid var(--light-300);
-      display: flex;
-      flex-direction: column;
-      gap: 0.875rem;
-
-      @media (width >= 48rem) {
-        padding: 1.125rem 1.5rem 1.25rem;
-      }
-    }
-
-    .cookie-consent_status {
-      padding: 0.625rem 0.875rem;
-      border-radius: var(--radius-small);
-      background-color: var(--sahara-100);
-      border: var(--border-width) solid var(--sahara-600);
-      color: var(--dark-900);
-      font-weight: var(--primary-medium);
-
-      &[hidden] {
-        display: none;
-      }
-    }
-
-    .cookie-consent_dialog-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .cookie-consent_footer-note {
-      color: var(--dark-800);
-      margin: 0;
-
-      & a {
-        color: var(--brand-500);
-        font-weight: var(--primary-medium);
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .cookie-consent_btn:active:not(:disabled) {
-        transition: none;
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--light-300);
       }
     }
   }
+
+  /* AmsirarTrip inset pill scrollbar inside cookie preferences dialog */
+  .cookie-consent_scroll-shell {
+    --scrollbar-space: 0.875rem;
+    --scrollbar-theme: var(--dark-900);
+
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-inline-end: var(--scrollbar-space);
+  }
+
+  .cookie-consent_scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior-y: contain;
+
+    &::-webkit-scrollbar {
+      width: 0.625rem;
+    }
+
+    &::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: color-mix(in sRGB, var(--scrollbar-theme), transparent 82%);
+      border-radius: var(--radius-round);
+      background-clip: padding-box;
+      margin-block: 1.25rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%);
+      border-radius: var(--radius-round);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in sRGB, var(--scrollbar-theme), transparent 12%);
+    }
+
+    @supports (-moz-appearance: none) {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in sRGB, var(--scrollbar-theme), transparent 28%) transparent;
+    }
+  }
+
+  .cookie-consent_body {
+    padding: 1.25rem 0.625rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @media (width >= 48rem) {
+      padding: 1.5rem 0.625rem 1.5rem 1.5rem;
+    }
+  }
+
+  .cookie-consent_dialog-desc {
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-main);
+    border: var(--border-width) solid var(--light-300);
+    background-color: var(--light-200);
+    color: var(--dark-800);
+    margin: 0;
+  }
+
+  .cookie-consent_fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-consent_category {
+    padding: 1.125rem;
+    border-radius: var(--radius-main);
+    border: var(--border-width) solid var(--light-300);
+    background-color: var(--light-200);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-consent_category-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cookie-consent_category-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cookie-consent_category-label {
+    font-size: 0.9375rem;
+    font-weight: var(--primary-semibold);
+    color: var(--dark-900);
+    margin: 0;
+  }
+
+  .cookie-consent_state-tag {
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-medium);
+    color: var(--sahara-600);
+
+    &.is-locked {
+      color: var(--brand-500);
+    }
+  }
+
+  .cookie-consent_category-text {
+    color: var(--dark-800);
+    margin: 0;
+
+    & code {
+      font-family: var(--mono-family);
+      font-size: 0.8125rem;
+    }
+  }
+
+  .cookie-consent_footer {
+    flex: none;
+    padding: 1rem 1.25rem 1.25rem;
+    background-color: var(--light-200);
+    border-top: var(--border-width) solid var(--light-300);
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+
+    @media (width >= 48rem) {
+      padding: 1.125rem 1.5rem 1.25rem;
+    }
+  }
+
+  .cookie-consent_status {
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-small);
+    background-color: var(--sahara-100);
+    border: var(--border-width) solid var(--sahara-600);
+    color: var(--dark-900);
+    font-weight: var(--primary-medium);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .cookie-consent_dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cookie-consent_footer-note {
+    color: var(--dark-800);
+    margin: 0;
+
+    & a {
+      color: var(--brand-500);
+      font-weight: var(--primary-medium);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-consent_btn:active:not(:disabled) {
+      transition: none;
+    }
+  }
+}
 </style>
 
 <script src="../../scripts/cookie-consent.ts"></script>

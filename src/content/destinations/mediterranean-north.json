@@ -15,11 +15,7 @@
     "Al Hoceima National Park rocky coves and private boat trips",
     "Tangier Kasbah Museum, historic cafés & coastal walks"
   ],
-  "touristTypes": [
-    "Luxury Coastal Travelers",
-    "Cultural Explorers",
-    "Mediterranean Road-Trippers"
-  ],
+  "touristTypes": ["Luxury Coastal Travelers", "Cultural Explorers", "Mediterranean Road-Trippers"],
   "seasonalGuide": [
     {
       "season": "Spring (Apr to Jun)",

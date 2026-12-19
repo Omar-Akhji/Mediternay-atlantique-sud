@@ -296,10 +296,7 @@
         "other": "{count} Stadtführer angezeigt"
       },
       "readTimeTemplate": "{minutes} Min. Lesezeit",
-      "landmarksCount": {
-        "one": "{count} Höhepunkt",
-        "other": "{count} Höhepunkte"
-      },
+      "landmarksCount": { "one": "{count} Höhepunkt", "other": "{count} Höhepunkte" },
       "labelBestTime": "Beste Reisezeit",
       "labelGettingThere": "Anfahrt & Wege",
       "labelLocalNote": "Hinweis vor Ort",
@@ -392,10 +389,7 @@
     "requiredTitle": "erforderlich",
     "sendWhatsapp": "Per WhatsApp senden",
     "submitLabel": "Private Anfrage vorbereiten",
-    "travelersCount": {
-      "one": "{count} Reisender",
-      "other": "{count} Reisende"
-    },
+    "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" },
     "travelersLabel": "Anzahl der Reisenden",
     "tripLegend": "Reisedetails"
   },
@@ -500,10 +494,7 @@
     "errName": "Bitte geben Sie Ihren vollständigen Namen an.",
     "errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
     "daysCount": { "one": "{count} Tag", "other": "{count} Tage" },
-    "travelersCount": {
-      "one": "{count} Reisender",
-      "other": "{count} Reisende"
-    }
+    "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" }
   },
   "faqPage": {
     "breadcrumb": "FAQ",

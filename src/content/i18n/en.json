@@ -296,10 +296,7 @@
         "other": "Showing {count} city guides"
       },
       "readTimeTemplate": "{minutes} min read",
-      "landmarksCount": {
-        "one": "{count} key sight",
-        "other": "{count} key sights"
-      },
+      "landmarksCount": { "one": "{count} key sight", "other": "{count} key sights" },
       "labelBestTime": "Best timing",
       "labelGettingThere": "Getting around",
       "labelLocalNote": "Local note",
@@ -392,10 +389,7 @@
     "requiredTitle": "required",
     "sendWhatsapp": "Send via WhatsApp",
     "submitLabel": "Prepare Private Request",
-    "travelersCount": {
-      "one": "{count} traveler",
-      "other": "{count} travelers"
-    },
+    "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" },
     "travelersLabel": "Number of travelers",
     "tripLegend": "Trip details"
   },
@@ -500,10 +494,7 @@
     "errName": "Enter your full name before preparing your proposal.",
     "errEmail": "Enter a valid email address so we can reply with a quote.",
     "daysCount": { "one": "{count} day", "other": "{count} days" },
-    "travelersCount": {
-      "one": "{count} traveler",
-      "other": "{count} travelers"
-    }
+    "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" }
   },
   "faqPage": {
     "breadcrumb": "FAQ",

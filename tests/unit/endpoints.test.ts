@@ -1,10 +1,11 @@
 import type * as AstroContent from "astro:content";
+
 import { describe, expect, it, vi } from "vitest";
 
 import { NOINDEX_ROUTES, SITE_NAME, SITE_URL } from "@/consts.ts";
 import { collections } from "@/content.config.ts";
-import { buildLlmsFullTxt } from "@/pages/llms-full.txt.ts";
 import { buildLlmsTxt } from "@/pages/llms.txt.ts";
+import { buildLlmsFullTxt } from "@/pages/llms-full.txt.ts";
 import { buildRobotsTxt } from "@/pages/robots.txt.ts";
 
 const MOCK_COLLECTIONS: Record<string, readonly unknown[]> = {

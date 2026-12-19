@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue";
+
 import { HERO_SLIDES } from "@/data/morocco.ts";
-import { localizePath, type Locale } from "@/i18n/config.ts";
+import { type Locale, localizePath } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
 interface ResponsiveHeroImage {
@@ -152,22 +154,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    id="home"
-    class="travel-hero_wrap theme-dark"
-    :aria-label="props.heroCopy.ariaSection"
-  >
+  <section id="home" class="travel-hero_wrap theme-dark" :aria-label="props.heroCopy.ariaSection">
     <!-- Left dark teal rail -->
-    <aside
-      class="travel-hero_rail"
-      :aria-label="props.heroCopy.ariaControls"
-    >
+    <aside class="travel-hero_rail" :aria-label="props.heroCopy.ariaControls">
       <div class="travel-hero_pager">
-        <div
-          class="travel-hero_dots"
-          role="group"
-          :aria-label="props.heroCopy.ariaSlides"
-        >
+        <div class="travel-hero_dots" role="group" :aria-label="props.heroCopy.ariaSlides">
           <button
             v-for="(slide, idx) in localizedSlides"
             :key="slide.id"
@@ -186,16 +177,8 @@ onBeforeUnmount(() => {
           :aria-label="props.heroCopy.nextSlideAria"
           @click="nextSlide"
         >
-          <svg
-            viewBox="0 0 24 116"
-            aria-hidden="true"
-          >
-            <line
-              x1="12"
-              y1="0"
-              x2="12"
-              y2="110"
-            />
+          <svg viewBox="0 0 24 116" aria-hidden="true">
+            <line x1="12" y1="0" x2="12" y2="110" />
             <polyline points="4,101 12,111 20,101" />
           </svg>
         </button>
@@ -246,10 +229,7 @@ onBeforeUnmount(() => {
           </svg>
         </button>
 
-        <span
-          class="travel-hero_counter"
-          aria-live="polite"
-        >
+        <span class="travel-hero_counter" aria-live="polite">
           {{ activeSlide.number }}
         </span>
       </div>
@@ -260,21 +240,9 @@ onBeforeUnmount(() => {
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
-      <picture
-        v-for="(slide, idx) in localizedSlides"
-        :key="slide.id"
-        class="travel-hero_picture"
-      >
-        <source
-          type="image/avif"
-          :srcset="props.images[slide.imageKey].avifSrcset"
-          sizes="100vw"
-        />
-        <source
-          type="image/webp"
-          :srcset="props.images[slide.imageKey].webpSrcset"
-          sizes="100vw"
-        />
+      <picture v-for="(slide, idx) in localizedSlides" :key="slide.id" class="travel-hero_picture">
+        <source type="image/avif" :srcset="props.images[slide.imageKey].avifSrcset" sizes="100vw" />
+        <source type="image/webp" :srcset="props.images[slide.imageKey].webpSrcset" sizes="100vw" />
         <img
           :src="props.images[slide.imageKey].src"
           :alt="slide.alt"
@@ -289,23 +257,10 @@ onBeforeUnmount(() => {
         />
       </picture>
       <!-- Full-canvas translucent frosted glass over hero photo -->
-      <div
-        class="travel-hero_blur-pane"
-        aria-hidden="true"
-      />
-      <svg
-        class="travel-hero_texture-defs"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <div class="travel-hero_blur-pane" aria-hidden="true" />
+      <svg class="travel-hero_texture-defs" aria-hidden="true" focusable="false">
         <defs>
-          <filter
-            id="world-chalk-texture"
-            x="-5%"
-            y="-10%"
-            width="110%"
-            height="120%"
-          >
+          <filter id="world-chalk-texture" x="-5%" y="-10%" width="110%" height="120%">
             <feTurbulence
               type="fractalNoise"
               baseFrequency="0.68"
@@ -319,20 +274,13 @@ onBeforeUnmount(() => {
               values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
               result="grain"
             />
-            <feComposite
-              in="SourceGraphic"
-              in2="grain"
-              operator="in"
-            />
+            <feComposite in="SourceGraphic" in2="grain" operator="in" />
           </filter>
         </defs>
       </svg>
 
       <!-- Hero Typography & Content -->
-      <div
-        :key="activeSlide.id"
-        class="travel-hero_content"
-      >
+      <div :key="activeSlide.id" class="travel-hero_content">
         <div class="travel-hero_headline-group">
           <p class="travel-hero_title">
             <span class="travel-hero_title-word hero-anim_title-left">
@@ -356,11 +304,7 @@ onBeforeUnmount(() => {
           <span class="button_text text-style-trim">{{ activeSlide.ctaLabel }}</span>
           <ButtonArrowBadge />
         </button>
-        <p
-          v-if="bookingLoadFailed"
-          role="alert"
-          class="travel-hero_desc"
-        >
+        <p v-if="bookingLoadFailed" role="alert" class="travel-hero_desc">
           <a :href="contactHref">{{ props.bookingCopy.openEmail }}</a>
         </p>
       </div>

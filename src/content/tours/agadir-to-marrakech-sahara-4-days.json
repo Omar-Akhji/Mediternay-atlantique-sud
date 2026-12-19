@@ -2,11 +2,7 @@
   "title": "4-Day Agadir to Marrakech Desert Tour via Taroudant and Merzouga",
   "shortTitle": "Agadir to Marrakech Sahara Link",
   "region": "Atlantic South",
-  "regionsCovered": [
-    "Atlantic South",
-    "Sahara Desert",
-    "Marrakech & High Atlas"
-  ],
+  "regionsCovered": ["Atlantic South", "Sahara Desert", "Marrakech & High Atlas"],
   "style": "Desert Expedition",
   "departureCity": "agadir",
   "startCityLabel": "Agadir / Taghazout",
@@ -44,21 +40,9 @@
     "Coast-to-Desert Travelers"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private)",
-      "boutiqueEur": 465,
-      "luxuryEur": 610
-    },
-    {
-      "travelers": "3 to 4 travelers (private)",
-      "boutiqueEur": 395,
-      "luxuryEur": 520
-    },
-    {
-      "travelers": "5 to 6 travelers (private)",
-      "boutiqueEur": 350,
-      "luxuryEur": 465
-    }
+    { "travelers": "2 travelers (private)", "boutiqueEur": 465, "luxuryEur": 610 },
+    { "travelers": "3 to 4 travelers (private)", "boutiqueEur": 395, "luxuryEur": 520 },
+    { "travelers": "5 to 6 travelers (private)", "boutiqueEur": 350, "luxuryEur": 465 }
   ],
   "itinerary": [
     {

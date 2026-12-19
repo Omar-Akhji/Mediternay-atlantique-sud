@@ -44,10 +44,7 @@ const {
       role="switch"
       type="checkbox"
     />
-    <span
-      aria-hidden="true"
-      class="tactile-switch_track"
-    >
+    <span aria-hidden="true" class="tactile-switch_track">
       <span class="tactile-switch_channel" />
       <span class="tactile-switch_thumb" />
     </span>
@@ -55,95 +52,95 @@ const {
 )}
 
 <style is:global>
-  @layer components {
-    .tactile-switch_wrap {
-      position: relative;
-      display: inline-flex;
-      flex: none;
-      align-items: center;
-      min-height: 2.75rem;
-      font-size: 0.5rem;
-      user-select: none;
-      cursor: pointer;
+@layer components {
+  .tactile-switch_wrap {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.5rem;
+    user-select: none;
+    cursor: pointer;
 
-      &.is-disabled {
-        cursor: not-allowed;
-        opacity: 0.9;
-      }
-    }
-
-    .tactile-switch_track {
-      position: relative;
-      display: block;
-      width: 5.5em;
-      height: 3em;
-      border-radius: 1.5em;
-      background-color: var(--switch-track-bg);
-      background-image: linear-gradient(
-        color-mix(in oklch, var(--shadow-color) 7%, transparent),
-        color-mix(in oklch, var(--highlight-color) 0%, transparent)
-      );
-      box-shadow:
-        inset 0 0.07em 0.1em -0.1em color-mix(in oklch, var(--shadow-color) 40%, transparent),
-        0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent);
-      transition:
-        box-shadow 300ms ease,
-        opacity 300ms ease;
-    }
-
-    .tactile-switch_channel {
-      position: absolute;
-      inset: 0.75em;
-      width: 4em;
-      height: 1.5em;
-      border-radius: 0.75em;
-      background-color: var(--switch-channel-bg);
-      background-image: linear-gradient(
-        color-mix(in oklch, var(--shadow-color) 7%, transparent),
-        color-mix(in oklch, var(--highlight-color) 10%, transparent)
-      );
-      box-shadow:
-        inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
-        0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
-        inset 0 0 0 0 color-mix(in oklch, var(--switch-active-glow) 75%, transparent);
-      transition: box-shadow 250ms ease-in-out;
-    }
-
-    .tactile-switch_thumb {
-      position: absolute;
-      inset-block-start: 0.5em;
-      inset-inline-start: 0.5em;
-      width: 2em;
-      height: 2em;
-      border-radius: var(--radius-round);
-      background-image: linear-gradient(var(--switch-thumb-top) 10%, var(--switch-thumb-bottom));
-      box-shadow:
-        inset 0 0.1em 0.15em -0.05em color-mix(in oklch, var(--highlight-color) 90%, transparent),
-        0 0.2em 0.25em -0.12em color-mix(in oklch, var(--shadow-color) 45%, transparent);
-      transition: transform 250ms ease-in-out;
-    }
-
-    .tactile-switch_input:focus-visible + .tactile-switch_track {
-      outline: auto;
-    }
-
-    .tactile-switch_input:checked + .tactile-switch_track .tactile-switch_channel {
-      box-shadow:
-        inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
-        0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
-        inset 3em 0 0 0 color-mix(in oklch, var(--switch-active-glow) 85%, transparent);
-    }
-
-    .tactile-switch_input:checked + .tactile-switch_track .tactile-switch_thumb {
-      transform: translateX(2.5em);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .tactile-switch_track,
-      .tactile-switch_channel,
-      .tactile-switch_thumb {
-        transition: none;
-      }
+    &.is-disabled {
+      cursor: not-allowed;
+      opacity: 0.9;
     }
   }
+
+  .tactile-switch_track {
+    position: relative;
+    display: block;
+    width: 5.5em;
+    height: 3em;
+    border-radius: 1.5em;
+    background-color: var(--switch-track-bg);
+    background-image: linear-gradient(
+      color-mix(in oklch, var(--shadow-color) 7%, transparent),
+      color-mix(in oklch, var(--highlight-color) 0%, transparent)
+    );
+    box-shadow:
+      inset 0 0.07em 0.1em -0.1em color-mix(in oklch, var(--shadow-color) 40%, transparent),
+      0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent);
+    transition:
+      box-shadow 300ms ease,
+      opacity 300ms ease;
+  }
+
+  .tactile-switch_channel {
+    position: absolute;
+    inset: 0.75em;
+    width: 4em;
+    height: 1.5em;
+    border-radius: 0.75em;
+    background-color: var(--switch-channel-bg);
+    background-image: linear-gradient(
+      color-mix(in oklch, var(--shadow-color) 7%, transparent),
+      color-mix(in oklch, var(--highlight-color) 10%, transparent)
+    );
+    box-shadow:
+      inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
+      0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
+      inset 0 0 0 0 color-mix(in oklch, var(--switch-active-glow) 75%, transparent);
+    transition: box-shadow 250ms ease-in-out;
+  }
+
+  .tactile-switch_thumb {
+    position: absolute;
+    inset-block-start: 0.5em;
+    inset-inline-start: 0.5em;
+    width: 2em;
+    height: 2em;
+    border-radius: var(--radius-round);
+    background-image: linear-gradient(var(--switch-thumb-top) 10%, var(--switch-thumb-bottom));
+    box-shadow:
+      inset 0 0.1em 0.15em -0.05em color-mix(in oklch, var(--highlight-color) 90%, transparent),
+      0 0.2em 0.25em -0.12em color-mix(in oklch, var(--shadow-color) 45%, transparent);
+    transition: transform 250ms ease-in-out;
+  }
+
+  .tactile-switch_input:focus-visible + .tactile-switch_track {
+    outline: auto;
+  }
+
+  .tactile-switch_input:checked + .tactile-switch_track .tactile-switch_channel {
+    box-shadow:
+      inset 0 0.08em 0.15em -0.1em color-mix(in oklch, var(--shadow-color) 50%, transparent),
+      0 0.05em 0.08em -0.01em color-mix(in oklch, var(--highlight-color) 70%, transparent),
+      inset 3em 0 0 0 color-mix(in oklch, var(--switch-active-glow) 85%, transparent);
+  }
+
+  .tactile-switch_input:checked + .tactile-switch_track .tactile-switch_thumb {
+    transform: translateX(2.5em);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tactile-switch_track,
+    .tactile-switch_channel,
+    .tactile-switch_thumb {
+      transition: none;
+    }
+  }
+}
 </style>

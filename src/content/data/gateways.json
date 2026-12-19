@@ -20,10 +20,7 @@
       { "destination": "Essaouira (Atlantic Coast)", "duration": "2h 45m" },
       { "destination": "Ait Benhaddou & Ouarzazate", "duration": "3h 45m" },
       { "destination": "Agadir / Taghazout", "duration": "3h 15m" },
-      {
-        "destination": "Merzouga (Erg Chebbi)",
-        "duration": "8h 45m (split over 2 days)"
-      }
+      { "destination": "Merzouga (Erg Chebbi)", "duration": "8h 45m (split over 2 days)" }
     ],
     "faqs": [
       {
@@ -121,10 +118,7 @@
     "drivingBenchmarks": [
       { "destination": "Meknes & Volubilis", "duration": "1h 15m" },
       { "destination": "Chefchaouen", "duration": "3h 30m" },
-      {
-        "destination": "Merzouga (Erg Chebbi)",
-        "duration": "7h 15m (direct scenic route)"
-      },
+      { "destination": "Merzouga (Erg Chebbi)", "duration": "7h 15m (direct scenic route)" },
       { "destination": "Tangier", "duration": "4h 15m" }
     ],
     "faqs": [

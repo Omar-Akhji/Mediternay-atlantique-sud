@@ -40,21 +40,9 @@
     "Small Private Groups"
   ],
   "groupPricing": [
-    {
-      "travelers": "2 travelers (private 4x4)",
-      "boutiqueEur": 420,
-      "luxuryEur": 540
-    },
-    {
-      "travelers": "3 to 4 travelers (private 4x4)",
-      "boutiqueEur": 340,
-      "luxuryEur": 445
-    },
-    {
-      "travelers": "5 to 6 travelers (two 4x4s)",
-      "boutiqueEur": 360,
-      "luxuryEur": 460
-    }
+    { "travelers": "2 travelers (private 4x4)", "boutiqueEur": 420, "luxuryEur": 540 },
+    { "travelers": "3 to 4 travelers (private 4x4)", "boutiqueEur": 340, "luxuryEur": 445 },
+    { "travelers": "5 to 6 travelers (two 4x4s)", "boutiqueEur": 360, "luxuryEur": 460 }
   ],
   "itinerary": [
     {

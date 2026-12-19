@@ -4,11 +4,7 @@
     "name": "Toyota Land Cruiser Prado 4x4",
     "capacity": "1 to 4 travelers",
     "bestFor": "Sahara tracks, Erg Chigaga, High Atlas passes, and off-road kasbah valleys",
-    "features": [
-      "Dual-zone climate control",
-      "Off-road suspension",
-      "On-board cooler and USB-C"
-    ]
+    "features": ["Dual-zone climate control", "Off-road suspension", "On-board cooler and USB-C"]
   },
   {
     "id": "mercedes-benz-v-class-van",

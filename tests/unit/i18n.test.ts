@@ -13,8 +13,8 @@ import {
   getTranslations,
   localizePath,
   resolveLocale,
-  stripLocalePrefix,
   SUPPORTED_LOCALES,
+  stripLocalePrefix,
 } from "@/i18n/index.ts";
 import { translationDictionarySchema } from "@/i18n/schema.ts";
 

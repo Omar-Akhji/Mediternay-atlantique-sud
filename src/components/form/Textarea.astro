@@ -54,10 +54,7 @@ const {
     <span class="field-label text-style-main">
       <span>{label}</span>
       {required && (
-        <span
-          aria-hidden="true"
-          class="field-star"
-        >
+        <span aria-hidden="true" class="field-star">
           *
         </span>
       )}
@@ -69,24 +66,36 @@ const {
       required={required || undefined}
       rows={minLines}
       {...rest}
-    >{value}</textarea>
+    >
+      {value}
+    </textarea>
   </label>
 )}
 
 <style is:global>
-  @layer components {
-    .form-textarea_field {
-      min-height: calc(
-        var(--_min-lines, 3) * 1lh + var(--_field-pad-block) * 2 + var(--border-width) * 2
-      );
-      max-height: calc(
-        var(--_max-lines, 12) * 1lh + var(--_field-pad-block) * 2 + var(--border-width) * 2
-      );
-      resize: vertical;
+@layer components {
+  .form-textarea_field {
+    min-height: calc(
+      var(--_min-lines, 3) *
+      1lh +
+      var(--_field-pad-block) *
+      2 +
+      var(--border-width) *
+      2
+    );
+    max-height: calc(
+      var(--_max-lines, 12) *
+      1lh +
+      var(--_field-pad-block) *
+      2 +
+      var(--border-width) *
+      2
+    );
+    resize: vertical;
 
-      @supports (field-sizing: content) {
-        field-sizing: content;
-      }
+    @supports (field-sizing: content) {
+      field-sizing: content;
     }
   }
+}
 </style>

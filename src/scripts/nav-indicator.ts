@@ -17,9 +17,9 @@ interface MenuIndicatorContext {
 
 function supportsNativeAnchor(): boolean {
   return (
-    typeof CSS !== "undefined"
-    && CSS.supports("left", "anchor(left)")
-    && CSS.supports("selector(:has(*))")
+    typeof CSS !== "undefined" &&
+    CSS.supports("left", "anchor(left)") &&
+    CSS.supports("selector(:has(*))")
   );
 }
 

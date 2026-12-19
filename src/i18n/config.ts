@@ -60,10 +60,10 @@ export function stripLocalePrefix(pathname: string): string {
 /** Localize an internal path while preserving hash/query and leaving external links untouched. */
 export function localizePath(path: string, locale: Locale): string {
   if (
-    !path.startsWith("/")
-    || path.startsWith("//")
-    || path.startsWith("/_astro")
-    || path.startsWith("/favicon")
+    !path.startsWith("/") ||
+    path.startsWith("//") ||
+    path.startsWith("/_astro") ||
+    path.startsWith("/favicon")
   ) {
     return path;
   }

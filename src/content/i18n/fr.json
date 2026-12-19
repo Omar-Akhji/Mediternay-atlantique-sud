@@ -296,10 +296,7 @@
         "other": "{count} guides villes affichés"
       },
       "readTimeTemplate": "{minutes} min de lecture",
-      "landmarksCount": {
-        "one": "{count} site clé",
-        "other": "{count} sites clés"
-      },
+      "landmarksCount": { "one": "{count} site clé", "other": "{count} sites clés" },
       "labelBestTime": "Meilleur moment",
       "labelGettingThere": "Accès & trajets",
       "labelLocalNote": "Repère local",
@@ -392,10 +389,7 @@
     "requiredTitle": "obligatoire",
     "sendWhatsapp": "Envoyer sur WhatsApp",
     "submitLabel": "Préparer ma demande privée",
-    "travelersCount": {
-      "one": "{count} voyageur",
-      "other": "{count} voyageurs"
-    },
+    "travelersCount": { "one": "{count} voyageur", "other": "{count} voyageurs" },
     "travelersLabel": "Nombre de voyageurs",
     "tripLegend": "Détails du voyage"
   },
@@ -500,10 +494,7 @@
     "errName": "Indiquez votre nom complet avant de préparer votre proposition.",
     "errEmail": "Indiquez une adresse e-mail valide pour recevoir votre devis.",
     "daysCount": { "one": "{count} jour", "other": "{count} jours" },
-    "travelersCount": {
-      "one": "{count} voyageur",
-      "other": "{count} voyageurs"
-    }
+    "travelersCount": { "one": "{count} voyageur", "other": "{count} voyageurs" }
   },
   "faqPage": {
     "breadcrumb": "FAQ",

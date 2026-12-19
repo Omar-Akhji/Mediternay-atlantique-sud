@@ -1,12 +1,12 @@
 ---
-import Icon from "@/components/media/Icon.astro";
+import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
-import { Image } from "astro:assets";
 
-import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import arrowRightIcon from "@/assets/icons/arrow-right.svg";
 import arrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
+import Icon from "@/components/media/Icon.astro";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
 
 type PageHeroVariant = "editorial" | "dossier" | "compact";
@@ -68,19 +68,9 @@ const hasKickerRow = Boolean(kicker || pageNumber);
     {...rest}
   >
     <div class="page-hero_stage">
-      <svg
-        aria-hidden="true"
-        class="page-hero_texture-defs"
-        focusable="false"
-      >
+      <svg aria-hidden="true" class="page-hero_texture-defs" focusable="false">
         <defs>
-          <filter
-            height="120%"
-            id="page-hero-chalk-texture"
-            width="110%"
-            x="-5%"
-            y="-10%"
-          >
+          <filter height="120%" id="page-hero-chalk-texture" width="110%" x="-5%" y="-10%">
             <feTurbulence
               baseFrequency="0.68"
               numOctaves="3"
@@ -94,28 +84,15 @@ const hasKickerRow = Boolean(kicker || pageNumber);
               type="matrix"
               values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.62"
             />
-            <feComposite
-              in="SourceGraphic"
-              in2="grain"
-              operator="in"
-            />
+            <feComposite in="SourceGraphic" in2="grain" operator="in" />
           </filter>
         </defs>
       </svg>
 
       {isFullBleedPhoto && image && (
         <>
-          <Image
-            alt={imageAlt}
-            class="page-hero_bg"
-            layout="full-width"
-            priority
-            src={image}
-          />
-          <div
-            aria-hidden="true"
-            class="page-hero_scrim"
-          />
+          <Image alt={imageAlt} class="page-hero_bg" layout="full-width" priority src={image} />
+          <div aria-hidden="true" class="page-hero_scrim" />
         </>
       )}
 
@@ -142,24 +119,12 @@ const hasKickerRow = Boolean(kicker || pageNumber);
 
           {ctaLabel && ctaHref && (
             <div class="page-hero_actions">
-              <a
-                class="button_wrap page-hero_cta"
-                href={ctaHref}
-              >
+              <a class="button_wrap page-hero_cta" href={ctaHref}>
                 <span class="button_text text-style-trim">{ctaLabel}</span>
-                <span
-                  aria-hidden="true"
-                  class="button_badge"
-                >
+                <span aria-hidden="true" class="button_badge">
                   <span class="button_arrows">
-                    <Icon
-                      class="button_arrow button_arrow-default"
-                      src={arrowUpRightIcon}
-                    />
-                    <Icon
-                      class="button_arrow button_arrow-hover"
-                      src={arrowRightIcon}
-                    />
+                    <Icon class="button_arrow button_arrow-default" src={arrowUpRightIcon} />
+                    <Icon class="button_arrow button_arrow-hover" src={arrowRightIcon} />
                   </span>
                 </span>
               </a>
@@ -187,73 +152,89 @@ const hasKickerRow = Boolean(kicker || pageNumber);
 )}
 
 <style is:global>
-  @layer components {
-    .page-hero_wrap {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      background-color: var(--dark-900);
-      color: var(--light-100);
-      border-block-end: var(--border-width) solid
-        color-mix(in oklch, var(--light-100) 14%, transparent);
-      overflow: clip;
+@layer components {
+  .page-hero_wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--dark-900);
+    color: var(--light-100);
+    border-block-end: var(--border-width) solid
+      color-mix(in oklch, var(--light-100) 14%, transparent);
+    overflow: clip;
+  }
+
+  .page-hero_stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    isolation: isolate;
+    min-block-size: clamp(26rem, calc(16rem + 22svh), 33rem);
+    padding-block: calc(var(--nav-height) + var(--space-5))
+      clamp(2.5rem, calc(1.75rem + 2svh), 3.75rem);
+
+    .page-hero_wrap.is-dossier & {
+      min-block-size: clamp(29rem, calc(18rem + 24svh), 37rem);
+      padding-block: calc(var(--nav-height) + var(--space-6))
+        clamp(2.75rem, calc(2rem + 2.2svh), 4rem);
     }
 
-    .page-hero_stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
+    .page-hero_wrap.is-compact & {
+      justify-content: center;
+      min-block-size: clamp(18.5rem, calc(11.5rem + 12svh), 23rem);
+      padding-block: calc(var(--nav-height) + var(--space-4))
+        clamp(2rem, calc(1.5rem + 1.5svh), 3rem);
+    }
+
+    @media (width < 48rem) {
+      min-block-size: auto;
       justify-content: flex-end;
-      isolation: isolate;
-      min-block-size: clamp(26rem, calc(16rem + 22svh), 33rem);
-      padding-block: calc(var(--nav-height) + var(--space-5))
-        clamp(2.5rem, calc(1.75rem + 2svh), 3.75rem);
+      padding-block: var(--space-5) var(--space-6);
 
-      .page-hero_wrap.is-dossier & {
-        min-block-size: clamp(29rem, calc(18rem + 24svh), 37rem);
-        padding-block: calc(var(--nav-height) + var(--space-6))
-          clamp(2.75rem, calc(2rem + 2.2svh), 4rem);
-      }
-
+      .page-hero_wrap.is-dossier &,
       .page-hero_wrap.is-compact & {
-        justify-content: center;
-        min-block-size: clamp(18.5rem, calc(11.5rem + 12svh), 23rem);
-        padding-block: calc(var(--nav-height) + var(--space-4))
-          clamp(2rem, calc(1.5rem + 1.5svh), 3rem);
-      }
-
-      @media (width < 48rem) {
         min-block-size: auto;
-        justify-content: flex-end;
         padding-block: var(--space-5) var(--space-6);
-
-        .page-hero_wrap.is-dossier &,
-        .page-hero_wrap.is-compact & {
-          min-block-size: auto;
-          padding-block: var(--space-5) var(--space-6);
-        }
       }
     }
+  }
 
-    .page-hero_bg {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
+  .page-hero_bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
 
-    /* Directional WCAG AA scrim: guarantees >= 7:1 ink contrast while keeping trailing photography crisp */
-    .page-hero_scrim {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+  /* Directional WCAG AA scrim: guarantees >= 7:1 ink contrast while keeping trailing photography crisp */
+  .page-hero_scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        95deg,
+        color-mix(in oklch, var(--shadow-color) 94%, transparent) 0%,
+        color-mix(in oklch, var(--shadow-color) 86%, transparent) 44%,
+        color-mix(in oklch, var(--shadow-color) 44%, transparent) 68%,
+        color-mix(in oklch, var(--shadow-color) 22%, transparent) 100%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--shadow-color) 64%, transparent) 0%,
+        color-mix(in oklch, var(--shadow-color) 10%, transparent) 40%,
+        color-mix(in oklch, var(--shadow-color) 56%, transparent) 100%
+      );
+
+    [dir="rtl"] & {
       background:
         linear-gradient(
-          95deg,
+          265deg,
           color-mix(in oklch, var(--shadow-color) 94%, transparent) 0%,
           color-mix(in oklch, var(--shadow-color) 86%, transparent) 44%,
           color-mix(in oklch, var(--shadow-color) 44%, transparent) 68%,
@@ -265,190 +246,174 @@ const hasKickerRow = Boolean(kicker || pageNumber);
           color-mix(in oklch, var(--shadow-color) 10%, transparent) 40%,
           color-mix(in oklch, var(--shadow-color) 56%, transparent) 100%
         );
+    }
 
-      [dir="rtl"] & {
-        background:
-          linear-gradient(
-            265deg,
-            color-mix(in oklch, var(--shadow-color) 94%, transparent) 0%,
-            color-mix(in oklch, var(--shadow-color) 86%, transparent) 44%,
-            color-mix(in oklch, var(--shadow-color) 44%, transparent) 68%,
-            color-mix(in oklch, var(--shadow-color) 22%, transparent) 100%
-          ),
-          linear-gradient(
-            180deg,
-            color-mix(in oklch, var(--shadow-color) 64%, transparent) 0%,
-            color-mix(in oklch, var(--shadow-color) 10%, transparent) 40%,
-            color-mix(in oklch, var(--shadow-color) 56%, transparent) 100%
-          );
-      }
-
-      .page-hero_wrap.is-dossier & {
-        background:
-          linear-gradient(
-            90deg,
-            color-mix(in oklch, var(--shadow-color) 84%, transparent) 0%,
-            color-mix(in oklch, var(--shadow-color) 58%, transparent) 54%,
-            color-mix(in oklch, var(--shadow-color) 16%, transparent) 100%
-          ),
-          linear-gradient(
-            180deg,
-            color-mix(in oklch, var(--shadow-color) 52%, transparent) 0%,
-            color-mix(in oklch, var(--shadow-color) 12%, transparent) 34%,
-            color-mix(in oklch, var(--shadow-color) 72%, transparent) 70%,
-            color-mix(in oklch, var(--shadow-color) 92%, transparent) 100%
-          );
-      }
-
-      @media (width < 48rem) {
-        background: linear-gradient(
+    .page-hero_wrap.is-dossier & {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in oklch, var(--shadow-color) 84%, transparent) 0%,
+          color-mix(in oklch, var(--shadow-color) 58%, transparent) 54%,
+          color-mix(in oklch, var(--shadow-color) 16%, transparent) 100%
+        ),
+        linear-gradient(
           180deg,
-          color-mix(in oklch, var(--shadow-color) 72%, transparent) 0%,
-          color-mix(in oklch, var(--shadow-color) 84%, transparent) 55%,
-          color-mix(in oklch, var(--shadow-color) 94%, transparent) 100%
+          color-mix(in oklch, var(--shadow-color) 52%, transparent) 0%,
+          color-mix(in oklch, var(--shadow-color) 12%, transparent) 34%,
+          color-mix(in oklch, var(--shadow-color) 72%, transparent) 70%,
+          color-mix(in oklch, var(--shadow-color) 92%, transparent) 100%
         );
-      }
     }
 
-    .page-hero_inner {
-      inline-size: var(--site-width);
-      max-inline-size: var(--max-width-main);
-      margin-inline: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-5);
-      align-items: end;
-
-      .page-hero_wrap.has-inset-photo & {
-        @media (width >= 64rem) {
-          grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-          gap: var(--space-6);
-          align-items: center;
-        }
-      }
-    }
-
-    .page-hero_body {
-      min-inline-size: 0;
-      inline-size: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-4);
-    }
-
-    .page-hero_crumbs {
-      max-inline-size: 100%;
-    }
-
-    .page-hero_headline-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-      min-inline-size: 0;
-    }
-
-    .page-hero_kicker {
-      margin: 0;
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: var(--space-2);
-      font-family: var(--primary-family);
-      font-size: 0.8125rem;
-      font-weight: var(--primary-medium);
-      letter-spacing: var(--letter-spacing-normal);
-      line-height: 1.35;
-      color: var(--sahara-400);
-    }
-
-    .page-hero_index {
-      font-variant-numeric: tabular-nums;
-      font-weight: var(--primary-semibold);
-      color: color-mix(in oklch, var(--sahara-400) 78%, var(--light-100));
-    }
-
-    .page-hero_texture-defs {
-      position: absolute;
-      inline-size: 0;
-      block-size: 0;
-      pointer-events: none;
-    }
-
-    .page-hero_title {
-      margin: 0;
-      font-family: var(--primary-family);
-      font-size: clamp(2rem, calc(1.35rem + 2.2vw), 3.5rem);
-      font-weight: var(--primary-bold);
-      line-height: 1.04;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--light-100);
-      text-wrap: wrap;
-      overflow-wrap: break-word;
-      text-box: normal;
-
-      .page-hero_wrap.is-dossier & {
-        font-size: clamp(1.875rem, calc(1.25rem + 2vw), 3.125rem);
-        line-height: 1.06;
-      }
-
-      .page-hero_wrap.is-compact & {
-        font-size: clamp(1.75rem, calc(1.25rem + 1.5vw), 2.75rem);
-        line-height: 1.08;
-      }
-    }
-
-    .page-hero_title-textured {
-      display: inline-block;
-      color: var(--light-100);
-      filter: url("#page-hero-chalk-texture");
-    }
-
-    .page-hero_desc {
-      margin: 0;
-      padding-block-start: var(--space-1);
-      font-size: clamp(0.9375rem, calc(0.875rem + 0.22vw), 1.0625rem);
-      line-height: 1.62;
-      letter-spacing: 0.01em;
-      color: color-mix(in sRGB, var(--light-100) 86%, transparent);
-      max-inline-size: 58ch;
-      text-wrap: pretty;
-    }
-
-    .page-hero_actions {
-      padding-block-start: var(--space-2);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .page-hero_cta {
-      align-self: flex-start;
-      text-shadow: none;
-    }
-
-    .page-hero_inset {
-      margin: 0;
-      position: relative;
-      border-radius: var(--card-inner-radius);
-      border: var(--border-width) solid color-mix(in oklch, var(--light-100) 16%, transparent);
-      overflow: clip;
-      aspect-ratio: 16 / 9;
-      max-block-size: 13.5rem;
-      inline-size: 100%;
-
-      @media (width >= 64rem) {
-        aspect-ratio: var(--aspect-golden);
-        max-block-size: 15.5rem;
-      }
-    }
-
-    .page-hero_inset-img {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
+    @media (width < 48rem) {
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--shadow-color) 72%, transparent) 0%,
+        color-mix(in oklch, var(--shadow-color) 84%, transparent) 55%,
+        color-mix(in oklch, var(--shadow-color) 94%, transparent) 100%
+      );
     }
   }
+
+  .page-hero_inner {
+    inline-size: var(--site-width);
+    max-inline-size: var(--max-width-main);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: end;
+
+    .page-hero_wrap.has-inset-photo & {
+      @media (width >= 64rem) {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: center;
+      }
+    }
+  }
+
+  .page-hero_body {
+    min-inline-size: 0;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .page-hero_crumbs {
+    max-inline-size: 100%;
+  }
+
+  .page-hero_headline-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+
+  .page-hero_kicker {
+    margin: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-family: var(--primary-family);
+    font-size: 0.8125rem;
+    font-weight: var(--primary-medium);
+    letter-spacing: var(--letter-spacing-normal);
+    line-height: 1.35;
+    color: var(--sahara-400);
+  }
+
+  .page-hero_index {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--primary-semibold);
+    color: color-mix(in oklch, var(--sahara-400) 78%, var(--light-100));
+  }
+
+  .page-hero_texture-defs {
+    position: absolute;
+    inline-size: 0;
+    block-size: 0;
+    pointer-events: none;
+  }
+
+  .page-hero_title {
+    margin: 0;
+    font-family: var(--primary-family);
+    font-size: clamp(2rem, calc(1.35rem + 2.2vw), 3.5rem);
+    font-weight: var(--primary-bold);
+    line-height: 1.04;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--light-100);
+    text-wrap: wrap;
+    overflow-wrap: break-word;
+    text-box: normal;
+
+    .page-hero_wrap.is-dossier & {
+      font-size: clamp(1.875rem, calc(1.25rem + 2vw), 3.125rem);
+      line-height: 1.06;
+    }
+
+    .page-hero_wrap.is-compact & {
+      font-size: clamp(1.75rem, calc(1.25rem + 1.5vw), 2.75rem);
+      line-height: 1.08;
+    }
+  }
+
+  .page-hero_title-textured {
+    display: inline-block;
+    color: var(--light-100);
+    filter: url("#page-hero-chalk-texture");
+  }
+
+  .page-hero_desc {
+    margin: 0;
+    padding-block-start: var(--space-1);
+    font-size: clamp(0.9375rem, calc(0.875rem + 0.22vw), 1.0625rem);
+    line-height: 1.62;
+    letter-spacing: 0.01em;
+    color: color-mix(in sRGB, var(--light-100) 86%, transparent);
+    max-inline-size: 58ch;
+    text-wrap: pretty;
+  }
+
+  .page-hero_actions {
+    padding-block-start: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .page-hero_cta {
+    align-self: flex-start;
+    text-shadow: none;
+  }
+
+  .page-hero_inset {
+    margin: 0;
+    position: relative;
+    border-radius: var(--card-inner-radius);
+    border: var(--border-width) solid color-mix(in oklch, var(--light-100) 16%, transparent);
+    overflow: clip;
+    aspect-ratio: 16 / 9;
+    max-block-size: 13.5rem;
+    inline-size: 100%;
+
+    @media (width >= 64rem) {
+      aspect-ratio: var(--aspect-golden);
+      max-block-size: 15.5rem;
+    }
+  }
+
+  .page-hero_inset-img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
 </style>

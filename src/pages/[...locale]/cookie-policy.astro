@@ -11,9 +11,9 @@ import {
   formatLocaleDate,
   getLocaleStaticPaths,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema } from "@/utils/schema.ts";
@@ -104,11 +104,7 @@ const storageCategoryCards = [
     variant="compact"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <LegalDocument
       activePolicy="cookies"
       dossierCode="Storage dossier, 7 clauses"
@@ -126,10 +122,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-cookie-controls"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-cookie-controls">
             Your live consent settings
           </h3>
         </div>
@@ -141,27 +134,15 @@ const storageCategoryCards = [
         <div class="legal-doc_panel">
           <p class="text-style-small">
             <strong>Current browser status:</strong>{" "}
-            <output
-              aria-live="polite"
-              data-cookie-live-summary
-            >
+            <output aria-live="polite" data-cookie-live-summary>
               Checking saved browser storage preference.
             </output>
           </p>
           <ButtonWrapper>
-            <Button
-              data-open-cookie-settings
-              element="button"
-              type="button"
-            >
+            <Button data-open-cookie-settings element="button" type="button">
               Update cookie preferences
             </Button>
-            <Button
-              data-reset-cookie-consent
-              element="button"
-              emphasis="secondary"
-              type="button"
-            >
+            <Button data-reset-cookie-consent element="button" emphasis="secondary" type="button">
               Reset stored choice
             </Button>
           </ButtonWrapper>
@@ -175,10 +156,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">02</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-what-are-cookies"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-what-are-cookies">
             What cookies and browser storage are
           </h3>
         </div>
@@ -202,10 +180,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">03</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-storage-inventory"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-storage-inventory">
             Complete storage inventory
           </h3>
         </div>
@@ -227,10 +202,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">04</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-cookie-categories"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-cookie-categories">
             Storage categories we define
           </h3>
         </div>
@@ -238,10 +210,7 @@ const storageCategoryCards = [
           Our preference dialog separates essential site operation from optional features so you
           never have to accept tracking just to read route details.
         </p>
-        <DossierComparisonCards
-          cards={storageCategoryCards}
-          headingTag="h4"
-        />
+        <DossierComparisonCards cards={storageCategoryCards} headingTag="h4" />
       </section>
 
       <section
@@ -251,10 +220,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-third-party-services"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-third-party-services">
             External services and links
           </h3>
         </div>
@@ -285,10 +251,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">06</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-browser-controls"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-browser-controls">
             Browser controls and signals
           </h3>
         </div>
@@ -312,10 +275,7 @@ const storageCategoryCards = [
       >
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">07</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="heading-cookie-contact"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="heading-cookie-contact">
             Policy updates and contact
           </h3>
         </div>
@@ -332,12 +292,8 @@ const storageCategoryCards = [
             {BUSINESS_INFO.streetAddress}, {BUSINESS_INFO.postalCode} {BUSINESS_INFO.city},{" "}
             {BUSINESS_INFO.countryName}
           </span>
-          <span>
-            Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>
-          </span>
-          <span>
-            Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>
-          </span>
+          <span> Email: <a href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a> </span>
+          <span> Phone: <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a> </span>
         </address>
       </section>
     </LegalDocument>

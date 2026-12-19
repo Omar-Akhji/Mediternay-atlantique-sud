@@ -199,9 +199,7 @@ function renderSnakeCards(state: SnakeGridState): void {
     const toPose = getSlotPose(toSlot, metrics);
     const peak = Math.sin(u * Math.PI);
     const flightLift =
-      fromSlot === 1 ? 0.015 * peak
-      : fromSlot === 2 || fromSlot === 3 ? 0.01 * peak
-      : 0;
+      fromSlot === 1 ? 0.015 * peak : fromSlot === 2 || fromSlot === 3 ? 0.01 * peak : 0;
 
     const pose: SnakePose = {
       x: lerp(fromPose.x, toPose.x, u) * dirFactor,
@@ -303,10 +301,7 @@ export function bindSnakeInteractions(
           if (cardState !== "stacked" && cardState !== "queued") {
             return;
           }
-          const targetBeat =
-            idx <= 1 ? 0
-            : idx >= 4 ? 2
-            : 1;
+          const targetBeat = idx <= 1 ? 0 : idx >= 4 ? 2 : 1;
           scrollToSnakeBeat(state, targetBeat);
         },
         { signal },

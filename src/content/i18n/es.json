@@ -206,10 +206,7 @@
     "gatewaysLead": "Compara la logística de recogida en aeropuerto o ferry y las rutas privadas directas con salida desde Marrakech, Casablanca, Tánger y Fez.",
     "viewFleetTransfers": "Ver flota y traslados",
     "directPickupTag": "Recogida directa",
-    "circuitsCount": {
-      "one": "{count} Circuito",
-      "other": "{count} Circuitos"
-    },
+    "circuitsCount": { "one": "{count} Circuito", "other": "{count} Circuitos" },
     "fromCityTemplate": "Desde {city}",
     "cityRoutesTemplate": "Rutas {city}",
     "gatewayAlts": {
@@ -299,10 +296,7 @@
         "other": "Mostrando {count} guías urbanas"
       },
       "readTimeTemplate": "{minutes} min de lectura",
-      "landmarksCount": {
-        "one": "{count} lugar clave",
-        "other": "{count} lugares clave"
-      },
+      "landmarksCount": { "one": "{count} lugar clave", "other": "{count} lugares clave" },
       "labelBestTime": "Mejor época",
       "labelGettingThere": "Cómo moverse",
       "labelLocalNote": "Apunte local",
@@ -481,12 +475,7 @@
     "nightsCount": { "one": "{count} noche", "other": "{count} noches" }
   },
   "tripWizard": {
-    "stepLabels": [
-      "Regiones",
-      "Fechas y grupo",
-      "Estancia y ritmo",
-      "Contacto"
-    ],
+    "stepLabels": ["Regiones", "Fechas y grupo", "Estancia y ritmo", "Contacto"],
     "step1Legend": "¿Qué regiones deseas incluir en tu ruta?",
     "step2Legend": "Duración, tamaño del grupo y fechas",
     "step3Legend": "Categoría de alojamiento y prioridades",

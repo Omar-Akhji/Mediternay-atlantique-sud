@@ -36,26 +36,17 @@ const {
   >
     <div class="highlights-spread_index">
       <div class="highlights-spread_heading">
-        <span
-          aria-hidden="true"
-          class="highlights-spread_num"
-        >
+        <span aria-hidden="true" class="highlights-spread_num">
           {chapterNumber}
         </span>
-        <h3
-          class="highlights-spread_title text-style-h4"
-          id={`${idPrefix}-highlights-title`}
-        >
+        <h3 class="highlights-spread_title text-style-h4" id={`${idPrefix}-highlights-title`}>
           {title}
         </h3>
       </div>
       {note && <p class="highlights-spread_note">{note}</p>}
     </div>
 
-    <ol
-      class="highlights-spread_list"
-      role="list"
-    >
+    <ol class="highlights-spread_list" role="list">
       {items.map((item, idx) => (
         <li class="highlights-spread_row">
           <span class="highlights-spread_row-num">{String(idx + 1).padStart(2, "0")}</span>
@@ -67,98 +58,98 @@ const {
 )}
 
 <style is:global>
-  @layer components {
-    .highlights-spread_wrap {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--fib-md);
-      padding-top: var(--fib-lg);
-      border-top: var(--border-width) solid var(--border);
-    }
+@layer components {
+  .highlights-spread_wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fib-md);
+    padding-top: var(--fib-lg);
+    border-top: var(--border-width) solid var(--border);
+  }
 
-    .highlights-spread_index {
-      display: flex;
-      flex-direction: column;
-      gap: var(--fib-sm);
-    }
+  .highlights-spread_index {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fib-sm);
+  }
 
-    .highlights-spread_heading {
-      display: flex;
-      align-items: center;
-      gap: var(--fib-sm);
-    }
+  .highlights-spread_heading {
+    display: flex;
+    align-items: center;
+    gap: var(--fib-sm);
+  }
 
-    .highlights-spread_num {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--fib-sm);
-      font-family: var(--mono-family);
-      font-size: var(--h4);
-      font-weight: var(--h4-font-weight);
-      line-height: var(--h4-line-height);
-      font-variant-numeric: tabular-nums;
-      color: var(--text-2);
-      flex: none;
+  .highlights-spread_num {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fib-sm);
+    font-family: var(--mono-family);
+    font-size: var(--h4);
+    font-weight: var(--h4-font-weight);
+    line-height: var(--h4-line-height);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
+    flex: none;
 
-      &::after {
-        content: "";
-        inline-size: 0.375rem;
-        block-size: 0.375rem;
-        border-radius: var(--radius-round);
-        background-color: var(--gold);
-      }
-    }
-
-    .highlights-spread_title {
-      margin: 0;
-      color: var(--text);
-    }
-
-    .highlights-spread_note {
-      margin: 0;
-      font-size: var(--text-small);
-      line-height: var(--line-height-huge);
-      color: var(--text-2);
-    }
-
-    .highlights-spread_list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .highlights-spread_row {
-      display: grid;
-      grid-template-columns: 2.25rem minmax(0, 1fr);
-      gap: var(--fib-sm);
-      align-items: baseline;
-      padding-block: var(--fib-sm);
-      border-bottom: var(--border-width) solid var(--border);
-
-      &:first-child {
-        padding-top: 0;
-      }
-
-      &:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
-      }
-    }
-
-    .highlights-spread_row-num {
-      font-family: var(--mono-family);
-      font-size: 0.75rem;
-      font-weight: var(--primary-semibold);
-      font-variant-numeric: tabular-nums;
-      color: var(--gold);
-    }
-
-    .highlights-spread_row-text {
-      color: var(--text);
-      font-size: 0.9375rem;
-      line-height: var(--line-height-huge);
+    &::after {
+      content: "";
+      inline-size: 0.375rem;
+      block-size: 0.375rem;
+      border-radius: var(--radius-round);
+      background-color: var(--gold);
     }
   }
+
+  .highlights-spread_title {
+    margin: 0;
+    color: var(--text);
+  }
+
+  .highlights-spread_note {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: var(--line-height-huge);
+    color: var(--text-2);
+  }
+
+  .highlights-spread_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .highlights-spread_row {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: var(--fib-sm);
+    align-items: baseline;
+    padding-block: var(--fib-sm);
+    border-bottom: var(--border-width) solid var(--border);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .highlights-spread_row-num {
+    font-family: var(--mono-family);
+    font-size: 0.75rem;
+    font-weight: var(--primary-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+  }
+
+  .highlights-spread_row-text {
+    color: var(--text);
+    font-size: 0.9375rem;
+    line-height: var(--line-height-huge);
+  }
+}
 </style>

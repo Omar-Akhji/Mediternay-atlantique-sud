@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
@@ -18,12 +18,12 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import {
   DEFAULT_LOCALE,
-  SUPPORTED_LOCALES,
   formatMessage,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
+  SUPPORTED_LOCALES,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from "@/utils/schema.ts";
@@ -195,11 +195,7 @@ const schema = [
     variant="editorial"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="small"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="small" theme="light">
     <Grid large={2}>
       <ChecklistCard
         heading={`Top Private Routes Leaving ${gateway.city}`}
@@ -208,10 +204,7 @@ const schema = [
       />
       <ContentWrapper>
         <Eyebrow>Arrival &amp; Pickup Logistics</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h4"
-        >
+        <Heading tag="h2" variant="h4">
           Direct pickup from {gateway.city} ({gateway.airportCode})
         </Heading>
         <Paragraph>{gateway.logisticsNote}</Paragraph>
@@ -224,29 +217,17 @@ const schema = [
     </Grid>
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="none" theme="light">
     <Grid variant="golden">
       <ContentWrapper>
         <Eyebrow>Local Departure Advice</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
-          Planning road pacing out of {gateway.city}
-        </Heading>
+        <Heading tag="h2" variant="h3"> Planning road pacing out of {gateway.city} </Heading>
         {gatewayDetail.localBrief.map((paragraph) => (
           <Paragraph maxWidth={64}>{paragraph}</Paragraph>
         ))}
         <ButtonWrapper>
           {gatewayDetail.destinationLinks.map((link) => (
-            <Button
-              emphasis="secondary"
-              href={localizePath(`/destinations/${link.slug}`, locale)}
-            >
+            <Button emphasis="secondary" href={localizePath(`/destinations/${link.slug}`, locale)}>
               {link.label}
             </Button>
           ))}
@@ -260,11 +241,7 @@ const schema = [
     </Grid>
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="none"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="none" theme="light">
     <ContentWrapper>
       <Eyebrow>Custom Departures</Eyebrow>
       <Heading tag="h2">Private itineraries departing {gateway.city}</Heading>
@@ -279,11 +256,7 @@ const schema = [
     />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
       <Eyebrow>{gateway.city} Planning FAQ</Eyebrow>
       <Heading tag="h2">Common questions about starting in {gateway.city}</Heading>

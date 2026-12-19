@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import BookingSection from "@/components/content/BookingSection.astro";
 import ExcursionProgram from "@/components/content/ExcursionProgram.astro";
@@ -24,10 +24,10 @@ import {
   DEFAULT_LOCALE,
   formatLocalePrice,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
   SUPPORTED_LOCALES,
-  type Locale,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -150,11 +150,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
   {schema}
   title={pageTabTitle}
 >
-  <link
-    href="https://maps.google.com"
-    rel="dns-prefetch"
-    slot="head"
-  />
+  <link href="https://maps.google.com" rel="dns-prefetch" slot="head" />
 
   <PageHero
     {breadcrumbs}
@@ -169,11 +165,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
     variant="dossier"
   />
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <TripDossier
       dossierCode={`Excursion log ${String(excursion.data.order).padStart(2, "0")} · ${formatLocalePrice(excursion.data.priceEur, locale)}`}
       dossierTitle={excursion.data.location}
@@ -181,25 +173,16 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
     >
       <TripMetricsGrid metrics={excursionMetrics} />
 
-      <section
-        aria-labelledby="overview-heading"
-        class="trip-dossier_chapter-first"
-        id="overview"
-      >
+      <section aria-labelledby="overview-heading" class="trip-dossier_chapter-first" id="overview">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">01</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="overview-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
             Excursion brief
           </h3>
         </div>
 
         <RichText maxWidth={78}>
-          {excursion.data.overview.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
+          {excursion.data.overview.map((paragraph) => <p>{paragraph}</p>)}
         </RichText>
 
         <p class="trip-dossier_chapter-lead">
@@ -207,14 +190,8 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
           {excursion.data.priceNote}
         </p>
 
-        <ul
-          aria-label="Ideal traveler profiles"
-          class="trip-dossier_tags"
-          role="list"
-        >
-          {touristTypes.map((profile) => (
-            <li class="trip-dossier_tag">{profile}</li>
-          ))}
+        <ul aria-label="Ideal traveler profiles" class="trip-dossier_tags" role="list">
+          {touristTypes.map((profile) => <li class="trip-dossier_tag">{profile}</li>)}
         </ul>
       </section>
 
@@ -227,10 +204,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
         title="Day trip highlights"
       />
 
-      <div
-        class="trip-dossier_chapter"
-        id="day-plan"
-      >
+      <div class="trip-dossier_chapter" id="day-plan">
         <ExcursionProgram
           chapterNumber="03"
           lead={`${excursion.data.durationLabel} door to door, pickup ${excursion.data.pickupLabel.toLowerCase()}.`}
@@ -254,26 +228,16 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
         />
       </section>
 
-      <section
-        aria-labelledby="excursion-faq-heading"
-        class="trip-dossier_chapter"
-        id="faq"
-      >
+      <section aria-labelledby="excursion-faq-heading" class="trip-dossier_chapter" id="faq">
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
-          <h3
-            class="trip-dossier_chapter-title text-style-h4"
-            id="excursion-faq-heading"
-          >
+          <h3 class="trip-dossier_chapter-title text-style-h4" id="excursion-faq-heading">
             Common excursion questions
           </h3>
         </div>
         <Accordion openFirst={true}>
           {excursion.data.faqs.map((faq) => (
-            <AccordionItem
-              heading={faq.question}
-              headingTag="h4"
-            >
+            <AccordionItem heading={faq.question} headingTag="h4">
               <Paragraph>{faq.answer}</Paragraph>
             </AccordionItem>
           ))}
@@ -289,30 +253,14 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
     </TripDossier>
   </Section>
 
-  <Section
-    id="booking"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
-    <BookingSection
-      destination={excursion.data.title}
-      {locale}
-    />
+  <Section id="booking" paddingBottom="medium" paddingTop="medium" theme="dark">
+    <BookingSection destination={excursion.data.title} {locale} />
   </Section>
 
-  <Section
-    id="corridor"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section id="corridor" paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
       <Eyebrow>Day Trip Route</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h4"
-      >
+      <Heading tag="h2" variant="h4">
         Driving corridor from {excursion.data.departureCity}
       </Heading>
     </ContentWrapper>
@@ -323,18 +271,10 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
     />
   </Section>
 
-  <Section
-    id="more-trips"
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section id="more-trips" paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper data-stagger="creative-slide-right">
       <Eyebrow>{t.pages.detail.moreEscapesEyebrow}</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h4"
-      >
+      <Heading tag="h2" variant="h4">
         {t.pages.detail.moreEscapesHeading}
       </Heading>
     </ContentWrapper>

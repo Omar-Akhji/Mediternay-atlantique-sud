@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import Button from "@/components/Button.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
@@ -17,11 +17,11 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import {
   DEFAULT_LOCALE,
-  SUPPORTED_LOCALES,
   getTranslations,
+  type Locale,
   localizePath,
   resolveLocale,
-  type Locale,
+  SUPPORTED_LOCALES,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -142,31 +142,18 @@ const quickFacts = [
     variant="dossier"
   />
 
-  <Section
-    paddingBottom="small"
-    paddingTop="small"
-    theme="dark"
-  >
+  <Section paddingBottom="small" paddingTop="small" theme="dark">
     <TripMetricsGrid metrics={quickFacts} />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper>
       <Eyebrow>Regional Overview</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
+      <Heading tag="h2" variant="h3">
         {destination.data.name}
       </Heading>
       <RichText maxWidth={78}>
-        {destination.data.overview.map((paragraph) => (
-          <p>{paragraph}</p>
-        ))}
+        {destination.data.overview.map((paragraph) => <p>{paragraph}</p>)}
       </RichText>
     </ContentWrapper>
     <ChecklistCard
@@ -175,20 +162,11 @@ const quickFacts = [
     />
   </Section>
 
-  <Section
-    paddingBottom="medium"
-    paddingTop="medium"
-    theme="dark"
-  >
+  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <Grid variant="golden">
       <ContentWrapper>
         <Eyebrow>Climate &amp; Timing</Eyebrow>
-        <Heading
-          tag="h2"
-          variant="h3"
-        >
-          When to visit {destination.data.name}
-        </Heading>
+        <Heading tag="h2" variant="h3"> When to visit {destination.data.name} </Heading>
         <InfoTable
           caption={`Seasonal travel guide for ${destination.data.name}`}
           headers={["Season", "Typical Conditions", "Best Experiences"]}
@@ -203,19 +181,10 @@ const quickFacts = [
     </Grid>
   </Section>
 
-  <Section
-    paddingBottom="small"
-    paddingTop="medium"
-    theme="light"
-  >
+  <Section paddingBottom="small" paddingTop="medium" theme="light">
     <ContentWrapper>
       <Eyebrow>Private Circuits</Eyebrow>
-      <Heading
-        tag="h2"
-        variant="h3"
-      >
-        Tours featuring {destination.data.name}
-      </Heading>
+      <Heading tag="h2" variant="h3"> Tours featuring {destination.data.name} </Heading>
     </ContentWrapper>
     <TourFilter
       basePath={localizePath("/tours", locale)}
@@ -229,16 +198,10 @@ const quickFacts = [
       <Button href={localizePath(`/tours/from/${primaryGateway.slug}`, locale)}>
         {primaryGateway.label}
       </Button>
-      <Button
-        emphasis="secondary"
-        href={localizePath("/transfers", locale)}
-      >
+      <Button emphasis="secondary" href={localizePath("/transfers", locale)}>
         {t.nav.transfers}
       </Button>
-      <Button
-        emphasis="secondary"
-        href={localizePath("/faq", locale)}
-      >
+      <Button emphasis="secondary" href={localizePath("/faq", locale)}>
         {t.pages.detail.faq}
       </Button>
     </ButtonWrapper>
