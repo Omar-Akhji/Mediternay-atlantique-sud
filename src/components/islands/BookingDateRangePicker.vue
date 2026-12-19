@@ -415,15 +415,51 @@ defineExpose({
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
-                  class="date-picker_field-icon"
-                  viewBox="0 0 20 20"
+                  class="date-picker_field-icon solar solar-calendar-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.6"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M5 17V4h7v13M3 17h14M12 8h3v9M8 7.5h1M8 10.5h1" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
+                    />
+                    <path d="M7 3.78496V2.25" />
+                    <path d="M17 3.78496V2.25" />
+                    <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 12.75H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 12.75H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 12.75H7.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 16.7734H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 16.7734H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 16.7734H7.0001"
+                    />
+                  </g>
                 </svg>
                 <span>{{ formattedDraftStart }}</span>
               </span>
@@ -439,15 +475,51 @@ defineExpose({
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
-                  class="date-picker_field-icon"
-                  viewBox="0 0 20 20"
+                  class="date-picker_field-icon solar solar-calendar-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.6"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M5 17V4h10v13M3 17h14M9 17v-3h2v3M8 7.5h4M8 10.5h4" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
+                    />
+                    <path d="M7 3.78496V2.25" />
+                    <path d="M17 3.78496V2.25" />
+                    <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 12.75H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 12.75H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 12.75H7.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 16.7734H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 16.7734H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 16.7734H7.0001"
+                    />
+                  </g>
                 </svg>
                 <span>{{ formattedDraftEnd }}</span>
               </span>
@@ -487,14 +559,15 @@ defineExpose({
               >
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 20 20"
+                  class="solar solar-alt-arrow-left-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M12.5 5L7.5 10l5 5" />
+                  <path d="M15 5L13 7.33333M15 19L9 12L10.5 10.25" />
                 </svg>
               </button>
               <span
@@ -514,14 +587,15 @@ defineExpose({
               >
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 20 20"
+                  class="solar solar-alt-arrow-right-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M7.5 5l5 5-5 5" />
+                  <path d="M9 5L11 7.33333M9 19L15 12L13.5 10.25" />
                 </svg>
               </button>
               <span
@@ -603,14 +677,15 @@ defineExpose({
                 >
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 20 20"
+                    class="solar solar-alt-arrow-left-broken"
+                    viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <path d="M12.5 5L7.5 10l5 5" />
+                    <path d="M15 5L13 7.33333M15 19L9 12L10.5 10.25" />
                   </svg>
                 </button>
                 <button
@@ -621,14 +696,15 @@ defineExpose({
                 >
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 20 20"
+                    class="solar solar-alt-arrow-right-broken"
+                    viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2"
+                    stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                   >
-                    <path d="M7.5 5l5 5-5 5" />
+                    <path d="M9 5L11 7.33333M9 19L15 12L13.5 10.25" />
                   </svg>
                 </button>
               </div>
@@ -678,15 +754,51 @@ defineExpose({
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
-                  class="date-picker_field-icon"
-                  viewBox="0 0 20 20"
+                  class="date-picker_field-icon solar solar-calendar-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.6"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M5 17V4h7v13M3 17h14M12 8h3v9M8 7.5h1M8 10.5h1" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
+                    />
+                    <path d="M7 3.78496V2.25" />
+                    <path d="M17 3.78496V2.25" />
+                    <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 12.75H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 12.75H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 12.75H7.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 16.7734H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 16.7734H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 16.7734H7.0001"
+                    />
+                  </g>
                 </svg>
                 <span>{{ formattedDraftStart }}</span>
               </span>
@@ -702,15 +814,51 @@ defineExpose({
               <span class="date-picker_field-content">
                 <svg
                   aria-hidden="true"
-                  class="date-picker_field-icon"
-                  viewBox="0 0 20 20"
+                  class="date-picker_field-icon solar solar-calendar-broken"
+                  viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.6"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M5 17V4h10v13M3 17h14M9 17v-3h2v3M8 7.5h4M8 10.5h4" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V11.75C2 7.97876 2 6.09315 3.17157 4.92157C4.34315 3.75 6.22876 3.75 10 3.75H14C17.7712 3.75 19.6569 3.75 20.8284 4.92157C22 6.09315 22 7.97876 22 11.75V13.75C22 17.5212 22 19.4069 20.8284 20.5784C20.1752 21.2316 19.3001 21.5206 18 21.6485"
+                    />
+                    <path d="M7 3.78496V2.25" />
+                    <path d="M17 3.78496V2.25" />
+                    <path d="M21.965 8.75H16.6249H10.7499M5.87488 8.75H2.03485" />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 12.75H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 12.75H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 12.75H7.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M17 16.7734H17.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M12 16.7734H12.0001"
+                    />
+                    <path
+                      stroke-linejoin="round"
+                      d="M7 16.7734H7.0001"
+                    />
+                  </g>
                 </svg>
                 <span>{{ formattedDraftEnd }}</span>
               </span>
@@ -847,7 +995,7 @@ defineExpose({
     max-inline-size: calc(100% - 1rem);
     max-block-size: min(88dvh, 41.5rem);
     border: var(--card-border);
-    border-radius: clamp(1.25rem, calc(1rem + 2vw), 1.75rem);
+    border-radius: var(--card-radius);
     background-color: var(--light-100);
     color: var(--dark-900);
     box-shadow: 0 1.25rem 3.5rem color-mix(in oklch, var(--dark-900) 28%, transparent);

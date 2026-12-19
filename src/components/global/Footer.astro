@@ -126,9 +126,9 @@ const primaryFooterGroups = [
       <div class="footer_card">
         <div class="footer_inner">
           <div class="footer_grid">
-            <!-- Column 1: Brand Card -->
+            <!-- Column 1: Brand Group -->
             <div class="footer_brand-col">
-              <div class="footer_brand-card">
+              <div class="footer_brand-content">
                 <p class="footer_tagline text-style-small">
                   {t.site.tagline}. {t.footer.taglinePrefix}
                 </p>
@@ -471,7 +471,7 @@ const primaryFooterGroups = [
       pointer-events: none;
       user-select: none;
       color: var(--sahara-400);
-      opacity: calc(var(--_stack) * 0.4);
+      opacity: var(--_stack);
     }
 
     .footer_pre-cta {
@@ -557,7 +557,7 @@ const primaryFooterGroups = [
       }
     }
 
-    /* Column 1: Elevated Brand Card */
+    /* Column 1: Brand Group */
     .footer_brand-col {
       display: flex;
       flex-direction: column;
@@ -565,25 +565,13 @@ const primaryFooterGroups = [
       align-items: flex-start;
     }
 
-    .footer_brand-card {
+    .footer_brand-content {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      padding: var(--card-padding);
-      border-radius: var(--card-radius);
-      background-color: var(--dark-800);
-      border: var(--card-border);
+      padding: 1rem;
+      border: var(--border-width) solid var(--border);
       align-self: start;
-      transition:
-        border-color var(--hover-duration) var(--ease-snappy),
-        background-color var(--hover-duration) var(--ease-snappy);
-
-      @media (hover: hover) {
-        &:hover {
-          border-color: var(--card-border-hover);
-          background-color: color-mix(in sRGB, var(--dark-700) 55%, var(--dark-800));
-        }
-      }
     }
 
     .footer_tagline {

@@ -465,21 +465,19 @@ function resetFilters() {
       width: 0.5rem;
       height: 1rem;
       background-color: var(--background);
-      border: var(--card-border);
+      border: 0;
       transform: translateY(-50%);
       pointer-events: none;
     }
 
     &::before {
       inset-inline-start: 0;
-      border-inline-start: 0;
       border-radius: 0 var(--radius-round) var(--radius-round) 0;
       box-shadow: -0.1875rem 0 0 0 var(--background);
     }
 
     &::after {
       inset-inline-end: 0;
-      border-inline-end: 0;
       border-radius: var(--radius-round) 0 0 var(--radius-round);
       box-shadow: 0.1875rem 0 0 0 var(--background);
     }

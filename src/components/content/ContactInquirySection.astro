@@ -636,7 +636,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
         inline-size: 0.625rem;
         block-size: 1.25rem;
         background-color: var(--_shell-bg);
-        border: var(--_frame-border);
+        border: 0;
         transform: translateY(-50%);
         pointer-events: none;
 
@@ -685,16 +685,12 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
 
         &::before {
           inset-block: calc(var(--_frame-border-width) * -1) auto;
-          border: var(--_frame-border);
-          border-block-start: 0;
           border-radius: 0 0 var(--radius-round) var(--radius-round);
           box-shadow: 0 -0.1875rem 0 0 var(--_shell-bg);
         }
 
         &::after {
           inset-block: auto calc(var(--_frame-border-width) * -1);
-          border: var(--_frame-border);
-          border-block-end: 0;
           border-radius: var(--radius-round) var(--radius-round) 0 0;
           box-shadow: 0 0.1875rem 0 0 var(--_shell-bg);
         }

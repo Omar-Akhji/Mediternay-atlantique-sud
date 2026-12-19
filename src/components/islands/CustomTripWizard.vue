@@ -599,12 +599,16 @@ async function copyBlueprint() {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
+                      class="solar solar-minus-circle-broken"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke-linecap="round"
                     >
-                      <path d="M5 12h14" />
+                      <path d="M15 12H9" />
+                      <path
+                        d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+                      />
                     </svg>
                   </button>
 
@@ -627,12 +631,16 @@ async function copyBlueprint() {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
+                      class="solar solar-add-circle-broken"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke-linecap="round"
                     >
-                      <path d="M12 5v14M5 12h14" />
+                      <path d="M15 12H12M12 12H9M12 12V9M12 12V15" />
+                      <path
+                        d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -660,12 +668,16 @@ async function copyBlueprint() {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
+                      class="solar solar-minus-circle-broken"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke-linecap="round"
                     >
-                      <path d="M5 12h14" />
+                      <path d="M15 12H9" />
+                      <path
+                        d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+                      />
                     </svg>
                   </button>
 
@@ -691,12 +703,16 @@ async function copyBlueprint() {
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
+                      class="solar solar-add-circle-broken"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="1.8"
+                      stroke-width="1.5"
                       stroke-linecap="round"
                     >
-                      <path d="M12 5v14M5 12h14" />
+                      <path d="M15 12H12M12 12H9M12 12V9M12 12V15" />
+                      <path
+                        d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7"
+                      />
                     </svg>
                   </button>
                 </div>
@@ -938,14 +954,15 @@ async function copyBlueprint() {
             >
               <svg
                 aria-hidden="true"
+                class="solar solar-alt-arrow-left-broken"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
+                stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path d="M19 12H5M11 6l-6 6 6 6" />
+                <path d="M15 5L13 7.33333M15 19L9 12L10.5 10.25" />
               </svg>
               <span>{{ copy.backLabel }}</span>
             </button>

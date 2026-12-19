@@ -1,5 +1,9 @@
 ---
+import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
+
+import arrowDownIcon from "@/assets/icons/arrow.svg";
+import arrowUpIcon from "@/assets/icons/arrow-up.svg";
 
 import {
   LOCALE_META,
@@ -54,22 +58,16 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
         class="lang-switcher_trigger"
       >
         <span class="lang-switcher_code">{LOCALE_META[activeLocale].code}</span>
-        <svg
-          aria-hidden="true"
-          class="lang-switcher_chevron"
-          fill="none"
-          height="12"
-          viewBox="0 0 12 12"
-          width="12"
-        >
-          <path
-            d="M3 4.5L6 7.5L9 4.5"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="1.5"
-          />
-        </svg>
+        <Icon
+          class="lang-switcher_chevron lang-switcher_chevron-down"
+          src={arrowDownIcon}
+          variant="small"
+        />
+        <Icon
+          class="lang-switcher_chevron lang-switcher_chevron-up"
+          src={arrowUpIcon}
+          variant="small"
+        />
       </summary>
       <ul
         class="lang-switcher_menu"
@@ -142,17 +140,21 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
       flex: none;
     }
 
-    .lang-switcher_chevron {
+    .lang-switcher_chevron-up {
+      display: none;
+    }
+
+    .lang-switcher_details[open] .lang-switcher_chevron-down {
+      display: none;
+    }
+
+    .lang-switcher_details[open] .lang-switcher_chevron-up {
+      display: block;
       flex: none;
-      transition: transform 180ms var(--ease-snappy);
     }
 
     .lang-switcher_details {
       position: relative;
-
-      &[open] .lang-switcher_chevron {
-        transform: rotate(180deg);
-      }
     }
 
     .lang-switcher_trigger {

@@ -3,6 +3,7 @@ import Icon from "@/components/media/Icon.astro";
 import type { HTMLAttributes } from "astro/types";
 
 import checkIcon from "@/assets/icons/check.svg";
+import closeIcon from "@/assets/icons/close.svg";
 import { resolveLocale, type Locale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -135,33 +136,10 @@ const hasTable = included.length > 0 || excluded.length > 0;
                   >
                     {excluded.map((item) => (
                       <li class="trip-folio_item">
-                        <svg
-                          aria-hidden="true"
-                          class="trip-folio_close solar solar-close-broken"
-                          fill="none"
-                          focusable="false"
-                          height="24"
-                          stroke-width="1.5"
-                          viewBox="0 0 24 24"
-                          width="24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M19.0068 5L15.5068 8.5"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                          />
-                          <path
-                            d="M12.0068 12L5.00684 19"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                          />
-                          <path
-                            d="M19 19L5 5"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                          />
-                        </svg>
+                        <Icon
+                          class="trip-folio_close"                           src={closeIcon}
+                          variant="small"
+                        />
                         <span class="trip-folio_text is-muted">{item}</span>
                       </li>
                     ))}
