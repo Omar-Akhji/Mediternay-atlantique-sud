@@ -1,5 +1,5 @@
 {
-  "title": "Essaouira Atlantic Harbor, Ramparts & Argan Road Day Trip",
+  "title": "Essaouira day trip: harbor, ramparts, and argan road",
   "departureCity": "Marrakech",
   "location": "Essaouira, Atlantic Coast",
   "durationLabel": "About 11 hours",
@@ -9,23 +9,23 @@
   "elevationLabel": "Atlantic coast, sea level",
   "priceEur": 35,
   "priceNote": "Includes hotel or medina-gate pickup in Marrakech, air-conditioned round-trip transport, and an optional stop at a local women's argan cooperative. Seafood lunch and museum entries are paid directly on site.",
-  "summary": "Leave Marrakech's inland heat for Atlantic trade winds in Essaouira: pause along the argan forest road, eat grilled fish beside the blue wooden trawlers, and walk the 18th-century Skala ramparts.",
+  "summary": "Travel 190 km west from Marrakech to Essaouira. Stop at an argan cooperative if you like, try grilled fish at the port, and walk the 18th-century Skala ramparts.",
   "heroImage": "../../assets/images/dest-essaouira-medina.webp",
   "heroAlt": "Blue wooden fishing boats moored beside Essaouira's stone Atlantic ramparts",
   "highlights": [
-    "Drive straight west across the Haouz plains and endemic argan tree groves to the ocean",
+    "Drive west across the Haouz plains and argan groves to the coast",
     "Optional visit to a local women's cooperative pressing culinary and cosmetic argan oil",
-    "Browse the active fishing harbor packed with bright blue wooden boats and seabirds",
+    "Visit the working harbor, with its blue wooden boats and seabirds",
     "Eat fresh sardines, sea bream, or calamari grilled to order beside the port stalls",
-    "Walk the 18th-century Skala de la Ville bronze cannons and wide, calm medina streets",
+    "See the 18th-century bronze cannons at Skala de la Ville and walk the medina streets",
     "Free afternoon time along the long sandy bay before returning to Marrakech"
   ],
   "routeStops": ["Marrakech", "Chichaoua", "Essaouira"],
   "order": 2,
   "overview": [
-    "When Marrakech crosses 35 C in summer, Essaouira sits ten degrees cooler under steady Atlantic trade winds. The straight 190 km highway west passes wheat fields near Chichaoua before entering Morocco's endemic argan forest belt, where small women's cooperatives still crack kernels by hand.",
-    "Essaouira's compact walled medina feels completely different from Marrakech or Fes. Wide straight avenues laid out in the 1760s lead easily from the carpentry workshops under the Skala ramparts down to a noisy, working fishing port where trawlers unload crates of silver sardines each morning.",
-    "You have roughly four and a half hours on the ground with no fixed group script: grill lunch by the pier, climb the ocean-facing gun deck, browse thuya-wood studios and small galleries, or walk barefoot along the windswept crescent beach before heading inland at 16:00."
+    "In summer, when Marrakech can reach 35°C, Essaouira is about ten degrees cooler under the Atlantic trade winds. The 190 km drive west passes wheat fields near Chichaoua and enters Morocco's argan forest belt. Some women's cooperatives there still crack kernels by hand.",
+    "Essaouira's walled medina has wide, straight streets laid out in the 1760s. Walk from the carpentry workshops under the Skala ramparts to the working fishing port, where trawlers unload crates of sardines each morning.",
+    "You have about four and a half hours in Essaouira. Have lunch by the pier, visit the ocean-facing gun deck, browse thuya-wood studios and galleries, or walk along the crescent beach before leaving at 16:00."
   ],
   "program": [
     {
@@ -44,7 +44,7 @@
       "time": "10:15 to 10:45",
       "location": "Argan forest belt outside Essaouira",
       "title": "Women's argan oil cooperative stop",
-      "description": "Optional half-hour stop to see traditional stone-mill pressing of culinary amlou and cosmetic oil, with zero obligation to buy."
+      "description": "Optional half-hour stop to see how the cooperative presses culinary amlou and cosmetic oil. No purchase is required."
     },
     {
       "time": "11:45 to 13:30",
@@ -56,19 +56,19 @@
       "time": "13:30 to 15:00",
       "location": "Skala de la Ville & medina lanes",
       "title": "Ramparts, cannons, and woodcraft alleys",
-      "description": "Walk the sea-facing ramparts lined with 18th-century brass cannons and wander the open, low-pressure souks filled with thuya woodwork and art shops."
+      "description": "Walk the sea-facing ramparts and their 18th-century brass cannons, then browse the souks, thuya woodwork shops, and galleries."
     },
     {
       "time": "15:00 to 16:00",
       "location": "Essaouira crescent beach",
       "title": "Beachfront walk or mint tea",
-      "description": "Watch kitesurfers ride the afternoon swell along the wide bay or sit at a seafront cafe before meeting your driver."
+      "description": "Watch kitesurfers in the wide bay or sit at a seafront cafe before meeting your driver."
     },
     {
       "time": "16:00 to 19:00",
       "location": "Essaouira to Marrakech",
       "title": "Return drive to Marrakech",
-      "description": "Head back east as afternoon light softens across the argan hills, returning to your Marrakech hotel around 19:00."
+      "description": "Drive east through the argan hills and return to your Marrakech hotel around 19:00."
     }
   ],
   "included": [
@@ -83,7 +83,7 @@
     "Personal shopping and driver gratuity"
   ],
   "goodToKnow": [
-    "Pack a light windbreaker even in July or August; Essaouira is called the Wind City for a reason.",
+    "Pack a light windbreaker, even in July or August. Atlantic winds can make the evenings cool.",
     "You do not need a guide inside Essaouira's medina; streets form a simple grid and shopkeepers are relaxed.",
     "If you want to skip the argan stop to add thirty extra minutes at the coast, simply tell your driver in the morning.",
     "Bring cash in Moroccan Dirhams for the harbor fish stalls and small artisan workshops."
@@ -99,15 +99,15 @@
     },
     {
       "question": "Are the goats climbing argan trees along the road real?",
-      "answer": "Goats genuinely climb argan trees to eat the bitter fruit when forage is scarce, though some roadside stops near tourist routes stage goats on platforms for tips. We prioritize working cooperatives over roadside photo traps."
+      "answer": "Goats climb argan trees to eat the fruit when forage is scarce. Some roadside stops stage goats on platforms for tips, so we visit working cooperatives instead."
     },
     {
       "question": "Do we need to hire a local guide once we arrive?",
-      "answer": "No. Essaouira's medina is small, flat, and laid out on clear straight streets, so almost all visitors walk it comfortably on their own."
+      "answer": "No. Essaouira's medina is small, flat, and laid out on straight streets, so you can explore it on foot."
     },
     {
       "question": "Is Essaouira worth the drive for just one day?",
-      "answer": "Yes, especially if you want ocean air, fresh seafood, and a quieter medina pace without moving hotels. If you prefer staying overnight by the water, we also run private one-way transfers."
+      "answer": "A day trip lets you visit the harbor, ramparts, and beach without changing hotels. If you prefer to stay overnight, we also offer private one-way transfers."
     }
   ]
 }

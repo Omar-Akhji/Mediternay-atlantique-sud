@@ -1,24 +1,24 @@
 {
-  "name": "Marrakech & The High Atlas",
+  "name": "Marrakech and the High Atlas",
   "regionKey": "Marrakech & High Atlas",
-  "tagline": "Ochre palace gardens, culinary rooftops & Berber mountain valleys",
-  "summary": "South of Marrakech's terracotta medina walls rise the snow-dusted peaks of Jebel Toubkal. Pairing the city with the nearby High Atlas valleys combines restored riads, gardens, Amazigh villages, and regional cooking.",
+  "tagline": "Marrakech, Atlas villages, and gardens",
+  "summary": "Marrakech's terracotta medina sits below the High Atlas peaks, including Jebel Toubkal. Nearby valleys have Amazigh villages, restored riads, gardens, and regional food.",
   "bestSeason": "Year-round (peak: March to May & October to November)",
   "idealDuration": "3 to 5 days",
   "nearestAirports": "Marrakech Menara International Airport (RAK)",
   "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
   "heroAlt": "Marrakech riad courtyard terrace overlooking terracotta roofs and High Atlas mountains",
   "highlights": [
-    "Architectural walk through Bahia Palace, Ben Youssef Madrasa & historic riads",
-    "Jardin Majorelle, YSL Museum & quiet Palmeraie or Agafay desert sunset dinners",
-    "Private Amazigh lunch & ridge walks in Imlil, Ouirgane & Ourika High Atlas valleys",
-    "Hands-on Moroccan cooking classes with medina market spice sourcing",
-    "Traditional beldi hammam & rooftop sunset dining"
+    "Visit Bahia Palace, Ben Youssef Madrasa, and historic riads",
+    "See Jardin Majorelle and the YSL Museum, or have dinner at sunset in the Palmeraie or Agafay",
+    "Have a private lunch with an Amazigh host and walk the ridges near Imlil, Ouirgane, or Ourika",
+    "Take a Moroccan cooking class with spices from a medina market",
+    "Visit a traditional beldi hammam or have dinner on a rooftop at sunset"
   ],
   "touristTypes": [
-    "Luxury & Design Travelers",
-    "Gastronomy & Wellness Seekers",
-    "Families & Honeymooners"
+    "Luxury and design",
+    "Food and wellness",
+    "Families and couples"
   ],
   "seasonalGuide": [
     {
@@ -39,12 +39,12 @@
   ],
   "localTips": [
     "Split your stay between 2 or 3 nights in a quiet medina riad and 1 or 2 nights in a High Atlas lodge like Ouirgane or Imlil.",
-    "Book popular Marrakech restaurants and YSL/Majorelle timed entries 2 to 3 weeks ahead. Our desk handles every reservation.",
+    "Book popular Marrakech restaurants and timed YSL/Majorelle entries 2 to 3 weeks ahead. Our team can handle the reservations.",
     "Use Marrakech as your base for both Sahara trips and Atlantic coastal drives."
   ],
   "order": 4,
   "overview": [
-    "Known as the Ochre City for its rammed-earth walls, Marrakech pairs old craft souks with contemporary museums, botanical gardens, and traditional hammams.",
-    "Less than 75 minutes south of the medina, city traffic gives way to walnut groves, earthen villages, and cedar ridges in the High Atlas Mountains. Hiking with a local Amazigh guide in Imlil or eating slow-cooked lamb tagine overlooking the Ouirgane valley balances the pace of the city."
+    "Marrakech gets its Ochre City nickname from its rammed-earth walls. The city has craft souks, contemporary museums, botanical gardens, and traditional hammams.",
+    "Less than 75 minutes south of the medina, walnut groves and earthen villages lead into the High Atlas. You can hike near Imlil with a local Amazigh guide or have lamb tagine overlooking the Ouirgane Valley."
   ]
 }

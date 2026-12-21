@@ -148,7 +148,7 @@ const quickFacts = [
 
   <Section paddingBottom="medium" paddingTop="medium" theme="light">
     <ContentWrapper>
-      <Eyebrow>Regional Overview</Eyebrow>
+      <Eyebrow>About this region</Eyebrow>
       <Heading tag="h2" variant="h3">
         {destination.data.name}
       </Heading>
@@ -157,7 +157,7 @@ const quickFacts = [
       </RichText>
     </ContentWrapper>
     <ChecklistCard
-      heading={`Highlights in ${destination.data.name}`}
+      heading={`${destination.data.name}: places to see`}
       items={destination.data.highlights}
     />
   </Section>
@@ -165,26 +165,22 @@ const quickFacts = [
   <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <Grid variant="golden">
       <ContentWrapper>
-        <Eyebrow>Climate &amp; Timing</Eyebrow>
+        <Eyebrow>Weather and seasons</Eyebrow>
         <Heading tag="h2" variant="h3"> When to visit {destination.data.name} </Heading>
         <InfoTable
           caption={`Seasonal travel guide for ${destination.data.name}`}
-          headers={["Season", "Typical Conditions", "Best Experiences"]}
+          headers={["Season", "Weather", "Good for"]}
           rows={destination.data.seasonalGuide.map((s) => [s.season, s.weather, s.bestFor])}
         />
       </ContentWrapper>
-      <ChecklistCard
-        heading="Local Insider Tips"
-        items={destination.data.localTips}
-        variant="dot"
-      />
+      <ChecklistCard heading="Local tips" items={destination.data.localTips} variant="dot" />
     </Grid>
   </Section>
 
   <Section paddingBottom="small" paddingTop="medium" theme="light">
     <ContentWrapper>
-      <Eyebrow>Private Circuits</Eyebrow>
-      <Heading tag="h2" variant="h3"> Tours featuring {destination.data.name} </Heading>
+      <Eyebrow>Private tours</Eyebrow>
+      <Heading tag="h2" variant="h3"> Tours that visit {destination.data.name} </Heading>
     </ContentWrapper>
     <TourFilter
       basePath={localizePath("/tours", locale)}

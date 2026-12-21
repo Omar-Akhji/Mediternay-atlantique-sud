@@ -66,12 +66,12 @@ const breadcrumbs = [
 
 const GATEWAY_META_DESCRIPTIONS: Record<CollectionEntry<"gateways">["data"]["slug"], string> = {
   marrakech:
-    "Private Morocco tours departing Marrakech Menara (RAK): 3- to 10-day Sahara Erg Chebbi, Erg Chigaga 4x4, High Atlas, and Atlantic coast circuits.",
+    "Private Morocco tours from Marrakech Menara Airport (RAK), including 3- to 10-day Sahara trips, Erg Chigaga 4x4 routes, High Atlas tours, and Atlantic coast circuits.",
   casablanca:
-    "Private Morocco tours departing Casablanca (CMN): Hassan II Mosque, Rabat, Chefchaouen, Fes, Erg Chebbi Sahara, and Marrakech with flight-tracked pickup.",
+    "Private Morocco tours from Casablanca Airport (CMN), with routes through Rabat, Chefchaouen, Fes, the Sahara, and Marrakech. Airport pickup is available.",
   tangier:
-    "Private Morocco tours from Tangier Airport (TNG) and Spain ferry ports: Tetouan, Chefchaouen, Fes, and north-to-south Sahara crossings to Marrakech.",
-  fes: "Private Morocco tours departing Fes (FEZ): shortest scenic route across the Middle Atlas cedar woods and Ziz Valley to Erg Chebbi dunes and Marrakech.",
+    "Private Morocco tours from Tangier Airport (TNG) or ferry ports in Spain, with routes through Tetouan, Chefchaouen, Fes, and the Sahara to Marrakech.",
+  fes: "Private Morocco tours from Fes Airport (FEZ) through the Middle Atlas and Ziz Valley to Erg Chebbi and Marrakech.",
 };
 
 interface GatewayPacingDetail {
@@ -86,14 +86,14 @@ const GATEWAY_LOCAL_DETAILS: Record<
 > = {
   marrakech: {
     localBrief: [
-      "Marrakech Menara Airport (RAK) sits 15 to 25 minutes from the medina walls, making it Morocco's most flexible starting point for High Atlas crossings, Erg Chebbi and Erg Chigaga desert routes, and six single-day excursions.",
-      "Our Marrakech operations desk schedules morning departures between 07:30 and 08:30 so your driver clears the 2,260-meter Tizi n'Tichka mountain pass ahead of heavy afternoon bus traffic and reaches Ait Benhaddou in clean morning light.",
+      "Marrakech Menara Airport (RAK) is 15 to 25 minutes from the medina. From Marrakech, you can travel into the High Atlas, take a desert route to Erg Chebbi or Erg Chigaga, or choose one of six day trips.",
+      "Our Marrakech desk schedules morning departures between 07:30 and 08:30. This gives drivers time to cross the 2,260-meter Tizi n'Tichka pass before afternoon bus traffic and reach Ait Benhaddou in the morning.",
     ],
     pacingChecklist: [
-      "Direct meet-and-greet at RAK arrivals hall or the closest medina gate with porter coordination",
-      "Choose a 3-day Merzouga loop, a slower 4-day Draa Valley circuit, or an off-road 4x4 run to Erg Chigaga",
-      "Finish in Fes instead of backtracking if your return flight leaves from Fes or Casablanca",
-      "Easy pairing with day trips to Essaouira, Imlil, Ourika Valley, Ouzoud Waterfalls, or Agafay",
+      "Meet your driver at RAK arrivals or the nearest medina gate; porter coordination is available",
+      "Choose a 3-day Merzouga loop, a 4-day Draa Valley route, or an off-road 4x4 trip to Erg Chigaga",
+      "End in Fes if your return flight leaves from Fes or Casablanca",
+      "Add a day trip to Essaouira, Imlil, Ourika Valley, Ouzoud Waterfalls, or Agafay",
     ],
     destinationLinks: [
       { label: "Marrakech & High Atlas Guide", slug: "marrakech-high-atlas" },
@@ -103,14 +103,14 @@ const GATEWAY_LOCAL_DETAILS: Record<
   },
   casablanca: {
     localBrief: [
-      "Mohammed V International Airport (CMN) handles most direct transatlantic and Gulf arrivals into Morocco. Because Casablanca lies roughly 30 km south of its airport on the coastal expressway, meeting a pre-booked private chauffeur saves an immediate hotel transfer and sets up a smooth clockwise loop.",
-      "For flights landing before 11:00, our drivers track your tail number, arrange a guided Hassan II Mosque interior visit along the Atlantic corniche, and continue 75 minutes north to Rabat so your first night starts inside a quiet medina riad.",
+      "Mohammed V International Airport (CMN) handles most direct arrivals from across the Atlantic and the Gulf. Casablanca is about 30 km north of the airport along the coastal expressway, so you can start your trip without a separate hotel transfer.",
+      "For flights arriving before 11:00, our drivers track the flight, arrange a guided visit to the Hassan II Mosque, and continue 75 minutes north to Rabat for the first night's stay.",
     ],
     pacingChecklist: [
-      "Real-time flight tracking at CMN Terminals 1 and 2 with no waiting-time surcharges on delays",
-      "Direct coastal highway connections north to Rabat (1h 15m) or south to Marrakech (2h 45m)",
-      "Ideal entry hub for 5- to 10-day grand loops linking Chefchaouen, Fes, Erg Chebbi, and Marrakech",
-      "Return drop-offs timed three hours ahead of long-haul international check-in at CMN",
+      "Flight tracking at CMN Terminals 1 and 2; flight delays do not add waiting-time fees",
+      "Coastal highway to Rabat (1h 15m) or Marrakech (2h 45m)",
+      "Start a 5- to 10-day route through Chefchaouen, Fes, Erg Chebbi, and Marrakech",
+      "Return airport transfers are scheduled to arrive three hours before long-haul check-in at CMN",
     ],
     destinationLinks: [
       { label: "Imperial Cities Guide", slug: "imperial-cities" },
@@ -120,14 +120,14 @@ const GATEWAY_LOCAL_DETAILS: Record<
   },
   tangier: {
     localBrief: [
-      "Tangier welcomes travelers flying into Ibn Battouta Airport (TNG) and foot passengers arriving on the one-hour fast ferry from Tarifa into Tangier Ville Port. Starting in the far north gives your trip a natural north-to-south progression without doubling back.",
-      "From Cap Spartel and the Hercules Caves, your private vehicle follows the Mediterranean coast past Tetouan's whitewashed UNESCO medina into the Rif Mountains of Chefchaouen before descending through Roman Volubilis to Fes and onward to the Sahara.",
+      "Arrive at Ibn Battouta Airport (TNG) or take the one-hour fast ferry from Tarifa to Tangier Ville. Starting in Tangier lets you travel south without doubling back.",
+      "From Tangier, travel past Cap Spartel and the Caves of Hercules, then follow the Mediterranean coast to Tetouan and Chefchaouen. Continue through Volubilis to Fes and the Sahara.",
     ],
     pacingChecklist: [
-      "Driver waiting outside customs at Tangier Ville Port, Tanger Med, TNG airport, or the Al Boraq rail station",
-      "Short 2h 15m scenic climb from Tangier directly to Chefchaouen in the Rif Mountains",
-      "Combines Mediterranean beaches (Tamuda Bay, Al Hoceima) with imperial cities and Erg Chebbi dunes",
-      "Optional Al Boraq high-speed rail segment between Tangier, Rabat, and Casablanca to cut highway miles",
+      "Meet your driver at Tangier Ville, Tanger Med, TNG airport, or the Al Boraq station",
+      "Drive from Tangier to Chefchaouen in about 2h 15m",
+      "Combine Mediterranean beaches at Tamuda Bay or Al Hoceima with imperial cities and Erg Chebbi",
+      "Take the Al Boraq high-speed train between Tangier, Rabat, and Casablanca to reduce time on the road",
     ],
     destinationLinks: [
       { label: "Mediterranean North Guide", slug: "mediterranean-north" },
@@ -137,14 +137,14 @@ const GATEWAY_LOCAL_DETAILS: Record<
   },
   fes: {
     localBrief: [
-      "Fes-Saïss Airport (FEZ) sits just 25 minutes from Fes El Bali and puts you significantly closer to the Erg Chebbi dunes than Marrakech does. Departing south from Fes crosses the cool Middle Atlas cedar forests of Ifrane and Azrou before dropping into the palm-filled Ziz Gorge.",
-      "Because Fes El Bali is car-free inside its ramparts, our dispatch team coordinates luggage porters from Bab Bou Jeloud or R'cif straight to your waiting 4x4 or Mercedes minivan, and pairs city touring with Ministry-certified local historians.",
+      "Fes-Saïss Airport (FEZ) is about 25 minutes from Fes el-Bali and closer to Erg Chebbi than Marrakech. The route south passes through the Middle Atlas cedar forests near Ifrane and Azrou, then descends into the Ziz Gorge.",
+      "Fes el-Bali is car-free inside its ramparts. Our team can arrange luggage porters from Bab Bou Jeloud or R'cif to your 4x4 or Mercedes minivan, and book Ministry-certified local historians for city tours.",
     ],
     pacingChecklist: [
-      "Shortest overland drive into Merzouga (roughly 7h 15m scenic road with cedar forest and Ziz Gorge stops)",
-      "Natural starting point for one-way 3-day Fes to Marrakech Sahara circuits with zero backtracking",
-      "Easy day-length connections to Volubilis Roman ruins, Meknes royal granaries, and Chefchaouen",
-      "Licensed Fes medina guides arranged separately so you navigate the 9,000-alley medina cleanly",
+      "Drive to Merzouga in about 7h 15m, with stops in the cedar forest and Ziz Gorge",
+      "Start a one-way 3-day Fes to Marrakech Sahara tour",
+      "Take day trips to the Roman ruins at Volubilis, Meknes's royal granaries, or Chefchaouen",
+      "Book a licensed Fes medina guide separately for the city's 9,000-alley medina",
     ],
     destinationLinks: [
       { label: "Imperial Cities Guide", slug: "imperial-cities" },
@@ -198,19 +198,17 @@ const schema = [
   <Section paddingBottom="medium" paddingTop="small" theme="light">
     <Grid large={2}>
       <ChecklistCard
-        heading={`Top Private Routes Leaving ${gateway.city}`}
+        heading={`Private routes from ${gateway.city}`}
         headingTag="h2"
         items={gateway.bestRoutes}
       />
       <ContentWrapper>
-        <Eyebrow>Arrival &amp; Pickup Logistics</Eyebrow>
-        <Heading tag="h2" variant="h4">
-          Direct pickup from {gateway.city} ({gateway.airportCode})
-        </Heading>
+        <Eyebrow>Arrival and pickup</Eyebrow>
+        <Heading tag="h2" variant="h4"> Pickup in {gateway.city} ({gateway.airportCode}) </Heading>
         <Paragraph>{gateway.logisticsNote}</Paragraph>
         <InfoTable
-          caption={`Realistic private driving times from ${gateway.city}`}
-          headers={[`From ${gateway.city} to…`, "Private Drive Time"]}
+          caption={`Drive times from ${gateway.city}`}
+          headers={[`From ${gateway.city} to…`, "Drive time"]}
           rows={gateway.drivingBenchmarks.map((b) => [b.destination, b.duration])}
         />
       </ContentWrapper>
@@ -220,8 +218,8 @@ const schema = [
   <Section paddingBottom="medium" paddingTop="none" theme="light">
     <Grid variant="golden">
       <ContentWrapper>
-        <Eyebrow>Local Departure Advice</Eyebrow>
-        <Heading tag="h2" variant="h3"> Planning road pacing out of {gateway.city} </Heading>
+        <Eyebrow>Local planning</Eyebrow>
+        <Heading tag="h2" variant="h3">Plan a route from {gateway.city}</Heading>
         {gatewayDetail.localBrief.map((paragraph) => (
           <Paragraph maxWidth={64}>{paragraph}</Paragraph>
         ))}
@@ -234,7 +232,7 @@ const schema = [
         </ButtonWrapper>
       </ContentWrapper>
       <ChecklistCard
-        heading={`Why start in ${gateway.city}`}
+        heading={`Routes from ${gateway.city}`}
         headingTag="h3"
         items={[...gatewayDetail.pacingChecklist]}
       />
@@ -243,8 +241,8 @@ const schema = [
 
   <Section paddingBottom="medium" paddingTop="none" theme="light">
     <ContentWrapper>
-      <Eyebrow>Custom Departures</Eyebrow>
-      <Heading tag="h2">Private itineraries departing {gateway.city}</Heading>
+      <Eyebrow>Available routes</Eyebrow>
+      <Heading tag="h2">Private tours from {gateway.city}</Heading>
     </ContentWrapper>
     <TourFilter
       basePath={localizePath("/tours", locale)}
@@ -258,8 +256,8 @@ const schema = [
 
   <Section paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
-      <Eyebrow>{gateway.city} Planning FAQ</Eyebrow>
-      <Heading tag="h2">Common questions about starting in {gateway.city}</Heading>
+      <Eyebrow>{gateway.city} travel FAQ</Eyebrow>
+      <Heading tag="h2">Questions about starting in {gateway.city}</Heading>
     </ContentWrapper>
     <Accordion openFirst={true}>
       {gateway.faqs.map((faq) => (

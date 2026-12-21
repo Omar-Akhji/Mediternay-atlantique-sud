@@ -1,6 +1,6 @@
 {
-  "title": "3-Day Fes to Marrakech One-Way Sahara Desert Traverse",
-  "shortTitle": "Fes to Marrakech Sahara Crossing",
+  "title": "3-day one-way Fes to Marrakech Sahara tour",
+  "shortTitle": "Fes to Marrakech via the Sahara",
   "region": "Sahara Desert",
   "regionsCovered": ["Imperial Cities", "Sahara Desert", "Marrakech & High Atlas"],
   "style": "Desert Expedition",
@@ -12,14 +12,14 @@
   "priceEur": 310,
   "priceNote": "Includes one-way private transport from Fes to Marrakech, licensed driver, one night in a Merzouga desert camp, one night in Dades Valley, two dinners, two breakfasts, camel rides, sandboarding, and campfire music.",
   "featured": true,
-  "summary": "Travel point to point from Fes to Marrakech via the Middle Atlas cedar woods, Ziz palm gorge, Erg Chebbi dunes, Todra Canyon, and Ait Benhaddou with zero backtracking.",
+  "summary": "Travel one way from Fes to Marrakech via the Middle Atlas, Ziz Valley, Erg Chebbi, Todra Gorge, and Ait Benhaddou.",
   "heroImage": "../../assets/images/dest-fes-tanneries.webp",
   "heroAlt": "Historic Fes rooftops looking south toward the Middle Atlas road to the Sahara",
   "highlights": [
-    "Direct one-way transfer linking Morocco's two main cultural hubs through the Sahara",
-    "Spot wild Barbary macaques under Atlas cedars near Azrou and Ifrane",
+    "One-way route between Fes and Marrakech through the Sahara",
+    "Look for Barbary macaques in the cedar forests near Azrou and Ifrane",
     "Cross Tizi n'Talghomt (1,907 m) and descend the Ziz Valley palm gorge past Erfoud",
-    "Overnight in an Erg Chebbi desert camp with sunset camel trek, sandboarding, and campfire drumming",
+    "Spend a night at an Erg Chebbi camp, with a sunset camel ride, sandboarding, and campfire drumming",
     "Walk beneath Todra Gorge's 300-meter cliffs and view Dades Valley's Monkey Fingers formations",
     "Pass Rose Valley, Skoura oasis, Ouarzazate, Ait Benhaddou, and Tizi n'Tichka (2,260 m) to Marrakech"
   ],
@@ -46,21 +46,21 @@
       "title": "Fes → Ifrane → Azrou Cedar Forest → Midelt → Ziz Valley → Merzouga",
       "driveTime": "7h 15m (approx. 465 km)",
       "overnight": "Sahara camp in Erg Chebbi",
-      "description": "Depart Fes at 07:30 to 08:00 (07:30 in winter months to reach Erg Chebbi before early sunset). Climb into the Middle Atlas past Ifrane's alpine roofs and the cedar stands around Azrou, where wild Barbary macaques forage beside the road. After lunch in apple-growing Midelt, cross Tizi n'Talghomt (1,907 m) and descend through the dense palm ribbon of the Ziz Valley past Erfoud to Merzouga for your sunset camel ride, sandboarding, dinner, and Amazigh campfire drumming under open desert stars."
+      "description": "Leave Fes between 07:30 and 08:00 (07:30 in winter to reach Erg Chebbi before sunset). Pass Ifrane and the cedar forest near Azrou, where Barbary macaques forage beside the road. After lunch in Midelt, known for its apples, cross Tizi n'Talghomt (1,907 m) and follow the Ziz Valley past Erfoud to Merzouga. Ride camels at sunset, try sandboarding, and have dinner with Amazigh campfire drumming."
     },
     {
       "day": 2,
       "title": "Merzouga → Rissani → Erfoud → Todra Gorges → Dades Valley",
       "driveTime": "4h 30m (approx. 265 km)",
       "overnight": "Riad or kasbah hotel in Dades Valley",
-      "description": "Wake for sunrise light across Erg Chebbi, return to the dune edge by camel or 4x4 for breakfast, and pass through Rissani (stop at the traditional spice market and donkey parking on Tuesday, Thursday, or Sunday mornings) and fossil-working Erfoud. Continue west to walk the shaded canyon floor beneath Todra Gorge's 300-meter limestone walls before winding past Dades Valley's sculpted Monkey Fingers (Tamellalt) rock formations to your valley riad."
+      "description": "Watch the sun rise over Erg Chebbi, then return to the dune edge by camel or 4x4 for breakfast. Pass Rissani, where you can visit the spice market and donkey parking on Tuesday, Thursday, or Sunday mornings, and continue through Erfoud, known for its fossil workshops. Walk beneath Todra Gorge's 300-meter limestone walls, then continue past the Monkey Fingers (Tamellalt) rock formations to your Dades Valley riad."
     },
     {
       "day": 3,
       "title": "Dades Valley → Rose Valley → Skoura → Ait Benhaddou → High Atlas → Marrakech",
       "driveTime": "6h 00m (approx. 325 km)",
       "overnight": "Drop-off at your Marrakech hotel or riad gate",
-      "description": "Follow the Road of a Thousand Kasbahs through Kalaat M'Gouna (Valley of Roses) and Skoura's palm oasis, with an optional stop at 17th-century Kasbah Amridil or Ouarzazate's Kasbah Taourirt and Atlas Film Studios. Spend midday walking the earthen lanes of UNESCO-listed Ait Benhaddou and eating lunch on a terrace overlooking the ksar, then cross the High Atlas over Tizi n'Tichka (2,260 m) to reach Marrakech by early evening."
+      "description": "Follow the Road of a Thousand Kasbahs through Kalaat M'Gouna (Valley of Roses) and Skoura's palm oasis. You can stop at 17th-century Kasbah Amridil, Kasbah Taourirt, or Atlas Film Studios in Ouarzazate. Walk the earthen lanes of UNESCO-listed Ait Benhaddou and have lunch on a terrace overlooking the ksar. Cross the High Atlas at Tizi n'Tichka (2,260 m) and reach Marrakech by early evening."
     }
   ],
   "included": [
@@ -78,8 +78,8 @@
     "Tips for driver and camp team"
   ],
   "goodToKnow": [
-    "Day 1 is the longest road stretch (465 km / around 7.25 hours with breaks), while Days 2 and 3 are noticeably shorter.",
-    "Between November and January, sunset at Erg Chebbi arrives around 17:15 to 17:30, so we start promptly at 07:30 from Fes to protect full golden-hour dune time.",
+    "Day 1 is the longest drive at 465 km, or around 7.25 hours with breaks. Days 2 and 3 are shorter.",
+    "Between November and January, sunset at Erg Chebbi is around 17:15 to 17:30. We leave Fes at 07:30 during these months to reach the dunes before sunset.",
     "Large luggage travels inside the vehicle trunk all the way to Marrakech; pack a small daypack for your overnight stay in the dunes.",
     "The reverse direction (Marrakech to Fes in 3 days) runs at the same tariff."
   ],
@@ -96,8 +96,8 @@
     }
   ],
   "overview": [
-    "Leaving Fes in the morning and finishing in Marrakech two evenings later turns a long cross-country transfer into a complete geographical transect. You climb out of Fes into cedar forests at 1,700 meters, cross Tizi n'Talghomt (1,907 m), drop through the Ziz palm canyon to reach the Erg Chebbi dunes before dusk, and work west through Todra Gorge and Dades Valley on the way to Marrakech.",
-    "Because every kilometer moves forward toward your next city, you avoid doubling back over the Tizi n'Tichka pass. Your suitcases stay locked in the vehicle while you carry a light bag into camp, and drop-off happens directly at your Marrakech hotel or nearest medina gate."
+    "Leave Fes in the morning and reach Marrakech two evenings later. The route crosses cedar forests at 1,700 meters, passes Tizi n'Talghomt (1,907 m), and follows the Ziz Valley to Erg Chebbi before continuing west through Todra Gorge and Dades Valley.",
+    "The route continues toward Marrakech without doubling back over Tizi n'Tichka. Your suitcases stay in the vehicle while you take a small bag to the camp. Drop-off is at your Marrakech hotel or the nearest medina gate."
   ],
   "faqs": [
     {

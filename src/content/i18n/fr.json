@@ -185,7 +185,7 @@
         "detail": "Choisissez l’heure de départ de chaque journée et séjournez dans un riad sélectionné."
       }
     ],
-    "aboutHeading": "Circuits privés au Maroc entre deux côtes, dunes du Sahara et douze siècles de villes",
+    "aboutHeading": "Circuits privés de la Méditerranée au Sahara et à la côte atlantique",
     "aboutLead": "Nous préparons des itinéraires privés d’un bout à l’autre du Maroc, des criques de Tanger et d’Al Hoceïma jusqu’à Fès, aux dunes du Sahara et à la côte atlantique d’Essaouira, Legzira et Dakhla.",
     "aboutBody": "Vous voyagez en 4x4 ou en van Mercedes agréé par le Ministère du Tourisme avec des guides locaux diplômés d’État et des riads restaurés. En réservant directement auprès de nos bureaux de Marrakech et Tanger, vous recevez un devis détaillé en euros.",
     "explorePrivateTours": "Découvrir nos circuits privés",
@@ -201,8 +201,8 @@
     "regionsLead": "Comparez les climats, les meilleures saisons et les parcours privés entre côtes marocaines, Haut Atlas, médinas impériales et dunes du Sahara.",
     "allDestinationGuides": "Tous les guides régionaux",
     "corridorHeading": "Du détroit de Gibraltar au Sud atlantique",
-    "corridorLead": "Les distances au Maroc s’allongent vite. Appuyez-vous sur nos temps de route réels entre Tanger, Chefchaouen, Fès, Merzouga, Marrakech, Essaouira et Dakhla pour garder des journées agréables.",
-    "gatewaysHeading": "Quatre portes d’entrée au Maroc",
+    "corridorLead": "Les trajets au Maroc peuvent être longs. Consultez nos temps de route entre Tanger, Chefchaouen, Fès, Merzouga, Marrakech, Essaouira et Dakhla pour organiser vos journées.",
+    "gatewaysHeading": "Quatre villes pour commencer votre circuit",
     "gatewaysLead": "Comparez les transferts aéroport et ferry ainsi que les circuits privés directs au départ de Marrakech, Casablanca, Tanger et Fès.",
     "viewFleetTransfers": "Voir la flotte et les transferts",
     "directPickupTag": "Accueil direct",
@@ -285,15 +285,15 @@
       "heroDescription": "Des repères concrets rédigés sur la route, en commençant par Marrakech puis Fès, Chefchaouen, Essaouira, Rabat, Meknès et Volubilis.",
       "heroCta": "Voir les circuits privés",
       "catalogEyebrow": "Sept guides villes",
-      "catalogHeading": "Parcourir chaque guide ville par axe et saison",
-      "catalogLead": "Chaque carte rassemble coordonnées réelles, meilleure période, accès sur place et sites majeurs avant d’ouvrir le guide complet.",
+      "catalogHeading": "Choisir un guide de ville selon votre itinéraire et la saison",
+      "catalogLead": "Chaque fiche indique les coordonnées, la meilleure période pour visiter, les transports locaux et les principaux sites.",
       "filterAria": "Filtrer les guides villes par thématique",
       "filterAll": "Tous les guides",
       "filterReset": "Afficher tous les guides",
-      "emptyText": "Aucun guide ville ne correspond à ce filtre pour le moment.",
+      "emptyText": "Aucun guide ne correspond à ces critères pour le moment.",
       "showingGuides": {
-        "one": "{count} guide ville affiché",
-        "other": "{count} guides villes affichés"
+        "one": "{count} guide de ville affiché",
+        "other": "{count} guides de ville affichés"
       },
       "readTimeTemplate": "{minutes} min de lecture",
       "landmarksCount": { "one": "{count} site clé", "other": "{count} sites clés" },
@@ -304,14 +304,14 @@
       "labelCoordinates": "Coordonnées",
       "labelRegion": "Thème",
       "leadBadge": "Guide principal",
-      "allGuidesCta": "Tous les guides villes",
+      "allGuidesCta": "Tous les guides",
       "relatedEyebrow": "Poursuivre la lecture",
-      "relatedHeading": "Autres guides villes au Maroc",
+      "relatedHeading": "Autres guides de voyage au Maroc",
       "tocTitle": "Dans ce guide",
       "exploreRegionCta": "Voir le guide régional",
       "planJourneyEyebrow": "Préparer votre itinéraire",
       "planJourneyHeading": "Relier ces villes dans un voyage privé au Maroc",
-      "planJourneyLead": "Combinez Marrakech, les Villes impériales, Chefchaouen et la côte atlantique avec chauffeur agréé et riads sélectionnés.",
+      "planJourneyLead": "Nous pouvons réunir Marrakech, les villes impériales, Chefchaouen et la côte atlantique dans un circuit privé avec chauffeur agréé et riads sélectionnés.",
       "planJourneyCta": "Créer un itinéraire sur mesure",
       "tableColAttraction": "Site incontournable",
       "tableColDetails": "Aperçu et points forts",
@@ -353,7 +353,7 @@
       "inspectSchedule": "Voir le programme",
       "relatedRoutesEyebrow": "Autres itinéraires",
       "relatedRoutesHeading": "Autres circuits privés au Maroc",
-      "moreEscapesEyebrow": "Autres escapades d’un jour",
+      "moreEscapesEyebrow": "Autres excursions à la journée",
       "moreEscapesHeading": "Autres excursions privées au Maroc"
     },
     "notFound": {
@@ -439,17 +439,17 @@
     ]
   },
   "fleetShowcase": {
-    "eyebrow": "Flotte privée de tourisme, faites défiler pour inspecter l’habitacle",
-    "tabsAria": "Étapes d’inspection du véhicule",
-    "stageFront": "Vue avant studio",
-    "stageSide": "Profil latéral & fiche",
-    "stageCabin": "Intérieur salon",
-    "viewFront": "Studio avant 3/4",
-    "viewSide": "Profil arrière-latéral",
-    "viewCabin": "Salon cuir perforé 6 places",
-    "scrollHint": "Faites défiler pour découvrir le véhicule",
-    "stage2Title": "Conçu pour les longs trajets marocains",
-    "stage3Title": "Entrez dans le salon passagers",
+    "eyebrow": "Véhicule de tourisme privé. Faites défiler pour voir l’extérieur et l’habitacle.",
+    "tabsAria": "Vues du véhicule",
+    "stageFront": "Vue de face",
+    "stageSide": "Vue latérale et caractéristiques",
+    "stageCabin": "Habitacle",
+    "viewFront": "Vue avant trois-quarts",
+    "viewSide": "Vue arrière latérale",
+    "viewCabin": "Habitacle six places en cuir",
+    "scrollHint": "Faites défiler pour tourner le véhicule et voir l’habitacle",
+    "stage2Title": "Pensé pour les longs trajets au Maroc",
+    "stage3Title": "À l’intérieur de l’habitacle",
     "reserveCta": "Réserver ce véhicule"
   },
   "formUi": {
@@ -516,24 +516,24 @@
     "title": "À propos de Mediterany Atlantic Sud",
     "description": "Nous concevons et opérons vos itinéraires privés directement depuis Marrakech avec véhicules agréés, temps de route réalistes et devis écrits en euros.",
     "howEyebrow": "Qui nous sommes",
-    "howHeading": "Un seul bureau local de Tanger au Sahara",
+    "howHeading": "Une équipe locale de Tanger au Sahara",
     "howParagraphs": [
-      "Mediterany Atlantic Sud S.A.R.L. organise des circuits routiers privés, des excursions à la journée et des transferts inter-villes au Maroc sans intermédiaire étranger. Notre équipe basée à Marrakech coordonne directement votre véhicule, votre chauffeur bilingue, vos riads, votre bivouac et les guides officiels de médina.",
-      "Chaque itinéraire publié indique les durées réelles de conduite, les cols de montagne et les réalités saisonnières avant confirmation. Vous recevez une proposition écrite détaillée en euros précisant transport, hébergements, repas inclus et taxes locales."
+      "Mediterany Atlantic Sud S.A.R.L. organise des circuits privés, des excursions à la journée et des transferts entre villes au Maroc. Vous réservez directement auprès de notre équipe de Marrakech, sans intermédiaire étranger. Elle coordonne votre véhicule, votre chauffeur bilingue, vos riads, votre bivouac et les guides officiels des médinas.",
+      "Chaque circuit publié indique les durées de route, les cols à franchir et les conditions saisonnières. Le devis détaille en euros le transport, l’hébergement, les dîners inclus et les taxes locales."
     ],
-    "standardsHeading": "Engagements d'exploitation et transparence",
+    "standardsHeading": "Fonctionnement et transparence",
     "methodEyebrow": "Vérification des itinéraires",
-    "methodHeading": "Temps de route vérifiés sur le terrain et transparence totale",
+    "methodHeading": "Comment nous vérifions nos itinéraires",
     "methodParagraphs": [
-      "Chaque durée indiquée sur ce site reflète les conditions routières réelles au Maroc, du col du Tizi n'Tichka aux routes du Moyen Atlas et de la côte, afin d'arriver dans vos riads et camps avant la nuit.",
-      "Les références réglementaires en cours d'enregistrement sont indiquées en toute transparence dans le tableau ci-dessous. Nous ne publions aucun faux avis ni note étoilée inventée."
+      "Nos estimations tiennent compte des routes marocaines, notamment du col du Tizi n'Tichka, du Moyen Atlas et des routes côtières. Nous organisons les étapes pour arriver aux médinas et aux bivouacs avant la nuit.",
+      "Le tableau ci-dessous signale les numéros d'enregistrement encore en attente. Nous ne publions aucun faux avis ni aucune note étoilée non vérifiée."
     ],
     "methodItems": [
-      "Horaires de route contrôlés avec nos chauffeurs selon la saison et l'état des cols",
+      "Temps de route vérifiés avec nos chauffeurs en été et en hiver",
       "Véhicules de transport touristique agréés, climatisés et équipés de sièges enfant sur demande",
       "Guides officiels certifiés réservés pour Fès, Marrakech, Volubilis et Tétouan",
-      "Devis écrits en euros détaillant véhicule privé, catégorie de riad, dîners et taxes locales",
-      "Aucun arrêt commercial imposé : les visites d'ateliers restent entièrement libres"
+      "Devis en euros détaillant le véhicule privé, la catégorie d’hébergement, les repas inclus et les taxes locales",
+      "Aucun arrêt imposé dans les boutiques de tapis ou d’argan. Les visites d’artisans sont facultatives."
     ],
     "operatorEyebrow": "Fiche opérateur",
     "operatorHeading": "Informations légales et opérationnelles",

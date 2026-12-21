@@ -190,7 +190,7 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
           {excursion.data.priceNote}
         </p>
 
-        <ul aria-label="Ideal traveler profiles" class="trip-dossier_tags" role="list">
+        <ul aria-label="Who this trip suits" class="trip-dossier_tags" role="list">
           {touristTypes.map((profile) => <li class="trip-dossier_tag">{profile}</li>)}
         </ul>
       </section>
@@ -259,10 +259,8 @@ const pageMetaDescription = EXCURSION_META_DESCRIPTIONS[excursion.id] ?? excursi
 
   <Section id="corridor" paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
-      <Eyebrow>Day Trip Route</Eyebrow>
-      <Heading tag="h2" variant="h4">
-        Driving corridor from {excursion.data.departureCity}
-      </Heading>
+      <Eyebrow>Day trip route</Eyebrow>
+      <Heading tag="h2" variant="h4"> Route from {excursion.data.departureCity} </Heading>
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={excursion.data.routeStops}

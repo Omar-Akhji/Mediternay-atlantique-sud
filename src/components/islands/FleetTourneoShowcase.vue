@@ -418,15 +418,14 @@ onBeforeUnmount(() => {
                       {{ copy.stage2Title }}
                     </h3>
                     <p class="text-style-small tourneo-stack_card-desc">
-                      Long-wheelbase stability across High Atlas mountain passes, quiet highway
-                      cruising from Tangier to Marrakech, and dual sliding side doors at medina
-                      gates.
+                      The long-wheelbase model has dual sliding doors and room for luggage on trips
+                      through the High Atlas and between cities.
                     </p>
                   </hgroup>
 
                   <footer class="tourneo-stack_card-head">
-                    <span class="tourneo-stack_card-step">02 / Exterior &amp; Specs</span>
-                    <span class="tourneo-stack_card-tag">Ministry Licensed</span>
+                    <span class="tourneo-stack_card-step">02 / Exterior and specs</span>
+                    <span class="tourneo-stack_card-tag">Ministry-licensed vehicle</span>
                   </footer>
 
                   <dl class="tourneo-stack_metrics">
@@ -445,10 +444,10 @@ onBeforeUnmount(() => {
                   </dl>
 
                   <ul class="tourneo-stack_list" role="list">
-                    <li>Independent rear suspension tuned for Atlas switchbacks</li>
-                    <li>Tinted privacy glazing with full-length rear sun blinds</li>
-                    <li>On-board 4G Wi-Fi router and USB-C ports at every row</li>
-                    <li>Full Moroccan tourism passenger insurance and bilingual driver</li>
+                    <li>Independent rear suspension</li>
+                    <li>Tinted windows and full-length rear sun blinds</li>
+                    <li>On-board 4G Wi-Fi and USB-C ports at every row</li>
+                    <li>Passenger insurance for tourist transport and a bilingual driver</li>
                   </ul>
                 </div>
               </article>
@@ -472,8 +471,8 @@ onBeforeUnmount(() => {
                   </hgroup>
 
                   <footer class="tourneo-stack_card-head">
-                    <span class="tourneo-stack_card-step">03 / Cabin Lounge</span>
-                    <span class="tourneo-stack_card-tag">Executive Interior</span>
+                    <span class="tourneo-stack_card-step">03 / Cabin</span>
+                    <span class="tourneo-stack_card-tag">Interior</span>
                   </footer>
 
                   <dl class="tourneo-stack_metrics">
@@ -493,7 +492,7 @@ onBeforeUnmount(() => {
 
                   <ul class="tourneo-stack_list" role="list">
                     <li>Individual reclining backrests, dual armrests, and ISOFIX mounts</li>
-                    <li>Panoramic roof glass with warm perimeter ambient lighting</li>
+                    <li>Panoramic glass roof with ambient lighting</li>
                     <li>Chilled bottled water cooler and acoustic laminated glass</li>
                   </ul>
 

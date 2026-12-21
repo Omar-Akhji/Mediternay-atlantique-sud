@@ -22,12 +22,12 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "SAHARA",
     subtitle: "ERG CHEBBI & ERG CHIGAGA DUNES",
     description:
-      "Cross the High Atlas passes by private 4x4, eat dinner at an en-suite Berber desert camp, and watch sunrise over the dunes.",
+      "Cross the High Atlas in a private 4x4, have dinner at a desert camp with a private bathroom, and watch the sun rise over the dunes.",
     destination: "Sahara Desert, Merzouga",
     imageKey: "sahara",
     alt: "Sunset over Erg Chebbi Sahara sand dunes with camel caravan and desert camp",
     href: "/tours/sahara-erg-chebbi-3-days-marrakech",
-    ctaLabel: "Plan Sahara Route",
+    ctaLabel: "Plan a Sahara tour",
   },
   {
     id: "mediterranean-north",
@@ -37,12 +37,12 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "COVES",
     subtitle: "TANGIER, TETOUAN & AL HOCEIMA",
     description:
-      "Drive the northern Mediterranean coast from the Strait of Gibraltar to quiet Rif coves, Andalusian medinas, and seaside towns.",
+      "Follow Morocco's Mediterranean coast from the Strait of Gibraltar to Rif coves, Andalusian medinas, and seaside towns.",
     destination: "Mediterranean North, Tangier",
     imageKey: "mediterranean",
     alt: "Turquoise Mediterranean cove and limestone cliffs along northern Morocco coast",
     href: "/destinations/mediterranean-north",
-    ctaLabel: "Plan Northern Coast",
+    ctaLabel: "Plan a northern coast tour",
   },
   {
     id: "imperial-marrakech",
@@ -52,12 +52,12 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "MOROCCO",
     subtitle: "MARRAKECH, FES & HIGH ATLAS",
     description:
-      "Stay in restored cedar and zellige riads, walk historic medinas with state-licensed local historians, and eat seasonal Moroccan food.",
+      "Stay in restored riads with cedar and zellige details, walk historic medinas with licensed local historians, and try seasonal Moroccan food.",
     destination: "Marrakech & High Atlas",
     imageKey: "marrakech",
     alt: "Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks",
     href: "/tours/casablanca-to-marrakech-sahara-6-days",
-    ctaLabel: "Plan Imperial Route",
+    ctaLabel: "Plan an imperial cities tour",
   },
   {
     id: "atlantic-south",
@@ -67,12 +67,12 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleRight: "SOUTH",
     subtitle: "ESSAOUIRA, LEGZIRA & DAKHLA",
     description:
-      "Drive south past Essaouira's ramparts, Taghazout's surf breaks, Legzira's red sandstone arches, and the Dakhla lagoon.",
+      "Head south past Essaouira's ramparts and Taghazout's surf breaks, then continue to Legzira's red sandstone arches and the Dakhla lagoon.",
     destination: "Atlantic South, Legzira & Dakhla",
     imageKey: "atlantic",
     alt: "Red sandstone natural sea arch at Legzira Beach along Morocco southern Atlantic coast",
     href: "/tours/agadir-to-marrakech-sahara-4-days",
-    ctaLabel: "Plan Atlantic South",
+    ctaLabel: "Plan an Atlantic coast tour",
   },
 ];
 
@@ -87,24 +87,24 @@ export interface ReviewStandard {
 export const REVIEW_STANDARDS: readonly ReviewStandard[] = [
   {
     id: "verified-only",
-    label: "Verification Policy",
-    title: "Only confirmed traveler feedback",
+    label: "Review policy",
+    title: "We publish only verified reviews",
     detail:
-      "We do not publish anonymous quotes or placeholder testimonials. Guest reflections appear here only after a completed private itinerary and written permission from the traveler.",
+      "We publish a review only after a guest completes a private itinerary and gives written permission. We do not use anonymous quotes or placeholder testimonials.",
   },
   {
     id: "direct-references",
-    label: "Direct References",
-    title: "Speak with past trip planners on request",
+    label: "Guest references",
+    title: "Ask for references from past travelers",
     detail:
-      "Planning a multi-week crossing or family trip? Ask our Marrakech or Tangier desk for recent itinerary references and sample day-by-day sheets.",
+      "For a multi-week route or family trip, ask our Marrakech or Tangier desk for recent guest references and sample day-by-day itineraries.",
   },
   {
     id: "clear-pricing",
-    label: "Written Tariffs",
-    title: "Itemized written EUR quotes",
+    label: "Written quotes",
+    title: "Quotes list each cost",
     detail:
-      "Every written proposal separates transport, licensed city guides, riads, desert camps, and local Tourist Tax (Taxe de Séjour) with no surprise shopping detours.",
+      "Our written quotes list transport, licensed city guides, riads, desert camps, and local Tourist Tax (Taxe de Séjour). Routes have no required shopping stops.",
   },
 ];
 
@@ -153,7 +153,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
       {
         question: "Is Morocco safe for solo travelers, couples, and families?",
         answer:
-          "Morocco hosts solo travelers, couples, and families year-round. Traveling with a private local driver, pre-vetted medina riads, written euro quotes, and 24/7 WhatsApp support takes the stress out of navigating on your own.",
+          "Morocco welcomes solo travelers, couples, and families year-round. A private local driver, pre-vetted medina riads, written quotes in euros, and 24/7 WhatsApp support give you help with transport and planning.",
       },
     ],
   },
@@ -189,7 +189,7 @@ export const ROUTE_MAP_NODES = [
     x: 408.1,
     y: 41.3,
     labelSide: "left",
-    driveNote: "Ferry & TNG gateway · 2h15 to Chefchaouen",
+    driveNote: "Ferry port and airport · 2h 15m to Chefchaouen",
   },
   {
     id: "alhoceima",
@@ -199,7 +199,7 @@ export const ROUTE_MAP_NODES = [
     x: 472.8,
     y: 61.6,
     labelSide: "right",
-    driveNote: "Turquoise Rif coves · 3h15 from Chefchaouen",
+    driveNote: "Coastal coves · 3h 15m from Chefchaouen",
   },
   {
     id: "chefchaouen",
@@ -209,7 +209,7 @@ export const ROUTE_MAP_NODES = [
     x: 427.5,
     y: 64.8,
     labelSide: "left-low",
-    driveNote: "Blue Rif medina · 3h30 to Fes",
+    driveNote: "Rif medina · 3h 30m to Fes",
   },
   {
     id: "rabat",
@@ -219,7 +219,7 @@ export const ROUTE_MAP_NODES = [
     x: 373.6,
     y: 110.5,
     labelSide: "left",
-    driveNote: "Coastal capital · 1h15 to Casablanca, 2h30 to Fes",
+    driveNote: "Capital · 1h 15m to Casablanca, 2h 30m to Fes",
   },
   {
     id: "casablanca",
@@ -229,7 +229,7 @@ export const ROUTE_MAP_NODES = [
     x: 348.1,
     y: 128.4,
     labelSide: "left-low",
-    driveNote: "CMN international hub · 2h45 to Marrakech",
+    driveNote: "CMN airport · 2h 45m to Marrakech",
   },
   {
     id: "fes",
@@ -239,7 +239,7 @@ export const ROUTE_MAP_NODES = [
     x: 436.4,
     y: 110.1,
     labelSide: "right",
-    driveNote: "UNESCO medina · 7h15 south to Merzouga",
+    driveNote: "UNESCO-listed medina · 7h 15m to Merzouga",
   },
   {
     id: "marrakech",
@@ -249,7 +249,7 @@ export const ROUTE_MAP_NODES = [
     x: 334.8,
     y: 205.5,
     labelSide: "top-left",
-    driveNote: "RAK hub · 2h45 to Essaouira, 3h45 to Ait Benhaddou",
+    driveNote: "RAK airport · 2h 45m to Essaouira, 3h 45m to Ait Benhaddou",
   },
   {
     id: "ouarzazate",
@@ -259,7 +259,7 @@ export const ROUTE_MAP_NODES = [
     x: 371.2,
     y: 233.3,
     labelSide: "right-low",
-    driveNote: "Ait Benhaddou & Dades gateway · 4h30 to Merzouga",
+    driveNote: "Gateway to Ait Benhaddou and Dades · 4h 30m to Merzouga",
   },
   {
     id: "merzouga",
@@ -269,7 +269,7 @@ export const ROUTE_MAP_NODES = [
     x: 470.1,
     y: 226.5,
     labelSide: "right",
-    driveNote: "Erg Chebbi dunes · 150m golden sand ridges",
+    driveNote: "Erg Chebbi dunes · sand ridges up to 150 m",
   },
   {
     id: "chigaga",
@@ -279,7 +279,7 @@ export const ROUTE_MAP_NODES = [
     x: 396.5,
     y: 277,
     labelSide: "right",
-    driveNote: "Wild Draa 4x4 dunes · 40 km off-road desert horizon",
+    driveNote: "Erg Chigaga dunes · 40 km off-road",
   },
   {
     id: "essaouira",
@@ -289,7 +289,7 @@ export const ROUTE_MAP_NODES = [
     x: 274.1,
     y: 210.2,
     labelSide: "left",
-    driveNote: "Coastal ramparts & trade winds · 2h45 to Taghazout",
+    driveNote: "Coastal ramparts and trade winds · 2h 45m to Taghazout",
   },
   {
     id: "taghazout",
@@ -299,7 +299,7 @@ export const ROUTE_MAP_NODES = [
     x: 271,
     y: 272.2,
     labelSide: "left",
-    driveNote: "Surf cliffs & red sandstone arches · south toward Sidi Ifni",
+    driveNote: "Surf cliffs and red sandstone arches · south toward Sidi Ifni",
   },
   {
     id: "dakhla",
@@ -309,6 +309,6 @@ export const ROUTE_MAP_NODES = [
     x: 63.4,
     y: 519.8,
     labelSide: "right",
-    driveNote: "Saharan turquoise lagoon · direct flights from CMN/RAK",
+    driveNote: "Saharan lagoon · direct flights from CMN and RAK",
   },
 ] as const;

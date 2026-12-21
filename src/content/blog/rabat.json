@@ -1,5 +1,5 @@
 {
-  "title": "Rabat Travel Guide: Kasbah of the Udayas, Hassan Tower, and Chellah",
+  "title": "Rabat travel guide: Kasbah of the Udayas, Hassan Tower, and Chellah",
   "shortTitle": "Rabat",
   "description": "What to see in Morocco's Atlantic capital: Kasbah of the Udayas, Hassan Tower, Chellah ruins, modern art museums, and easy tramway links.",
   "tags": ["Rabat", "Morocco Travel", "Imperial Cities", "Capital City"],
@@ -21,9 +21,9 @@
   ],
   "heroImage": "../../assets/images/blog/blog-rabat-udayas.webp",
   "heroAlt": "Kasbah of the Udayas fortress walls overlooking the Bou Regreg river and Atlantic coast in Rabat",
-  "ctaLabel": "Read Rabat Guide",
-  "intro": "Often skipped by travelers moving directly between Marrakech and Fes, Rabat is Morocco's administrative capital and a UNESCO World Heritage Site. Built where the Bou Regreg river meets the Atlantic Ocean, it pairs wide palm-lined boulevards and a quieter coast with royal monuments.",
-  "attractionsHeading": "Top Attractions in Rabat",
+  "ctaLabel": "Read the Rabat guide",
+  "intro": "Rabat is Morocco’s administrative capital and a UNESCO World Heritage Site. At the mouth of the Bou Regreg river, where it meets the Atlantic, the city has palm-lined boulevards, a quieter coastline, and royal monuments.",
+  "attractionsHeading": "What to see in Rabat",
   "attractions": [
     {
       "id": "kasbah-of-the-udayas",
@@ -56,11 +56,11 @@
       "description": "Located in the modern city center (Ville Nouvelle), this museum exhibits modern and contemporary works by Moroccan and international artists."
     }
   ],
-  "tipsHeading": "Practical Travel Tips",
+  "tipsHeading": "Travel tips",
   "practicalTips": [
     {
       "label": "Getting Around",
-      "text": "Rabat has a clean, modern, and inexpensive tramway network that connects the main sights, the train station (Rabat-Ville), and the neighboring city of Salé."
+      "text": "Rabat’s clean, modern tramway is inexpensive and connects the main sights, Rabat-Ville train station, and the neighboring city of Salé."
     },
     {
       "label": "High-Speed Rail",
@@ -68,7 +68,7 @@
     },
     {
       "label": "Atmosphere",
-      "text": "Because it is less crowded with tourists than Marrakech, Rabat's medina is a relaxed, hassle-free place to shop for carpets and crafts."
+      "text": "Rabat’s medina is less crowded with tourists than Marrakech’s. Shops sell carpets and local crafts."
     }
   ]
 }

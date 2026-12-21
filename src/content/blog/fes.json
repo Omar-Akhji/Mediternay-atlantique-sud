@@ -1,7 +1,7 @@
 {
-  "title": "Fes Travel Guide: Fes el-Bali, Tanneries, and Madrasas",
+  "title": "Fes travel guide: Fes el-Bali, tanneries, and madrasas",
   "shortTitle": "Fes",
-  "description": "Walk car-free Fes el-Bali: Al Quaraouiyine University, Chouara Tannery, 14th-century Marinid madrasas, and artisan workshops.",
+  "description": "Explore car-free Fes el-Bali, including Al Quaraouiyine University, Chouara Tannery, 14th-century Marinid madrasas, and artisan workshops.",
   "tags": ["Fes", "Morocco Travel", "Imperial Cities", "UNESCO"],
   "category": "Imperial Cities",
   "regionSlug": "imperial-cities",
@@ -22,19 +22,19 @@
   ],
   "heroImage": "../../assets/images/dest-fes-tanneries.webp",
   "heroAlt": "Golden-hour panoramic view across historic Fes el-Bali medina rooftops and minarets",
-  "ctaLabel": "Read Fes Guide",
-  "intro": "Founded in the 8th century, Fes is the oldest of Morocco's four Imperial Cities and remains a center of religious scholarship and traditional crafts. Its old quarter, Fes el-Bali, is a UNESCO World Heritage Site and the largest car-free urban area in the world, with over 9,000 narrow streets.",
-  "attractionsHeading": "Top Attractions in Fes",
+  "ctaLabel": "Read the Fes guide",
+  "intro": "Founded in the 8th century, Fes is the oldest of Morocco’s four Imperial Cities and remains a center of religious study and traditional crafts. Its old quarter, Fes el-Bali, is a UNESCO World Heritage Site and the world’s largest car-free urban area, with more than 9,000 narrow streets.",
+  "attractionsHeading": "Places to visit in Fes",
   "attractions": [
     {
       "id": "al-quaraouiyine",
       "title": "Al Quaraouiyine Mosque and University",
-      "description": "Founded in 859 AD by Fatima al-Fihri, Al Quaraouiyine is recognized by UNESCO and Guinness World Records as the oldest continuously operating university in the world. Non-Muslims cannot enter the prayer hall, but you can view the courtyard from the open gates and nearby rooftops."
+      "description": "Fatima al-Fihri founded Al Quaraouiyine in 859 AD. UNESCO and Guinness World Records recognize it as the world’s oldest continuously operating university. Non-Muslims cannot enter the prayer hall, but the courtyard is visible through the open gates and from nearby rooftops."
     },
     {
       "id": "chouara-tannery",
       "title": "Chouara Tannery",
-      "description": "Dating back to the 11th century, Chouara is the largest and oldest leather tannery in Fes. From the terraces of surrounding leather shops, you can watch artisans dye animal hides in honeycomb-like stone vats using natural pigments like saffron, poppy, and indigo."
+      "description": "Chouara dates to the 11th century and is the largest and oldest leather tannery in Fes. From the terraces of nearby leather shops, watch artisans dye hides in stone vats with pigments such as saffron, poppy, and indigo."
     },
     {
       "id": "bou-inania-al-attarine",
@@ -52,7 +52,7 @@
       "description": "Set on a hill north of the old city, these 14th-century ruins give a wide view across Fes el-Bali, especially at sunset when the call to prayer carries across the valley."
     }
   ],
-  "tipsHeading": "Practical Travel Tips",
+  "tipsHeading": "Travel tips",
   "practicalTips": [
     {
       "label": "Hire a Local Guide",
@@ -64,7 +64,7 @@
     },
     {
       "label": "Local Cuisine",
-      "text": "Do not leave without trying Pastilla (a savory-sweet flaky pie filled with spiced poultry, almonds, and cinnamon) and traditional Fassi tagines."
+      "text": "Try pastilla, a flaky pie filled with spiced poultry, almonds, and cinnamon, and a traditional Fassi tagine."
     }
   ]
 }

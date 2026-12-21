@@ -1,5 +1,5 @@
 {
-  "title": "6-Day Casablanca to Marrakech Tour via Chefchaouen, Fes and Sahara",
+  "title": "6-day Casablanca to Marrakech tour via Chefchaouen, Fes, and the Sahara",
   "shortTitle": "Casablanca to Marrakech Circuit",
   "region": "Imperial Cities",
   "regionsCovered": [
@@ -17,7 +17,7 @@
   "priceEur": 590,
   "priceNote": "Includes private A/C vehicle, licensed bilingual driver, 5 nights accommodation (Chefchaouen, 2 nights Fes, Merzouga desert camp, and Dades Valley), daily breakfasts from Day 2, two desert/valley dinners, a licensed Fes guide, Merzouga camel rides, sandboarding, and campfire music.",
   "featured": true,
-  "summary": "Cut a clean diagonal from Casablanca Airport to Marrakech in six days, linking Rabat, Chefchaouen, Volubilis, a full guided day in Fes, Erg Chebbi dunes, Todra Gorge, and Ait Benhaddou.",
+  "summary": "Travel from Casablanca to Marrakech over six days, with stops in Rabat, Chefchaouen, Volubilis, Fes, Erg Chebbi, Todra Gorge, and Ait Benhaddou.",
   "heroImage": "../../assets/images/dest-casablanca-hassan-ii.webp",
   "heroAlt": "Hassan II Mosque minaret and carved stone arches in Casablanca under a clear blue sky",
   "highlights": [
@@ -71,14 +71,14 @@
       "title": "Fes El Bali Full-Day Guided Medina Tour",
       "driveTime": "No highway driving (walking day)",
       "overnight": "Medina riad in Fes",
-      "description": "A zero-highway day on foot with an official Fes historian. Navigate the medieval craft quarters, Bou Inania Madrasa, Nejjarine woodworking square, the Chaouwara leather vats, and the pottery kilns outside the medina walls."
+      "description": "Spend the day on foot with an official Fes historian. Visit the medieval craft quarters, Bou Inania Madrasa, Nejjarine woodworking square, Chaouwara leather vats, and pottery kilns outside the medina walls."
     },
     {
       "day": 4,
       "title": "Fes → Ifrane → Azrou → Midelt → Ziz Valley → Merzouga",
       "driveTime": "7h 15m (approx. 465 km)",
       "overnight": "Sahara camp in Erg Chebbi",
-      "description": "Depart Fes at 07:30 to 08:00 (07:30 in winter months to beat early desert sunset) and climb through Ifrane and the Azrou cedar forest (watch for wild Barbary macaques). After lunch in Midelt, cross Tizi n'Talghomt (1,907 m) and descend the Ziz Gorge past Erfoud to Merzouga for your sunset camel trek, sandboarding, dinner, and campfire drumming at camp."
+      "description": "Leave Fes between 07:30 and 08:00 (07:30 in winter, when the desert sunset comes earlier). Pass through Ifrane and the Azrou cedar forest, where you may see wild Barbary macaques. After lunch in Midelt, cross Tizi n'Talghomt (1,907 m) and follow the Ziz Gorge past Erfoud to Merzouga for a sunset camel ride, sandboarding, dinner, and campfire drumming."
     },
     {
       "day": 5,
@@ -110,7 +110,7 @@
     "Tips for driver, city guide, and desert camp staff"
   ],
   "goodToKnow": [
-    "Day 4 (Fes to Merzouga, 465 km) is the single longest highway stretch; Day 3 has zero road travel so the overall rhythm stays balanced.",
+    "Day 4, from Fes to Merzouga, is the longest drive at 465 km. Day 3 has no road travel.",
     "If your inbound flight lands at Casablanca CMN after 11:00, we recommend adding one first night in Casablanca or Rabat so Day 1 does not feel rushed.",
     "Need to fly home from Casablanca CMN? Add a 2h 45m private highway transfer from Marrakech back to CMN at the end."
   ],
@@ -127,8 +127,8 @@
     }
   ],
   "overview": [
-    "Landing in Casablanca with six days to reach Marrakech puts you on Morocco's cleanest north-to-south diagonal. Day 1 clears the Atlantic coast through Rabat up into Chefchaouen's blue Rif streets; Days 2 and 3 anchor you in Roman Volubilis, Meknes, and the medieval labyrinth of Fes El Bali.",
-    "From Fes the route drops directly south across the Middle Atlas cedar woods and Ziz palm gorge to Erg Chebbi, then runs west through Todra Canyon, Dades Valley, and Ait Benhaddou into Marrakech. Every night sits further along the map with no wasted miles."
+    "The route begins in Casablanca and follows the Atlantic coast to Rabat, then turns inland for Chefchaouen. Days 2 and 3 include Volubilis, Meknes, and Fes el-Bali, where a local historian leads a full-day walking tour.",
+    "From Fes, travel south through the Middle Atlas and Ziz Gorge to Erg Chebbi. Continue west through Todra Gorge, Dades Valley, and Ait Benhaddou before reaching Marrakech."
   ],
   "faqs": [
     {
@@ -149,7 +149,7 @@
     },
     {
       "question": "Can we add nights in Marrakech or extend back to Casablanca?",
-      "answer": "Yes. Every route runs privately, so adding extra Marrakech nights, an Essaouira side trip, or a direct return transfer to Casablanca Airport takes one message."
+      "answer": "Yes. Contact us to add nights in Marrakech, a side trip to Essaouira, or a direct transfer back to Casablanca Airport."
     }
   ]
 }

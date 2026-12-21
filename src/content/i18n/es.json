@@ -185,7 +185,7 @@
         "detail": "Decide la hora de salida de cada día y alójate en un riad seleccionado."
       }
     ],
-    "aboutHeading": "Circuitos privados por Marruecos entre dos costas, dunas del Sáhara y doce siglos de historia",
+    "aboutHeading": "Circuitos privados de la costa mediterránea al Sáhara y el Atlántico",
     "aboutLead": "Planificamos rutas privadas de norte a sur de Marruecos, desde las calas de Tánger y Alhucemas pasando por Fez y las dunas del Sahara hasta Esauira, Legzira y Dajla.",
     "aboutBody": "Viajas en 4x4 o Mercedes autorizados por el Ministerio con guías locales oficiales y te alojas en riads con patio restaurados. Al reservar directamente con nuestros equipos en Marrakech y Tánger, cada presupuesto viene desglosado en euros.",
     "explorePrivateTours": "Explorar circuitos privados",
@@ -201,7 +201,7 @@
     "regionsLead": "Compara climas, mejores meses para viajar y rutas privadas por las costas marroquíes, el Atlas, las medinas imperiales y las dunas del Sahara.",
     "allDestinationGuides": "Todas las guías regionales",
     "corridorHeading": "Del estrecho mediterráneo al Sur atlántico",
-    "corridorLead": "Las distancias en carretera por Marruecos suman rápido. Consulta nuestros tiempos reales de conducción entre Tánger, Chefchaouen, Fez, Merzouga, Marrakech, Esauira y Dajla para organizar jornadas cómodas.",
+    "corridorLead": "Los trayectos por carretera en Marruecos pueden ser largos. Consulta los tiempos de viaje entre Tánger, Chefchaouen, Fez, Merzouga, Marrakech, Esauira y Dajla para organizar cada jornada.",
     "gatewaysHeading": "Cuatro puertas de entrada a Marruecos",
     "gatewaysLead": "Compara la logística de recogida en aeropuerto o ferry y las rutas privadas directas con salida desde Marrakech, Casablanca, Tánger y Fez.",
     "viewFleetTransfers": "Ver flota y traslados",
@@ -284,16 +284,16 @@
       "heroTitle": "Guías de viaje por ciudades de Marruecos",
       "heroDescription": "Guías prácticas escritas sobre el terreno, empezando en Marrakech y siguiendo por Fez, Chefchaouen, Esauira, Rabat, Mequinez y Volubilis.",
       "heroCta": "Explorar circuitos privados",
-      "catalogEyebrow": "Siete guías urbanas",
-      "catalogHeading": "Consulta cada guía urbana por ruta y temporada",
-      "catalogLead": "Cada ficha muestra coordenadas reales, mejor época, consejos de desplazamiento y visitas principales antes de abrir el artículo completo.",
+      "catalogEyebrow": "Siete guías de ciudades",
+      "catalogHeading": "Elige una guía según la ruta y la temporada",
+      "catalogLead": "Cada ficha muestra las coordenadas, la mejor época para visitar, las opciones de transporte y los principales lugares de interés.",
       "filterAria": "Filtrar guías de ciudades por temática",
       "filterAll": "Todas las guías",
       "filterReset": "Mostrar todas las guías",
-      "emptyText": "Ninguna guía urbana coincide con este filtro en este momento.",
+      "emptyText": "No hay ninguna guía que coincida con este filtro.",
       "showingGuides": {
-        "one": "Mostrando {count} guía urbana",
-        "other": "Mostrando {count} guías urbanas"
+        "one": "Mostrando {count} guía de ciudad",
+        "other": "Mostrando {count} guías de ciudades"
       },
       "readTimeTemplate": "{minutes} min de lectura",
       "landmarksCount": { "one": "{count} lugar clave", "other": "{count} lugares clave" },
@@ -303,10 +303,10 @@
       "labelTopSights": "Lugares clave",
       "labelCoordinates": "Coordenadas",
       "labelRegion": "Enfoque",
-      "leadBadge": "Guía principal",
+      "leadBadge": "Guía destacada",
       "allGuidesCta": "Todas las guías",
       "relatedEyebrow": "Seguir leyendo",
-      "relatedHeading": "Más guías de ciudades en Marruecos",
+      "relatedHeading": "Más guías de viaje por Marruecos",
       "tocTitle": "En esta guía",
       "exploreRegionCta": "Ver guía regional",
       "planJourneyEyebrow": "Planificación de ruta",
@@ -439,17 +439,17 @@
     ]
   },
   "fleetShowcase": {
-    "eyebrow": "Flota privada de turismo, desplace para girar e inspeccionar la cabina",
-    "tabsAria": "Etapas de inspección del vehículo",
+    "eyebrow": "Vehículo privado. Desplázate para ver el exterior y el interior.",
+    "tabsAria": "Vistas del vehículo",
     "stageFront": "Vista frontal",
-    "stageSide": "Perfil lateral y ficha",
-    "stageCabin": "Interior cabina",
-    "viewFront": "Estudio frontal 3/4",
-    "viewSide": "Perfil lateral trasero",
-    "viewCabin": "Salón de cuero perforado de 6 plazas",
-    "scrollHint": "Desplázate para girar y ver el interior",
-    "stage2Title": "Pensado para largos trayectos por Marruecos",
-    "stage3Title": "Descubre el salón de pasajeros",
+    "stageSide": "Vista lateral y características",
+    "stageCabin": "Interior",
+    "viewFront": "Vista frontal de tres cuartos",
+    "viewSide": "Vista trasera lateral",
+    "viewCabin": "Interior de seis plazas con asientos de cuero",
+    "scrollHint": "Desplázate para girar el vehículo y ver el interior",
+    "stage2Title": "Preparado para recorrer Marruecos",
+    "stage3Title": "Interior para pasajeros",
     "reserveCta": "Reservar este vehículo"
   },
   "formUi": {
@@ -511,29 +511,29 @@
   "aboutPage": {
     "breadcrumb": "Nosotros",
     "metaTitle": "Sobre nosotros | Mediterany Atlantic Sud",
-    "metaDescription": "Operador marroquí directo en Marrakech para circuitos privados, excursiones y traslados autorizados desde Tánger y el Rif hasta el Sáhara.",
+    "metaDescription": "Operador local con sede en Marrakech para circuitos privados, excursiones y traslados autorizados desde Tánger hasta el Sáhara.",
     "kicker": "Operador local directo en Marruecos",
     "title": "Sobre Mediterany Atlantic Sud",
-    "description": "Diseñamos y operamos rutas privadas por carretera directamente desde Marrakech con vehículos autorizados, tiempos reales de conducción y presupuestos escritos en euros.",
+    "description": "Organizamos rutas privadas por carretera desde Marrakech, con vehículos autorizados, tiempos de viaje realistas y presupuestos por escrito en euros.",
     "howEyebrow": "Quiénes somos",
-    "howHeading": "Un solo equipo local de Tánger al Sáhara",
+    "howHeading": "Un equipo local para viajar de Tánger al Sáhara",
     "howParagraphs": [
-      "Mediterany Atlantic Sud S.A.R.L. opera circuitos privados, excursiones de un día y traslados entre ciudades en Marruecos sin intermediarios extranjeros. El mismo equipo en Marrakech coordina tu vehículo, conductor bilingüe, riads, campamento en el desierto y guías oficiales en las medinas.",
-      "Cada ruta publicada muestra horas reales de carretera, puertos de montaña y recomendaciones de temporada antes de confirmar. Recibes una propuesta escrita detallada en euros con transporte, alojamientos, cenas incluidas e impuestos locales."
+      "Mediterany Atlantic Sud S.A.R.L. organiza circuitos privados, excursiones de un día y traslados entre ciudades en Marruecos. Reservas directamente con nuestro equipo de Marrakech, sin intermediarios extranjeros. El equipo coordina el vehículo, el conductor bilingüe, los riads, el campamento del desierto y los guías oficiales en las medinas.",
+      "Antes de confirmar, te indicamos los tiempos de carretera, los puertos de montaña y las condiciones de cada temporada. Recibes un presupuesto por escrito, en euros, con el transporte, el alojamiento, las cenas incluidas y los impuestos locales desglosados."
     ],
-    "standardsHeading": "Estándares de operación y transparencia",
+    "standardsHeading": "Cómo trabajamos",
     "methodEyebrow": "Verificación de rutas",
-    "methodHeading": "Tiempos reales en carretera, flota autorizada y datos transparentes",
+    "methodHeading": "Cómo comprobamos las rutas y los datos de la empresa",
     "methodParagraphs": [
-      "Cada estimación de viaje refleja las condiciones reales de las carreteras marroquíes en el puerto de Tizi n'Tichka, el Atlas Medio y las rutas costeras, evitando jornadas maratonianas y llegadas nocturnas.",
-      "Los números registrales pendientes de verificación figuran marcados claramente en la tabla inferior. Nunca publicamos reseñas ficticias ni puntuaciones inventadas."
+      "Calculamos los tiempos según las condiciones de las carreteras marroquíes, incluido el puerto de Tizi n'Tichka, el Atlas Medio y las rutas costeras. Organizamos las etapas para llegar a las medinas y los campamentos antes del anochecer.",
+      "La tabla indica qué números de registro siguen pendientes. No publicamos reseñas ficticias ni puntuaciones sin verificar."
     ],
     "methodItems": [
-      "Tiempos de conducción comprobados directamente con nuestros chóferes locales",
+      "Nuestros conductores comprueban los tiempos de viaje en verano y en invierno",
       "Vehículos turísticos con licencia ministerial, climatización y sillas infantiles bajo petición",
       "Guías oficiales certificados contratados en Fez, Marrakech, Volubilis y Tetuán",
-      "Presupuestos escritos en euros con transporte, riads, cenas y tasas detallados",
-      "Sin paradas comerciales obligatorias: cualquier visita artesanal es siempre opcional"
+      "Presupuestos en euros con transporte privado, alojamiento, comidas incluidas e impuestos detallados",
+      "No hacemos paradas obligatorias en tiendas de alfombras o argán. Las visitas a talleres son opcionales."
     ],
     "operatorEyebrow": "Perfil del operador",
     "operatorHeading": "Datos de la empresa y marco regulatorio",

@@ -1,5 +1,5 @@
 {
-  "title": "Meknes Travel Guide: Bab Mansour, Royal Stables, and Medina",
+  "title": "Meknes travel guide: Bab Mansour, royal stables, and medina",
   "shortTitle": "Meknes",
   "description": "Visit Meknes, Sultan Moulay Ismail's 17th-century imperial capital, with Bab Mansour, the Royal Stables, and a walkable historic medina.",
   "tags": ["Meknes", "Morocco Travel", "Imperial Cities", "History"],
@@ -21,9 +21,9 @@
   ],
   "heroImage": "../../assets/images/blog/blog-meknes-bab-mansour.webp",
   "heroAlt": "Monumental Bab Mansour gate in Meknes adorned with green-and-white zellige tilework and marble columns",
-  "ctaLabel": "Read Meknes Guide",
-  "intro": "An hour west of Fes, Meknes is the quietest of Morocco's four Imperial Cities despite the scale of its walls and gates. In the 17th century, Alaouite Sultan Moulay Ismail rebuilt it as a fortified capital enclosed by 40 kilometers of defensive walls.",
-  "attractionsHeading": "Top Attractions in Meknes",
+  "ctaLabel": "Read the Meknes guide",
+  "intro": "An hour west of Fes, Meknes is the quietest of Morocco’s four Imperial Cities. In the 17th century, Alaouite Sultan Moulay Ismail rebuilt it as a fortified capital, enclosed by 40 kilometers of defensive walls.",
+  "attractionsHeading": "Places to visit in Meknes",
   "attractions": [
     {
       "id": "bab-mansour",
@@ -46,10 +46,10 @@
       "description": "Place el-Hedim is Meknes's calmer counterpart to Marrakech's Jemaa el-Fnaa, where local families gather in the evening for street food. Off the square sits the compact medina, known for its covered food markets and damascene metalwork."
     }
   ],
-  "tipsHeading": "Practical Travel Tips",
+  "tipsHeading": "Travel tips",
   "practicalTips": [
     {
-      "label": "Ideal Day Trip or Overnight",
+      "label": "Day trip or overnight stay",
       "text": "Meknes is easily reached by train from Fes (about 45 minutes) or Rabat (about 2 hours). Staying one night lets you enjoy the peaceful evening atmosphere and visit nearby Volubilis the next morning."
     },
     {

@@ -1,5 +1,5 @@
 {
-  "title": "Marrakech Sunrise Hot Air Balloon Flight & Village Breakfast",
+  "title": "Marrakech sunrise hot-air balloon flight with breakfast",
   "departureCity": "Marrakech",
   "location": "Palmeraie & Jbilet Foothills (North of Marrakech)",
   "durationLabel": "About 5 hours",
@@ -9,30 +9,30 @@
   "elevationLabel": "Flight altitude up to ~1,000 m",
   "priceEur": 160,
   "priceNote": "Includes pre-dawn 4x4 hotel pickup in Marrakech, morning coffee/tea at the launch field, a 45- to 60-minute sunrise balloon flight with a licensed pilot, a fresh Amazigh breakfast after landing, flight certificate, and return transfer.",
-  "summary": "Lift off north of Marrakech at first light for an hour drifting over earthen villages, dry riverbeds, and palm groves facing the High Atlas, followed by fresh village bread and mint tea after landing.",
+  "summary": "Take a sunrise balloon flight north of Marrakech. For 45 to 60 minutes, see earthen villages, dry riverbeds, and palm groves with the High Atlas in the distance, then have breakfast after landing.",
   "heroImage": "../../assets/images/excursions/sunrise-balloon.webp",
   "heroAlt": "Hot air balloons drifting above desert foothills near Marrakech at sunrise",
   "highlights": [
     "Pre-dawn 4x4 pickup from your Marrakech hotel timed to seasonal sunrise",
-    "Watch burners inflate the envelopes in blue twilight over hot tea and pastries",
+    "Watch the crew inflate the balloons while you have tea and pastries",
     "45 to 60 minutes airborne climbing up to 1,000 meters above the Jbilet hills and palm groves",
     "Clear morning views toward the snow-capped High Atlas range in winter and spring",
     "Traditional Amazigh breakfast of warm msemen flatbread, honey, olive oil, and mint tea after landing",
-    "Return to your Marrakech riad by 10:00 to 11:00 with the entire day still open"
+    "Return to your Marrakech riad by 10:00 to 11:00, leaving the rest of the day free"
   ],
   "routeStops": ["Marrakech", "Palmeraie North"],
   "order": 6,
   "overview": [
-    "The morning starts in the dark, with a 4x4 collecting you from your riad between 05:00 and 06:30 depending on the month. Half an hour north of the city walls, launch crews spread vast nylon envelopes across the dry Jbilet plains while you drink hot mint tea and coffee.",
-    "As the burners roar and the basket lifts smoothly off the dust, the morning silence settles in fast. For 45 to 60 minutes the wind carries you smoothly above mud-brick douars, dry wadis, olive orchards, and date palms while first sunlight hits the High Atlas ridge to the south.",
-    "Ground chase vehicles track your drift and meet you right at touchdown, driving you a few minutes to a village tent for freshly baked flatbread, local honey, olive oil, and eggs. You are back in central Marrakech before 11:00 with the rest of the day wide open."
+    "A 4x4 picks you up between 05:00 and 06:30, depending on the month. About half an hour north of the city, the crew spreads the balloons across the Jbilet plains while you have mint tea and coffee.",
+    "The burners fill the balloons before takeoff. The 45- to 60-minute flight passes above mud-brick villages, dry wadis, olive orchards, and date palms. In the morning, you can see the High Atlas ridge to the south.",
+    "A chase vehicle follows the balloon and meets you after landing. From there, a short drive takes you to a village tent for flatbread, honey, olive oil, and eggs. You return to central Marrakech before 11:00."
   ],
   "program": [
     {
       "time": "05:00 to 06:30",
       "location": "Marrakech hotel or riad gate",
       "title": "Pre-dawn 4x4 pickup",
-      "description": "Early transfer north of Marrakech toward the Palmeraie and Jbilet launch plains, timed directly to that day's sunrise."
+      "description": "Drive north toward the Palmeraie and Jbilet launch plains. Pickup time is set for that day's sunrise."
     },
     {
       "time": "Before sunrise",
@@ -44,7 +44,7 @@
       "time": "Sunrise (~1 hour)",
       "location": "Above the Jbilet plains & villages",
       "title": "Sunrise hot air balloon flight",
-      "description": "Climb gently up to 1,000 meters and drift with the morning breeze over rural villages, rocky ridges, and dry riverbeds facing the High Atlas."
+      "description": "Rise to up to 1,000 meters and travel over rural villages, rocky ridges, and dry riverbeds facing the High Atlas."
     },
     {
       "time": "After landing",
@@ -56,7 +56,7 @@
       "time": "09:30 to 11:00",
       "location": "Launch area to Marrakech",
       "title": "Mid-morning drop-off in Marrakech",
-      "description": "Return straight to your riad or hotel with the afternoon completely free for souks, gardens, or a hammam."
+      "description": "Return to your riad or hotel. The afternoon is free for the souks, gardens, or a hammam."
     }
   ],
   "included": [

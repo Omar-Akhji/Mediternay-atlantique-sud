@@ -1,5 +1,5 @@
 {
-  "title": "Ouzoud Waterfalls Guided Gorge Walk & River Boat Day Trip",
+  "title": "Ouzoud Waterfalls day trip with a guided gorge walk",
   "departureCity": "Marrakech",
   "location": "Tanaghmeilt, Azilal Province (Middle Atlas Foothills)",
   "durationLabel": "About 10 hours",
@@ -9,29 +9,29 @@
   "elevationLabel": "Middle Atlas foothills (~1,060 m)",
   "priceEur": 35,
   "priceNote": "Covers hotel or medina-gate pickup in Marrakech, round-trip air-conditioned transport, and a local walking guide around the falls. River raft crossing (~20 MAD) and terrace lunch are paid on site.",
-  "summary": "Head northeast into Azilal province to see 110-meter multi-tier cascades dropping through olive groves, walk down to the spray basin, spot wild Barbary macaques, and eat lunch facing the falls.",
+  "summary": "Visit the 110-meter Ouzoud Waterfalls in Azilal province. Walk through olive groves to the lower basin, look for Barbary macaques, and have lunch overlooking the falls.",
   "heroImage": "../../assets/images/excursions/ouzoud-waterfalls.webp",
   "heroAlt": "Tall multi-tier Ouzoud Waterfalls plunging down red rock into an olive-lined gorge",
   "highlights": [
-    "View Morocco's highest waterfalls dropping 110 meters over terracotta ledges",
-    "Follow shaded olive-grove footpaths from the upper rim down to the lower plunge pool",
-    "Cross the misty basin on a small hand-poled wooden boat close to the main cascade",
+    "See Morocco's highest waterfalls drop 110 meters over terracotta ledges",
+    "Follow shaded paths through olive groves to the lower pool",
+    "Take a small wooden boat across the basin near the main waterfall",
     "Watch wild Barbary macaques moving through the carob and fig trees along the upper path",
-    "Eat slow-cooked tagine on a canyon terrace directly across from the waterfall wall",
-    "Door-to-door transport from your Marrakech riad with flexible morning coffee stops"
+    "Have tagine on a canyon terrace across from the waterfalls",
+    "Get picked up at your Marrakech riad, with a coffee stop on the way"
   ],
   "routeStops": ["Marrakech", "Ouzoud Waterfalls"],
   "order": 1,
   "overview": [
-    "Two and a half hours northeast of Marrakech, the dry red plains give way to olive terraces around Tanaghmeilt village, where the El-Abid river drops 110 meters in three stepped tiers into a green canyon. Spray hangs in the air all morning, often catching low rainbows across the red sandstone wall.",
-    "Once you arrive, a local village guide leads you along stone footpaths through ancient olive and fig trees down to the water level. You can step onto a small wooden boat to get within meters of the roaring base before climbing the opposite rim for lunch on a shaded terrace facing the full drop.",
-    "Wild Barbary macaques live in the trees near the upper balconies. Keep snacks tucked away inside your bag, watch them from a comfortable distance, and expect to be back at your Marrakech riad around 18:30."
+    "About two and a half hours northeast of Marrakech, the El-Abid River drops 110 meters in three tiers into a green canyon near Tanaghmeilt. Olive terraces line the canyon, and spray can catch rainbows on the red sandstone wall in the morning.",
+    "A local guide leads you down stone paths through olive and fig trees to the water. You can take a small wooden boat close to the waterfall, then climb the opposite side for lunch on a shaded terrace.",
+    "Barbary macaques live in the trees near the upper balconies. Keep snacks in your bag and watch them from a distance. You should be back at your Marrakech riad around 18:30."
   ],
   "program": [
     {
       "time": "08:00 to 08:30",
       "location": "Marrakech riad or hotel",
-      "title": "Morning collection in Marrakech",
+      "title": "Pickup in Marrakech",
       "description": "Your driver picks you up from your hotel or nearest vehicle gate and leaves the city northeast on the N8 across the Haouz agricultural plain."
     },
     {
@@ -62,7 +62,7 @@
       "time": "15:30 to 18:30",
       "location": "Ouzoud to Marrakech",
       "title": "Afternoon drive back to Marrakech",
-      "description": "Regroup at the upper village parking area and roll back across the plains, dropping you at your accommodation around early evening."
+      "description": "Meet at the upper village parking area for the drive back across the plains. Arrive at your accommodation in the early evening."
     }
   ],
   "included": [

@@ -1,7 +1,7 @@
 {
   "name": "Atlantic South (Essaouira, Taghazout, Legzira & Dakhla)",
   "regionKey": "Atlantic South",
-  "tagline": "Coastal ramparts, long Atlantic surf cliffs, red sea arches & Saharan lagoons",
+  "tagline": "Atlantic coast, surf towns, and desert lagoons",
   "summary": "Morocco's southern Atlantic coast runs from Essaouira's blue-and-white fortress and Taghazout's surf breaks past Mirleft's cliffs, Legzira's red sandstone arches, and Dakhla's desert lagoon.",
   "bestSeason": "Year-round (warmest: April to November, surf: October to March)",
   "idealDuration": "4 to 7 days",
@@ -9,16 +9,16 @@
   "heroImage": "../../assets/images/hero-atlantic-south-legzira.webp",
   "heroAlt": "Red sandstone natural sea arch at Legzira beach overlooking Atlantic surf at sunset",
   "highlights": [
-    "Essaouira's 18th-century Skala ramparts, woodworking souks & grilled harbor seafood",
-    "Taghazout & Imsouane oceanfront yoga lodges and long right-hand point breaks",
-    "Mirleft's cliffside beaches, Sidi Ifni Art Deco squares & Legzira sea arches",
-    "Dakhla Saharan lagoon: kitesurfing, oyster farms & White Dune excursions",
-    "Argan biosphere valleys & Paradise Valley palm pools inland from Agadir"
+    "Essaouira's 18th-century Skala ramparts, woodcarving workshops, and fishing port",
+    "Long right-hand point breaks and beach lodges in Taghazout and Imsouane",
+    "Mirleft's cliffside beaches, Sidi Ifni's Art Deco squares, and Legzira's sea arches",
+    "Kitesurfing, oyster farms, and White Dune trips at Dakhla lagoon",
+    "Argan-growing valleys and the palm pools of Paradise Valley near Agadir"
   ],
   "touristTypes": [
-    "Road-Trippers & Nature Lovers",
-    "Surfers, Kitesurfers & Wellness Travelers",
-    "Coastal Slow Travelers"
+    "Road trips and nature",
+    "Surfing, kitesurfing, and wellness",
+    "Coastal stays"
   ],
   "seasonalGuide": [
     {
@@ -44,7 +44,7 @@
   ],
   "order": 6,
   "overview": [
-    "Start behind the UNESCO fortified walls of Essaouira, where cedar woodworkers operate steps from blue fishing trawlers, then follow the coastal highway south to the surf villages of Imsouane and Taghazout.",
-    "South of Agadir, the Anti-Atlas coast leads to Mirleft and Sidi Ifni, known for Spanish Art Deco facades and the red sandstone sea arches of Legzira Beach. Farther south, Dakhla sits on a 40-kilometer lagoon peninsula popular for kitesurfing, fresh oysters, and waterfront lodges between the Sahara and the ocean."
+    "Start in Essaouira's UNESCO-listed medina and fishing port, then follow the coastal highway south to the surf towns of Imsouane and Taghazout.",
+    "South of Agadir, visit Mirleft, Sidi Ifni, and Legzira Beach, known for its red sandstone sea arches. Farther south, Dakhla sits on a 40-kilometer lagoon peninsula between the Sahara and the ocean. The lagoon is popular for kitesurfing, oysters, and waterfront stays."
   ]
 }

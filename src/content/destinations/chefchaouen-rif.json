@@ -1,19 +1,19 @@
 {
-  "name": "Chefchaouen & The Rif Mountains",
+  "name": "Chefchaouen and the Rif Mountains",
   "regionKey": "Chefchaouen & Rif",
-  "tagline": "Powder-blue mountain alleys, cedar hikes & slow Andalusian heritage",
-  "summary": "Sitting between the twin peaks of Jebel Tisouka and Jebel Megou, Chefchaouen is a quiet Rif mountain town surrounded by Talassemtane National Park waterfalls, cedar trails, and local weaving workshops.",
+  "tagline": "Chefchaouen and the Rif Mountains",
+  "summary": "Chefchaouen sits between Jebel Tisouka and Jebel Megou in the Rif Mountains. Nearby Talassemtane National Park has waterfalls and cedar trails, and the town has local weaving workshops.",
   "bestSeason": "March to June & September to November",
   "idealDuration": "2 to 3 days",
   "nearestAirports": "Tangier (TNG, 2h 15m) or Fes-Saïss (FEZ, 3h 30m)",
   "heroImage": "../../assets/images/dest-chefchaouen-medina.webp",
   "heroAlt": "Blue-washed stepped cobblestone alleyway in Chefchaouen with terracotta planters in morning light",
   "highlights": [
-    "Early-morning walks through blue-washed medina stairs",
-    "Akchour Waterfalls & God's Bridge canyon hike in Talassemtane National Park",
-    "Sunset views from the hilltop Spanish Mosque overlooking the Rif Valley",
-    "Local goat-cheese tasting, wool weaving cooperatives & mountain honey",
-    "Historic Kasbah gardens in Plaza Uta el-Hammam"
+    "Walk the blue medina early in the morning",
+    "Hike to Akchour Waterfalls and God's Bridge in Talassemtane National Park",
+    "Watch the sunset from the Spanish Mosque above the Rif Valley",
+    "Try local goat cheese and mountain honey, or visit a wool-weaving cooperative",
+    "Visit the Kasbah gardens at Plaza Uta el-Hammam"
   ],
   "touristTypes": ["Photographers", "Nature & Hiking Travelers", "Slow Cultural Travelers"],
   "seasonalGuide": [
@@ -34,13 +34,13 @@
     }
   ],
   "localTips": [
-    "Stay at least two nights rather than taking a long day trip from Fes. Chefchaouen is quietest before 09:00 and after sunset.",
+    "Plan at least two nights if traveling from Fes. The medina is quietest before 09:00 and after sunset.",
     "Wear shoes with good grip. The medina sits on a steep hillside with worn stone steps.",
     "Stop at Roman Volubilis on your private drive south from Chefchaouen to Fes."
   ],
   "order": 2,
   "overview": [
-    "Founded in 1471 as a mountain fortress, Chefchaouen runs at a much quieter pace than Morocco's larger imperial cities. Its lime-washed houses shift through shades of powder blue and indigo below the limestone ridges of the Rif Mountains.",
-    "Just outside town lies Talassemtane National Park, where half-day trails lead to shaded cedar groves and the canyon pools of Akchour. On our private routes, Chefchaouen fits easily between Tangier's Mediterranean coast and Fes."
+    "Founded in 1471 as a mountain fortress, Chefchaouen is quieter than Morocco's larger imperial cities. The medina's lime-washed houses are painted in shades of blue and indigo below the limestone ridges of the Rif Mountains.",
+    "Talassemtane National Park is just outside town. Half-day trails lead to cedar groves and the canyon pools of Akchour. We include Chefchaouen on private routes between Tangier and Fes."
   ]
 }

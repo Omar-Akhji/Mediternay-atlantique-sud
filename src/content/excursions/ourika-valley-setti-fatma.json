@@ -1,5 +1,5 @@
 {
-  "title": "Ourika Valley, Berber Villages & Setti Fatma Waterfalls Day Trip",
+  "title": "Ourika Valley and Setti Fatma waterfalls day trip",
   "departureCity": "Marrakech",
   "location": "Ourika Valley & Setti Fatma (High Atlas)",
   "durationLabel": "About 8 hours",
@@ -9,30 +9,30 @@
   "elevationLabel": "Setti Fatma (~1,500 m)",
   "priceEur": 30,
   "priceNote": "Includes Marrakech hotel pickup, round-trip A/C transport, and valley stops. Optional local waterfall guide in Setti Fatma (~30 MAD pp) and riverside tagine lunch are paid directly on site.",
-  "summary": "Follow the green Ourika River valley into the Atlas foothills, pause at a women's argan house or Monday rural souk, climb to the first Setti Fatma cascade, and eat lunch right beside the rushing stream.",
+  "summary": "Drive through Ourika Valley to the Atlas foothills, stop at a women's argan house or Monday market, hike to the first Setti Fatma waterfall, and have lunch by the river.",
   "heroImage": "../../assets/images/excursions/ourika-valley.webp",
   "heroAlt": "Green river valley and stone hillside houses of Ourika ascending toward Setti Fatma",
   "highlights": [
-    "Shortest High Atlas escape from Marrakech (just over one hour into cooler valley air)",
+    "Reach the High Atlas in just over an hour from Marrakech",
     "Follow the Ourika River past red-clay hillside villages and terraced gardens",
     "Optional visit to Tnine Ourika's Monday rural market or a lower-valley argan cooperative",
-    "Guided walk up rocky creek paths to the lower Setti Fatma waterfalls (1,500 m)",
-    "Relaxed lunch on wooden riverside platforms with feet right next to cold mountain water",
-    "Back at your Marrakech riad by 16:30 with your evening completely free"
+    "Walk with a guide to the lower Setti Fatma waterfalls (1,500 m)",
+    "Have lunch on a wooden riverside platform beside the mountain stream",
+    "Return to your Marrakech riad by 16:30"
   ],
   "routeStops": ["Marrakech", "Ourika Valley", "Setti Fatma"],
   "order": 4,
   "overview": [
-    "If you want Atlas mountain air without an early alarm or long highway miles, Ourika Valley is Marrakech's easiest escape. The road leaves town at 09:00 and enters a narrow green river corridor lined with walnut trees, roadside pottery stalls, and red-earth villages clinging to the slopes.",
-    "At the road's end sits Setti Fatma (1,500 m), where a local mountain guide can walk you up boulder-lined trails to the first waterfall in about thirty minutes (stronger hikers can scramble higher toward additional cascades). Afterward, the afternoon belongs to lunch on shaded tables perched right over the flowing river.",
-    "Because total driving stays around two and a half hours round trip, you return to Marrakech by late afternoon with plenty of energy left for dinner in the medina."
+    "Leave Marrakech at 09:00 and drive southeast into Ourika Valley. The road follows a narrow river corridor past walnut trees, pottery stalls, and red-earth villages on the slopes.",
+    "At the end of the road, Setti Fatma sits at 1,500 m. A local guide can take you up boulder-lined trails to the first waterfall in about 30 minutes. Stronger hikers can continue to higher cascades. After the walk, have lunch at shaded tables beside the river.",
+    "The round-trip drive takes about two and a half hours. You return to Marrakech by late afternoon, with time for dinner in the medina."
   ],
   "program": [
     {
       "time": "09:00 to 09:30",
       "location": "Marrakech hotel or riad gate",
-      "title": "Relaxed morning departure",
-      "description": "Pickup after breakfast with no pre-dawn rush, heading southeast across the plain toward the Atlas foothills."
+      "title": "Morning pickup",
+      "description": "After breakfast, drive southeast across the plain toward the Atlas foothills."
     },
     {
       "time": "10:00 to 10:40",
@@ -44,7 +44,7 @@
       "time": "10:40 to 11:30",
       "location": "Upper Ourika River road",
       "title": "Valley drive with village viewpoints",
-      "description": "Wind alongside the clear river past clay-terraced Amazigh hamlets and roadside orchards climbing toward 1,500 meters."
+      "description": "Follow the river past Amazigh hamlets with clay terraces and orchards on the slopes, climbing toward 1,500 meters."
     },
     {
       "time": "11:30 to 13:00",
@@ -56,13 +56,13 @@
       "time": "13:00 to 14:30",
       "location": "Setti Fatma riverbank",
       "title": "Lunch beside the mountain river",
-      "description": "Sit at a shaded riverside cafe serving fresh salads, grilled brochettes, and tagine while the cold stream rushes past."
+      "description": "Have salads, grilled brochettes, and tagine at a shaded riverside cafe."
     },
     {
       "time": "15:00 to 16:30",
       "location": "Setti Fatma to Marrakech",
       "title": "Late-afternoon return to Marrakech",
-      "description": "Descend back onto the Marrakech plain and reach your riad around 16:30."
+      "description": "Drive back across the Marrakech plain and reach your riad around 16:30."
     }
   ],
   "included": [

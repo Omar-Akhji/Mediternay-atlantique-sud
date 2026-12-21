@@ -1,6 +1,6 @@
 {
   "site": {
-    "defaultDescription": "Private Morocco tours from the Mediterranean North to the Sahara Desert and Atlantic South, planned directly with licensed local Moroccan specialists.",
+    "defaultDescription": "Private Morocco tours from the Mediterranean coast to the Sahara and Atlantic, planned with licensed local teams.",
     "tagline": "From the Mediterranean North to the Sahara & Atlantic South",
     "hoursDisplay": "Daily, 08:00 to 20:00 (GMT+1)"
   },
@@ -166,31 +166,31 @@
   },
   "home": {
     "metaTitle": "Private Morocco Tours & Sahara",
-    "metaDescription": "Private Morocco tours from Tangier’s Mediterranean coves through Fes, Marrakech, and Erg Chebbi Sahara dunes down to Essaouira, Legzira, and Dakhla.",
+    "metaDescription": "Plan a private trip from Tangier’s Mediterranean coves through Fes, Marrakech, and the Erg Chebbi dunes to Essaouira, Legzira, or Dakhla.",
     "trustPillars": [
       {
         "label": "Plan with our local teams",
-        "detail": "Our Marrakech and Tangier teams plan your route and send an itemized quote in euros."
+        "detail": "Our teams in Marrakech and Tangier plan your route and send a quote in euros with each cost listed."
       },
       {
         "label": "Routes across Morocco",
-        "detail": "Our routes connect the Mediterranean coast, the Rif, the imperial cities, the High Atlas, the Sahara, and the Atlantic coast."
+        "detail": "Our trips cover the Mediterranean and Atlantic coasts, the Rif, imperial cities, the High Atlas, and the Sahara."
       },
       {
         "label": "Licensed vehicles and local guides",
         "detail": "Travel in a licensed Mercedes van or 4x4 with a state-certified local guide."
       },
       {
-        "label": "Choose your own pace",
-        "detail": "Set each day’s departure time and stay in a selected riad."
+        "label": "Set your departure time",
+        "detail": "Choose when to leave each day and stay in a riad we’ve selected."
       }
     ],
-    "aboutHeading": "Private Morocco tours across two coasts, Sahara dunes, and twelve centuries of cities",
+    "aboutHeading": "Private tours from Morocco’s Mediterranean coast to the Sahara and Atlantic",
     "aboutLead": "We plan private routes across the full length of Morocco, from the Mediterranean coves of Tangier and Al Hoceima through Fes and the Sahara dunes down to Essaouira, Legzira, and Dakhla.",
     "aboutBody": "You travel in Ministry-licensed 4x4s or Mercedes vans with state-certified local guides and stay in restored courtyard riads. Because you book directly with our Marrakech and Tangier teams, every quote is itemized in euros.",
-    "explorePrivateTours": "Explore Private Tours",
-    "contactOurDesk": "Contact Our Desk",
-    "responsibleHeading": "Our responsible travel standards",
+    "explorePrivateTours": "Browse private tours",
+    "contactOurDesk": "Contact our team",
+    "responsibleHeading": "How we work with local partners",
     "responsibleItems": [
       "We partner directly with family-owned riads, Amazigh mountain lodges, and women’s argan and weaving cooperatives.",
       "We skip commission-based souvenir shops. You only stop at historical sites, architecture, and workshops you want to visit.",
@@ -198,14 +198,14 @@
       "Our drivers, state-certified guides, and desert hosts receive fair pay and full social coverage."
     ],
     "regionsHeading": "Six Moroccan regions, coast to desert",
-    "regionsLead": "Compare microclimates, best travel months, and private routes across Morocco’s coasts, mountains, imperial medinas, and Sahara dunes.",
-    "allDestinationGuides": "All Destination Guides",
-    "corridorHeading": "From the Mediterranean Strait to the Atlantic South",
-    "corridorLead": "Driving distances in Morocco add up quickly. Use our real driving times between Tangier, Chefchaouen, Fes, Merzouga, Marrakech, Essaouira, and Dakhla to plan days that feel comfortable.",
-    "gatewaysHeading": "Four Moroccan arrival gateways",
-    "gatewaysLead": "Compare airport and ferry pickup logistics plus direct private routes leaving Marrakech, Casablanca, Tangier, and Fes.",
-    "viewFleetTransfers": "View Fleet & Transfers",
-    "directPickupTag": "Direct Pickup",
+    "regionsLead": "Compare seasons and private routes across Morocco’s coasts, mountains, historic cities, and the Sahara.",
+    "allDestinationGuides": "All destination guides",
+    "corridorHeading": "From the Strait of Gibraltar to Morocco’s Atlantic coast",
+    "corridorLead": "Plan each day around our drive times between Tangier, Chefchaouen, Fes, Merzouga, Marrakech, Essaouira, and Dakhla. Distances across Morocco can add up quickly.",
+    "gatewaysHeading": "Choose where to start your trip",
+    "gatewaysLead": "See pickup options and private tours from Marrakech, Casablanca, Tangier, and Fes.",
+    "viewFleetTransfers": "View the fleet and transfers",
+    "directPickupTag": "Direct pickup",
     "circuitsCount": { "one": "{count} Circuit", "other": "{count} Circuits" },
     "fromCityTemplate": "From {city}",
     "cityRoutesTemplate": "{city} Routes",
@@ -223,10 +223,10 @@
       "heroKicker": "Private routes from coast to Sahara",
       "heroTitle": "Private Morocco tours",
       "heroDescription": "Filter our 3- to 12-day private routes by departure city or region. Every trip is private for your group and adjusts to your travel dates.",
-      "heroCta": "Design Custom Route",
+      "heroCta": "Plan a custom route",
       "gatewaysEyebrow": "Start where you land",
       "gatewaysHeading": "Browse tours by Moroccan arrival city",
-      "gatewaysLead": "Start directly from your arrival airport or the Spain-to-Tangier ferry port, with pickup timed to your flight or boat.",
+      "gatewaysLead": "Get picked up at your arrival airport or the Spain-to-Tangier ferry port at a time that fits your arrival.",
       "fromCityTemplate": "From {city}",
       "toursFromCityTemplate": "Tours from {city}"
     },
@@ -236,8 +236,8 @@
       "heroKicker": "Mediterranean North to Atlantic South",
       "heroTitle": "Six regions of Morocco",
       "heroDescription": "Compare northern Mediterranean coves, Chefchaouen’s blue Rif streets, the old medinas of Fes and Meknes, Erg Chebbi’s dunes, and the southern Atlantic coast.",
-      "heroCta": "Explore All Tours",
-      "readRegionalGuide": "Read Regional Guide",
+      "heroCta": "Browse all tours",
+      "readRegionalGuide": "Read the regional guide",
       "mapEyebrow": "Orientation & distances",
       "mapHeading": "How Morocco’s regions connect"
     },
@@ -245,13 +245,13 @@
       "metaTitle": "Marrakech Day Trips & Excursions",
       "metaDescription": "Six private day trips from Marrakech: Ouzoud Waterfalls, Essaouira harbor, Imlil Atlas hikes, Ourika Valley, Agafay desert dinner, and sunrise ballooning.",
       "heroKicker": "Single-day departures from Marrakech",
-      "heroTitle": "Marrakech day trips & excursions",
-      "heroDescription": "Based in Marrakech? Visit Ouzoud's 110-meter falls, Essaouira's port, High Atlas trails in Imlil and Ourika, Agafay's stone plateau, or a dawn balloon flight and return to your riad the same night.",
-      "heroCta": "Custom Itinerary",
+      "heroTitle": "Day trips from Marrakech",
+      "heroDescription": "From Marrakech, visit Ouzoud’s 110-meter falls, Essaouira’s port, High Atlas trails in Imlil and Ourika, the Agafay stone plateau, or take a balloon flight at dawn. Return to your riad the same day.",
+      "heroCta": "Plan a day trip",
       "listEyebrow": "Six single-day routes",
       "listHeading": "Six day trips from Marrakech",
-      "listLead": "Select any excursion below to check realistic drive times, timed stop-by-stop schedules, what is included, FAQs, and EUR tariffs.",
-      "ctaLabel": "View Day Trip Details",
+      "listLead": "Open an excursion to see drive times, its schedule, what’s included, common questions, and the price in euros.",
+      "ctaLabel": "View trip details",
       "footnote": "Marrakech day trip"
     },
     "transfers": {
@@ -285,8 +285,8 @@
       "heroDescription": "Practical city guides written from the road, starting in Marrakech and continuing through Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.",
       "heroCta": "Browse Private Tours",
       "catalogEyebrow": "Seven city guides",
-      "catalogHeading": "Read each city guide by route and season",
-      "catalogLead": "Every card carries real coordinates, best visiting months, local transport tips, and key monuments before you open the full guide.",
+      "catalogHeading": "Choose a city guide by route and season",
+      "catalogLead": "Each card shows the city’s coordinates, best months to visit, local transport options, and main sights.",
       "filterAria": "Filter city travel guides by heritage group",
       "filterAll": "All Guides",
       "filterReset": "Show All City Guides",
@@ -303,15 +303,15 @@
       "labelTopSights": "Key sights",
       "labelCoordinates": "Coordinates",
       "labelRegion": "Focus",
-      "leadBadge": "Lead City Guide",
-      "allGuidesCta": "All City Guides",
+      "leadBadge": "Featured guide",
+      "allGuidesCta": "All city guides",
       "relatedEyebrow": "Continue reading",
       "relatedHeading": "More Morocco city travel guides",
       "tocTitle": "In this guide",
-      "exploreRegionCta": "Explore Regional Guide",
+      "exploreRegionCta": "Read the regional guide",
       "planJourneyEyebrow": "Route planning",
       "planJourneyHeading": "Pair these cities into a private Morocco itinerary",
-      "planJourneyLead": "Connect Marrakech, the Imperial Cities, Chefchaouen, and the Atlantic coast with a licensed driver and vetted courtyard riads.",
+      "planJourneyLead": "We can combine Marrakech, the Imperial Cities, Chefchaouen, and the Atlantic coast in one private route, with a licensed driver and selected riads.",
       "planJourneyCta": "Plan a Custom Route",
       "tableColAttraction": "Attraction",
       "tableColDetails": "Overview & Highlights",
@@ -342,19 +342,19 @@
       "highlights": "Highlights",
       "roadLog": "Day-by-day itinerary",
       "schedule": "Schedule",
-      "coverage": "Coverage",
-      "tariffs": "Tariffs",
+      "coverage": "Included and not included",
+      "tariffs": "Price",
       "faq": "FAQ",
-      "bookRoute": "Book Route",
-      "bookDayTrip": "Book Day Trip",
-      "routeMap": "Route Map",
-      "moreDayTrips": "More Day Trips",
-      "inspectRoadLog": "Inspect Road Log",
-      "inspectSchedule": "Inspect Schedule",
-      "relatedRoutesEyebrow": "Related Routes",
-      "relatedRoutesHeading": "Other private Morocco routes",
-      "moreEscapesEyebrow": "More Single-Day Escapes",
-      "moreEscapesHeading": "Other private excursions across Morocco"
+      "bookRoute": "Book this tour",
+      "bookDayTrip": "Book this day trip",
+      "routeMap": "Route map",
+      "moreDayTrips": "More day trips",
+      "inspectRoadLog": "View itinerary",
+      "inspectSchedule": "View schedule",
+      "relatedRoutesEyebrow": "Related routes",
+      "relatedRoutesHeading": "More private tours in Morocco",
+      "moreEscapesEyebrow": "More day trips",
+      "moreEscapesHeading": "Other private excursions in Morocco"
     },
     "notFound": {
       "metaTitle": "Page not found",
@@ -439,17 +439,17 @@
     ]
   },
   "fleetShowcase": {
-    "eyebrow": "Private touring fleet, scroll to turn and inspect cabin",
-    "tabsAria": "Vehicle inspection stages",
-    "stageFront": "Front Studio",
-    "stageSide": "Opposite Side & Specs",
-    "stageCabin": "Inside Cabin",
-    "viewFront": "Front 3/4 Studio",
-    "viewSide": "Turned Rear-Side Profile",
-    "viewCabin": "6-Seat Perforated Leather Lounge",
-    "scrollHint": "Scroll to turn & step inside",
-    "stage2Title": "Built for long Moroccan corridors",
-    "stage3Title": "Step inside the passenger lounge",
+    "eyebrow": "Private touring vehicle. Scroll to view the exterior and cabin.",
+    "tabsAria": "Vehicle views",
+    "stageFront": "Front view",
+    "stageSide": "Side view and specifications",
+    "stageCabin": "Cabin",
+    "viewFront": "Front three-quarter view",
+    "viewSide": "Rear-side view",
+    "viewCabin": "Six-seat leather cabin",
+    "scrollHint": "Scroll to turn the vehicle and view the cabin",
+    "stage2Title": "Built for long drives in Morocco",
+    "stage3Title": "Inside the passenger cabin",
     "reserveCta": "Reserve This Vehicle"
   },
   "formUi": {
@@ -514,29 +514,29 @@
     "metaDescription": "Direct Moroccan ground operator in Marrakech planning private tours, day excursions, and licensed chauffeur transfers from Tangier to the Sahara.",
     "kicker": "Direct Moroccan ground operator",
     "title": "About Mediterany Atlantic Sud",
-    "description": "We plan and operate private overland routes directly from Marrakech with licensed vehicles, realistic driving schedules, and written EUR tariffs.",
+    "description": "We plan and operate private road tours from Marrakech, with licensed vehicles, realistic drive times, and written prices in euros.",
     "howEyebrow": "Who we are",
-    "howHeading": "One local planning desk from Tangier to the Sahara",
+    "howHeading": "A local team for routes from Tangier to the Sahara",
     "howParagraphs": [
-      "Mediterany Atlantic Sud S.A.R.L. operates private road itineraries, single-day excursions, and inter-city transfers across Morocco with no overseas broker layer. When you send dates and your arrival city, the same Marrakech desk coordinates your vehicle, bilingual driver, medina riads, desert camp, and state-certified city guides.",
-      "Every published route states realistic driving hours, mountain pass timings, and seasonal weather realities before you commit. You receive an itemized written EUR proposal showing transport, accommodations, included dinners, and local taxes up front."
+      "Mediterany Atlantic Sud S.A.R.L. plans private tours, day trips, and inter-city transfers across Morocco. You book directly with our Marrakech team, without an overseas broker. They arrange your vehicle, bilingual driver, riads, desert camp, and state-certified city guides.",
+      "Before you book, we list driving times, mountain passes, and seasonal conditions for each route. Your written quote itemizes transport, accommodation, included dinners, and local taxes in euros."
     ],
-    "standardsHeading": "Operating & evidence standards",
+    "standardsHeading": "How we work",
     "methodEyebrow": "How routes are verified",
-    "methodHeading": "First-hand road logs, licensed fleet standards, and honest disclosures",
+    "methodHeading": "How we check routes and share company details",
     "methodParagraphs": [
-      "Every driving estimate on this site reflects real Moroccan road conditions across the High Atlas Tizi n'Tichka pass, the Middle Atlas cedar corridor, and coastal highways rather than optimistic GPS times. We cap daily driving blocks so you reach medinas and desert camps before dark.",
-      "Before launch registration completes, our regulatory table below explicitly labels pending statutory numbers rather than printing placeholders as verified credentials. We publish zero invented testimonials or unverified star scores."
+      "We base our driving estimates on road conditions across the Tizi n'Tichka pass, the Middle Atlas cedar corridor, and Morocco’s coastal highways. We plan each day so you reach medinas and desert camps before dark.",
+      "The table below marks any registration numbers that are still pending. We publish no invented testimonials or unverified star ratings."
     ],
     "methodItems": [
-      "Road timings checked directly with local drivers across winter snow passes and summer heat",
+      "Local drivers check road times in winter and summer",
       "Ministry-licensed tourist vehicles with air conditioning, seatbelts, and child seats on request",
       "State-certified local historians booked separately in Fes, Marrakech, Volubilis, and Tetouan",
-      "Written EUR quotes detailing private transport, lodging tier, half-board meals, and tourist tax",
-      "Zero forced commission stops at carpet or argan shops; artisan visits remain strictly optional"
+      "Written quotes in euros list private transport, lodging tier, half-board meals, and tourist tax",
+      "No required stops at carpet or argan shops. Visits to artisans are optional."
     ],
     "operatorEyebrow": "Operator profile",
-    "operatorHeading": "Company facts & regulatory disclosure",
+    "operatorHeading": "Company and regulatory details",
     "operatorCaption": "Mediterany Atlantic Sud legal and operational profile",
     "operatorHeaders": ["Detail", "Information"],
     "operatorLabels": {

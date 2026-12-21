@@ -185,7 +185,7 @@
         "detail": "Sie bestimmen die Abfahrtszeit für jeden Tag und übernachten in einem ausgewählten Riad."
       }
     ],
-    "aboutHeading": "Private Marokko-Rundreisen zwischen zwei Küsten, Sahara-Dünen und zwölf Jahrhunderten Geschichte",
+    "aboutHeading": "Private Rundreisen von der Mittelmeerküste über die Sahara bis zum Atlantik",
     "aboutLead": "Wir planen private Routen durch ganz Marokko, von den Mittelmeerbuchten bei Tanger und Al Hoceïma über Fès und die Dünen der Sahara bis nach Essaouira, Legzira und Dakhla.",
     "aboutBody": "Sie reisen in staatlich lizenzierten 4x4- oder Mercedes-Fahrzeugen mit geprüften Kulturführern und übernachten in restaurierten Riads. Da Sie direkt bei unseren Teams in Marrakesch und Tanger buchen, erhalten Sie jedes Angebot klar aufgeschlüsselt in Euro.",
     "explorePrivateTours": "Private Rundreisen entdecken",
@@ -201,7 +201,7 @@
     "regionsLead": "Vergleichen Sie Mikroklimata, beste Reisemonate und private Routen zwischen Marokkos Küsten, Gebirgen, historischen Medinas und Sahara-Dünen.",
     "allDestinationGuides": "Alle Regionalguides",
     "corridorHeading": "Von der Straße von Gibraltar bis zum Atlantik-Süden",
-    "corridorLead": "Die Fahrstrecken in Marokko summieren sich schnell. Nutzen Sie unsere realen Fahrzeiten zwischen Tanger, Chefchaouen, Fès, Merzouga, Marrakesch, Essaouira und Dakhla für entspannte Tagesetappen.",
+    "corridorLead": "Die Etappen in Marokko können lang sein. Unsere Fahrzeiten zwischen Tanger, Chefchaouen, Fès, Merzouga, Marrakesch, Essaouira und Dakhla helfen Ihnen bei der Tagesplanung.",
     "gatewaysHeading": "Vier marokkanische Ankunftsorte",
     "gatewaysLead": "Vergleichen Sie Flughafen- und Fähr-Abholungen sowie direkte Privatrundreisen ab Marrakesch, Casablanca, Tanger und Fès.",
     "viewFleetTransfers": "Flotte & Transfers ansehen",
@@ -285,8 +285,8 @@
       "heroDescription": "Praxisnahe Stadtführer direkt aus der Region, beginnend in Marrakesch über Fès, Chefchaouen, Essaouira, Rabat und Meknès bis nach Volubilis.",
       "heroCta": "Privatrundreisen ansehen",
       "catalogEyebrow": "Sieben Stadtführer",
-      "catalogHeading": "Jeden Stadtführer nach Route und Saison entdecken",
-      "catalogLead": "Jede Karte zeigt reale Koordinaten, beste Besuchszeiten, Verkehrswege und wichtige Bauwerke vor dem vollständigen Reiseführer.",
+      "catalogHeading": "Stadtführer passend zu Route und Reisezeit",
+      "catalogLead": "Jede Karte zeigt Koordinaten, die beste Reisezeit, Verkehrsanbindung und wichtige Sehenswürdigkeiten.",
       "filterAria": "Stadtführer nach Themenbereich filtern",
       "filterAll": "Alle Stadtführer",
       "filterReset": "Alle Stadtführer anzeigen",
@@ -306,7 +306,7 @@
       "leadBadge": "Haupt-Stadtführer",
       "allGuidesCta": "Alle Stadtführer",
       "relatedEyebrow": "Weiterlesen",
-      "relatedHeading": "Weitere Marokko Stadtführer",
+      "relatedHeading": "Weitere Stadtführer für Marokko",
       "tocTitle": "In diesem Führer",
       "exploreRegionCta": "Regionalguide ansehen",
       "planJourneyEyebrow": "Routenplanung",
@@ -439,17 +439,17 @@
     ]
   },
   "fleetShowcase": {
-    "eyebrow": "Private Tourenflotte, scrollen zum Drehen und Kabinenblick",
+    "eyebrow": "Privates Tourenfahrzeug. Scrollen Sie, um Außenansicht und Innenraum zu sehen.",
     "tabsAria": "Fahrzeugansichten",
     "stageFront": "Frontansicht",
-    "stageSide": "Seitenprofil & Daten",
+    "stageSide": "Seitenansicht und Daten",
     "stageCabin": "Innenraum",
-    "viewFront": "3/4-Frontansicht Studio",
-    "viewSide": "Gedrehtes Seitenprofil",
-    "viewCabin": "6-Sitzer-Lounge aus perforiertem Leder",
-    "scrollHint": "Scrollen zum Drehen und Einsteigen",
-    "stage2Title": "Gebaut für lange marokkanische Strecken",
-    "stage3Title": "Einblick in die Passagier-Lounge",
+    "viewFront": "Schrägansicht von vorn",
+    "viewSide": "Ansicht von hinten und der Seite",
+    "viewCabin": "Sechs Sitzplätze mit Ledersitzen",
+    "scrollHint": "Scrollen Sie, um das Fahrzeug zu drehen und den Innenraum zu sehen",
+    "stage2Title": "Für lange Fahrten durch Marokko",
+    "stage3Title": "Der Innenraum",
     "reserveCta": "Dieses Fahrzeug reservieren"
   },
   "formUi": {
@@ -514,26 +514,26 @@
     "metaDescription": "Direkter marokkanischer Veranstalter mit Sitz in Marrakesch für private Rundreisen, Tagesausflüge und lizenzierte Transfers von Tanger bis in die Sahara.",
     "kicker": "Direkter lokaler Veranstalter in Marokko",
     "title": "Über Mediterany Atlantic Sud",
-    "description": "Wir planen und fahren private Marokko-Routen direkt ab Marrakesch mit lizenzierten Fahrzeugen, realistischen Fahrzeiten und schriftlichen Euro-Angeboten.",
+    "description": "Wir planen private Rundreisen ab Marrakesch mit lizenzierten Fahrzeugen, realistischen Fahrzeiten und schriftlichen Angeboten in Euro.",
     "howEyebrow": "Wer wir sind",
-    "howHeading": "Ein lokales Planungsbüro von Tanger bis in die Sahara",
+    "howHeading": "Ein lokales Team für Routen von Tanger bis zur Sahara",
     "howParagraphs": [
-      "Mediterany Atlantic Sud S.A.R.L. führt private Überlandreisen, Tagesausflüge und Städte-Transfers in Marokko ohne ausländische Zwischenhändler durch. Unser Büro in Marrakesch koordiniert Fahrzeug, zweisprachigen Fahrer, Riads, Wüstencamp und staatlich geprüfte Stadtführer direkt aus einer Hand.",
-      "Jede veröffentlichte Route nennt reale Fahrstunden, Bergpässe und saisonale Hinweise vorab. Sie erhalten ein schriftliches Euro-Angebot mit aufgeschlüsselten Leistungen für Transport, Unterkünfte, Mahlzeiten und lokale Kurtaxe."
+      "Mediterany Atlantic Sud S.A.R.L. organisiert private Rundreisen, Tagesausflüge und Transfers zwischen Städten in Marokko. Sie buchen direkt bei unserem Büro in Marrakesch, ohne ausländischen Vermittler. Unser Team koordiniert Fahrzeug, zweisprachigen Fahrer, Riads, Wüstencamp und staatlich geprüfte Stadtführer.",
+      "Vor der Buchung nennen wir Fahrzeiten, Bergpässe und saisonale Bedingungen. Im schriftlichen Angebot listen wir Transport, Unterkunft, enthaltene Abendessen und lokale Steuern in Euro auf."
     ],
-    "standardsHeading": "Betriebs- und Transparenzstandards",
+    "standardsHeading": "So arbeiten wir",
     "methodEyebrow": "Routenprüfung",
-    "methodHeading": "Vor Ort geprüfte Fahrzeiten, lizenzierte Flotte und offene Angaben",
+    "methodHeading": "So prüfen wir Routen und Unternehmensangaben",
     "methodParagraphs": [
-      "Alle Fahrzeiten basieren auf realen marokkanischen Straßenbedingungen über den Tizi-n'Tichka-Pass, den Mittleren Atlas und Küstenstrecken statt auf theoretischen Navigationswerten.",
-      "Noch ausstehende Registernummern sind in der Tabelle unten offen als ausstehend gekennzeichnet. Wir veröffentlichen keine erfundenen Kundenbewertungen."
+      "Unsere Fahrzeiten berücksichtigen die Straßenverhältnisse am Tizi-n'Tichka-Pass, im Mittleren Atlas und an der Küste. Wir planen die Etappen so, dass Sie Medinas und Wüstencamps vor Einbruch der Dunkelheit erreichen.",
+      "Die Tabelle kennzeichnet Registernummern, die noch ausstehen. Wir veröffentlichen keine erfundenen Kundenbewertungen und keine ungeprüften Sternebewertungen."
     ],
     "methodItems": [
-      "Realistische Etappenzeiten direkt mit unseren Fahrern für Sommer und Winter abgestimmt",
+      "Fahrzeiten werden mit unseren Fahrern für Sommer und Winter abgestimmt",
       "Ministeriell lizenzierte Touristenfahrzeuge mit Klimaanlage und Kindersitzen auf Wunsch",
       "Staatlich geprüfte lokale Stadtführer in Fès, Marrakesch, Volubilis und Tétouan",
-      "Schriftliche Euro-Angebote mit klarer Aufschlüsselung aller Leistungen und Steuern",
-      "Keine aufgezwungenen Verkaufsstopps: Werkstattbesuche bleiben stets freiwillig"
+      "Schriftliche Euro-Angebote mit Einzelposten für Transport, Unterkunft, Mahlzeiten und Steuern",
+      "Keine Verkaufsstopps in Teppich- oder Arganläden. Besuche bei Kunsthandwerkern sind freiwillig."
     ],
     "operatorEyebrow": "Unternehmensprofil",
     "operatorHeading": "Unternehmensdaten & rechtliche Angaben",

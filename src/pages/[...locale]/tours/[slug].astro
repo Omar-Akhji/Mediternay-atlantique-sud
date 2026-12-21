@@ -201,7 +201,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         </RichText>
 
         {tour.data.touristTypes.length > 0 && (
-          <ul aria-label="Ideal traveler profiles" class="trip-dossier_tags" role="list">
+          <ul aria-label="Who this trip suits" class="trip-dossier_tags" role="list">
             {tour.data.touristTypes.map((profile) => (
               <li class="trip-dossier_tag">{profile}</li>
             ))}
@@ -250,13 +250,13 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
                 <div class="trip-dossier_tier-head">
                   <h4 class="trip-dossier_tier-name">{acc.tier}</h4>
                   <span class="trip-dossier_tier-note">
-                    {idx === 0 ? "Most selected" : "5-star tier"}
+                    {idx === 0 ? "Base option" : "Upgrade option"}
                   </span>
                 </div>
                 <p class="trip-dossier_tier-copy">{acc.notes}</p>
               </div>
               <div class="trip-dossier_tier-foot">
-                <span>Representative stays</span>
+                <span>Example stays</span>
                 <span class="trip-dossier_tier-examples">{acc.examples}</span>
               </div>
             </article>
@@ -268,7 +268,7 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
         <div class="trip-dossier_chapter-bar">
           <span class="trip-dossier_chapter-num">05</span>
           <h3 class="trip-dossier_chapter-title text-style-h4" id="tour-faq-heading">
-            Common route questions
+            Route questions
           </h3>
         </div>
         <Accordion openFirst={true}>
@@ -295,8 +295,8 @@ const pageMetaDescription = TOUR_META_DESCRIPTIONS[tour.id] ?? tour.data.summary
 
   <Section id="corridor" paddingBottom="medium" paddingTop="medium" theme="dark">
     <ContentWrapper>
-      <Eyebrow>Route Map</Eyebrow>
-      <Heading tag="h2" variant="h4"> Key stops along this itinerary </Heading>
+      <Eyebrow>Route map</Eyebrow>
+      <Heading tag="h2" variant="h4"> Stops on this route </Heading>
     </ContentWrapper>
     <MoroccoRouteMap
       activeStops={tour.data.routeStops}

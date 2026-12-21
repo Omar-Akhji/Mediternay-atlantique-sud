@@ -9,12 +9,12 @@
     "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
     "heroAlt": "Marrakech riad rooftops facing the High Atlas mountains at sunset",
     "intro": "Marrakech is the main southern starting point for High Atlas crossings, 3- to 5-day Erg Chebbi and Erg Chigaga Sahara loops, and Atlantic coast trips to Essaouira, Taghazout, and Mirleft.",
-    "logisticsNote": "Because traditional medina riads sit inside pedestrian alleys, our drivers meet you directly at Marrakech Menara Airport or the closest vehicular bab (gate) to your riad with luggage assistance.",
+    "logisticsNote": "Drivers meet you at Marrakech Menara Airport or at the nearest vehicle-accessible gate to your riad. Luggage assistance is available.",
     "bestRoutes": [
-      "3-Day Marrakech to Merzouga via Ait Benhaddou & Dades Valley",
-      "4-Day Atlas & Merzouga Slow Loop via Ouarzazate",
-      "3-Day Wild Erg Chigaga 4x4 Expedition via Zagora & Lake Iriqui",
-      "10-Day Grand Morocco Loop: Marrakech, Sahara, Fes, Chefchaouen & Casablanca"
+      "3-day Marrakech to Merzouga Sahara tour via Dades and Todra",
+      "4-day Marrakech to Merzouga Sahara loop via Dades and Ouarzazate",
+      "3-day Erg Chigaga 4x4 tour from Marrakech",
+      "10-day Morocco tour from Marrakech to Casablanca via the Sahara and Rif"
     ],
     "drivingBenchmarks": [
       { "destination": "Essaouira (Atlantic Coast)", "duration": "2h 45m" },
@@ -25,11 +25,11 @@
     "faqs": [
       {
         "question": "Can a Marrakech desert tour end in Fes instead of returning to Marrakech?",
-        "answer": "Yes. One-way Marrakech-to-Fes Sahara circuits are our most popular option because they avoid backtracking across the High Atlas and link southern desert dunes straight into Morocco's cultural capital."
+        "answer": "Yes. A one-way route can end in Fes instead of returning to Marrakech. It crosses the High Atlas once and continues north from the Sahara."
       },
       {
         "question": "What time do private departures leave Marrakech?",
-        "answer": "Private tours depart between 07:30 and 08:30 to clear the Tizi n'Tichka mountain pass in crisp morning light and allow unhurried photo stops along the High Atlas."
+        "answer": "Private tours depart between 07:30 and 08:30 to cross the Tizi n'Tichka pass in the morning, with time for photo stops in the High Atlas."
       }
     ]
   },
@@ -42,12 +42,12 @@
     "headline": "Private Tours from Casablanca",
     "heroImage": "../../assets/images/dest-casablanca-hassan-ii.webp",
     "heroAlt": "Hassan II Mosque minaret and carved stone arches in Casablanca under a clear blue sky",
-    "intro": "Most long-haul flights from North America, Europe, and the Gulf land at Casablanca Mohammed V (CMN). Starting here lets you visit the Hassan II Mosque before looping north through Rabat, Chefchaouen, and Fes toward the Sahara and Marrakech.",
-    "logisticsNote": "We coordinate directly with your inbound flight number, monitoring delays and offering optional coastal lunch stops in Rabat or El Jadida on arrival day so you ease into local time.",
+    "intro": "Most long-haul flights from North America, Europe, and the Gulf land at Casablanca Mohammed V Airport (CMN). From here, you can visit the Hassan II Mosque, Rabat, Chefchaouen, and Fes before continuing to the Sahara and Marrakech.",
+    "logisticsNote": "We track your inbound flight and can arrange a lunch stop in Rabat or El Jadida on arrival day.",
     "bestRoutes": [
-      "5-Day Imperial Cities & Chefchaouen Circuit (Casablanca to Fes)",
-      "6-Day Casablanca to Marrakech via Chefchaouen, Fes & Sahara",
-      "10-Day Grand Morocco Loop linking Casablanca, Sahara & Marrakech"
+      "5-day Casablanca to Fes tour via Chefchaouen and the imperial cities",
+      "6-day Casablanca to Marrakech tour via Chefchaouen, Fes, and the Sahara",
+      "10-day Morocco tour from Marrakech to Casablanca via the Sahara and Rif"
     ],
     "drivingBenchmarks": [
       { "destination": "Rabat (Capital)", "duration": "1h 15m" },
@@ -58,11 +58,11 @@
     "faqs": [
       {
         "question": "Should we stay overnight in Casablanca or transfer straight to Rabat?",
-        "answer": "For morning arrivals before 11:00, we recommend visiting the Hassan II Mosque interior and continuing 75 minutes north to sleep in a quiet Rabat medina riad."
+        "answer": "For arrivals before 11:00, visit the Hassan II Mosque and continue 75 minutes north to stay overnight in a Rabat medina riad."
       },
       {
         "question": "Do Casablanca round-trip tours include return airport drop-off at CMN?",
-        "answer": "Every round-trip circuit starting in Casablanca includes a synchronized private highway transfer back to Mohammed V Airport timed three hours before international check-in."
+        "answer": "Every round-trip tour from Casablanca includes a private highway transfer to Mohammed V Airport, scheduled to arrive three hours before international check-in."
       }
     ]
   },
@@ -75,10 +75,10 @@
     "headline": "Private Tours from Tangier",
     "heroImage": "../../assets/images/hero-mediterranean-al-hoceima.webp",
     "heroAlt": "Mediterranean turquoise cove along northern Morocco near Tangier",
-    "intro": "Tangier sits where the Mediterranean meets the Atlantic at Cap Spartel. It is a practical base for northern coastal routes across Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or north-to-south trips down to the Sahara and Marrakech.",
-    "logisticsNote": "If you arrive by fast ferry from Tarifa or Algeciras, your private driver waits outside customs at Tangier Ville Port or Tanger Med with your name sign. We can also pair road segments with the Al Boraq high-speed train.",
+    "intro": "At Cap Spartel, the Mediterranean meets the Atlantic. From Tangier, travel along the northern coast to Tetouan, Tamuda Bay, Al Hoceima, and Chefchaouen, or continue south to the Sahara and Marrakech.",
+    "logisticsNote": "For arrivals by ferry from Tarifa or Algeciras, your driver meets you outside customs at Tangier Ville or Tanger Med with a sign bearing your name. You can also combine road travel with the Al Boraq high-speed train.",
     "bestRoutes": [
-      "7-Day Tangier to Marrakech North Trail via Tetouan, Chefchaouen & Fes",
+      "7-day northern Morocco tour from Tangier to Marrakech",
       "9-Day Custom Tangier to Marrakech Crossing with Erg Chebbi Sahara",
       "5-Day Northern Rif & Imperial Cities (Tangier, Chefchaouen & Fes)"
     ],
@@ -91,11 +91,11 @@
     "faqs": [
       {
         "question": "Which Spain-to-Morocco ferry port is best for starting a Tangier tour?",
-        "answer": "The Tarifa to Tangier Ville fast ferry (1 hour) drops you directly at the edge of Tangier's medina, making it the smoothest option for foot passengers meeting our private vehicle."
+        "answer": "The fast ferry from Tarifa to Tangier Ville takes about one hour and arrives beside the medina. Your driver can meet you there."
       },
       {
         "question": "Can we combine the Mediterranean coast with the Sahara from Tangier?",
-        "answer": "Yes. Allow at least 8 to 10 days to enjoy Tangier, Tetouan/Al Hoceima coves, Chefchaouen, Fes, and two nights in the Merzouga Sahara without rushing."
+        "answer": "Yes. Allow at least 8 to 10 days for Tangier, the coves at Tetouan and Al Hoceima, Chefchaouen, Fes, and two nights in Merzouga."
       }
     ]
   },
@@ -108,27 +108,27 @@
     "headline": "Private Tours from Fes",
     "heroImage": "../../assets/images/dest-fes-tanneries.webp",
     "heroAlt": "Golden-hour panoramic view of historic Fes El Bali medina rooftops",
-    "intro": "Starting from Fes puts you closer to the Middle Atlas cedar forests of Ifrane and Azrou, the Ziz Valley palm groves, and the Erg Chebbi Sahara dunes, making it the shortest route into the desert before continuing west to Marrakech.",
-    "logisticsNote": "Our licensed Fes city historians meet you at Bab Bou Jeloud or your riad before your private 4x4 departs south through Ifrane and Midelt toward Merzouga.",
+    "intro": "Fes is a convenient starting point for the Middle Atlas cedar forests near Ifrane and Azrou, the Ziz Valley, and Erg Chebbi. From Merzouga, continue west to Marrakech.",
+    "logisticsNote": "Our licensed Fes guides can meet you at Bab Bou Jeloud or your riad. Your private 4x4 then travels south through Ifrane and Midelt toward Merzouga.",
     "bestRoutes": [
-      "3-Day Fes to Marrakech One-Way Sahara Traverse via Merzouga & Todra Gorge",
+      "3-day one-way Fes to Marrakech Sahara tour",
       "5-Day Imperial Cities & Chefchaouen Loop (Fes, Volubilis & Rif)",
       "6-Day North-to-South Crossing via Fes, Sahara & High Atlas"
     ],
     "drivingBenchmarks": [
       { "destination": "Meknes & Volubilis", "duration": "1h 15m" },
       { "destination": "Chefchaouen", "duration": "3h 30m" },
-      { "destination": "Merzouga (Erg Chebbi)", "duration": "7h 15m (direct scenic route)" },
+      { "destination": "Merzouga (Erg Chebbi)", "duration": "7h 15m" },
       { "destination": "Tangier", "duration": "4h 15m" }
     ],
     "faqs": [
       {
         "question": "Is it shorter to reach the Sahara Desert from Fes than from Marrakech?",
-        "answer": "Yes. Fes to Merzouga takes roughly 7 hours via the Middle Atlas cedar forests and Ziz Valley, allowing you to reach the dunes in a single scenic day or split gently in Midelt."
+        "answer": "Yes. Fes to Merzouga takes roughly 7 hours via the Middle Atlas cedar forests and Ziz Valley. You can make the drive in one day or stop overnight in Midelt."
       },
       {
         "question": "Do Fes tours include an official local medina guide?",
-        "answer": "Yes. Fes El Bali has over 9,000 labyrinthine alleys, so we always pair you with a Ministry-certified Fes historian to walk Bou Inania, the tanneries, and working artisan foundouks with local historical context."
+        "answer": "Yes. Fes el-Bali has more than 9,000 alleys, so we arrange a Ministry-certified Fes historian to guide you through Bou Inania, the tanneries, and artisan foundouks."
       }
     ]
   }

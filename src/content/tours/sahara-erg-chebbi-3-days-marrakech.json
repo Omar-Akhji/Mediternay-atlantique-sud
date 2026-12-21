@@ -1,6 +1,6 @@
 {
-  "title": "3-Day Marrakech to Merzouga Sahara Road Trip via Dades and Todra",
-  "shortTitle": "Merzouga Dunes & Atlas Crossing",
+  "title": "3-day Marrakech to Merzouga Sahara tour via Dades and Todra",
+  "shortTitle": "Marrakech to Merzouga via the Sahara",
   "region": "Sahara Desert",
   "regionsCovered": ["Marrakech & High Atlas", "Sahara Desert"],
   "style": "Desert Expedition",
@@ -12,15 +12,15 @@
   "priceEur": 295,
   "priceNote": "Covers private air-conditioned transport, a bilingual Moroccan driver, one night in a Dades Valley riad or hotel, one night in a Merzouga desert camp, dinners, breakfasts from Day 2, sunset/sunrise camel rides, sandboarding, and evening campfire music. Private en-suite desert tents are available as an upgrade.",
   "featured": true,
-  "summary": "Climb the Tizi n'Tichka pass at 2,260 meters, walk the clay lanes of Ait Benhaddou and Todra Gorge, and sleep beside the orange sand ridges of Erg Chebbi.",
+  "summary": "Travel from Marrakech to Merzouga via Tizi n'Tichka, Ait Benhaddou, Dades Valley, and Todra Gorge, then spend the night at an Erg Chebbi camp.",
   "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
   "heroAlt": "Camel caravan crossing orange Erg Chebbi sand ridges at dusk near Merzouga",
   "highlights": [
-    "Drive the switchbacks of the Tizi n'Tichka mountain pass (2,260 m) above red Atlas villages",
+    "Cross the Tizi n'Tichka mountain pass (2,260 m) through the High Atlas",
     "Walk through the fortified earthen granaries of UNESCO-listed Ait Benhaddou",
-    "Follow the 300-meter limestone canyon floor inside Todra Gorge and view Dades Monkey Fingers",
-    "Ride camels across Erg Chebbi for sunset, try sandboarding, and climb a high ridge at first light",
-    "Eat dinner beside the fire with Amazigh drumming under open Sahara skies",
+    "Walk beneath Todra Gorge's 300-meter limestone walls and see the Dades Monkey Fingers formations",
+    "Ride camels at sunset in Erg Chebbi, try sandboarding, and climb a dune at sunrise",
+    "Have dinner by the fire with Amazigh drumming",
     "Loop back via Alnif, N'Kob, and the Draa Valley, or finish Day 3 in Fes via the Ziz Valley"
   ],
   "routeStops": [
@@ -46,21 +46,21 @@
       "title": "Marrakech → Tizi n'Tichka → Ait Benhaddou → Dades Valley",
       "driveTime": "6h 00m (approx. 325 km)",
       "overnight": "Riad or kasbah hotel in Dades Valley",
-      "description": "Pickup from your Marrakech hotel or nearest medina gate happens at 07:30 to 08:00 (07:30 in winter months to arrive before dusk). Within an hour the olive plains give way to the hairpins of Tizi n'Tichka at 2,260 meters. Drop down the southern slope to walk UNESCO-listed Ait Benhaddou, pass Ouarzazate (optional Kasbah Taourirt or Atlas Studios pause), and follow Skoura's palm oasis (Kasbah Amridil) and the Rose Valley past Dades Monkey Fingers (Tamellalt) to your valley riad."
+      "description": "Pickup at your Marrakech hotel or the nearest medina gate is between 07:30 and 08:00 (07:30 in winter to arrive before dusk). After about an hour, cross the hairpin bends of Tizi n'Tichka (2,260 m). Visit UNESCO-listed Ait Benhaddou, then pass Ouarzazate, where you can stop at Kasbah Taourirt or Atlas Studios. Continue past Skoura's palm oasis and Kasbah Amridil, through Rose Valley and the Dades Monkey Fingers (Tamellalt), to your riad in Dades Valley."
     },
     {
       "day": 2,
       "title": "Dades Valley → Todra Gorges → Erfoud → Rissani → Merzouga",
       "driveTime": "4h 30m (approx. 255 km)",
       "overnight": "Sahara camp in Erg Chebbi (standard or en-suite)",
-      "description": "After breakfast in the canyon, head east through Tinghir to Todra Gorge, where 300-meter limestone cliffs pinch the riverbed to twenty meters wide. Past Tinejdad, fossil-working Erfoud, and Rissani (traditional Tue/Thu/Sun desert souk), the gravel hamada flattens until the orange wall of Erg Chebbi rises ahead. Switch to camels (or a 4x4 transfer) an hour before dusk for sunset, sandboarding, tagine dinner, and fireside Amazigh drums at camp."
+      "description": "After breakfast, drive east through Tinghir to Todra Gorge, where 300-meter limestone cliffs narrow the riverbed to 20 meters. Continue past Tinejdad, Erfoud's fossil workshops, and Rissani, whose desert souk is held on Tuesdays, Thursdays, and Sundays. At Erg Chebbi, take a camel ride or 4x4 transfer into the dunes about an hour before dusk. The evening includes sunset, sandboarding, tagine dinner, and Amazigh drums by the fire."
     },
     {
       "day": 3,
       "title": "Merzouga → Alnif → N'Kob → Draa Valley → Ouarzazate → Marrakech",
       "driveTime": "9h 00m (approx. 575 km)",
       "overnight": "Drop-off at your Marrakech riad (or optional Fes finish)",
-      "description": "Camp hosts wake you before dawn for sunrise light on the dunes, followed by breakfast and showers. The southern return runs past Alnif and Tazarine to N'Kob (known for its 45 earthen kasbahs and a welcome lunch stop), then joins the date-palm corridor of the Draa Valley at Agdz, climbs Tizi n'Tinififft (1,660 m) back to Ouarzazate, and crosses Tizi n'Tichka into Marrakech around 19:00 to 20:00. Travelers heading north can branch up the Ziz Valley to Fes instead."
+      "description": "Camp hosts wake you before dawn to watch the sun rise over the dunes, followed by breakfast and showers. Drive south via Alnif and Tazarine to N'Kob, known for its 45 earthen kasbahs, and stop for lunch. Continue along the Draa Valley to Agdz, cross Tizi n'Tinififft (1,660 m) to Ouarzazate, then cross Tizi n'Tichka to Marrakech, arriving around 19:00 to 20:00. If you are heading north, you can take the Ziz Valley route to Fes instead."
     }
   ],
   "included": [
@@ -77,8 +77,8 @@
     "Personal expenses and discretionary tips for driver and camp staff"
   ],
   "goodToKnow": [
-    "Total round-trip distance is roughly 1,155 km; Day 3 is a long driving day (~9 hours of wheel time, arriving in Marrakech around 19:00 to 20:00), so avoid booking a flight out of Marrakech the same evening.",
-    "Main suitcases stay safely locked in the vehicle at the dune edge while you carry an overnight pack to camp.",
+    "The round trip covers about 1,155 km. Day 3 is a long drive, about 9 hours, with arrival in Marrakech around 19:00 to 20:00. Do not book a flight from Marrakech for that evening.",
+    "Main suitcases stay locked in the vehicle at the dune edge while you carry an overnight pack to camp.",
     "Desert nights drop sharply in temperature between November and March; bring a warm fleece or light down jacket.",
     "Vegetarian, vegan, and gluten-free meals are prepared on advance notice at both the Dades guesthouse and desert camp."
   ],
@@ -95,13 +95,13 @@
     }
   ],
   "overview": [
-    "The N9 highway climbs straight out of Marrakech's red walls and tops out at 2,260 meters before dropping into Morocco's dry pre-Saharan valleys. Over three days this loop reaches the 150-meter sand ridges of Erg Chebbi outside Merzouga, threading past mud-brick kasbahs in Ait Benhaddou, the Skoura palm oasis, and the sheer rock corridor of Todra Gorge.",
-    "Day 1 covers 325 km to Dades Valley so you cross the High Atlas in morning light, while Day 2 trims the drive to 255 km and puts you at the dune line with time to ride in before sunset. On Day 3 you return along the southern acacia road through Alnif, N'Kob, and the Draa Valley, or split north through the Ziz Gorge to end the trip directly in Fes."
+    "The N9 climbs from Marrakech to Tizi n'Tichka (2,260 m) before descending into Morocco's pre-Saharan valleys. Over three days, the route reaches Erg Chebbi's 150-meter dunes and passes the mud-brick kasbahs of Ait Benhaddou, Skoura's palm oasis, and Todra Gorge.",
+    "Day 1 covers 325 km to Dades Valley and crosses the High Atlas. Day 2 covers 255 km and reaches Erg Chebbi in time for a camel ride before sunset. On Day 3, return via Alnif, N'Kob, and the Draa Valley, or head north through the Ziz Gorge and finish in Fes."
   ],
   "faqs": [
     {
       "question": "Can we book this as a private trip or join a small group?",
-      "answer": "Most travelers reserve a private vehicle so departure times, photo stops, and lunch breaks stay flexible. Small-group departures also run on selected dates; ask our Marrakech desk for upcoming shared seats."
+      "answer": "With a private vehicle, you can choose departure times, photo stops, and lunch breaks. Small-group departures run on selected dates; ask our Marrakech desk about available seats."
     },
     {
       "question": "How long are the actual drives each day?",
@@ -109,7 +109,7 @@
     },
     {
       "question": "What is the practical difference between standard and en-suite camps?",
-      "answer": "Standard camps provide private tents with real beds and clean shared bathrooms a few steps away. En-suite camps offer larger tents with a private hot shower, flush toilet, and electrical outlets inside. Both serve dinner, breakfast, sandboarding, and evening music by the fire."
+      "answer": "Standard camps provide private tents with beds and shared bathrooms nearby. En-suite camps offer larger tents with a private hot shower, flush toilet, and electrical outlets. Both include dinner, breakfast, sandboarding, and evening music by the fire."
     },
     {
       "question": "Can the trip finish in Fes on Day 3 instead of looping back to Marrakech?",

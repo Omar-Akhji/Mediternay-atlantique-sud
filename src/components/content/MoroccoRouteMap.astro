@@ -19,7 +19,7 @@ interface Props extends HTMLAttributes<"div"> {
 const {
   render = true,
   activeStops = [],
-  caption = "Interactive Google Map with real driving routes across Morocco from Tangier and the Mediterranean Strait through Chefchaouen, Fes, Marrakech, and Merzouga to Essaouira, Legzira, and Dakhla.",
+  caption = "Driving routes across Morocco, from Tangier and Chefchaouen in the north to Merzouga, Marrakech, Essaouira, and Dakhla in the south.",
   locale: localeProp,
   class: className,
   ...rest
@@ -189,8 +189,8 @@ const tourRoutePlaces = hasActiveTour
 const tourCorridor: MapCorridor | null = hasActiveTour
   ? {
       id: "active-itinerary",
-      title: "This Itinerary Route",
-      summary: `Live Google Maps driving route from ${activeStops[0]} to ${activeStops.at(-1)}. Select any stop below to zoom in, or return to the full drawn route.`,
+      title: "This route",
+      summary: `Driving route from ${activeStops[0]} to ${activeStops.at(-1)}. Select a stop to view it on the map, or choose the full route.`,
       duration: "Private 4x4",
       distance: `${activeStops.length} stops`,
       statusTag: `${activeStops.length} route stops`,
@@ -210,12 +210,11 @@ const tourCorridor: MapCorridor | null = hasActiveTour
 const NATIONAL_CORRIDORS: readonly MapCorridor[] = [
   {
     id: "all-morocco",
-    title: "Grand Morocco Axis",
-    summary:
-      "Full north-to-south overland circuit linking Tangier on the Mediterranean Strait with Chefchaouen, Fes, Merzouga Sahara dunes, Marrakech, and Essaouira.",
+    title: "Tangier to Essaouira",
+    summary: "Travel from Tangier through Chefchaouen, Fes, Merzouga, and Marrakech to Essaouira.",
     duration: "8–12 days",
     distance: "1,750 km",
-    statusTag: "Full circuit route",
+    statusTag: "Morocco circuit",
     routePlaces: [
       "Tangier, Morocco",
       "Chefchaouen, Morocco",
@@ -333,12 +332,12 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     <header class="route-map_bar-head">
       <div class="route-map_bar-title">
         <span class="route-map_region">
-          {hasActiveTour ? "Itinerary Corridor" : "Morocco Atlas"}
+          {hasActiveTour ? "Itinerary" : "Routes across Morocco"}
         </span>
         <span aria-hidden="true" class="route-map_slash">
           /
         </span>
-        <span class="route-map_style">Google Maps Driving Routes</span>
+        <span class="route-map_style">Driving routes</span>
       </div>
       <span class="route-map_status-tag" data-map-status>
         {defaultCorridor.statusTag}
@@ -351,7 +350,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       <div class="route-map_details theme-light">
         {/* 2. Signature Ticket-Stub Body Band */}
         <div class="route-map_body">
-          <div aria-label="Select Morocco driving route" class="route-map_tabs" role="group">
+          <div aria-label="Choose a route" class="route-map_tabs" role="group">
             {CORRIDORS.map((corridor) => {
               const isSelected = corridor.id === defaultCorridor.id;
               return (
@@ -390,7 +389,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               const isSelected = corridor.id === defaultCorridor.id;
               return (
                 <div
-                  aria-label={`Route view and stops along ${corridor.title}`}
+                  aria-label={`Route and stops for ${corridor.title}`}
                   class:list={["route-map_stops", isSelected && "is-active"]}
                   data-corridor-stops={corridor.id}
                   hidden={!isSelected}
@@ -408,7 +407,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
                     <span aria-hidden="true" class="route-map_stop-num">
                       Route
                     </span>
-                    <span class="route-map_stop-name">Full Driving Line</span>
+                    <span class="route-map_stop-name">Full route</span>
                   </button>
                   {corridor.waypoints.map((wp, idx) => (
                     <button
@@ -436,19 +435,19 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         {/* 3. Exact 3-Column Hairline Metrics Strip (matches TourFilter) */}
         <dl class="route-map_metrics">
           <div class="route-map_metric">
-            <dt class="route-map_metric-label">drive benchmark</dt>
+            <dt class="route-map_metric-label">Drive time</dt>
             <dd class="route-map_metric-val" data-metric-duration>
               {defaultCorridor.duration}
             </dd>
           </div>
           <div class="route-map_metric is-accent">
-            <dt class="route-map_metric-label">corridor span</dt>
+            <dt class="route-map_metric-label">Distance</dt>
             <dd class="route-map_metric-val" data-metric-distance>
               {defaultCorridor.distance}
             </dd>
           </div>
           <div class="route-map_metric">
-            <dt class="route-map_metric-label">map focus</dt>
+            <dt class="route-map_metric-label">Map view</dt>
             <dd class="route-map_metric-val" data-metric-hub>
               Full Route
             </dd>
@@ -469,7 +468,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               rel="noopener noreferrer"
               target="_blank"
             >
-              Open in Google Maps
+              View in Google Maps
             </a>
             <Button
               class="is-compact"
@@ -484,14 +483,14 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       {/* Right Column on Desktop (Top on Mobile): Consent-Gated Google Maps Route Viewport */}
       <figure class="route-map_media">
         <div class="route-map_consent" data-map-consent>
-          <p class="route-map_consent-title text-style-h6">Interactive Google Maps Route</p>
+          <p class="route-map_consent-title text-style-h6">Map preview</p>
           <p class="route-map_consent-copy text-style-small">
-            Loading the embedded map connects to Google Maps. Accept experience preferences in
-            cookie settings or load this map once below.
+            Loading the map connects to Google Maps. Allow it in cookie preferences or load it once
+            here.
           </p>
           <div class="route-map_consent-actions">
             <button class="button_wrap is-compact" data-map-load type="button">
-              <span class="button_text text-style-trim">Load Interactive Map</span>
+              <span class="button_text text-style-trim">Load map</span>
             </button>
             <a
               class="route-map_external-link"
@@ -500,7 +499,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               rel="noopener noreferrer"
               target="_blank"
             >
-              Open in Google Maps
+              View in Google Maps
             </a>
           </div>
         </div>

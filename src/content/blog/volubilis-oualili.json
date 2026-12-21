@@ -1,7 +1,7 @@
 {
-  "title": "Volubilis (Oualili) Travel Guide: Roman Mosaics and Ruins",
+  "title": "Volubilis (Oualili) travel guide: Roman mosaics and ruins",
   "shortTitle": "Volubilis (Oualili)",
-  "description": "Visit Volubilis (Oualili), Morocco's UNESCO-listed Roman ruins with in-situ floor mosaics, the Arch of Caracalla, and ancient olive presses.",
+  "description": "A guide to Volubilis (Oualili), with its UNESCO-listed Roman ruins, in-situ floor mosaics, Arch of Caracalla, and ancient olive presses.",
   "tags": ["Volubilis", "Oualili", "Morocco Travel", "Roman Ruins", "UNESCO"],
   "category": "Ancient Heritage",
   "regionSlug": "imperial-cities",
@@ -21,14 +21,14 @@
   ],
   "heroImage": "../../assets/images/blog/blog-volubilis-arch.webp",
   "heroAlt": "Marble Triumphal Arch of Caracalla and Roman columns at Volubilis framed by olive groves in golden light",
-  "ctaLabel": "Read Volubilis Guide",
-  "intro": "Surrounded by green hills and olive groves near Meknes, Volubilis (known locally as Oualili) is Morocco's largest archaeological site and a UNESCO World Heritage Site. Founded as a Berber and Carthaginian settlement in the 3rd century BC, it grew under Rome as the capital of Mauretania Tingitana through olive oil and grain exports.",
-  "attractionsHeading": "Top Highlights at Volubilis",
+  "ctaLabel": "Read the Volubilis guide",
+  "intro": "Near Meknes, Volubilis (known locally as Oualili) is Morocco’s largest archaeological site and a UNESCO World Heritage Site. Founded as a Berber and Carthaginian settlement in the 3rd century BC, it later became the Roman capital of Mauretania Tingitana. Olive oil and grain were among its exports.",
+  "attractionsHeading": "What to see at Volubilis",
   "attractions": [
     {
       "id": "roman-floor-mosaics",
       "title": "In-Situ Roman Floor Mosaics",
-      "description": "Volubilis is best known for its Roman floor mosaics, which remain in place nearly 2,000 years after they were laid inside wealthy villas.",
+      "description": "Roman floor mosaics remain in place inside the villas, nearly 2,000 years after they were laid.",
       "bullets": [
         { "label": "House of Orpheus", "text": "Featuring dolphins and Orpheus playing his lyre." },
         {
@@ -54,14 +54,14 @@
       "description": "Dozens of stone olive presses and mills remain scattered across the site, showing the agricultural industry that funded the city."
     }
   ],
-  "tipsHeading": "Practical Travel Tips",
+  "tipsHeading": "Travel tips",
   "practicalTips": [
     {
       "label": "Combine with Moulay Idriss Zerhoun",
       "text": "Five kilometers away sits the hilltop town of Moulay Idriss Zerhoun, burial site of the founder of Morocco's first Islamic dynasty and a convenient lunch stop after the ruins."
     },
     {
-      "label": "Best Time of Day",
+      "label": "When to visit",
       "text": "There is very little shade at Volubilis. Visit early in the morning or in the late afternoon for cooler temperatures and golden-hour photography."
     },
     {

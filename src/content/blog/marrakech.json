@@ -1,5 +1,5 @@
 {
-  "title": "Marrakech Travel Guide: Medina, Palaces, and Souks",
+  "title": "Marrakech travel guide: medina, palaces, and souks",
   "shortTitle": "Marrakech",
   "description": "What to see and how to get around Marrakech, from Jemaa el-Fnaa and Jardin Majorelle to the southern palaces and medina souks.",
   "tags": ["Marrakech", "Morocco Travel", "Imperial Cities", "Red City"],
@@ -22,9 +22,9 @@
   ],
   "heroImage": "../../assets/images/hero-marrakech-atlas.webp",
   "heroAlt": "Sunlit Marrakech riad terrace overlooking terracotta medina roofs and High Atlas peaks",
-  "ctaLabel": "Read Marrakech Guide",
-  "intro": "Known as the Red City for its terracotta walls, Marrakech was founded in 1070 by the Almoravid dynasty. As Morocco's most visited former imperial capital, it pairs a walled medieval medina with newer districts like Guéliz and Hivernage.",
-  "attractionsHeading": "Top Attractions in Marrakech",
+  "ctaLabel": "Read the Marrakech guide",
+  "intro": "Marrakech, known as the Red City for its terracotta walls, was founded in 1070 by the Almoravid dynasty. Its walled medieval medina sits alongside newer districts such as Guéliz and Hivernage.",
+  "attractionsHeading": "What to see in Marrakech",
   "attractions": [
     {
       "id": "jemaa-el-fnaa",
@@ -34,7 +34,7 @@
     {
       "id": "jardin-majorelle-ysl",
       "title": "Jardin Majorelle & Yves Saint Laurent Museum",
-      "description": "Created by French painter Jacques Majorelle and later restored by Yves Saint Laurent, this botanical garden pairs cacti and bamboo groves with cobalt-blue buildings. Next door, the YSL Museum exhibits the designer's work and ties to Morocco."
+      "description": "French painter Jacques Majorelle created the garden, and Yves Saint Laurent later restored it. Cacti and bamboo grow around its cobalt-blue buildings. Next door, the YSL Museum displays the designer’s work and his connection to Morocco."
     },
     {
       "id": "bahia-el-badi-palaces",
@@ -62,18 +62,18 @@
       "description": "Walk the covered market streets north of Jemaa el-Fnaa, organized by trade into sections for handwoven carpets, brass lanterns, leather goods, spices, and babouche slippers."
     }
   ],
-  "tipsHeading": "Practical Travel Tips",
+  "tipsHeading": "Travel tips",
   "practicalTips": [
     {
-      "label": "Best Time to Visit",
+      "label": "When to visit",
       "text": "March to May and September to November offer pleasant, sunny temperatures. Summers (July to August) can regularly exceed 40°C (104°F)."
     },
     {
-      "label": "Where to Stay",
-      "text": "Choose a traditional Riad (a historic house built around an interior courtyard) inside the Medina for an authentic experience, or stay in Guéliz or Hivernage for modern hotels and wide boulevards."
+      "label": "Where to stay",
+      "text": "For a traditional courtyard house, stay in a riad inside the medina. Guéliz and Hivernage have modern hotels and wide boulevards."
     },
     {
-      "label": "Getting Around",
+      "label": "Getting around",
       "text": "The Medina is best explored on foot. For longer distances, use beige petit taxis (always ask the driver to use the meter, or agree on a fare beforehand)."
     }
   ]

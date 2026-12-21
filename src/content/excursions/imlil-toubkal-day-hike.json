@@ -1,5 +1,5 @@
 {
-  "title": "Imlil & Aroumd High Atlas Guided Day Hike with Village Lunch",
+  "title": "Imlil and Aroumd day hike with village lunch",
   "departureCity": "Marrakech",
   "location": "Imlil, Toubkal National Park (High Atlas)",
   "durationLabel": "About 9 hours",
@@ -9,30 +9,30 @@
   "elevationLabel": "1,740 m to 1,900 m",
   "priceEur": 40,
   "priceNote": "Includes Marrakech hotel pickup, round-trip A/C vehicle, certified local mountain guide in Imlil, and a home-cooked Amazigh lunch overlooking the valley.",
-  "summary": "Climb into Toubkal National Park via Moulay Brahim gorge and Asni, walk walnut-shaded mule trails from Imlil up to stone-built Aroumd at 1,900 meters, and eat lunch on a mountain terrace.",
+  "summary": "Travel to Imlil through Moulay Brahim gorge and Asni, then walk walnut-shaded mule trails to Aroumd at 1,900 meters and have lunch on a mountain terrace.",
   "heroImage": "../../assets/images/excursions/imlil-toubkal.webp",
   "heroAlt": "Terraced stone houses of Imlil and Aroumd beneath High Atlas snow ridges",
   "highlights": [
-    "Reach real High Atlas mountain terrain (1,740 m) in just 90 minutes from Marrakech",
+    "Reach Imlil in the High Atlas (1,740 m) in about 90 minutes from Marrakech",
     "Drive through Moulay Brahim gorge and Asni (known for its Saturday rural souk)",
     "Walk 2 to 3 hours along irrigation channels and walnut orchards with a local Imlil guide",
     "Climb to the terraced Amazigh village of Aroumd (1,900 m) facing Mount Toubkal's valley",
     "Eat freshly cooked tagine, bread, and mint tea in a local family house or guesthouse",
-    "Trail pace adapts cleanly to casual walkers, families, or stronger hikers"
+    "Your guide can adjust the route for casual walkers, families, or stronger hikers"
   ],
   "routeStops": ["Marrakech", "Asni", "Imlil", "Aroumd"],
   "order": 3,
   "overview": [
-    "Imlil sits at 1,740 meters at the end of the paved road beneath Jebel Toubkal (4,167 m), North Africa's highest peak. Just 65 km south of Marrakech, the drive climbs fast through the Kik Plateau turnoff, Moulay Brahim gorge, and the market town of Asni before opening onto terraced walnut groves and stone mountain houses.",
-    "You spend most of the day on foot, meeting a local Amazigh mountain guide for a scenic loop along mule paths up to Aroumd (1,900 m), passing small waterfalls and apple orchards framed by steep rock walls.",
-    "At midday you sit down at a village family house or terrace guesthouse for tagine, salads, and warm khobz bread with open views down the valley, then descend slowly back to Imlil for the 90-minute drive to Marrakech."
+    "Imlil is 65 km south of Marrakech at 1,740 meters, where the paved road ends beneath Jebel Toubkal (4,167 m), North Africa's highest peak. The drive passes the Kik Plateau turnoff, Moulay Brahim gorge, and Asni before reaching walnut groves and stone mountain houses.",
+    "Meet a local Amazigh mountain guide and walk mule paths to Aroumd (1,900 m), passing small waterfalls and apple orchards below steep rock walls.",
+    "At midday, have tagine, salads, and warm khobz bread at a village home or terrace guesthouse overlooking the valley. Then walk back to Imlil for the 90-minute drive to Marrakech."
   ],
   "program": [
     {
       "time": "08:00 to 08:30",
       "location": "Marrakech hotel or riad gate",
       "title": "Morning pickup in Marrakech",
-      "description": "Leave the city south toward Tahanaout and watch the flat olive plains rise sharply into red foothill ridges."
+      "description": "Drive south through Tahanaout, leaving the olive plains for the red foothills."
     },
     {
       "time": "09:00 to 09:45",
@@ -44,19 +44,19 @@
       "time": "10:00 to 10:30",
       "location": "Imlil village (1,740 m)",
       "title": "Arrival in Imlil and mint tea with your guide",
-      "description": "Meet your licensed local mountain guide in Imlil center, drink mint tea, and confirm the trail length that matches your energy."
+      "description": "Meet your licensed local mountain guide in Imlil, have mint tea, and choose a route that suits your group."
     },
     {
       "time": "10:30 to 12:30",
       "location": "Imlil to Aroumd (1,900 m)",
       "title": "Guided walk through walnut orchards to Aroumd",
-      "description": "Climb stony mule trails past terraced fields and small cascades up to Aroumd, a dense stone-and-mud village perched above the glacial riverbed."
+      "description": "Follow stony mule trails past terraced fields and small waterfalls to Aroumd, a stone-and-mud village above the glacial riverbed."
     },
     {
       "time": "12:30 to 14:00",
       "location": "Village house or terrace in Imlil valley",
       "title": "Amazigh home-cooked lunch",
-      "description": "Rest on a sunny rooftop terrace over freshly prepared chicken or vegetable tagine, Moroccan salads, seasonal fruit, and mint tea."
+      "description": "Have chicken or vegetable tagine, Moroccan salads, seasonal fruit, and mint tea on a rooftop terrace."
     },
     {
       "time": "14:00 to 15:30",
@@ -99,7 +99,7 @@
     },
     {
       "question": "How fit do we need to be for the Imlil walk?",
-      "answer": "Moderate everyday fitness is plenty. The standard route gains about 160 to 200 meters of elevation on clear mule trails over 2 to 3 hours, and your guide can shorten it or arrange a mule if needed."
+      "answer": "Moderate everyday fitness is enough. The standard route gains about 160 to 200 meters over 2 to 3 hours on mule trails. Your guide can shorten the walk or arrange a mule if needed."
     },
     {
       "question": "Is lunch included in the excursion price?",

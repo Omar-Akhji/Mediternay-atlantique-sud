@@ -1,7 +1,7 @@
 {
   "name": "Sahara Desert (Erg Chebbi & Erg Chigaga)",
   "regionKey": "Sahara Desert",
-  "tagline": "150-meter dunes, kasbah valleys & en-suite Berber desert camps",
+  "tagline": "Sahara dunes, kasbah valleys, and private desert camps",
   "summary": "Travel beyond the High Atlas along the Road of a Thousand Kasbahs, passing UNESCO Ait Benhaddou, Todra Gorges, and the palm-lined Draa Valley to reach Morocco's two main ergs: the 150-meter dunes of Erg Chebbi (Merzouga) and off-road Erg Chigaga.",
   "bestSeason": "October to April",
   "idealDuration": "3 to 5 days",
@@ -9,16 +9,16 @@
   "heroImage": "../../assets/images/hero-sahara-erg-chebbi.webp",
   "heroAlt": "Sunset over Erg Chebbi Sahara desert dunes with camel caravan and Berber tented camp",
   "highlights": [
-    "Private en-suite Berber tented camps with Moroccan dinners under clear desert skies",
-    "Sunset camel ride or private 4x4 crossing in Erg Chebbi or remote Erg Chigaga",
-    "UNESCO Ksar Ait Benhaddou, Skoura palm oasis & Dades / Todra limestone gorges",
-    "Gnawa music in Khamlia & tea with nomadic desert families",
-    "Sandboarding, sunrise dune climbs & stargazing"
+    "Private en-suite camps and Moroccan dinners in the desert",
+    "Ride a camel at sunset or cross Erg Chebbi or Erg Chigaga by private 4x4",
+    "Visit Ait Benhaddou, Skoura palm oasis, and the Dades and Todra gorges",
+    "Hear Gnawa music in Khamlia and have tea with nomadic families",
+    "Try sandboarding, climb dunes at sunrise, and stargaze"
   ],
   "touristTypes": [
-    "Adventure & Luxury Travelers",
-    "Couples & Honeymooners",
-    "Photographers & Families"
+    "Adventure and luxury trips",
+    "Couples and honeymooners",
+    "Photographers and families"
   ],
   "seasonalGuide": [
     {
@@ -38,13 +38,13 @@
     }
   ],
   "localTips": [
-    "Pick Erg Chebbi (Merzouga) for 150m orange dunes and direct Marrakech-to-Fes one-way routes. Pick Erg Chigaga if you want remote 4x4 solitude 60 km off the paved road.",
-    "Spend two nights in the desert when your schedule allows. A full day in the dunes and oases is far calmer than a single overnight.",
+    "Erg Chebbi (Merzouga) has 150-meter dunes and sits on direct one-way routes between Marrakech and Fes. Erg Chigaga is reached by 4x4, 60 km beyond the paved road.",
+    "If your schedule allows, stay two nights in the desert. That leaves a full day for the dunes and oases.",
     "All our partner desert camps have private en-suite hot showers, proper mattresses, and solar-powered lighting."
   ],
   "order": 5,
   "overview": [
-    "Once you cross the Tizi n'Tichka pass or descend through the Ziz palm canyon, earthen fortresses, date-palm oases, and steep canyon walls open onto the dunes of the Moroccan Sahara.",
-    "We organize private trips to both Erg Chebbi (Merzouga), known for its 150-meter dunes and direct link between Marrakech and Fes, and Erg Chigaga, Morocco's widest erg reached only by 4x4 across the dry lakebed of Iriqui. Every route pairs realistic daily driving times with local Amazigh hosts."
+    "Cross Tizi n'Tichka or follow the Ziz Valley south to reach the Sahara. Along the way, the route passes earthen fortresses, date-palm oases, and steep canyons.",
+    "We organize trips to Erg Chebbi (Merzouga), known for its 150-meter dunes and direct route between Marrakech and Fes, and Erg Chigaga, Morocco's widest erg. Reach Erg Chigaga by 4x4 across the dry bed of Lake Iriqui. Our routes include daily drive-time estimates and local Amazigh hosts."
   ]
 }
