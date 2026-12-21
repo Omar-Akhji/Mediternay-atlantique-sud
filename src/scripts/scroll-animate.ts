@@ -1,15 +1,10 @@
+import { isReducedMotionPreferred } from "./scroll-loop.ts";
+
 const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
 const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
 const activeRevealTimers = new Set<ReturnType<typeof globalThis.setTimeout>>();
-
-function isReducedMotionPreferred(): boolean {
-  return (
-    typeof globalThis.matchMedia === "function" &&
-    globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 function markVisible(el: HTMLElement, batchIdx?: number): void {
   if (el.classList.contains("is-visible")) {

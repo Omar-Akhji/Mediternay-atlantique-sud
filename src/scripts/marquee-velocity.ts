@@ -1,5 +1,4 @@
-import { createScrollLoop } from "./scroll-loop.ts";
-import { clamp } from "./snake-grid.ts";
+import { clamp, createScrollLoop } from "./scroll-loop.ts";
 
 const MARQUEE_MAX_BOOST = 3.4;
 const MARQUEE_VELOCITY_FACTOR = 0.85;

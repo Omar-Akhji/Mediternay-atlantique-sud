@@ -119,6 +119,9 @@ watch(
       copied.value = false;
       copyStatus.value = "";
       await nextTick();
+      if (!props.open) {
+        return;
+      }
       const el = dialogRef.value;
       if (el instanceof HTMLDialogElement && !el.open) {
         el.showModal();

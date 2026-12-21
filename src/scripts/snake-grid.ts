@@ -1,6 +1,5 @@
-import { createScrollLoop } from "./scroll-loop.ts";
+import { clamp, createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
 
-const DESKTOP_MIN_WIDTH = 1024;
 const SNAKE_MIN_HEIGHT = 672;
 const SNAKE_BEATS = 2;
 const SNAKE_LAG = 0.11;
@@ -41,10 +40,6 @@ interface SnakeRenderVars {
   stateName: string;
 }
 
-export function clamp(value: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, value));
-}
-
 export function lerp(from: number, to: number, t: number): number {
   return from + (to - from) * t;
 }
@@ -57,10 +52,6 @@ export function smootherstep(edge0: number, edge1: number, value: number): numbe
 export function parsePx(raw: string, fallback: number): number {
   const num = Number(raw.endsWith("px") ? raw.slice(0, -2) : raw);
   return Number.isFinite(num) ? num : fallback;
-}
-
-export function isDesktopStickyEligible(minHeight: number): boolean {
-  return globalThis.innerWidth >= DESKTOP_MIN_WIDTH && globalThis.innerHeight >= minHeight;
 }
 
 export function getSlotPose(slot: number, metrics: SnakeSlotMetrics): SnakePose {
@@ -322,7 +313,6 @@ export const initSnakeGrid = createScrollLoop({
         state.visible = visible;
       });
     }
-    updateSnakeStates(activeSnakeStates, 1, true);
     bindSnakeInteractions(activeSnakeStates, signal);
     return activeSnakeStates.length;
   },

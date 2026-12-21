@@ -1,6 +1,15 @@
 const MAX_DT_SECONDS = 0.05;
 const MS_PER_SECOND = 1000;
 const LERP_DECAY = 12;
+const DESKTOP_MIN_WIDTH = 1024;
+
+export function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+export function isDesktopStickyEligible(minHeight: number): boolean {
+  return globalThis.innerWidth >= DESKTOP_MIN_WIDTH && globalThis.innerHeight >= minHeight;
+}
 
 export interface ScrollLoopHooks {
   readonly collect: (

@@ -14,10 +14,9 @@ import { initMarqueeVelocity } from "@/scripts/marquee-velocity.ts";
 import { initNavIndicators } from "@/scripts/nav-indicator.ts";
 import { initParallax } from "@/scripts/parallax.ts";
 import { initScrollAnimations } from "@/scripts/scroll-animate.ts";
-import { createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
+import { clamp, createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
 import { initScrollProgress } from "@/scripts/scroll-progress.ts";
 import {
-  clamp,
   getSlotPose,
   getSnakeLag,
   initSnakeGrid,

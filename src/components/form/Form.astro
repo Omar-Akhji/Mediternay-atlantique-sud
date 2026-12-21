@@ -79,6 +79,7 @@ const content = await slotContent(Astro.slots);
           {ui.editDetails}
         </button>
       </div>
+      <span aria-live="polite" class="form_copy-status text-style-small" hidden role="status" />
     </div>
     <p class="form_note form_note-failed text-style-main" role="alert" tabindex="-1">
       {resolvedError}
@@ -105,6 +106,7 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
   const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
   const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
+  const copyStatus = form.querySelector<HTMLElement>(".form_copy-status");
   const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
 
   let lastBriefText = "";
@@ -116,9 +118,16 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
     }
     try {
       await navigator.clipboard.writeText(lastBriefText);
-      copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
+      if (copyStatus) {
+        copyStatus.hidden = false;
+        copyStatus.textContent = form.dataset["copiedLabel"] ?? "Copied";
+      }
     } catch {
-      copyBtn.textContent = "Copy failed";
+      if (copyStatus) {
+        copyStatus.hidden = false;
+        copyStatus.textContent =
+          form.dataset["copyFailedLabel"] ?? "Copy unavailable. Use Open in Email Client instead.";
+      }
     }
   });
 

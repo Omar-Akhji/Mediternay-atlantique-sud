@@ -1,5 +1,4 @@
-import { createScrollLoop } from "./scroll-loop.ts";
-import { clamp } from "./snake-grid.ts";
+import { clamp, createScrollLoop } from "./scroll-loop.ts";
 
 const SETTLE_EPSILON = 0.0005;
 

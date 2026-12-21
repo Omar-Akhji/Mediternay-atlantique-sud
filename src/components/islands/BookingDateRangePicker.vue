@@ -191,21 +191,18 @@ function handleDayClick(iso: string) {
   }
   hoveredIso.value = "";
 
-  if (activeField.value === "end" && draftStart.value) {
-    if (iso > draftStart.value) {
-      draftEnd.value = iso;
-      activeField.value = "start";
-      return;
-    }
-    if (iso === draftStart.value) {
-      draftEnd.value = "";
-      activeField.value = "start";
-      return;
-    }
+  if (
+    draftStart.value &&
+    iso > draftStart.value &&
+    (activeField.value === "end" || !draftEnd.value)
+  ) {
+    draftEnd.value = iso;
+    activeField.value = "start";
+    return;
   }
 
-  if (draftStart.value && !draftEnd.value && iso > draftStart.value) {
-    draftEnd.value = iso;
+  if (activeField.value === "end" && draftStart.value && iso === draftStart.value) {
+    draftEnd.value = "";
     activeField.value = "start";
     return;
   }
@@ -359,7 +356,7 @@ defineExpose({
         </span>
       </span>
       <span v-if="savedNightsCount > 0" class="date-picker_trigger-badge">
-        {{ formatPlural(locale, savedNightsCount, copy.nightsCount) }}
+        {{ formatPlural(savedNightsCount, copy.nightsCount, locale) }}
       </span>
     </button>
 
@@ -725,7 +722,7 @@ defineExpose({
 
           <div class="date-picker_footer-actions">
             <span v-if="nightsCount > 0" class="date-picker_nights-meta" aria-live="polite">
-              {{ formatPlural(locale, nightsCount, copy.nightsCount) }}
+              {{ formatPlural(nightsCount, copy.nightsCount, locale) }}
             </span>
             <button
               v-if="draftStart"

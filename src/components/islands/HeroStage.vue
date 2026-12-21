@@ -43,7 +43,7 @@ const contactHref = computed(() => localizePath("/contact", props.locale));
 let bookingLoadAttempts = 0;
 
 const BookingModal = defineAsyncComponent({
-  loader: async () => await import("./BookingModal.vue"),
+  loader: () => import("./BookingModal.vue"),
   onError(error, retry, fail) {
     bookingLoadAttempts += 1;
     if (bookingLoadAttempts <= 1) {
@@ -126,7 +126,8 @@ function nextSlide() {
 
 function openBooking() {
   if (bookingLoadFailed.value) {
-    return;
+    bookingLoadAttempts = 0;
+    bookingLoadFailed.value = false;
   }
   hasOpenedBooking.value = true;
   bookingOpen.value = true;
@@ -315,7 +316,7 @@ onBeforeUnmount(() => {
         </button>
         <p v-if="bookingLoadFailed" role="alert" class="travel-hero_desc">
           Unable to open the booking dialog.
-          <a :href="contactHref">{{ props.bookingCopy.openEmail }}</a>
+          <a :href="contactHref">Go to contact page</a>
         </p>
       </div>
     </div>

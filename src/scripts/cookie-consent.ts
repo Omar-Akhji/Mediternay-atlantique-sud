@@ -116,17 +116,33 @@ function applyConsentState(record: ConsentRecord): void {
 }
 
 export function readConsent(now = Date.now()): ConsentRecord | null {
+  let raw: string | null;
   try {
-    const raw = globalThis.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
+    raw = globalThis.localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    // Storage access can throw SecurityError in restricted/private browser contexts.
+    if (error instanceof DOMException) {
       return null;
     }
+    return null;
+  }
+  if (!raw) {
+    return null;
+  }
+  try {
     const parsed: unknown = JSON.parse(raw);
     if (!isConsentRecord(parsed) || now > parsed.expiresAt) {
       return null;
     }
     return parsed;
-  } catch {
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      try {
+        globalThis.localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore cleanup failures in restricted storage contexts.
+      }
+    }
     return null;
   }
 }
@@ -148,8 +164,8 @@ export function writeConsent(
   let persisted = true;
   try {
     globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-  } catch {
-    persisted = false;
+  } catch (error) {
+    persisted = !(error instanceof Error);
   }
 
   applyConsentState(record);
@@ -160,8 +176,8 @@ export function clearConsent(): { readonly cleared: boolean } {
   let cleared = true;
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    cleared = false;
+  } catch (error) {
+    cleared = !(error instanceof Error);
   }
 
   if (typeof document !== "undefined") {
@@ -224,17 +240,33 @@ interface ConsentChoice {
   readonly preferences: boolean;
 }
 
+function setStatusMessage(el: HTMLOutputElement | null, message: string): void {
+  if (!el) {
+    return;
+  }
+  el.hidden = false;
+  el.textContent = message;
+}
+
 function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
   const { persisted } = writeConsent(choice.preferences, choice.analytics);
-  session.dom.banner.hidden = true;
-  if (session.dom.statusEl) {
-    session.dom.statusEl.hidden = false;
-    session.dom.statusEl.textContent = persisted
-      ? choice.announcement
-      : (session.dom.banner.dataset["statusStorageError"] ??
-        "Applied for this visit only; browser storage is unavailable.");
+  const storageError =
+    session.dom.banner.dataset["statusStorageError"] ??
+    "Applied for this visit only; browser storage is unavailable.";
+  const message = persisted ? choice.announcement : storageError;
+  const bannerStatusEl = session.dom.banner.querySelector<HTMLOutputElement>(
+    "[data-cookie-banner-status]",
+  );
+
+  if (!persisted && !session.dom.dialog.open) {
+    // Keep the banner visible so users see persistence errors triggered outside the dialog.
+    session.dom.banner.hidden = false;
+    setStatusMessage(bannerStatusEl, message);
+    return;
   }
-  // Keep dialog open when storage failed so the user can read the persistence notice.
+
+  session.dom.banner.hidden = true;
+  setStatusMessage(session.dom.statusEl, message);
   if (persisted && session.dom.dialog.open) {
     closeConsentDialog(session);
   }
@@ -259,11 +291,10 @@ function bindActionButtons(
 function handleResetConsent(dom: ConsentSession["dom"]): void {
   const { cleared } = clearConsent();
   if (!cleared && dom.banner.dataset["statusStorageError"]) {
-    const statusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-status]");
-    if (statusEl) {
-      statusEl.hidden = false;
-      statusEl.textContent = dom.banner.dataset["statusStorageError"];
-    }
+    const bannerStatusEl = dom.banner.querySelector<HTMLOutputElement>(
+      "[data-cookie-banner-status]",
+    );
+    setStatusMessage(bannerStatusEl, dom.banner.dataset["statusStorageError"]);
   }
   hydrateControls(dom, null);
   dom.banner.hidden = false;
@@ -281,21 +312,21 @@ function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
     commitConsentChoice(session, {
       preferences: true,
       analytics: true,
-      announcement: "All cookie categories saved.",
+      announcement: dom.banner.dataset["announceAll"] ?? "All cookie categories saved.",
     });
   });
   bindActionButtons("[data-cookie-essential]", signal, () => {
     commitConsentChoice(session, {
       preferences: false,
       analytics: false,
-      announcement: "Essential-only storage saved.",
+      announcement: dom.banner.dataset["announceEssential"] ?? "Essential-only storage saved.",
     });
   });
   bindActionButtons("[data-cookie-save]", signal, () => {
     commitConsentChoice(session, {
       preferences: dom.prefToggle?.checked ?? false,
       analytics: dom.analyticsToggle?.checked ?? false,
-      announcement: "Your cookie preferences were saved.",
+      announcement: dom.banner.dataset["announceSaved"] ?? "Your cookie preferences were saved.",
     });
   });
   bindActionButtons("[data-cookie-close]", signal, () => {
