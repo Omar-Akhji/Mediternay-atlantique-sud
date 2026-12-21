@@ -5,17 +5,15 @@ import { type Locale, resolveLocale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
 
 const COPY = {
-  en: { asideLabel: "Trip details", navLabel: "On this page" },
-  fr: { asideLabel: "Détails du voyage", navLabel: "Sur cette page" },
-  es: { asideLabel: "Detalles del viaje", navLabel: "En esta página" },
-  de: { asideLabel: "Reisedetails", navLabel: "Auf dieser Seite" },
+  en: { asideLabel: "Trip details" },
+  fr: { asideLabel: "Détails du voyage" },
+  es: { asideLabel: "Detalles del viaje" },
+  de: { asideLabel: "Reisedetails" },
 } as const;
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Quick-jump section links shown above the dossier columns. */
-  anchors?: readonly { id: string; label: string }[];
   /** Catalog index label shown above the editorial dossier title (e.g. `Route Dossier 01`). */
   dossierCode?: string;
   /** Main editorial dossier heading displayed at the top of the unboxed flow. */
@@ -30,7 +28,6 @@ interface Props extends HTMLAttributes<"div"> {
 
 const {
   render = true,
-  anchors = [],
   dossierCode,
   dossierTitle,
   asideLabel: asideLabelProp,
@@ -49,21 +46,6 @@ const aside = await slotContent(Astro.slots, "aside");
 
 {render && main && (
   <div class:list={["trip-dossier_wrap", className]} {...rest}>
-    {anchors.length > 0 && (
-      <nav aria-label={copy.navLabel} class="trip-dossier_nav">
-        <ol class="trip-dossier_nav-list" role="list">
-          {anchors.map((anchor, idx) => (
-            <li>
-              <a class="trip-dossier_nav-link" href={`#${anchor.id}`}>
-                <span class="trip-dossier_nav-num">{String(idx + 1).padStart(2, "0")}</span>
-                <span>{anchor.label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    )}
-
     <div class="trip-dossier_layout">
       <article aria-labelledby={dossierTitle ? headingId : undefined} class="trip-dossier_article">
         {dossierTitle && (
@@ -98,58 +80,6 @@ const aside = await slotContent(Astro.slots, "aside");
     display: flex;
     flex-direction: column;
     gap: var(--fib-lg);
-  }
-
-  /* Hairline editorial index bar — no pill clutter */
-  .trip-dossier_nav {
-    width: 100%;
-    overflow-x: auto;
-    border-block: var(--border-width) solid var(--border);
-  }
-
-  .trip-dossier_nav-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--fib-md);
-
-    @media (width >= 48rem) {
-      flex-wrap: wrap;
-      gap: var(--fib-lg);
-    }
-  }
-
-  .trip-dossier_nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fib-xs);
-    min-block-size: 2.75rem;
-    padding-block: var(--fib-xs);
-    color: var(--text-2);
-    font-family: var(--mono-family);
-    font-size: 0.8125rem;
-    font-weight: var(--primary-medium);
-    white-space: nowrap;
-    text-decoration: none;
-    border-bottom: 0.125rem solid transparent;
-    transition:
-      color var(--hover-duration) var(--ease-snappy),
-      border-color var(--hover-duration) var(--ease-snappy);
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--text);
-        border-color: var(--gold);
-      }
-    }
-  }
-
-  .trip-dossier_nav-num {
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--primary-semibold);
   }
 
   /* Editorial details spread + compact sticky route index column */

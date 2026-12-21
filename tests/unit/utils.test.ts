@@ -67,8 +67,10 @@ describe("Lumos core utilities (slots, style, slug, uid)", () => {
     expect(mergeStyle(false, "")).toBeUndefined();
   });
 
-  it("creates normalized field slugs and monotonic unique IDs", () => {
+  it("creates normalized field slugs and deterministic seeded IDs", () => {
     expect(slug("  Sahara & High Atlas 4x4! ")).toBe("sahara-high-atlas-4x4");
+    expect(uid("accordion", "faq-group")).toBe(uid("accordion", "faq-group"));
+    expect(uid("accordion", "faq-group")).not.toBe(uid("accordion", "other-group"));
     const first = uid("accordion");
     const second = uid("accordion");
     expect(first).not.toBe(second);
@@ -157,7 +159,7 @@ describe("serializeTour and serializeExcursion", () => {
       id: "sahara-3-days",
       data: {
         shortTitle: "Erg Chebbi 3D",
-        region: "sahara",
+        region: "Sahara Desert",
         regionsCovered: ["High Atlas", "Sahara"],
         departureCity: "marrakech",
         startCityLabel: "Marrakech",
@@ -172,7 +174,7 @@ describe("serializeTour and serializeExcursion", () => {
     expect(serializeTour(fakeTour)).toEqual({
       slug: "sahara-3-days",
       shortTitle: "Erg Chebbi 3D",
-      region: "sahara",
+      region: "Sahara Desert",
       regionsCovered: ["High Atlas", "Sahara"],
       departureCity: "marrakech",
       startCityLabel: "Marrakech",

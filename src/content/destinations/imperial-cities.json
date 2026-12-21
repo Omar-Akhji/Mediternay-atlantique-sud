@@ -15,11 +15,7 @@
     "Visit Rabat's Kasbah of the Udayas, Hassan Tower, and Chellah gardens",
     "Arrange private visits to zellige mosaic cutters, brass engravers, and potters"
   ],
-  "touristTypes": [
-    "History and architecture",
-    "Food and crafts",
-    "Cultural stays"
-  ],
+  "touristTypes": ["History and architecture", "Food and crafts", "Cultural stays"],
   "seasonalGuide": [
     {
       "season": "Spring (Mar to May)",

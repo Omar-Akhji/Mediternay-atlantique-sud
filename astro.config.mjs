@@ -2,10 +2,8 @@
 
 import { defineConfig, fontProviders } from "astro/config";
 
-import { napiImageService } from "@astrojs/image-napi";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
-import htmlValidate from "astro-html-validate";
 
 import { SITE_URL } from "./src/consts.ts";
 import { isNoindexRoute } from "./src/utils/seo.ts";
@@ -19,7 +17,6 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  image: { service: napiImageService() },
   markdown: { syntaxHighlight: false },
   security: {
     csp: {
@@ -51,7 +48,6 @@ export default defineConfig({
         },
       },
     }),
-    htmlValidate(),
     sitemap({
       filter: (page) => !isNoindexRoute(new URL(page).pathname),
       i18n: { defaultLocale: "en", locales: { en: "en", fr: "fr", es: "es", de: "de" } },

@@ -43,6 +43,27 @@ function updateFilterStatus(status: HTMLElement | null, visibleCount: number): v
   status.textContent = template.replace("{count}", () => String(visibleCount));
 }
 
+interface BlogFilterElements {
+  readonly buttons: readonly HTMLButtonElement[];
+  readonly cards: readonly HTMLElement[];
+  readonly empty: HTMLElement | null;
+  readonly grid: HTMLElement;
+  readonly status: HTMLElement | null;
+}
+
+function createBlogFilterHandler(elements: BlogFilterElements): (category: string) => void {
+  return (category: string): void => {
+    updateFilterButtons(elements.buttons, category);
+    const visibleCount = updateCardVisibility(elements.cards, category);
+    elements.grid.dataset["filtered"] = category === "all" ? "false" : "true";
+    elements.grid.dataset["matchCount"] = String(visibleCount);
+    if (elements.empty) {
+      elements.empty.hidden = visibleCount > 0;
+    }
+    updateFilterStatus(elements.status, visibleCount);
+  };
+}
+
 export function registerBlogAtlasFilter(): void {
   if (
     typeof HTMLElement === "undefined" ||
@@ -71,16 +92,7 @@ export function registerBlogAtlasFilter(): void {
         return;
       }
 
-      const applyFilter = (category: string): void => {
-        updateFilterButtons(buttons, category);
-        const visibleCount = updateCardVisibility(cards, category);
-        grid.dataset["filtered"] = category === "all" ? "false" : "true";
-        grid.dataset["matchCount"] = String(visibleCount);
-        if (empty) {
-          empty.hidden = visibleCount > 0;
-        }
-        updateFilterStatus(status, visibleCount);
-      };
+      const applyFilter = createBlogFilterHandler({ buttons, cards, empty, grid, status });
 
       for (const button of buttons) {
         button.addEventListener(

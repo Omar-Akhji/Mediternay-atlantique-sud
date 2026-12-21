@@ -34,9 +34,7 @@
       "hash": "review::.::holistic::design_coherence::date_picker_duplicated_responsive_markup",
       "verdict": "genuine",
       "verdict_reasoning": "Verified BookingDateRangePicker.vue: Start/End date field box pair duplicated — mobile head at lines 391-464 (two field boxes with inline SVG icons) and desktop footer at lines 650-724 (identical two field boxes with identical inline SVG icons). The calendar SVG path data is copy-pasted 4 times total (lines 400-423, 437-460, 669-683, 707-719). Month grid templates duplicated: desktop-months section (lines 477-570) renders desktopMonths (2 months) with month header nav buttons and day-cell v-for grid; mobile-months section (lines 573-646) renders mobileMonths (6 months) with identical structure. Both desktopMonths (line 132-137, 2 months) and mobileMonths (line 139-144, 6 months) are computed and mounted simultaneously in the DOM. Day button event handlers drifted: desktop binds @mouseenter, @mouseleave, @focus, @blur (lines 559-562) while mobile binds only @click (lines 638-639). Issue is real.",
-      "files_read": [
-        "src/components/islands/BookingDateRangePicker.vue"
-      ],
+      "files_read": ["src/components/islands/BookingDateRangePicker.vue"],
       "recommendation": "Render a single Start/End field-box pair positioned between header and footer using CSS order/grid at >=48rem. Use a single month-list template driven by one responsive month count (2 desktop / 6 mobile via CSS display, not duplicated templates). Unify day button event bindings across both breakpoints."
     },
     {
@@ -103,9 +101,7 @@
       "hash": "review::.::holistic::mid_level_elegance::route_map_duplicate_url_and_attr_packing",
       "verdict": "genuine",
       "verdict_reasoning": "Verified MoroccoRouteMap.astro: buildRouteEmbedUrl in server frontmatter (lines 132-154) and buildTargetEmbedUrl in client <script> (lines 564-591) are duplicate Google Maps URLSearchParams builders — both hardcode hl: \"en\" despite the component accepting a locale prop. Lines 361-368 serialize each corridor across 9 data-corridor-* attributes (data-corridor-btn, data-corridor-directions, data-corridor-distance, data-corridor-duration, data-corridor-note, data-corridor-places, data-corridor-status, data-corridor-summary, data-corridor-title). Line 404 repeats corridor.routePlaces.join(\"|\") on data-stop-places. Line 328 emits data-default-corridor={defaultCorridor.id} but grep confirms it is never read by the MoroccoRouteMapElement client script. Issue is real.",
-      "files_read": [
-        "src/components/content/MoroccoRouteMap.astro"
-      ],
+      "files_read": ["src/components/content/MoroccoRouteMap.astro"],
       "recommendation": "Extract a single shared URL builder utility (accepting locale for hl) imported by both frontmatter and client script. Delete unread data-default-corridor attribute. Consolidate corridor state into fewer data attributes or a JSON payload."
     },
     {

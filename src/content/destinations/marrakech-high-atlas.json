@@ -15,11 +15,7 @@
     "Take a Moroccan cooking class with spices from a medina market",
     "Visit a traditional beldi hammam or have dinner on a rooftop at sunset"
   ],
-  "touristTypes": [
-    "Luxury and design",
-    "Food and wellness",
-    "Families and couples"
-  ],
+  "touristTypes": ["Luxury and design", "Food and wellness", "Families and couples"],
   "seasonalGuide": [
     {
       "season": "Spring (Mar to May)",

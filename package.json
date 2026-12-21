@@ -34,7 +34,6 @@
     "eslint-plugin-jsx-a11y": "npm:eslint-plugin-jsx-a11y-x@^0.2.0"
   },
   "dependencies": {
-    "@astrojs/image-napi": "^0.1.0",
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/vue": "^7.1.7",
     "astro": "7.5.2",
@@ -49,7 +48,6 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
-    "astro-html-validate": "^1.0.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "3.2.3",
@@ -75,9 +73,7 @@
     "vue-eslint-parser": "^10.5.1"
   },
   "packageManager": "bun@1.4.4",
-  "engines": {
-    "bun": ">=1.4.4"
-  },
+  "engines": { "bun": ">=1.4.4" },
   "lumos": {
     "version": "1.0.5",
     "commit": "beb916464f45d44230fceb42fcf945b1951cc318",

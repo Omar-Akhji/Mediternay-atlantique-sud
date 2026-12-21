@@ -19,6 +19,27 @@ export function isReducedMotionPreferred(): boolean {
   );
 }
 
+function processIntersectionEntries(
+  entries: readonly IntersectionObserverEntry[],
+  visibilityHandlers: ReadonlyMap<HTMLElement, (visible: boolean) => void>,
+): boolean {
+  let anyVisible = false;
+  for (const entry of entries) {
+    if (!(entry.target instanceof HTMLElement)) {
+      continue;
+    }
+    const handler = visibilityHandlers.get(entry.target);
+    if (!handler) {
+      continue;
+    }
+    handler(entry.isIntersecting);
+    if (entry.isIntersecting) {
+      anyVisible = true;
+    }
+  }
+  return anyVisible;
+}
+
 /**
  * Shared scroll-driven animation lifecycle (IntersectionObserver, rAF lerp, prefers-reduced-motion,
  * and bfcache pagehide/pageshow recovery).
@@ -73,6 +94,14 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     cleanup();
   }
 
+  function handleScroll(): void {
+    if (hooks.onScroll) {
+      const scrollY = globalThis.scrollY || document.documentElement.scrollTop || 0;
+      hooks.onScroll(scrollY, performance.now());
+    }
+    schedule();
+  }
+
   function init(): void {
     if (typeof document === "undefined") {
       return;
@@ -83,21 +112,7 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
 
     observer = new IntersectionObserver(
       (entries) => {
-        let anyVisible = false;
-        for (const entry of entries) {
-          if (!(entry.target instanceof HTMLElement)) {
-            continue;
-          }
-          const handler = visibilityHandlers.get(entry.target);
-          if (!handler) {
-            continue;
-          }
-          handler(entry.isIntersecting);
-          if (entry.isIntersecting) {
-            anyVisible = true;
-          }
-        }
-        if (anyVisible) {
+        if (processIntersectionEntries(entries, visibilityHandlers)) {
           schedule();
         }
       },
@@ -132,17 +147,15 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
       return;
     }
 
-    const handleScroll = (): void => {
-      if (hooks.onScroll) {
-        const scrollY = globalThis.scrollY || document.documentElement.scrollTop || 0;
-        hooks.onScroll(scrollY, performance.now());
-      }
-      schedule();
-    };
-
     globalThis.addEventListener("scroll", handleScroll, { passive: true, signal });
     globalThis.addEventListener("resize", schedule, { passive: true, signal });
     schedule();
+  }
+
+  function handlePageshow(event: PageTransitionEvent): void {
+    if (event.persisted) {
+      init();
+    }
   }
 
   if (typeof document !== "undefined") {
@@ -153,11 +166,7 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     }
 
     globalThis.addEventListener("pagehide", teardownAll);
-    globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        init();
-      }
-    });
+    globalThis.addEventListener("pageshow", handlePageshow);
   }
 
   return init;

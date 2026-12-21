@@ -118,11 +118,7 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
       await navigator.clipboard.writeText(lastBriefText);
       copyBtn.textContent = form.dataset["copiedLabel"] ?? "Copied";
     } catch {
-      copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy failed";
-      if (errorBox) {
-        form.dataset["state"] = "failed";
-        errorBox.focus();
-      }
+      copyBtn.textContent = "Copy failed";
     }
   });
 

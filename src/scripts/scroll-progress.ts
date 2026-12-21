@@ -132,6 +132,12 @@ function initScrollProgress(): void {
   globalThis.addEventListener("resize", onScroll, { passive: true, signal });
 }
 
+function handleScrollProgressPageshow(event: PageTransitionEvent): void {
+  if (event.persisted) {
+    initScrollProgress();
+  }
+}
+
 if (typeof document !== "undefined") {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initScrollProgress, { once: true });
@@ -140,11 +146,7 @@ if (typeof document !== "undefined") {
   }
 
   globalThis.addEventListener("pagehide", teardownScrollProgress);
-  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
-    if (event.persisted) {
-      initScrollProgress();
-    }
-  });
+  globalThis.addEventListener("pageshow", handleScrollProgressPageshow);
 }
 
 export { initScrollProgress };

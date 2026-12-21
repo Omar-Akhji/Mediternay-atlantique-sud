@@ -4,7 +4,11 @@
       "hash": "review::.::holistic::contract_coherence::cookie_storage_error_attr_unwired",
       "verdict": "genuine",
       "verdict_reasoning": "All claims verified against source. cookie-consent.ts:234-235 reads session.dom.banner.dataset[\"statusStorageError\"] in commitConsentChoice() when writeConsent() returns persisted: false. CookieConsent.astro:26-29 emits data-status-off, data-status-on, data-summary-empty, data-summary-saved but never data-status-storage-error. cookieSchema in schema.ts:91-114 defines no statusStorageError key. clearConsent() at line 159 returns { readonly cleared: boolean } but the [data-reset-cookie-consent] click handler at line 295 calls clearConsent() without using the returned cleared flag. The contract is genuinely broken: the script reads an attribute the component never emits, the schema has no matching key, and the clear result is discarded.",
-      "files_read": ["src/scripts/cookie-consent.ts", "src/components/global/CookieConsent.astro", "src/i18n/schema.ts"],
+      "files_read": [
+        "src/scripts/cookie-consent.ts",
+        "src/components/global/CookieConsent.astro",
+        "src/i18n/schema.ts"
+      ],
       "recommendation": "Add statusStorageError to cookieSchema and i18n JSON files, emit data-status-storage-error on [data-cookie-banner] in CookieConsent.astro, and handle the cleared return value in the reset click handler."
     },
     {
@@ -53,7 +57,13 @@
       "hash": "review::.::holistic::api_surface_coherence::dossier_chapter_prop_drift",
       "verdict": "genuine",
       "verdict_reasoning": "All claims verified. Five heading prop names across sibling dossier components: HighlightsBox.astro:10 uses title, ExcursionProgram.astro:10 uses programTitle, TourItineraryTracker.astro:13 uses heading, TourPricingFormats.astro:10 uses pricingTitle, TripDossier.astro:22 uses dossierTitle. ID disambiguation diverges across three patterns: idPrefix?: string (HighlightsBox.astro:16, TripDossier.astro:28 uses headingId), headingId?: string (TripDossier.astro:28), and hardcoded static IDs id=\"excursion-program-heading\" (ExcursionProgram.astro:46) and id=\"tour-itinerary-heading\" (TourItineraryTracker.astro:53) that collide if mounted twice.",
-      "files_read": ["src/components/content/HighlightsBox.astro", "src/components/content/ExcursionProgram.astro", "src/components/content/TourItineraryTracker.astro", "src/components/content/TourPricingFormats.astro", "src/components/content/TripDossier.astro"],
+      "files_read": [
+        "src/components/content/HighlightsBox.astro",
+        "src/components/content/ExcursionProgram.astro",
+        "src/components/content/TourItineraryTracker.astro",
+        "src/components/content/TourPricingFormats.astro",
+        "src/components/content/TripDossier.astro"
+      ],
       "recommendation": "Standardize the heading prop name (e.g., heading) and optional idPrefix/headingId across sibling dossier chapter components so callers can predict prop names and avoid duplicate heading IDs."
     },
     {
@@ -109,7 +119,12 @@
       "hash": "review::.::holistic::low_level_elegance::hot_path_media_queries_and_script_lifecycle_residue",
       "verdict": "genuine",
       "verdict_reasoning": "All claims verified. nav-indicator.ts lines 73 and 76 call getComputedStyle(document.documentElement).fontSize and globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches on every hover/focus/click inside moveIndicatorTo(). scroll-progress.ts line 45 calls globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches on every pointermove while dragging. scroll-animate.ts checks isReducedMotionPreferred() twice back-to-back during init() (line 113) and startObserving() (line 67), and markVisible() (lines 29-37) attaches animationend listeners without an AbortSignal so cleanup() leaves pending listeners attached. cookie-consent.ts re-queries [data-cookie-banner] in syncLiveSummaries() (line 90) even when dom.banner is already held, builds the full getConsentLabels() object on every toggle change, ignores clearConsent()'s { cleared } return value on line 295, and lacks the mousedown backdrop-click guard used by BookingModal.vue and Modal.astro.",
-      "files_read": ["src/scripts/nav-indicator.ts", "src/scripts/scroll-progress.ts", "src/scripts/scroll-animate.ts", "src/scripts/cookie-consent.ts"],
+      "files_read": [
+        "src/scripts/nav-indicator.ts",
+        "src/scripts/scroll-progress.ts",
+        "src/scripts/scroll-animate.ts",
+        "src/scripts/cookie-consent.ts"
+      ],
       "recommendation": "Cache reduced-motion MediaQueryList once on init in nav-indicator.ts and scroll-progress.ts; dedupe isReducedMotionPreferred() checks in scroll-animate.ts; add AbortSignal to animationend listeners; use cached dom.banner in cookie-consent.ts; handle cleared return value; add backdrop-click guard."
     },
     {

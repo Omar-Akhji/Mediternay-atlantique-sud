@@ -7,6 +7,7 @@ import arrowRightIcon from "@/assets/icons/arrow-right.svg";
 import arrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import Breadcrumbs from "@/components/content/Breadcrumbs.astro";
 import Icon from "@/components/media/Icon.astro";
+import type { Locale } from "@/i18n/index.ts";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
 
 type PageHeroVariant = "editorial" | "dossier" | "compact";
@@ -34,6 +35,8 @@ interface Props extends HTMLAttributes<"section"> {
   ctaHref?: string;
   /** Optional two-digit index marker shown alongside the kicker. */
   pageNumber?: string;
+  /** Active locale override forwarded to breadcrumbs. */
+  locale?: Locale | undefined;
 }
 
 const {
@@ -48,6 +51,7 @@ const {
   ctaLabel,
   ctaHref,
   pageNumber,
+  locale,
   class: className,
   ...rest
 } = Astro.props;
@@ -100,7 +104,7 @@ const hasKickerRow = Boolean(kicker || pageNumber);
         <div class="page-hero_body">
           {breadcrumbs.length > 0 && (
             <div class="page-hero_crumbs">
-              <Breadcrumbs items={breadcrumbs} />
+              <Breadcrumbs items={breadcrumbs} locale={locale} />
             </div>
           )}
 

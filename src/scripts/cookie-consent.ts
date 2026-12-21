@@ -256,6 +256,19 @@ function bindActionButtons(
   }
 }
 
+function handleResetConsent(dom: ConsentSession["dom"]): void {
+  const { cleared } = clearConsent();
+  if (!cleared && dom.banner.dataset["statusStorageError"]) {
+    const statusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-status]");
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.textContent = dom.banner.dataset["statusStorageError"];
+    }
+  }
+  hydrateControls(dom, null);
+  dom.banner.hidden = false;
+}
+
 function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
   const { dom } = session;
   const onToggleChange = (): void => {
@@ -292,17 +305,7 @@ function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
     openConsentDialog(session, btn);
   });
   bindActionButtons("[data-reset-cookie-consent]", signal, () => {
-    const { cleared } = clearConsent();
-    if (!cleared && dom.banner.dataset["statusStorageError"]) {
-      dom.banner.hidden = false;
-      const statusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-status]");
-      if (statusEl) {
-        statusEl.hidden = false;
-        statusEl.textContent = dom.banner.dataset["statusStorageError"];
-      }
-    }
-    hydrateControls(dom, null);
-    dom.banner.hidden = false;
+    handleResetConsent(dom);
   });
 
   dom.dialog.addEventListener(

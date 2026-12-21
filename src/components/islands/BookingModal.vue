@@ -166,7 +166,7 @@ async function copySummary() {
     copyStatus.value = props.copy.copied;
   } catch {
     copied.value = false;
-    copyStatus.value = props.copy.openEmail;
+    copyStatus.value = "Copy unavailable in this browser. Use Open in Email Client instead.";
   }
 }
 
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
             </span>
             <ButtonArrowBadge />
           </button>
-          <p v-if="copyStatus" class="sr-only" role="status" aria-live="polite">
+          <p v-if="copyStatus" class="text-style-small" role="status" aria-live="polite">
             {{ copyStatus }}
           </p>
         </div>

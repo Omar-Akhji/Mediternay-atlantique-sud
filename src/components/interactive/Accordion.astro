@@ -24,8 +24,8 @@ const {
   ...rest
 } = Astro.props;
 
-const group = single ? `name="${uid("accordion")}"` : "";
 const slot = await slotContent(Astro.slots);
+const group = single ? `name="${uid("accordion", slot)}"` : "";
 const items = (
   openFirst ? slot.replace("data-accordion-group", () => `${group} open`) : slot
 ).replaceAll("data-accordion-group", () => group);

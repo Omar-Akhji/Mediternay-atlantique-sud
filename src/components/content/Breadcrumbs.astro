@@ -3,7 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 
 import chevronRightIcon from "@/assets/icons/chevron-right.svg";
 import Icon from "@/components/media/Icon.astro";
-import { getTranslations, resolveLocale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
 
 interface Props extends HTMLAttributes<"nav"> {
@@ -11,10 +11,13 @@ interface Props extends HTMLAttributes<"nav"> {
   render?: boolean;
   /** Ordered breadcrumb items leading to the current page. */
   items: BreadcrumbItem[];
+  /** Active locale override; defaults to `Astro.currentLocale`. */
+  locale?: Locale | undefined;
 }
 
-const { render = true, items, class: className, ...rest } = Astro.props;
-const breadcrumbAria = getTranslations(resolveLocale(Astro.currentLocale)).nav.breadcrumbAria;
+const { render = true, items, locale, class: className, ...rest } = Astro.props;
+const breadcrumbAria = getTranslations(locale ?? resolveLocale(Astro.currentLocale)).nav
+  .breadcrumbAria;
 ---
 
 {render && items.length > 0 && (

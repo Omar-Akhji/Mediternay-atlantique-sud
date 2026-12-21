@@ -4,28 +4,46 @@
       "hash": "review::.::holistic::type_safety::private_content_enums_bypassed_with_raw_strings",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in src/content.config.ts lines 11-18, 29, 100-105 that regionEnum, tourDepartureCityEnum, and blogCategoryEnum are defined as file-private z.enums (not exported). src/types.ts lines 53-65 declares SerializedTour with departureCity?: string, durationDays?: number, region?: string, regionsCovered?: string[] — all widened to plain string. src/utils/tours.ts SerializableTourEntry (lines 3-17) also uses plain string for departureCity, durationDays, region, regionsCovered. src/components/islands/TourFilter.vue lines 43-51 re-declares all 6 region literals locally as a string array, typing selectedRegion and selectedDeparture as string (lines 69-70). src/i18n/schema.ts lines 5 and 130 types tourFilter.regions as z.record(z.string(), z.string()) — unconstrained, missing/misspelled keys pass validation silently. The issue accurately describes enum bypass; type safety is genuinely eroded downstream.",
-      "files_read": ["src/content.config.ts", "src/types.ts", "src/utils/tours.ts", "src/i18n/schema.ts", "src/components/islands/TourFilter.vue"],
+      "files_read": [
+        "src/content.config.ts",
+        "src/types.ts",
+        "src/utils/tours.ts",
+        "src/i18n/schema.ts",
+        "src/components/islands/TourFilter.vue"
+      ],
       "recommendation": "Extract shared as const tuples and derived union types into a shared module (e.g., src/consts.ts or src/types.ts), export them, and replace plain string usages in SerializedTour, TourFilter.vue, and i18n schema with the shared types."
     },
     {
       "hash": "review::.::holistic::type_safety::serialized_tour_optional_fields_conflate_excursions",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in src/types.ts lines 53-65: SerializedTour declares departureCity?: string, durationDays?: number, region?: string, regionsCovered?: string[] — all optional. src/utils/tours.ts lines 31-45 (serializeTour) always populates all four fields; lines 47-57 (serializeExcursion) omits all four (sets startCityLabel from departureCity instead, leaves departureCity undefined). src/components/islands/TourFilter.vue lines 74-79 filters on tour.region === selectedRegion.value and tour.departureCity === selectedDeparture.value — both undefined for serialized excursions, so excursions are silently dropped whenever a departure or region filter is active. The optional-field design conflates tours and excursions at the type level, erasing tour guarantees and causing unfilterable inputs. This is a real type safety bug.",
-      "files_read": ["src/types.ts", "src/utils/tours.ts", "src/components/islands/TourFilter.vue"],
+      "files_read": [
+        "src/types.ts",
+        "src/utils/tours.ts",
+        "src/components/islands/TourFilter.vue"
+      ],
       "recommendation": "Split SerializedTour into a discriminated union (kind: \"tour\" with required fields vs kind: \"excursion\" without them) and return narrow member types from serializeTour() and serializeExcursion() so consumers can rely on tour fields without optional guards."
     },
     {
       "hash": "review::.::holistic::error_consistency::clipboard_error_recovery_diverges",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in src/components/form/Form.astro lines 113-127: clipboard writeText failure sets copyBtn.textContent to \"Copy failed\" (line 121, unreachable fallback since data-copy-label is unconditionally rendered at line 91) and sets form.dataset[\"state\"] = \"failed\" (line 123), which via CSS lines 286-289 displays .form_note-failed showing the unrelated submission error message instead of a copy-specific error. src/components/islands/BookingModal.vue line 169 sets copyStatus.value = props.copy.openEmail (\"Open in Email Client\", not an error message) inside <p class=\"sr-only\"> (lines 253-255), giving sighted users no feedback and screen-reader users a misleading label. src/components/islands/CustomTripWizard.vue lines 295-298 sets an actual copy-failure explanation but renders it only inside <p class=\"sr-only\" role=\"status\"> (lines 394-396), hiding it from sighted users. All three components handle clipboard failures inconsistently — genuine error consistency problem.",
-      "files_read": ["src/components/form/Form.astro", "src/components/islands/BookingModal.vue", "src/components/islands/CustomTripWizard.vue"],
+      "files_read": [
+        "src/components/form/Form.astro",
+        "src/components/islands/BookingModal.vue",
+        "src/components/islands/CustomTripWizard.vue"
+      ],
       "recommendation": "Render a visible polite status line beside the copy action in all three components and add dedicated copy-failed copy (not sr-only, not the openEmail label). Form.astro should not hijack form.dataset[\"state\"]=\"failed\" for clipboard errors."
     },
     {
       "hash": "review::.::holistic::error_consistency::cookie_storage_error_half_wired",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in src/scripts/cookie-consent.ts lines 234-235: reads session.dom.banner.dataset[\"statusStorageError\"] to display a localized persistence failure message. src/components/global/CookieConsent.astro lines 26-29 emits data-status-off, data-status-on, data-summary-empty, data-summary-saved but never data-status-storage-error. src/i18n/schema.ts lines 91-114 defines cookieSchema with no statusStorageError key — so on /fr, /es, /de locales the fallback is untranslated English. src/scripts/cookie-consent.ts line 159 exports clearConsent(): { readonly cleared: boolean } but lines 294-298 discard the return value: clearConsent(); hydrateControls(dom, null); dom.banner.hidden = false; — no check of cleared. Additionally, lines 227-236 write storage errors to statusEl ([data-cookie-status] at CookieConsent.astro line 154-159) which sits inside the <dialog> (display:none when closed), so users never see persistence failures. The error path is genuinely half-wired.",
-      "files_read": ["src/scripts/cookie-consent.ts", "src/components/global/CookieConsent.astro", "src/i18n/schema.ts"],
+      "files_read": [
+        "src/scripts/cookie-consent.ts",
+        "src/components/global/CookieConsent.astro",
+        "src/i18n/schema.ts"
+      ],
       "recommendation": "Add statusStorageError to cookieSchema and all four locale JSON files, emit data-status-storage-error on [data-cookie-banner] in CookieConsent.astro, check const { cleared } = clearConsent() in the reset handler, and surface storage errors outside the closed dialog."
     },
     {
@@ -46,49 +64,87 @@
       "hash": "review::.::holistic::test_strategy::cookie_consent_and_scripts_node_guard_illusion",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in tests/unit/scripts.test.ts lines 131-170: calls initCookieConsent(), initLegalPrint(), initNavIndicators(), initScrollAnimations(), initScrollProgress(), initScrollStack(), registerLineSidebar(), registerBlogAtlasFilter() in Node environment (vitest.config.ts environment: 'node'). Each hits the first typeof document/HTMLElement === 'undefined' guard and returns without running any DOM logic — these are no-op calls masquerading as coverage. src/scripts/cookie-consent.ts lines 175-375 (first-visit banner reveal, dialog, toggle sync, localStorage persistence, focus restoration, reset, storage-error notice) has zero DOM or Playwright tests. tests/e2e/site.spec.ts line 235 only checks line-sidebar via .toBeVisible() without verifying link click or scroll-spy aria-current transitions. Genuine test coverage illusion.",
-      "files_read": ["tests/unit/scripts.test.ts", "src/scripts/cookie-consent.ts", "tests/e2e/site.spec.ts"],
+      "files_read": [
+        "tests/unit/scripts.test.ts",
+        "src/scripts/cookie-consent.ts",
+        "tests/e2e/site.spec.ts"
+      ],
       "recommendation": "Keep pure storage/math unit tests in scripts.test.ts, remove reliance on Node no-op init*() calls as coverage proof, and add Playwright E2E tests for CookieConsent banner flow, dialog interactions, and LineSidebar scroll-spy state transitions."
     },
     {
       "hash": "review::.::holistic::test_strategy::missing_content_and_head_integration_verification",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in tests/unit/seo-schema.test.ts lines 74-75, 99: runs JSON.stringify(...).replaceAll('<', '\\u003c') inline on benign strings instead of testing BaseHead.astro's actual buildSchemaPayload() graph-merging, schema={false}, noindex suppression, and XSS escaping on '</script>' input. tests/unit/endpoints.test.ts: checks src/content.config.ts only via Object.keys(collections), mocks astro:content with hand-crafted MOCK_COLLECTIONS, never invokes GET handlers to verify Content-Type/Cache-Control headers, no E2E check on /robots.txt, /llms.txt, /llms-full.txt, /sitemap-index.xml. tests/unit/utils.test.ts line 101 passes region: 'sahara' to serializeTour while regionEnum in src/content.config.ts line 11-18 requires 'Sahara Desert' — mock fixtures drifted from schema contracts. tests/e2e/site.spec.ts KEY_ROUTES lines 4-12 never visits /destinations*, /excursions*, /tours/from/[city], /transfers, /about, /faq, legal pages, /es, /de, /404; runs Axe WCAG 2.2 AA on only 2 pages (/ and /blog). Genuine integration test gap.",
-      "files_read": ["tests/unit/seo-schema.test.ts", "tests/unit/endpoints.test.ts", "tests/unit/utils.test.ts", "src/components/utility/BaseHead.astro"],
+      "files_read": [
+        "tests/unit/seo-schema.test.ts",
+        "tests/unit/endpoints.test.ts",
+        "tests/unit/utils.test.ts",
+        "src/components/utility/BaseHead.astro"
+      ],
       "recommendation": "Add Astro Container test for BaseHead.astro covering @graph assembly, schema={false}, noindex, and '</script>' escaping; invoke GET() in endpoints.test.ts to verify headers; add E2E checks for all route families and more locales; fix drifted mock fixtures."
     },
     {
       "hash": "review::.::holistic::test_strategy::playwright_config_env_drift_and_safari_gap",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in playwright.config.ts line 13: ...(!process.env['CI'] && { channel: 'chrome' }) requires system Chrome locally while CI uses Playwright Chromium — local-vs-CI browser drift, fails on dev machines without Chrome. Line 11-14 configures only a chromium project; no webkit project despite BookingModal.vue lines 190-195 carrying a dedicated Safari fallback for browsers lacking HTMLDialogElement.prototype.closedBy. Line 17 runs bunx astro preview without guaranteeing a fresh build; package.json validate script omits test:e2e, allowing bun run test:e2e to silently test stale dist/ artifacts. Genuine test environment drift.",
-      "files_read": ["playwright.config.ts", "package.json", "src/components/islands/BookingModal.vue"],
+      "files_read": [
+        "playwright.config.ts",
+        "package.json",
+        "src/components/islands/BookingModal.vue"
+      ],
       "recommendation": "Drop the conditional channel: 'chrome' override so local and CI share bundled Chromium, add a webkit project for Safari dialog/reflow verification, ensure webServer builds before previewing, and add test:e2e to the validate script."
     },
     {
       "hash": "review::.::holistic::test_strategy::untested_conversion_islands_and_forms",
       "verdict": "genuine",
       "verdict_reasoning": "Verified across test files and components: CustomTripWizard.vue (300 lines of script logic: 4-step progression, EUR pricing with 0.8/0.88/1 group tiers, vehicle notes, date-range sync, step-4 validation, brief/WhatsApp/mailto/clipboard) has zero unit, container, or Playwright tests. BookingModal.vue and BookingDateRangePicker.vue are only checked for three French SSR strings via BookingSection in tests/unit/components.test.ts lines 33-43 — no behavioral tests for validation, focus, travelers clamping, dual-month range, past-date disabling, clipboard fallback, Safari backdrop dismiss. TourFilter.vue powers /tours and /tours/from/[city] filtering but tests/e2e/site.spec.ts never clicks a region tab or verifies departure filtering. HeroStage.vue (slide controls, pause/play, lazy BookingModal open, chunk-load failure) has zero behavioral tests. Form.astro client script (lines 94-204) is untested; site.spec.ts only asserts <noscript> link visibility with JS disabled. Core conversion paths are genuinely untested.",
-      "files_read": ["tests/unit/components.test.ts", "tests/e2e/site.spec.ts", "src/components/islands/CustomTripWizard.vue", "src/components/islands/BookingModal.vue", "src/components/islands/HeroStage.vue", "src/components/form/Form.astro"],
+      "files_read": [
+        "tests/unit/components.test.ts",
+        "tests/e2e/site.spec.ts",
+        "src/components/islands/CustomTripWizard.vue",
+        "src/components/islands/BookingModal.vue",
+        "src/components/islands/HeroStage.vue",
+        "src/components/form/Form.astro"
+      ],
       "recommendation": "Extract pure pricing/brief functions from CustomTripWizard.vue and date-range logic from BookingDateRangePicker.vue into src/utils/inquiry.ts for Vitest unit tests; add focused Playwright tests for booking flow, tour filtering, and form submission behavior."
     },
     {
       "hash": "review::.::holistic::initialization_coupling::half_migrated_script_mutable_singletons",
       "verdict": "genuine",
       "verdict_reasoning": "Verified: src/scripts/cookie-consent.ts line 36 declares let consentController: AbortController | null = null at module scope. src/scripts/scroll-animate.ts lines 4-5: let revealObserver and const activeRevealTimers = new Set<...>() at module scope. src/scripts/scroll-progress.ts lines 1-2: let progressRafId = 0 and let progressController: AbortController | null = null at module scope. src/scripts/nav-indicator.ts lines 203-204: let navController and let sharedResizeRaf = 0 at module scope. None of these five scripts export their teardown functions (teardownScrollProgress, teardownNavIndicators are private; cookie-consent.ts has no pagehide teardown for consentController at all). Newer siblings blog-filter.ts (lines 105-108) and line-sidebar.ts (lines 282-284) encapsulate per-instance state inside Custom Elements with disconnectedCallback() cleanup. Note: scroll-stack.ts referenced in the issue does not exist in the codebase (grep found no matches), but the other five files confirm the half-migrated singleton pattern. Genuine initialization coupling issue.",
-      "files_read": ["src/scripts/cookie-consent.ts", "src/scripts/scroll-animate.ts", "src/scripts/scroll-progress.ts", "src/scripts/nav-indicator.ts", "src/scripts/blog-filter.ts", "src/scripts/line-sidebar.ts"],
+      "files_read": [
+        "src/scripts/cookie-consent.ts",
+        "src/scripts/scroll-animate.ts",
+        "src/scripts/scroll-progress.ts",
+        "src/scripts/nav-indicator.ts",
+        "src/scripts/blog-filter.ts",
+        "src/scripts/line-sidebar.ts"
+      ],
       "recommendation": "Finish migrating component-bound controllers to Custom Elements matching blog-filter.ts and line-sidebar.ts, or move mutable state inside each init*() closure and return an explicit () => void teardown function. Remove stale scroll-stack.ts references."
     },
     {
       "hash": "review::.::holistic::initialization_coupling::scripts_import_time_bootstrap_side_effects",
       "verdict": "genuine",
       "verdict_reasoning": "Verified: src/scripts/cookie-consent.ts lines 366-372 auto-invokes initCookieConsent() on import and registers DOM listeners. src/scripts/scroll-animate.ts lines 123-138 auto-invokes init() on import and registers permanent pagehide/pageshow listeners on globalThis that can never be removed. src/scripts/scroll-progress.ts lines 135-148 auto-invokes initScrollProgress() on import. src/scripts/nav-indicator.ts lines 253-266 auto-invokes initNavIndicators() on import. src/scripts/legal-print.ts lines 16-22 auto-runs initLegalPrint() on import. src/scripts/line-sidebar.ts line 290 calls registerLineSidebar() on import. Importing any of these modules triggers DOM queries, localStorage reads, dataset mutations, and CustomEvent dispatch — even when only pure/storage helpers are needed. tests/unit/scripts.test.ts only avoids side effects because vitest.config.ts runs in environment: 'node'. Note: scroll-stack.ts referenced in the issue does not exist, but the other 7 files confirm import-time side effects. Genuine coupling issue.",
-      "files_read": ["src/scripts/cookie-consent.ts", "src/scripts/scroll-animate.ts", "src/scripts/scroll-progress.ts", "src/scripts/nav-indicator.ts", "src/scripts/legal-print.ts", "src/scripts/line-sidebar.ts"],
+      "files_read": [
+        "src/scripts/cookie-consent.ts",
+        "src/scripts/scroll-animate.ts",
+        "src/scripts/scroll-progress.ts",
+        "src/scripts/nav-indicator.ts",
+        "src/scripts/legal-print.ts",
+        "src/scripts/line-sidebar.ts"
+      ],
       "recommendation": "Remove top-level auto-boot blocks from all scripts so importing is side-effect-free; call each init*()/register*() explicitly from its owning .astro component via <script> tags or Astro client directives."
     },
     {
       "hash": "review::.::holistic::initialization_coupling::uid_process_global_counter_singleton",
       "verdict": "genuine",
       "verdict_reasoning": "Verified in src/utils/unique-id.ts lines 1-6: let count = 0 at module scope, incremented across every call with no per-page or per-request reset, contradicting its JSDoc 'Creates stable page IDs.' Its only caller, src/components/interactive/Accordion.astro line 27, interpolates uid('accordion') into <details name=\"accordion-N\">, so emitted static HTML changes whenever page build order or page count changes. tests/unit/utils.test.ts lines 61-63 avoids asserting concrete ID strings because the shared counter retains state across test runs. Vue islands (BookingModal.vue line 33, CustomTripWizard.vue line 115) already use component-scoped useId() — showing the pattern is avoidable. Genuine build-order dependency bug.",
-      "files_read": ["src/utils/unique-id.ts", "src/components/interactive/Accordion.astro", "tests/unit/utils.test.ts"],
+      "files_read": [
+        "src/utils/unique-id.ts",
+        "src/components/interactive/Accordion.astro",
+        "tests/unit/utils.test.ts"
+      ],
       "recommendation": "Replace let count = 0 with a deterministic hash of a caller-supplied seed (uid(prefix, seed)) or an optional explicit counter, so Accordion group names are stable across builds and tests can assert concrete IDs."
     },
     {

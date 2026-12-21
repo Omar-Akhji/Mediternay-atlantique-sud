@@ -15,11 +15,7 @@
     "Kitesurfing, oyster farms, and White Dune trips at Dakhla lagoon",
     "Argan-growing valleys and the palm pools of Paradise Valley near Agadir"
   ],
-  "touristTypes": [
-    "Road trips and nature",
-    "Surfing, kitesurfing, and wellness",
-    "Coastal stays"
-  ],
+  "touristTypes": ["Road trips and nature", "Surfing, kitesurfing, and wellness", "Coastal stays"],
   "seasonalGuide": [
     {
       "season": "Spring & Autumn (Apr to Jun, Sep to Nov)",

@@ -220,7 +220,7 @@ describe("Astro Container API component rendering", () => {
     expect(hiddenHtml).not.toContain("data-snake-card");
   });
 
-  it("renders Nav hero variant with /blog link and ChecklistCard in both items and rows modes", async () => {
+  it("renders Nav hero variant with /blog link and ChecklistCard in items mode", async () => {
     const container = await AstroContainer.create();
 
     const heroNavHtml = await container.renderToString(Nav, {
@@ -235,11 +235,5 @@ describe("Astro Container API component rendering", () => {
     });
     expect(itemsHtml).toContain("<ol");
     expect(itemsHtml).toContain("Private 4x4");
-
-    const rowsHtml = await container.renderToString(ChecklistCard, {
-      props: { heading: "Specs", rows: [{ label: "Seats", value: "7 to 8" }] },
-    });
-    expect(rowsHtml).toContain("<dl");
-    expect(rowsHtml).toContain("7 to 8");
   });
 });

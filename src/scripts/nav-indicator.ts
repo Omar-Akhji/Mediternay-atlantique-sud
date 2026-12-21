@@ -202,6 +202,7 @@ function bindMenuIndicator(menu: HTMLElement, signal: AbortSignal): MenuIndicato
 
 let navController: AbortController | null = null;
 let sharedResizeRaf = 0;
+let activeContexts: MenuIndicatorContext[] = [];
 
 function cancelSharedResize(): void {
   if (sharedResizeRaf) {
@@ -210,10 +211,23 @@ function cancelSharedResize(): void {
   }
 }
 
+function flushResizeReposition(): void {
+  sharedResizeRaf = 0;
+  for (const ctx of activeContexts) {
+    moveIndicatorTo(ctx, ctx.state.hoveredLink ?? ctx.state.activeLink, true);
+  }
+}
+
+function scheduleResizeReposition(): void {
+  cancelSharedResize();
+  sharedResizeRaf = globalThis.requestAnimationFrame(flushResizeReposition);
+}
+
 function teardownNavIndicators(): void {
   cancelSharedResize();
   navController?.abort();
   navController = null;
+  activeContexts = [];
 }
 
 /** Initialize the sliding pill indicator fallback for all `[data-nav-menu]` instances. */
@@ -233,20 +247,15 @@ export function initNavIndicators(): void {
     }
   }
 
+  activeContexts = contexts;
   if (contexts.length > 0) {
-    globalThis.addEventListener(
-      "resize",
-      () => {
-        cancelSharedResize();
-        sharedResizeRaf = globalThis.requestAnimationFrame(() => {
-          sharedResizeRaf = 0;
-          for (const ctx of contexts) {
-            moveIndicatorTo(ctx, ctx.state.hoveredLink ?? ctx.state.activeLink, true);
-          }
-        });
-      },
-      { passive: true, signal },
-    );
+    globalThis.addEventListener("resize", scheduleResizeReposition, { passive: true, signal });
+  }
+}
+
+function handleNavPageshow(event: PageTransitionEvent): void {
+  if (event.persisted) {
+    initNavIndicators();
   }
 }
 
@@ -258,9 +267,5 @@ if (typeof document !== "undefined" && !supportsNativeAnchor()) {
   }
 
   globalThis.addEventListener("pagehide", teardownNavIndicators);
-  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
-    if (event.persisted) {
-      initNavIndicators();
-    }
-  });
+  globalThis.addEventListener("pageshow", handleNavPageshow);
 }

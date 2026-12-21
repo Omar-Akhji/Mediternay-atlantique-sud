@@ -385,7 +385,7 @@ async function copyBlueprint() {
             </div>
           </div>
 
-          <p class="sr-only" role="status">
+          <p v-if="copyStatus" class="text-style-small" role="status" aria-live="polite">
             {{ copyStatus }}
           </p>
         </div>

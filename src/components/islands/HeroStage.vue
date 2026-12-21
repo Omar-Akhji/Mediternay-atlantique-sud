@@ -40,9 +40,16 @@ const documentHidden = ref(false);
 
 const contactHref = computed(() => localizePath("/contact", props.locale));
 
+let bookingLoadAttempts = 0;
+
 const BookingModal = defineAsyncComponent({
   loader: async () => await import("./BookingModal.vue"),
-  onError(error, _retry, fail) {
+  onError(error, retry, fail) {
+    bookingLoadAttempts += 1;
+    if (bookingLoadAttempts <= 1) {
+      retry();
+      return;
+    }
     console.error("Failed to load booking modal:", error);
     bookingLoadFailed.value = true;
     bookingOpen.value = false;
@@ -118,7 +125,9 @@ function nextSlide() {
 }
 
 function openBooking() {
-  bookingLoadFailed.value = false;
+  if (bookingLoadFailed.value) {
+    return;
+  }
   hasOpenedBooking.value = true;
   bookingOpen.value = true;
 }
@@ -305,6 +314,7 @@ onBeforeUnmount(() => {
           <ButtonArrowBadge />
         </button>
         <p v-if="bookingLoadFailed" role="alert" class="travel-hero_desc">
+          Unable to open the booking dialog.
           <a :href="contactHref">{{ props.bookingCopy.openEmail }}</a>
         </p>
       </div>

@@ -1,54 +1,36 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-interface TableRowItem {
-  readonly label: string;
-  readonly value: string;
-}
-
-type BaseProps = HTMLAttributes<"article"> & {
+interface Props extends HTMLAttributes<"article"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
   /** Ledger table title displayed above the hairline rules. */
   heading: string;
   /** Semantic heading level. Defaults to `h3`. */
   headingTag?: "h2" | "h3" | "h4";
+  /** Single-column statements rendered as numbered ledger rows (`01`, `02`, ...). */
+  items: readonly string[];
   /** Visual accent style. Defaults to `check`. */
   variant?: "check" | "minus" | "dot";
-};
-
-type Props =
-  | (BaseProps & {
-      /** Single-column statements rendered as numbered ledger rows (`01`, `02`, ...). */
-      items: readonly string[];
-      rows?: never;
-    })
-  | (BaseProps & {
-      /** Two-column key/value rows rendered as a numbered specification ledger. */
-      rows: readonly TableRowItem[];
-      items?: never;
-    });
+}
 
 const {
   render = true,
   heading,
   headingTag = "h3",
   items = [],
-  rows = [],
   variant = "check",
   class: className,
   ...rest
 } = Astro.props;
 
 const HeadingTag = headingTag;
-const isKeyValue = rows.length > 0;
-const rowCount = isKeyValue ? rows.length : items.length;
-const shouldRender = render && Boolean(heading) && rowCount > 0;
+const shouldRender = render && Boolean(heading) && items.length > 0;
 ---
 
 {shouldRender && (
   <article
-    class:list={["checklist-card_wrap", variant, isKeyValue && "is-kv", className]}
+    class:list={["checklist-card_wrap", variant, className]}
     data-animate="glide-tilt"
     {...rest}
   >
@@ -56,32 +38,16 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
       <HeadingTag class="text-style-h5 checklist-card_title">{heading}</HeadingTag>
     </header>
 
-    {isKeyValue ? (
-      <dl class="checklist-card_rows is-kv">
-        {rows.map((row, idx) => (
-          <div class="checklist-card_row">
-            <dt class="checklist-card_key">
-              <span aria-hidden="true" class="checklist-card_idx">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <span>{row.label}</span>
-            </dt>
-            <dd class="checklist-card_val is-value">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    ) : (
-      <ol class="checklist-card_rows" role="list">
-        {items.map((item, idx) => (
-          <li class="checklist-card_row">
-            <span aria-hidden="true" class="checklist-card_idx-cell">
-              <span class="checklist-card_idx">{String(idx + 1).padStart(2, "0")}</span>
-            </span>
-            <span class="checklist-card_val">{item}</span>
-          </li>
-        ))}
-      </ol>
-    )}
+    <ol class="checklist-card_rows" role="list">
+      {items.map((item, idx) => (
+        <li class="checklist-card_row">
+          <span aria-hidden="true" class="checklist-card_idx-cell">
+            <span class="checklist-card_idx">{String(idx + 1).padStart(2, "0")}</span>
+          </span>
+          <span class="checklist-card_val">{item}</span>
+        </li>
+      ))}
+    </ol>
   </article>
 )}
 
@@ -139,16 +105,7 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
     }
   }
 
-  .checklist-card_rows.is-kv .checklist-card_row {
-    grid-template-columns: minmax(9rem, 38%) minmax(0, 1fr);
-
-    @media (width < 32rem) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
   .checklist-card_idx-cell,
-  .checklist-card_key,
   .checklist-card_val {
     min-inline-size: 0;
     display: flex;
@@ -166,16 +123,6 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
   .checklist-card_idx-cell {
     padding-inline-start: 0;
     white-space: nowrap;
-  }
-
-  .checklist-card_key {
-    padding-inline-start: 0;
-    gap: 0.375rem;
-    font-family: var(--primary-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    color: var(--text-2);
-    line-height: 1.45;
   }
 
   .checklist-card_idx {
@@ -197,26 +144,6 @@ const shouldRender = render && Boolean(heading) && rowCount > 0;
     font-size: var(--text-small);
     color: var(--text-2);
     line-height: 1.55;
-
-    &.is-value {
-      font-size: 0.9375rem;
-      font-weight: var(--primary-semibold);
-      color: var(--text);
-      line-height: 1.4;
-    }
-  }
-
-  @media (width < 32rem) {
-    .checklist-card_rows.is-kv .checklist-card_key {
-      padding-block: var(--fib-sm) 0.25rem;
-      padding-inline: 0;
-    }
-
-    .checklist-card_rows.is-kv .checklist-card_val {
-      padding-block: 0 var(--fib-sm);
-      padding-inline: 0;
-      border-inline-start: 0;
-    }
   }
 }
 </style>
