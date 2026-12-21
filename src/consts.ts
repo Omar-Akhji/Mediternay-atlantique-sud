@@ -1,15 +1,11 @@
 /** Site name. Appended to every page title and used as `og:site_name`. */
 export const SITE_NAME = "Mediterany Atlantic Sud";
 
-/** Fallback meta description for pages that don't set their own. */
-export const SITE_DESCRIPTION =
-  "Private Morocco tours from the Mediterranean North to the Sahara Desert and Atlantic South, planned directly with licensed local Moroccan specialists.";
-
 /** Canonical origin. Resolves canonical URLs, social images, and the sitemap. */
 export const SITE_URL = "https://mediterany-atlanticsud.ma";
 
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
-export const NOINDEX_ROUTES: string[] = ["/404", "/example-components"];
+export const NOINDEX_ROUTES: readonly string[] = ["/404", "/example-components"] as const;
 
 /** Business contact, NAP, and Moroccan regulatory disclosure constants. */
 export const BUSINESS_INFO = {

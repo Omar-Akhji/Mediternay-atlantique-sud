@@ -14,7 +14,9 @@ const CONTENT_SIGNAL = "Content-Signal: ai-train=yes, search=yes, ai-input=yes";
 
 export function buildRobotsTxt(site?: URL): string {
   const baseUrl = site ?? new URL(SITE_URL);
-  const disallowLines = NOINDEX_ROUTES.map((route) => `Disallow: ${route}`);
+  const disallowLines = NOINDEX_ROUTES.map(
+    (route) => `Disallow: /${route.replaceAll(/^\/+|\/+$/gu, "")}`,
+  );
 
   const lines: string[] = [
     "# Standard search engines & AI search citability crawlers",

@@ -81,7 +81,8 @@
     "liveSummaryEmpty": "Aucun choix enregistré pour le moment. Seul le stockage essentiel est actif.",
     "liveSummarySaved": "Enregistré le {date} : essentiel actif, préférences {preferences}, mesure d’audience {analytics}.",
     "statusOn": "activé",
-    "statusOff": "désactivé"
+    "statusOff": "désactivé",
+    "statusStorageError": "Impossible d'enregistrer votre préférence de cookies. Veuillez réessayer."
   },
   "tourFilter": {
     "all": "Tous",

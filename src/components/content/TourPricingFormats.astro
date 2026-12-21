@@ -4,8 +4,6 @@ import type { HTMLAttributes } from "astro/types";
 interface Props extends HTMLAttributes<"section"> {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  /** Eyebrow kicker above the title. */
-  kicker?: string;
   /** Main section title. */
   pricingTitle?: string;
   /** Note describing what is included. */
@@ -18,7 +16,6 @@ interface Props extends HTMLAttributes<"section"> {
 
 const {
   render = true,
-  kicker: _kicker,
   pricingTitle = "Tour pricing and booking",
   priceNote = "See the tour details for included transport, accommodation, and meals.",
   formatComparisonTitle = "Available tour formats",

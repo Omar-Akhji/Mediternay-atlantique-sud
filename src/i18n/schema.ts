@@ -111,6 +111,7 @@ const cookieSchema = z.object({
   liveSummarySaved: nonEmpty,
   statusOn: nonEmpty,
   statusOff: nonEmpty,
+  statusStorageError: nonEmpty,
 });
 
 const tourFilterSchema = z.object({

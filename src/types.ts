@@ -10,7 +10,7 @@ export interface AlternateLocale {
 export interface SeoProps {
   /** Optional hreflang alternate links for multilingual pages. */
   alternates?: AlternateLocale[];
-  /** Page and social description. Defaults to `SITE_DESCRIPTION`. */
+  /** Page and social description. Defaults to the active locale's `site.defaultDescription`. */
   description?: string;
   /** Social image. Defaults to `/og-image.jpg`. */
   image?: string;

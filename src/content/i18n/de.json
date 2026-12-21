@@ -81,7 +81,8 @@
     "liveSummaryEmpty": "Noch keine Auswahl gespeichert. Bis zu Ihrer Wahl bleibt nur essenzieller Speicher aktiv.",
     "liveSummarySaved": "Gespeichert am {date}: Essenziell aktiv, Präferenzen {preferences}, Messung {analytics}.",
     "statusOn": "aktiviert",
-    "statusOff": "aus"
+    "statusOff": "aus",
+    "statusStorageError": "Ihre Cookie-Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
   },
   "tourFilter": {
     "all": "Alle",

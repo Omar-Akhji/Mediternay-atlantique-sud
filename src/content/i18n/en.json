@@ -81,7 +81,8 @@
     "liveSummaryEmpty": "No consent choice saved yet. Only essential storage is active until you choose an option.",
     "liveSummarySaved": "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
     "statusOn": "enabled",
-    "statusOff": "off"
+    "statusOff": "off",
+    "statusStorageError": "Unable to save your cookie preference. Please try again."
   },
   "tourFilter": {
     "all": "All",

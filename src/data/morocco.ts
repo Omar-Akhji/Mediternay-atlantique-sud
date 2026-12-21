@@ -83,7 +83,7 @@ export interface ReviewStandard {
   readonly title: string;
 }
 
-/** Grounded service commitments shown on `/reviews` until verified guest reviews are published. */
+/** Grounded service commitments shown on `/about` until verified guest reviews are published. */
 export const REVIEW_STANDARDS: readonly ReviewStandard[] = [
   {
     id: "verified-only",

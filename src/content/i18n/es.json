@@ -81,7 +81,8 @@
     "liveSummaryEmpty": "Aún no se ha guardado ninguna preferencia. Solo está activo el almacenamiento esencial.",
     "liveSummarySaved": "Guardado el {date}: esencial activo, preferencias {preferences}, medición {analytics}.",
     "statusOn": "activado",
-    "statusOff": "desactivado"
+    "statusOff": "desactivado",
+    "statusStorageError": "No se ha podido guardar tu preferencia de cookies. Vuelve a intentarlo."
   },
   "tourFilter": {
     "all": "Todos",

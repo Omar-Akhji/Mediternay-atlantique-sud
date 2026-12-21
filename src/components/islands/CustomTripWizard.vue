@@ -4,7 +4,15 @@ import { computed, nextTick, ref, useId } from "vue";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
-import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
+import {
+  calculatePerPersonEur,
+  clampDays,
+  clampTravelers,
+  diffDays,
+  getVehicleNote,
+  isValidEmail,
+  parseIsoDate,
+} from "@/utils/inquiry.ts";
 
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
@@ -143,14 +151,8 @@ const formattedDateRange = computed(() => {
   return `${formatIsoDay(startDate.value)} – ${formatIsoDay(endDate.value)}`;
 });
 
-const safeDays = computed(() => {
-  const raw = Number.isFinite(days.value) ? days.value : 8;
-  return Math.min(16, Math.max(3, Math.round(raw)));
-});
-const safeTravelers = computed(() => {
-  const raw = Number.isFinite(travelers.value) ? travelers.value : 2;
-  return Math.min(14, Math.max(1, Math.round(raw)));
-});
+const safeDays = computed(() => clampDays(days.value));
+const safeTravelers = computed(() => clampTravelers(travelers.value));
 
 function adjustDays(delta: number) {
   days.value = Math.min(16, Math.max(3, safeDays.value + delta));
@@ -199,21 +201,13 @@ function clearFieldError(field: Exclude<InvalidField, null>) {
   }
 }
 
-const estimatedPerPersonEur = computed(() => {
-  const dailyBase = comfortTier.value === "luxury" ? 310 : 195;
-  const groupFactor = safeTravelers.value >= 5 ? 0.8 : safeTravelers.value >= 3 ? 0.88 : 1;
-  return Math.round(safeDays.value * dailyBase * groupFactor);
-});
+const estimatedPerPersonEur = computed(() =>
+  calculatePerPersonEur(safeDays.value, safeTravelers.value, comfortTier.value),
+);
 
 const estimatedTotalEur = computed(() => estimatedPerPersonEur.value * safeTravelers.value);
 
-const vehicleNote = computed(() =>
-  safeTravelers.value <= 3
-    ? "Private SUV or sedan"
-    : safeTravelers.value <= 6
-      ? "Private Mercedes V-Class"
-      : "Private touring minibus",
-);
+const vehicleNote = computed(() => getVehicleNote(safeTravelers.value));
 
 const blueprintText = computed(() =>
   [

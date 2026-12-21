@@ -20,7 +20,7 @@ export async function buildLlmsFullTxt(site?: URL): Promise<string> {
   const lines: string[] = [
     `# ${SITE_NAME}: Full Route, Excursion & Logistics Reference`,
     "",
-    `> Extended machine-readable catalog for ${BUSINESS_INFO.legalName} (${SITE_URL}). Contains complete multi-day itineraries, timed day-trip programs, desert comparisons, private transfer tariffs, fleet capacities, and traveler FAQs.`,
+    `> Extended machine-readable catalog for ${BUSINESS_INFO.legalName} (${baseUrl.origin}). Contains complete multi-day itineraries, timed day-trip programs, desert comparisons, private transfer tariffs, fleet capacities, and traveler FAQs.`,
     "",
     "## Morocco Desert Comparison (From Marrakech)",
     "",

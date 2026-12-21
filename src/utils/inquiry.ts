@@ -66,3 +66,39 @@ export function isValidEmail(raw: string): boolean {
   const tld = domain.slice(domain.lastIndexOf(".") + 1);
   return tld.length >= 2 && !domain.startsWith(".");
 }
+
+/** Clamp day count to the valid booking range [3, 16]. */
+export function clampDays(raw: number): number {
+  return Math.min(16, Math.max(3, Math.round(raw)));
+}
+
+/** Clamp traveler count to the valid booking range [1, 14]. */
+export function clampTravelers(raw: number): number {
+  return Math.min(14, Math.max(1, Math.round(raw)));
+}
+
+/** Group discount factor based on traveler count. */
+export function groupDiscountFactor(travelers: number): number {
+  return travelers >= 5 ? 0.8 : travelers >= 3 ? 0.88 : 1;
+}
+
+/** Calculate indicative per-person price in EUR. */
+export function calculatePerPersonEur(
+  days: number,
+  travelers: number,
+  tier: "boutique" | "luxury",
+): number {
+  const dailyBase = tier === "luxury" ? 310 : 195;
+  return Math.round(days * dailyBase * groupDiscountFactor(travelers));
+}
+
+/** Determine vehicle type based on traveler count. */
+export function getVehicleNote(travelers: number): string {
+  if (travelers <= 3) {
+    return "Private SUV or sedan";
+  }
+  if (travelers <= 6) {
+    return "Private Mercedes V-Class";
+  }
+  return "Private touring minibus";
+}

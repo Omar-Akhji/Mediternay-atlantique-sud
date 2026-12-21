@@ -292,7 +292,15 @@ function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
     openConsentDialog(session, btn);
   });
   bindActionButtons("[data-reset-cookie-consent]", signal, () => {
-    clearConsent();
+    const { cleared } = clearConsent();
+    if (!cleared && dom.banner.dataset["statusStorageError"]) {
+      dom.banner.hidden = false;
+      const statusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-status]");
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = dom.banner.dataset["statusStorageError"];
+      }
+    }
     hydrateControls(dom, null);
     dom.banner.hidden = false;
   });

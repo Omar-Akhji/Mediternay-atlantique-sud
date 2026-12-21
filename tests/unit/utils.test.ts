@@ -2,7 +2,18 @@ import { describe, expect, it, vi } from "vitest";
 
 import { BUSINESS_INFO, buildWhatsAppUrl, NOINDEX_ROUTES, SITE_NAME, SITE_URL } from "@/consts.ts";
 import { FAQ_CATEGORIES, HERO_SLIDES, REVIEW_STANDARDS, ROUTE_MAP_NODES } from "@/data/morocco.ts";
-import { diffDays, formatDotDate, isValidEmail, parseIsoDate, toIsoDate } from "@/utils/inquiry.ts";
+import {
+  calculatePerPersonEur,
+  clampDays,
+  clampTravelers,
+  diffDays,
+  formatDotDate,
+  getVehicleNote,
+  groupDiscountFactor,
+  isValidEmail,
+  parseIsoDate,
+  toIsoDate,
+} from "@/utils/inquiry.ts";
 import { slotContent } from "@/utils/slots.ts";
 import { slug } from "@/utils/slug.ts";
 import { mergeStyle } from "@/utils/style.ts";
@@ -89,6 +100,54 @@ describe("Inquiry date and email validation utilities", () => {
     expect(isValidEmail("no-tld@localhost")).toBe(false);
     expect(isValidEmail("bad@.example.com")).toBe(false);
     expect(isValidEmail("has space@example.com")).toBe(false);
+  });
+
+  it("clamps day count to [3, 16] and traveler count to [1, 14]", () => {
+    expect(clampDays(1)).toBe(3);
+    expect(clampDays(2)).toBe(3);
+    expect(clampDays(3)).toBe(3);
+    expect(clampDays(8)).toBe(8);
+    expect(clampDays(16)).toBe(16);
+    expect(clampDays(17)).toBe(16);
+    expect(clampDays(100)).toBe(16);
+    expect(clampDays(0)).toBe(3);
+    expect(clampDays(-5)).toBe(3);
+
+    expect(clampTravelers(0)).toBe(1);
+    expect(clampTravelers(1)).toBe(1);
+    expect(clampTravelers(2)).toBe(2);
+    expect(clampTravelers(14)).toBe(14);
+    expect(clampTravelers(15)).toBe(14);
+    expect(clampTravelers(100)).toBe(14);
+    expect(clampTravelers(-3)).toBe(1);
+  });
+
+  it("applies group discount factors for per-person pricing", () => {
+    expect(groupDiscountFactor(1)).toBe(1);
+    expect(groupDiscountFactor(2)).toBe(1);
+    expect(groupDiscountFactor(3)).toBe(0.88);
+    expect(groupDiscountFactor(4)).toBe(0.88);
+    expect(groupDiscountFactor(5)).toBe(0.8);
+    expect(groupDiscountFactor(10)).toBe(0.8);
+  });
+
+  it("calculates per-person EUR price with tier and group discount", () => {
+    // Boutique: 195/day base
+    expect(calculatePerPersonEur(3, 1, "boutique")).toBe(Math.round(3 * 195 * 1));
+    expect(calculatePerPersonEur(3, 3, "boutique")).toBe(Math.round(3 * 195 * 0.88));
+    expect(calculatePerPersonEur(3, 5, "boutique")).toBe(Math.round(3 * 195 * 0.8));
+    // Luxury: 310/day base
+    expect(calculatePerPersonEur(3, 1, "luxury")).toBe(Math.round(3 * 310 * 1));
+    expect(calculatePerPersonEur(5, 4, "luxury")).toBe(Math.round(5 * 310 * 0.88));
+  });
+
+  it("determines vehicle note by traveler count", () => {
+    expect(getVehicleNote(1)).toBe("Private SUV or sedan");
+    expect(getVehicleNote(3)).toBe("Private SUV or sedan");
+    expect(getVehicleNote(4)).toBe("Private Mercedes V-Class");
+    expect(getVehicleNote(6)).toBe("Private Mercedes V-Class");
+    expect(getVehicleNote(7)).toBe("Private touring minibus");
+    expect(getVehicleNote(14)).toBe("Private touring minibus");
   });
 });
 
