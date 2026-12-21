@@ -1,3 +1,5 @@
+import { clamp, isReducedMotionPreferred } from "./scroll-loop.ts";
+
 let progressRafId = 0;
 let progressController: AbortController | null = null;
 
@@ -23,7 +25,7 @@ function updateProgress(): void {
   }
 
   const scrollY = globalThis.scrollY || doc.scrollTop || 0;
-  const progress = Math.min(Math.max(scrollY / totalHeight, 0), 1);
+  const progress = clamp(scrollY / totalHeight, 0, 1);
 
   bar.style.transformOrigin = "top center";
   bar.style.transform = `scaleY(${progress})`;
@@ -39,10 +41,10 @@ function onScroll(): void {
 
 function scrollToPointer(track: HTMLElement, clientY: number, smooth: boolean): void {
   const rect = track.getBoundingClientRect();
-  const ratio = Math.min(Math.max((clientY - rect.top) / Math.max(1, rect.height), 0), 1);
+  const ratio = clamp((clientY - rect.top) / Math.max(1, rect.height), 0, 1);
   const doc = document.documentElement;
   const targetScroll = ratio * Math.max(0, doc.scrollHeight - globalThis.innerHeight);
-  const prefersReduced = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = isReducedMotionPreferred();
   globalThis.scrollTo({
     top: targetScroll,
     behavior: smooth && !prefersReduced ? "smooth" : "auto",

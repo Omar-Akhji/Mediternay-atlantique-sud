@@ -194,12 +194,11 @@ let motionQuery: MediaQueryList | null = null;
 
 function stepLerp(now: number) {
   animRaf = 0;
-  const target = reducedMotion.value ? stageToRatio(manualStage.value) : scrollProgress.value;
-
   if (reducedMotion.value) {
-    smoothProgress.value = target;
+    smoothProgress.value = stageToRatio(manualStage.value);
     return;
   }
+  const target = scrollProgress.value;
 
   const dt = lastFrameTime ? Math.max(0, Math.min(0.05, (now - lastFrameTime) / 1000)) : 0.016;
   lastFrameTime = now;

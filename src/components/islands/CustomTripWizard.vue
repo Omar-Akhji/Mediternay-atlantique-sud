@@ -172,7 +172,7 @@ function syncDaysFromRange(payload: { endDate: string; startDate: string }) {
   }
   const spanDays = diffDays(payload.startDate, payload.endDate) + 1;
   if (spanDays >= 3) {
-    days.value = Math.min(16, Math.max(3, spanDays));
+    days.value = clampDays(spanDays);
   }
 }
 

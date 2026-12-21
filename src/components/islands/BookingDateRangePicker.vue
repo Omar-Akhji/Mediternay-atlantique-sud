@@ -262,7 +262,9 @@ async function handleToggle(event: Event) {
       viewMonth.value = today.getMonth();
     }
     await nextTick();
-    popoverRef.value?.focus();
+    if (popoverRef.value?.matches(":popover-open")) {
+      popoverRef.value.focus();
+    }
   } else {
     hoveredIso.value = "";
   }

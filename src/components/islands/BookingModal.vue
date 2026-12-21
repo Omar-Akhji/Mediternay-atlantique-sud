@@ -5,7 +5,7 @@ import closeIconUrl from "@/assets/icons/close.svg?url";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
-import { isValidEmail } from "@/utils/inquiry.ts";
+import { clampTravelers, isValidEmail } from "@/utils/inquiry.ts";
 
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
@@ -138,7 +138,7 @@ async function handleSubmit() {
   validationError.value = "";
   invalidField.value = null;
   const normalizedTravelers = Number.isFinite(travelers.value) ? Math.round(travelers.value) : 2;
-  travelers.value = Math.min(14, Math.max(1, normalizedTravelers));
+  travelers.value = clampTravelers(normalizedTravelers);
   if (!fullName.value.trim()) {
     invalidField.value = "fullName";
     validationError.value = props.copy.errName;

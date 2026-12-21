@@ -119,11 +119,8 @@ export function readConsent(now = Date.now()): ConsentRecord | null {
   let raw: string | null;
   try {
     raw = globalThis.localStorage.getItem(STORAGE_KEY);
-  } catch (error) {
+  } catch {
     // Storage access can throw SecurityError in restricted/private browser contexts.
-    if (error instanceof DOMException) {
-      return null;
-    }
     return null;
   }
   if (!raw) {
@@ -164,8 +161,8 @@ export function writeConsent(
   let persisted = true;
   try {
     globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-  } catch (error) {
-    persisted = !(error instanceof Error);
+  } catch {
+    persisted = false;
   }
 
   applyConsentState(record);
@@ -176,8 +173,8 @@ export function clearConsent(): { readonly cleared: boolean } {
   let cleared = true;
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
-  } catch (error) {
-    cleared = !(error instanceof Error);
+  } catch {
+    cleared = false;
   }
 
   if (typeof document !== "undefined") {
@@ -248,11 +245,19 @@ function setStatusMessage(el: HTMLOutputElement | null, message: string): void {
   el.textContent = message;
 }
 
+const DEFAULT_STORAGE_ERROR = "Applied for this visit only; browser storage is unavailable.";
+
+function clearStatusMessage(el: HTMLOutputElement | null): void {
+  if (!el) {
+    return;
+  }
+  el.hidden = true;
+  el.textContent = "";
+}
+
 function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
   const { persisted } = writeConsent(choice.preferences, choice.analytics);
-  const storageError =
-    session.dom.banner.dataset["statusStorageError"] ??
-    "Applied for this visit only; browser storage is unavailable.";
+  const storageError = session.dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR;
   const message = persisted ? choice.announcement : storageError;
   const bannerStatusEl = session.dom.banner.querySelector<HTMLOutputElement>(
     "[data-cookie-banner-status]",
@@ -265,6 +270,7 @@ function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): vo
     return;
   }
 
+  clearStatusMessage(bannerStatusEl);
   session.dom.banner.hidden = true;
   setStatusMessage(session.dom.statusEl, message);
   if (persisted && session.dom.dialog.open) {
@@ -290,11 +296,14 @@ function bindActionButtons(
 
 function handleResetConsent(dom: ConsentSession["dom"]): void {
   const { cleared } = clearConsent();
-  if (!cleared && dom.banner.dataset["statusStorageError"]) {
-    const bannerStatusEl = dom.banner.querySelector<HTMLOutputElement>(
-      "[data-cookie-banner-status]",
+  const bannerStatusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-banner-status]");
+  if (cleared) {
+    clearStatusMessage(bannerStatusEl);
+  } else {
+    setStatusMessage(
+      bannerStatusEl,
+      dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR,
     );
-    setStatusMessage(bannerStatusEl, dom.banner.dataset["statusStorageError"]);
   }
   hydrateControls(dom, null);
   dom.banner.hidden = false;

@@ -133,6 +133,10 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
 
   editBtn?.addEventListener("click", () => {
     form.dataset["state"] = "idle";
+    if (copyStatus) {
+      copyStatus.hidden = true;
+      copyStatus.textContent = "";
+    }
     if (submit) {
       submit.disabled = false;
     }

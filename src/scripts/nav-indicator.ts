@@ -1,3 +1,5 @@
+import { isReducedMotionPreferred } from "./scroll-loop.ts";
+
 const DEFAULT_ROOT_FONT_SIZE = 16;
 const LEAVE_DELAY_MS = 120;
 
@@ -73,7 +75,7 @@ function moveIndicatorTo(
   const rootFontSize = getRootFontSize();
   const x = rect.left - menuRect.left;
   const y = rect.top - menuRect.top;
-  const prefersReduced = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReduced = isReducedMotionPreferred();
 
   indicator.toggleAttribute("data-immediate", immediate || !state.isVisible || prefersReduced);
   indicator.style.setProperty("--indicator-x", `${x / rootFontSize}rem`);
