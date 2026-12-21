@@ -4,10 +4,10 @@
   width="800"
   height="800"
   role="img"
-  aria-labelledby="waba-mark-title"
+  aria-labelledby="mediterany-atlantic-sud-mark-title"
 >
-  <title id="waba-mark-title">
-    Waba Trips Emblem — Atlas, Moroccan Zellige, Sahara, Mediterranean Compass
+  <title id="mediterany-atlantic-sud-mark-title">
+    Mediterany Atlantic Sud — Atlas, Moroccan Zellige, Sahara, Mediterranean Compass
   </title>
   <defs>
     <linearGradient id="grad-sun" x1="0" y1="0" x2="0" y2="1">
