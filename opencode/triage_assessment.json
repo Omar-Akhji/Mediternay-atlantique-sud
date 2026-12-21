@@ -1,0 +1,131 @@
+{
+  "assessments": [
+    {
+      "hash": "review::.::holistic::contract_coherence::cookie_storage_error_attr_unwired",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified against source. cookie-consent.ts:234-235 reads session.dom.banner.dataset[\"statusStorageError\"] in commitConsentChoice() when writeConsent() returns persisted: false. CookieConsent.astro:26-29 emits data-status-off, data-status-on, data-summary-empty, data-summary-saved but never data-status-storage-error. cookieSchema in schema.ts:91-114 defines no statusStorageError key. clearConsent() at line 159 returns { readonly cleared: boolean } but the [data-reset-cookie-consent] click handler at line 295 calls clearConsent() without using the returned cleared flag. The contract is genuinely broken: the script reads an attribute the component never emits, the schema has no matching key, and the clear result is discarded.",
+      "files_read": ["src/scripts/cookie-consent.ts", "src/components/global/CookieConsent.astro", "src/i18n/schema.ts"],
+      "recommendation": "Add statusStorageError to cookieSchema and i18n JSON files, emit data-status-storage-error on [data-cookie-banner] in CookieConsent.astro, and handle the cleared return value in the reset click handler."
+    },
+    {
+      "hash": "review::.::holistic::contract_coherence::llms_full_ignores_site_in_header",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. buildLlmsFullTxt(site?: URL) at line 7 accepts a site parameter and computes const baseUrl = site ?? new URL(SITE_URL) at line 8, using baseUrl for all tour/excursion URLs (lines 38, 63). However, line 23 hardcodes (${SITE_URL}) in the markdown blockquote header instead of using (${baseUrl.origin}), ignoring any custom site argument passed by Astro or tests. The documented contract (respect the site parameter) is violated in exactly one place.",
+      "files_read": ["src/pages/llms-full.txt.ts"],
+      "recommendation": "Replace (${SITE_URL}) with (${baseUrl.origin}) on line 23 so the header respects the site parameter consistently with the rest of the file."
+    },
+    {
+      "hash": "review::.::holistic::contract_coherence::noindex_routes_slash_contract",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. consts.ts:11-12 declares NOINDEX_ROUTES as mutable string[] = [\"/404\", \"/example-components\"] with JSDoc claiming \"Surrounding slashes are ignored.\" seo.ts:3-5 normalizes entries via \"/${path.replaceAll(/^\\/+|\\/+$/gu, \"\")}\" into an import-time Set. However, robots.txt.ts:17 maps NOINDEX_ROUTES directly to `Disallow: ${route}` without normalization, breaking the documented contract if any entry omits a leading slash or adds a trailing slash. The mutable array also means later mutations would silently diverge from the seo.ts Set snapshot.",
+      "files_read": ["src/consts.ts", "src/utils/seo.ts", "src/pages/robots.txt.ts"],
+      "recommendation": "Type NOINDEX_ROUTES as readonly string[] (or as const) in consts.ts and normalize each route in robots.txt.ts before emitting Disallow directives."
+    },
+    {
+      "hash": "review::.::holistic::contract_coherence::review_standards_stale_route_doc",
+      "verdict": "genuine",
+      "verdict_reasoning": "All core claims verified. morocco.ts:86 documents REVIEW_STANDARDS as \"Grounded service commitments shown on /reviews until verified guest reviews are published.\" Glob search confirms no /reviews page exists under src/pages/. The sole consumer is about.astro (line 16 imports REVIEW_STANDARDS, line 118 uses it). The JSDoc references a nonexistent route, violating the contract between documentation and reality. The issue cited line 376 but the actual usage is at line 118 -- a minor citation error, not a substantive one.",
+      "files_read": ["src/data/morocco.ts", "src/pages/[...locale]/about.astro"],
+      "recommendation": "Update the JSDoc on REVIEW_STANDARDS in morocco.ts:86 to reference /about instead of /reviews."
+    },
+    {
+      "hash": "review::.::holistic::contract_coherence::site_description_dead_contract",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. consts.ts:4-6 exports SITE_DESCRIPTION with JSDoc \"Fallback meta description for pages that don't set their own.\" types.ts:13-14 documents SeoProps.description as \"Defaults to SITE_DESCRIPTION.\" BaseHead.astro:4 imports SITE_NAME and SITE_URL but NOT SITE_DESCRIPTION, and line 40 resolves description as descriptionProp ?? t.site.defaultDescription from i18n JSON files. Grep confirms SITE_DESCRIPTION appears only in consts.ts (definition) and types.ts (JSDoc reference) -- zero consumers in src/ or tests/. The contract between the JSDoc and actual behavior is dead.",
+      "files_read": ["src/consts.ts", "src/types.ts", "src/components/utility/BaseHead.astro"],
+      "recommendation": "Delete the unused SITE_DESCRIPTION export from consts.ts and update SeoProps.description JSDoc in types.ts to state it defaults to the active locale's site.defaultDescription."
+    },
+    {
+      "hash": "review::.::holistic::contract_coherence::tour_pricing_kicker_discarded",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. TourPricingFormats.astro:7-8 declares /** Eyebrow kicker above the title. */ kicker?: string in Props. Line 21 destructures kicker: _kicker but the template (lines 31-109) never renders _kicker anywhere. Grep confirms no caller passes kicker to TourPricingFormats.astro (kicker is used by PageHero and many page components, but not this one). The prop contract does not match rendered output.",
+      "files_read": ["src/components/content/TourPricingFormats.astro"],
+      "recommendation": "Remove kicker?: string from Props and kicker: _kicker from destructuring so the component's prop contract matches its rendered output."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::cookie_consent_api_shape",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. writeConsent(preferences: boolean, analytics: boolean, now = Date.now()) at line 134 takes two adjacent positional booleans, called as writeConsent(true, false, ...) in tests at line 109, while internal commitConsentChoice (lines 221-225) uses a typed ConsentChoice object. writeConsent returns named WriteConsentResult (lines 10-13) while clearConsent() (line 159) returns an unnamed inline { readonly cleared: boolean } whose value is ignored at its sole production call site (line 295). Both writeConsent (lines 149-156) and clearConsent (lines 167-171) mutate document.documentElement.dataset and dispatch mas:consent-change even when localStorage throws, with no JSDoc noting these DOM/event side effects.",
+      "files_read": ["src/scripts/cookie-consent.ts", "tests/unit/scripts.test.ts"],
+      "recommendation": "Accept an options object in writeConsent, export a matching ClearConsentResult type, check cleared in the [data-reset-cookie-consent] handler, and add JSDoc noting DOM/event side effects on storage failure."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::dossier_chapter_prop_drift",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. Five heading prop names across sibling dossier components: HighlightsBox.astro:10 uses title, ExcursionProgram.astro:10 uses programTitle, TourItineraryTracker.astro:13 uses heading, TourPricingFormats.astro:10 uses pricingTitle, TripDossier.astro:22 uses dossierTitle. ID disambiguation diverges across three patterns: idPrefix?: string (HighlightsBox.astro:16, TripDossier.astro:28 uses headingId), headingId?: string (TripDossier.astro:28), and hardcoded static IDs id=\"excursion-program-heading\" (ExcursionProgram.astro:46) and id=\"tour-itinerary-heading\" (TourItineraryTracker.astro:53) that collide if mounted twice.",
+      "files_read": ["src/components/content/HighlightsBox.astro", "src/components/content/ExcursionProgram.astro", "src/components/content/TourItineraryTracker.astro", "src/components/content/TourPricingFormats.astro", "src/components/content/TripDossier.astro"],
+      "recommendation": "Standardize the heading prop name (e.g., heading) and optional idPrefix/headingId across sibling dossier chapter components so callers can predict prop names and avoid duplicate heading IDs."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::missing_formatter_error_contracts",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. formatLocaleDate(config.ts:156-161) throws an undocumented RangeError on invalid Date via Intl.DateTimeFormat.format(), whereas toIsoDate(inquiry.ts:6-9) and formatDotDate(inquiry.ts:32-36) return \"\" for invalid input (formatDotDate omits invalid-input behavior from JSDoc). formatLocalePrice(config.ts:113-119) has no finite-number guard, silently formatting NaN/Infinity as \"\\u20acNaN\"/\"\\u221e\". diffDays(inquiry.ts:43-49) returns 0 for invalid ISO strings, colliding with valid same-day ranges. buildAlternates(config.ts:95-109) and absoluteUrl(schema.ts:12-19) throw undocumented TypeErrors via new URL() unlike sibling localizePath.",
+      "files_read": ["src/i18n/config.ts", "src/utils/inquiry.ts", "src/utils/schema.ts"],
+      "recommendation": "Guard invalid Date in formatLocaleDate, guard !Number.isFinite in formatLocalePrice, document failure contracts for diffDays/buildAlternates/absoluteUrl, and add missing JSDoc for formatDotDate invalid input."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::seo_schema_prop_overloaded",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. types.ts:31 types SeoProps.schema as Record<string, unknown> | Record<string, unknown>[] | false, combining suppression (false or []), shallow-merge into defaultSchema (plain object), and @graph composition (array) on one prop. BaseHead.astro:88-105 drops defaultNode when an array is passed with schemaType === 'WebPage' (needsPageNode is false) yet prepends defaultNode when schemaType !== 'WebPage', and line 105 shallow-merges a plain object containing '@graph' with defaultSchema's '@type': 'WebPage'. All page callers either omit schema or pass an array; zero callers use the plain-object merge overload. Both SeoProps.schema (types.ts:31) and SeoProps.alternates (types.ts:12) require mutable arrays.",
+      "files_read": ["src/types.ts", "src/components/utility/BaseHead.astro"],
+      "recommendation": "Narrow SeoProps.schema to readonly Record<string, unknown>[] | false, narrow alternates to readonly AlternateLocale[], remove the unused plain-object merge branch in BaseHead.astro:105, and document one consistent usage contract."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::snake_grid_surface_mismatch",
+      "verdict": "exaggerated",
+      "verdict_reasoning": "The snake-grid.ts claims are verified: collectSnakeStates(): SnakeGridState[] (line 223), updateSnakeStates(states: readonly SnakeGridState[], alpha, forceAll = false) (line 236), and bindSnakeInteractions(states, signal) (line 288) operate on arrays, while resetSnakeState(state: SnakeGridState) (line 153) accepts a single item. updateSnakeStates has a dead alpha parameter when forceAll=true (line 267: if (forceAll || becameActive || ...) the alpha branch is skipped). Eight internal math helpers are exported (clamp, lerp, smootherstep, parsePx, isDesktopStickyEligible, getSlotPose, getSnakeLag, resolveCardStateName). HOWEVER, scroll-stack.ts does not exist at the referenced path (glob confirmed no matches), so claims about scroll-stack.ts:87-89 looping manually, scroll-stack.ts:439 calling updateSnakeStates(snakeStates, 1, true), and scroll-stack.ts:1-9 importing clamp/isDesktopStickyEligible cannot be verified and appear false. The core API surface issue is real but the scroll-stack.ts references are non-existent, making the issue exaggerated.",
+      "files_read": ["src/scripts/snake-grid.ts"],
+      "recommendation": "Fix the verified snake-grid.ts issues: make resetSnakeStates(array) the public entry point, replace forceAll boolean with explicit snapSnakeState, and stop leaking internal math helpers. The scroll-stack.ts references should be removed from the issue as the file does not exist."
+    },
+    {
+      "hash": "review::.::holistic::api_surface_coherence::tour_filter_overloaded_surface",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. utils/tours.ts:31-57 returns the same SerializedTour bag from both serializeTour() and serializeExcursion(), leaving region, regionsCovered, departureCity, and durationDays undefined on excursions (serializeExcursion at lines 47-56 omits all four). TourFilter.vue:36 defaults showControls to true and permits initialFilter without requiring filterable fields, so passing serialized excursions with showControls=true (or initialFilter) causes filteredTours (lines 72-81) to filter out 100% of excursions since tour.departureCity === selectedDeparture.value is undefined === \"All\" which is false. TourFilter.vue:128 guards only the inner div with v-if=\"tour.durationDays !== undefined\", emitting an empty padded <header class=\"tour-filter_bar-head\"> on every excursion card (line 127 header is not guarded).",
+      "files_read": ["src/components/islands/TourFilter.vue", "src/utils/tours.ts", "src/types.ts"],
+      "recommendation": "Move v-if=\"tour.durationDays !== undefined\" onto the outer <header class=\"tour-filter_bar-head\"> in TourFilter.vue, and split/narrow the props contract so non-filtering card-grid usage can pass showControls=false."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::date_picker_overlapping_branches_and_duplication",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. handleDayClick() (lines 188-218) repeats the identical end-date assignment (draftEnd.value = iso; activeField.value = 'start'; return;) across two separate if blocks: lines 195-199 (inside activeField === 'end' block, iso > draftStart.value) and lines 208-210 (inside draftStart.value && !draftEnd.value block, iso > draftStart.value). desktopMonths (lines 132-137) and mobileMonths (lines 139-144) both build months independently on every viewMonth/viewYear/locale change -- desktopMonths builds 2 months, mobileMonths builds 6, duplicating MonthBlock construction. Template lines 391-426 and 651-723 duplicate start/end field-box buttons and inline SVGs verbatim. Lines 479-569 (desktop) and 574-645 (mobile) duplicate month day-cell grid and chevron navigation markup.",
+      "files_read": ["src/components/islands/BookingDateRangePicker.vue"],
+      "recommendation": "Collapse overlapping end-date conditions into one guard, derive desktopMonths from mobileMonths.slice(0,2), and extract shared sub-components for field boxes and month grids to eliminate template duplication."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::fleet_showcase_dual_raf_and_branch_repetition",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. Lines 48-173 repeat `if (reducedMotion.value)` inside 12 computed properties (activeStage, splitBlend, turnBlend, cabinBlend, cardSwap, frontLayerStyle, sideLayerStyle, sheenLayerStyle, interiorLayerStyle, hudStyle, specsCardStyle, cabinCardStyle). Lines 195-248 chain two rAF loops: scrollRaf -> updateScroll -> ensureLerp -> animRaf -> stepLerp, mutating smoothProgress every frame. A local smootherstep (lines 43-46) duplicates snake-grid.ts:52-55 without its zero-division guard. window.* is used at lines 229, 237, 265, 275-277, 291-292, 303-304 while globalThis.matchMedia is used at line 285. selectStage() (line 258) writes manualStage.value even when !reducedMotion.value (where activeStage ignores it), and line 277 computes scrollable without the `if (scrollable <= 0) return;` guard present in updateScroll() (line 240).",
+      "files_read": ["src/components/islands/FleetTourneoShowcase.vue"],
+      "recommendation": "Drop scrollRaf indirection, compute scrollProgress directly in the passive scroll listener, call ensureLerp() once, add `if (scrollable <= 0) return;` in selectStage(), use globalThis consistently, and remove the duplicated smootherstep."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::form_script_cleanup_and_clipboard_state",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. Form.astro lines 189-192 (try tail) and 197-200 (catch) duplicate isSending = false and submit.disabled = false instead of resetting them once in a finally block -- no finally block exists in the submit handler (lines 138-203). Lines 120-126 in the copyBtn click handler set form.dataset[\"state\"] = \"failed\" when navigator.clipboard.writeText rejects; CSS rules at lines 276-289 then keep .form_note-sent hidden (it only shows on data-state=\"sent\") and the failed state shows .form_note-failed, removing the working mailto/WhatsApp links and copy button from view. The submit listener is an inline 66-line block inside a per-form loop with no AbortController or duplicate-bind guard.",
+      "files_read": ["src/components/form/Form.astro"],
+      "recommendation": "Move isSending = false and submit.disabled = false into a single finally block; on clipboard rejection, keep data-state='sent' and write a localized copy-failed status message inside .form_note-sent; add AbortController and duplicate-bind guard."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::hot_path_media_queries_and_script_lifecycle_residue",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. nav-indicator.ts lines 73 and 76 call getComputedStyle(document.documentElement).fontSize and globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches on every hover/focus/click inside moveIndicatorTo(). scroll-progress.ts line 45 calls globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches on every pointermove while dragging. scroll-animate.ts checks isReducedMotionPreferred() twice back-to-back during init() (line 113) and startObserving() (line 67), and markVisible() (lines 29-37) attaches animationend listeners without an AbortSignal so cleanup() leaves pending listeners attached. cookie-consent.ts re-queries [data-cookie-banner] in syncLiveSummaries() (line 90) even when dom.banner is already held, builds the full getConsentLabels() object on every toggle change, ignores clearConsent()'s { cleared } return value on line 295, and lacks the mousedown backdrop-click guard used by BookingModal.vue and Modal.astro.",
+      "files_read": ["src/scripts/nav-indicator.ts", "src/scripts/scroll-progress.ts", "src/scripts/scroll-animate.ts", "src/scripts/cookie-consent.ts"],
+      "recommendation": "Cache reduced-motion MediaQueryList once on init in nav-indicator.ts and scroll-progress.ts; dedupe isReducedMotionPreferred() checks in scroll-animate.ts; add AbortSignal to animationend listeners; use cached dom.banner in cookie-consent.ts; handle cleared return value; add backdrop-click guard."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::route_map_monolithic_connected_callback",
+      "verdict": "exaggerated",
+      "verdict_reasoning": "The monolithic connectedCallback claim is substantially verified: connectedCallback() spans lines 617-778 (~162 lines, issue says 131), declares 12 DOM queries (lines 623-646), 3 nested closures (syncIframe, activateChip, selectCorridor), and 3 listener loops (lines 755-757, 759-761, 763-777). activateChip uses a boolean updateMap flag (line 696) and selectCorridor calls activateChip(fullRouteChip, false) on line 728 -- writing footnoteEl from dataset['stopNote'] (line 699 inside activateChip) -- only to overwrite footnoteEl with dataset['corridorNote'] nine lines later (line 737). HOWEVER, the claim that \"Identical active-button toggle loops are duplicated in markChipActive(), selectCorridor(), and the layerBtn click listener\" is FALSE: all three use the shared setActiveButton() helper (lines 556-562) which does classList.toggle('is-active') + setAttribute('aria-pressed'). There is no duplicated toggle loop. The core elegance issue is real but the specific duplication claim is incorrect.",
+      "files_read": ["src/components/content/MoroccoRouteMap.astro"],
+      "recommendation": "Decompose connectedCallback into private methods (selectCorridor, selectStop, setLayer), remove the boolean flag from activateChip, and fix the footnoteEl overwrite sequence. No new helper needed since setActiveButton already exists."
+    },
+    {
+      "hash": "review::.::holistic::low_level_elegance::wizard_magic_bounds_and_hidden_mutation",
+      "verdict": "genuine",
+      "verdict_reasoning": "All claims verified. Lines 146-153 hardcode and clamp [3, 16] (days) and [1, 14] (travelers) across safeDays, safeTravelers, adjustDays, adjustTravelers, syncDaysFromRange. The same literals repeat in template min/max and :disabled expressions (lines 525-548, 591, 609-610, 617-618). toggleItem(lines 177-193) mutates its array parameter in place via push/splice while also mutating unrelated outer reactive ref selectionHint.value as an implicit side effect. Template lines 385-386 inline a multi-statement state reset (submitted = false; step = 1;) despite lines 245-262 extracting three step-transition helpers (nextStep, prevStep, selectStep).",
+      "files_read": ["src/components/islands/CustomTripWizard.vue"],
+      "recommendation": "Define MIN_DAYS/MAX_DAYS and MIN_TRAVELERS/MAX_TRAVELERS constants with one clampInt helper reused in script and template bindings; make toggleSelection operate on explicit parameters without hidden selectionHint side effects; replace inline reset with the existing selectStep(1) helper."
+    }
+  ],
+  "summary": "All 18 issues were verified against actual source code. 14 are genuine contract/elegance violations with specific line-number evidence. 2 are exaggerated: snake_grid_surface_mismatch references non-existent scroll-stack.ts (some claims unverifiable), and route_map_monolithic_connected_callback falsely claims duplicated toggle loops when all three call sites use a shared setActiveButton() helper. No false-positives found -- every issue describes a real code problem, though two overstate specifics. Recommended next step: address genuine issues starting with contract_coherence items (dead SITE_DESCRIPTION, discarded kicker prop, unwired storage error attribute) as they are low-risk, high-clarity fixes."
+}

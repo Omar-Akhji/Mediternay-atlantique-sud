@@ -1,0 +1,127 @@
+{
+  "assessments": [
+    {
+      "hash": "review::.::holistic::abstraction_fitness::tourfilter_wide_copy_bag_and_dead_i18n_keys",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified in TourFilter.vue (line 21): copy prop is typed as TranslationDictionary[\"tourFilter\"] which has exactly 16 keys (all, ariaFilter, ariaGroup, ariaStatus, buildCustom, days, defaultCta, defaultFootnote, departureLabel, durationLabel, emptyText, fromGuest, nights, regions, resetFilters, showingRoutes). grep confirms ariaStatus and showingRoutes appear only in schema.ts (lines 120, 132) and the 4 i18n JSON files — never read in any .astro/.vue/.ts source. Six callers confirmed via grep for .tourFilter: tours/[slug].astro:317 (showControls={false}), tours/index.astro:89, destinations/[slug].astro:188, tours/from/[city].astro:250, excursions/index.astro:90 (showControls={false}), excursions/[slug].astro:282 (showControls={false}) — exactly 3 of 6 pass showControls={false}. On excursion cards only durationLabel, fromGuest, departureLabel, defaultFootnote, defaultCta are rendered (5 keys); ariaStatus/showingRoutes/dead keys are dead weight. schema.ts also defines 7 other keys with no source consumers (footer.columnAgency line 57, cookie.bannerAria line 92, cookie.readPolicy line 109, hero.exploreTours line 144, hero.scrollDown line 145, pages.blog.leadBadge line 311, pages.notFound.backHome line 285) — all appear only in schema.ts and JSON files. HeroSlideTranslation (schema.ts:550, re-exported index.ts:39) has zero importers — grep confirms only definition and re-export. Issue is real.",
+      "files_read": [
+        "src/components/islands/TourFilter.vue",
+        "src/i18n/schema.ts",
+        "src/i18n/index.ts",
+        "src/pages/[...locale]/excursions/index.astro",
+        "src/pages/[...locale]/excursions/[slug].astro",
+        "src/pages/[...locale]/tours/[slug].astro",
+        "src/pages/[...locale]/destinations/[slug].astro",
+        "src/pages/[...locale]/tours/from/[city].astro",
+        "src/pages/[...locale]/tours/index.astro"
+      ],
+      "recommendation": "Split TourFilter's copy prop into required card-only fields (defaultCta, defaultFootnote, departureLabel, fromGuest, durationLabel, days, nights) plus optional filter-control fields (ariaFilter, ariaGroup, all, regions, resetFilters, buildCustom, emptyText). Remove ariaStatus and showingRoutes from tourFilterSchema. Remove HeroSlideTranslation export if unused. Remove the 7 dead schema keys if confirmed unread across all components."
+    },
+    {
+      "hash": "review::.::holistic::abstraction_fitness::unused_editorial_component_prop_modes",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified TripDossier.astro: anchors prop declared at line 18 (anchors?: readonly { id: string; label: string }[]), destructured line 33 (anchors = []), rendered conditionally at lines 52-65 (23-line <nav class=\"trip-dossier_nav\"> block), with 51 lines of .trip-dossier_nav* CSS at lines 104-160. Four callers found via grep: blog/[slug].astro:143, excursions/[slug].astro:169, tours/[slug].astro:184, LegalDocument.astro:100 — none pass anchors; tours/[slug].astro and excursions/[slug].astro use <LineSidebar slot=\"aside\" /> instead. Verified ChecklistCard.astro: discriminated union with rows: readonly TableRowItem[] at lines 26-30, <dl class=\"checklist-card_rows is-kv\"> branch at lines 59-75, .is-kv/.is-value CSS at lines 142-148, 179-187, 209-228. Grep for rows= on ChecklistCard across all .astro files shows zero production call sites pass rows — only items is used (index.astro:144, about.astro:115/132, destinations/[slug].astro:159/176, transfers.astro:131, tours/from/[city].astro:200/234). Verified TourPricingFormats.astro: kicker?: string declared line 8, destructured as kicker: _kicker line 21, never rendered anywhere in template (lines 31-109). Single caller tours/[slug].astro:241-244 never passes kicker. Issue is real.",
+      "files_read": [
+        "src/components/content/TripDossier.astro",
+        "src/components/content/ChecklistCard.astro",
+        "src/components/content/TourPricingFormats.astro",
+        "src/pages/[...locale]/tours/[slug].astro",
+        "src/pages/[...locale]/excursions/[slug].astro"
+      ],
+      "recommendation": "Remove anchors prop, <nav> markup, and .trip-dossier_nav* CSS from TripDossier.astro. Simplify ChecklistCard to accept items: readonly string[] directly, dropping the rows discriminated union branch and associated CSS. Remove kicker?: string from TourPricingFormats.astro Props and destructuring."
+    },
+    {
+      "hash": "review::.::holistic::design_coherence::date_picker_duplicated_responsive_markup",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified BookingDateRangePicker.vue: Start/End date field box pair duplicated — mobile head at lines 391-464 (two field boxes with inline SVG icons) and desktop footer at lines 650-724 (identical two field boxes with identical inline SVG icons). The calendar SVG path data is copy-pasted 4 times total (lines 400-423, 437-460, 669-683, 707-719). Month grid templates duplicated: desktop-months section (lines 477-570) renders desktopMonths (2 months) with month header nav buttons and day-cell v-for grid; mobile-months section (lines 573-646) renders mobileMonths (6 months) with identical structure. Both desktopMonths (line 132-137, 2 months) and mobileMonths (line 139-144, 6 months) are computed and mounted simultaneously in the DOM. Day button event handlers drifted: desktop binds @mouseenter, @mouseleave, @focus, @blur (lines 559-562) while mobile binds only @click (lines 638-639). Issue is real.",
+      "files_read": [
+        "src/components/islands/BookingDateRangePicker.vue"
+      ],
+      "recommendation": "Render a single Start/End field-box pair positioned between header and footer using CSS order/grid at >=48rem. Use a single month-list template driven by one responsive month count (2 desktop / 6 mobile via CSS display, not duplicated templates). Unify day button event bindings across both breakpoints."
+    },
+    {
+      "hash": "review::.::holistic::design_coherence::slug_keyed_tables_in_route_templates",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified all 4 route templates: tours/[slug].astro lines 120-151 hardcode TOUR_TAB_TITLES (10 slug-keyed entries) and TOUR_META_DESCRIPTIONS (10 slug-keyed entries); excursions/[slug].astro lines 115-137 hardcode EXCURSION_TAB_TITLES (6 entries) and EXCURSION_META_DESCRIPTIONS (6 entries); destinations/[slug].astro lines 83-105 hardcode DESTINATION_META_DESCRIPTIONS (6 entries) and DESTINATION_GATEWAY_LINK (6 entries); tours/from/[city].astro lines 67-75 hardcode GATEWAY_META_DESCRIPTIONS (4 entries) and lines 83-155 hardcode GATEWAY_LOCAL_DETAILS (~70 lines with localBrief, pacingChecklist, destinationLinks). All four bypass Content Collections for metadata that could be schema fields. content.config.ts already defines tours, excursions, destinations, and gateways collections with Zod schemas that could absorb these fields. Issue is real.",
+      "files_read": [
+        "src/pages/[...locale]/tours/[slug].astro",
+        "src/pages/[...locale]/excursions/[slug].astro",
+        "src/pages/[...locale]/destinations/[slug].astro",
+        "src/pages/[...locale]/tours/from/[city].astro",
+        "src/content.config.ts"
+      ],
+      "recommendation": "Add metaTitle, metaDescription (and primaryGateway on destinations, localBrief/pacingChecklist/destinationLinks on gateways) to Zod schemas in content.config.ts. Move each inline slug-keyed table into collection JSON files. Replace Record<string, string> lookups with collection entry data."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::cookie_consent_broken_dom_seam",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified cookie-consent.ts line 234-235 reads session.dom.banner.dataset[\"statusStorageError\"] but CookieConsent.astro lines 26-29 only emit data-status-off, data-status-on, data-summary-empty, data-summary-saved — no data-status-storage-error. schema.ts cookieSchema lines 91-114 defines no statusStorageError key. Hardcoded English announcement strings at cookie-consent.ts lines 271-272 (\"All cookie categories saved.\"), 278-279 (\"Essential-only storage saved.\"), 285-286 (\"Your cookie preferences were saved.\") instead of localized data attributes. commitConsentChoice() (lines 227-241) hides the banner (line 229) then writes storage-failure message to [data-cookie-status] inside the closed dialog (CookieConsent.astro:154-159), giving zero visible feedback from a banner button. syncLiveSummaries() (lines 86-107) queries [data-cookie-banner] globally via document.querySelector (line 90). clearConsent() return { cleared } discarded at line 295 (clearConsent();). No pagehide/pageshow teardown — initCookieConsent (lines 366-372) only listens to DOMContentLoaded. Issue is real.",
+      "files_read": [
+        "src/scripts/cookie-consent.ts",
+        "src/components/global/CookieConsent.astro",
+        "src/pages/[...locale]/cookie-policy.astro",
+        "src/i18n/schema.ts"
+      ],
+      "recommendation": "Add statusStorageError to cookieSchema and all 4 locale JSON files; emit data-status-storage-error on [data-cookie-banner]. Replace hardcoded English announcement strings with localized data attributes. Surface clearConsent()'s cleared flag. Add pagehide/pageshow teardown for consentController. Move storage-failure message outside the closed dialog or keep dialog open with visible feedback."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::hero_slide_positional_merge_seam",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified HeroStage.vue line 4 imports HERO_SLIDES from src/data/morocco.ts into the client bundle. Lines 54-69 zip HERO_SLIDES with props.heroCopy.slides[idx] by array index — slide at index i in morocco.ts is paired with translation at index i in the locale JSON, with no key-based matching. Line 244 indexes props.images[slide.imageKey] separately. schema.ts line 135 validates hero.slides as z.array(heroSlideTranslationSchema).min(4) — an unkeyed array, so reordering slides in morocco.ts or any locale JSON silently pairs translated copy with the wrong imageKey and href. Fallback at lines 307-309 renders <a :href=\"contactHref\">{{ props.bookingCopy.openEmail }}</a> — reusing bookingCopy.openEmail (\"Open in Email Client\") for a contact page link, an unrelated copy key across the HeroStage/BookingModal boundary. Issue is real.",
+      "files_read": [
+        "src/components/islands/HeroStage.vue",
+        "src/pages/[...locale]/index.astro",
+        "src/data/morocco.ts",
+        "src/i18n/schema.ts"
+      ],
+      "recommendation": "Build a single resolved slides array in index.astro pairing slide ID, image srcset, localized href, and translated strings. Pass flat array to HeroStage. Add an id key to heroSlideTranslationSchema and match by id instead of array index. Fix fallback copy to use a contact-appropriate label."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::inquiry_brief_divergent_seams",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified Form.astro lines 120-126: clipboard writeText failure sets form.dataset[\"state\"] = \"failed\", which via CSS (lines 286-289) shows .form_note-failed while .form_note-sent (lines 65-82 containing mailto link and copy button) is never displayed — removing fallback links. BookingModal.vue lines 167-169: clipboard failure sets copyStatus.value = props.copy.openEmail (\"Open in Email Client\") inside an sr-only <p> (lines 253-255), giving sighted users zero feedback and screen readers a button label instead of an error notice. Form.astro lines 170-182 rebuild mailto URL inline from data-fallback-* attributes instead of using buildWhatsAppUrl from src/consts.ts:63 (which exists but is only used by WhatsAppFloat.astro). CustomTripWizard.vue has hardcoded English strings in summaryText (lines 81-89: \"Private Route Inquiry:\", \"Name:\", \"Phone:\", etc.) and blueprintText (lines 219-232: \"Custom Morocco Route Brief\", \"Gateway:\", \"Duration:\", etc.) bypassing TranslationDictionary for brief content. Issue is real.",
+      "files_read": [
+        "src/components/form/Form.astro",
+        "src/components/islands/BookingModal.vue",
+        "src/components/islands/CustomTripWizard.vue",
+        "src/utils/inquiry.ts",
+        "src/consts.ts"
+      ],
+      "recommendation": "Add buildMailtoUrl helper to src/utils/inquiry.ts alongside buildWhatsAppUrl. Use it in Form.astro, BookingModal.vue, and CustomTripWizard.vue. Fix BookingModal clipboard failure to show a visible error notice, not openEmail in sr-only. Move CustomTripWizard brief builder strings into TranslationDictionary/tripWizard schema."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::page_hero_breadcrumbs_drops_locale",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified Breadcrumbs.astro: Props interface (lines 9-13) has render, items, class — no locale prop. Line 17 reads getTranslations(resolveLocale(Astro.currentLocale)) directly, bypassing any locale prop. Verified PageHero.astro: Props interface (lines 14-37) has no locale prop. Line 103 renders <Breadcrumbs items={breadcrumbs} /> without forwarding locale. Other localized components (TripDossier.astro line 26, CookieConsent.astro line 12, MoroccoRouteMap.astro line 16, etc.) all accept locale?: Locale and resolve localeProp ?? resolveLocale(Astro.currentLocale). Breadcrumbs and PageHero are outliers. Explicit locale overrides (e.g., Container API tests) silently emit English breadcrumb aria-labels. Issue is real.",
+      "files_read": [
+        "src/components/content/PageHero.astro",
+        "src/components/content/Breadcrumbs.astro"
+      ],
+      "recommendation": "Add optional locale?: Locale to Breadcrumbs.astro defaulting to resolveLocale(Astro.currentLocale). Add locale prop to PageHero.astro and forward it to <Breadcrumbs locale={locale} items={breadcrumbs} />."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::route_map_duplicate_url_and_attr_packing",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified MoroccoRouteMap.astro: buildRouteEmbedUrl in server frontmatter (lines 132-154) and buildTargetEmbedUrl in client <script> (lines 564-591) are duplicate Google Maps URLSearchParams builders — both hardcode hl: \"en\" despite the component accepting a locale prop. Lines 361-368 serialize each corridor across 9 data-corridor-* attributes (data-corridor-btn, data-corridor-directions, data-corridor-distance, data-corridor-duration, data-corridor-note, data-corridor-places, data-corridor-status, data-corridor-summary, data-corridor-title). Line 404 repeats corridor.routePlaces.join(\"|\") on data-stop-places. Line 328 emits data-default-corridor={defaultCorridor.id} but grep confirms it is never read by the MoroccoRouteMapElement client script. Issue is real.",
+      "files_read": [
+        "src/components/content/MoroccoRouteMap.astro"
+      ],
+      "recommendation": "Extract a single shared URL builder utility (accepting locale for hl) imported by both frontmatter and client script. Delete unread data-default-corridor attribute. Consolidate corridor state into fewer data attributes or a JSON payload."
+    },
+    {
+      "hash": "review::.::holistic::mid_level_elegance::tour_filter_boundary_glue",
+      "verdict": "genuine",
+      "verdict_reasoning": "Verified excursions/index.astro lines 86-98 and excursions/[slug].astro lines 279-290 spread the full 16-key t.tourFilter object and patch defaultCta/defaultFootnote even with showControls={false}. excursions/index.astro line 88 attaches client:visible={{ rootMargin: \"200px\" }} to a non-interactive grid while tours/[slug].astro:315 and excursions/[slug].astro:279 render TourFilter statically without client:*. tours/from/[city].astro lines 51-54 pass all tours ([...matchingTours, ...otherTours]) with initialFilter={{ departure: gateway.slug }} (line 251), yet TourFilter.vue lines 90-112 expose only region tabs — no departure UI exists. Reset Filters (TourFilter.vue lines 84-87) silently resets selectedDeparture to \"All\", leaking tours from other departure cities onto a city gateway page. serializeExcursion() (src/utils/tours.ts:47-57) returns an object without departureCity or durationDays, and maps entry.data.departureCity to startCityLabel (line 51). content.config.ts line 29: tours use lowercase slugs (marrakech, casablanca, etc.); line 192: excursions use Title Case (Marrakech, Tangier, etc.). TourFilter.vue lines 127-136 render <header class=\"tour-filter_bar-head\"> on every card, but for excursions durationDays is undefined so the inner div (line 128, v-if=\"tour.durationDays !== undefined\") never renders — leaving an empty header. Issue is real.",
+      "files_read": [
+        "src/components/islands/TourFilter.vue",
+        "src/utils/tours.ts",
+        "src/pages/[...locale]/excursions/index.astro",
+        "src/pages/[...locale]/excursions/[slug].astro",
+        "src/pages/[...locale]/tours/from/[city].astro",
+        "src/content.config.ts"
+      ],
+      "recommendation": "Remove client:visible from excursions/index.astro when showControls={false}. Add departure filter UI to TourFilter.vue or remove initialFilter.departure handling. Make serializeExcursion include departureCity and durationDays. Align excursions departureCity to lowercase slugs. Remove or fill the empty bar-head header for excursion cards."
+    }
+  ],
+  "summary": "All 10 issues in the abstraction_fitness, design_coherence, and mid_level_elegance dimension groups are verified as genuine. Code review confirms: (1) TourFilter carries a 16-key copy bag with 2 unread keys (ariaStatus, showingRoutes) plus 7 dead schema keys and an unexported HeroSlideTranslation type; (2) TripDossier anchors, ChecklistCard rows, and TourPricingFormats kicker are all declared-but-unused; (3) BookingDateRangePicker duplicates Start/End field boxes, SVG icons, and month grids across mobile/desktop with diverged event handlers; (4) four route templates hardcode slug-keyed metadata tables instead of using Content Collections; (5) CookieConsent seam drops storage errors, hardcodes English announcements, discards clearConsent return, lacks pagehide teardown; (6) HeroStage zips HERO_SLIDES with translations by array index on an unkeyed schema, and reuses bookingCopy.openEmail for a contact link; (7) three inquiry flows diverge on clipboard failure UX and inline mailto URL construction bypassing buildWhatsAppUrl; (8) Breadcrumbs and PageHero omit locale prop while all other localized components have it; (9) MoroccoRouteMap duplicates the Google Maps URL builder in server and client code, packs corridor state into 9 data attributes including an unread data-default-corridor; (10) TourFilter boundary leaks departure filter state, attaches client:visible to non-interactive grids, and serializeExcursion drops departureCity/durationDays. No suggested fix already exists for any issue; none are over-engineered."
+}
