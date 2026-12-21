@@ -135,9 +135,9 @@
   --bp-laptop: 64rem;
   --bp-desktop: 80rem;
 
-  /* Max width (84rem editorial frame) */
-  --max-width-small: 70rem;
-  --max-width-main: 84rem;
+  /* Max width (96rem editorial frame) */
+  --max-width-small: 76rem;
+  --max-width-main: 96rem;
   --max-width-full: 100%;
 
   /* Nav & Persistent Left Rail (scales cleanly across Tablet -> Laptop -> Desktop) */
@@ -475,10 +475,10 @@
   --text-small-font-weight: var(--primary-regular);
   --text-small-text-wrap: pretty;
 
-  /* Site layout: rem-anchored fluid outer margins (20px -> 80px) & gutters (20px -> 32px) */
-  --site-margin: clamp(1.25rem, calc(0.75rem + 3.5vw), 5rem);
-  --site-margin-min: 20;
-  --site-margin-max: 80;
+  /* Site layout: rem-anchored fluid outer margins (16px -> 40px) & gutters (20px -> 32px) */
+  --site-margin: clamp(1rem, calc(0.5rem + 1.5vw), 2.5rem);
+  --site-margin-min: 16;
+  --site-margin-max: 40;
   --site-gutter: clamp(1.25rem, calc(1rem + 1vw), 2rem);
   --site-gutter-min: 20;
   --site-gutter-max: 32;

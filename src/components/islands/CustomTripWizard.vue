@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
 
-import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
+import { BUSINESS_INFO } from "@/consts.ts";
 import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { diffDays, isValidEmail, parseIsoDate } from "@/utils/inquiry.ts";
@@ -220,7 +220,7 @@ const blueprintText = computed(() =>
     "Custom Morocco Route Brief",
     `Name: ${fullName.value.trim() || "Traveler"}`,
     email.value.trim() ? `Email: ${email.value.trim()}` : null,
-    phone.value.trim() ? `Phone/WhatsApp: ${phone.value.trim()}` : null,
+    phone.value.trim() ? `Phone: ${phone.value.trim()}` : null,
     `Gateway: ${arrivalCity.value}`,
     `Duration: ${safeDays.value} days, ${safeTravelers.value} ${safeTravelers.value === 1 ? "traveler" : "travelers"} (${vehicleNote.value})`,
     `Dates: ${formattedDateRange.value}`,
@@ -232,10 +232,6 @@ const blueprintText = computed(() =>
   ]
     .filter(Boolean)
     .join("\n"),
-);
-
-const whatsappHref = computed(() =>
-  buildWhatsAppUrl(`Hello Mediterany Atlantic Sud,\n${blueprintText.value}`),
 );
 
 const mailtoHref = computed(() => {
@@ -379,14 +375,6 @@ async function copyBlueprint() {
             </a>
 
             <div class="trip-wizard_secondary-actions">
-              <a
-                :href="whatsappHref"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="trip-wizard_util-btn"
-              >
-                Send via WhatsApp
-              </a>
               <button type="button" class="trip-wizard_util-btn" @click="copyBlueprint">
                 {{ copied ? copy.copiedLabel : copy.copyBriefLabel }}
               </button>
@@ -815,7 +803,7 @@ async function copyBlueprint() {
 
             <div class="trip-wizard_field">
               <label :for="phoneId" class="trip-wizard_field-label">
-                WhatsApp or phone <span class="trip-wizard_opt">(optional)</span>
+                {{ copy.phoneLabel }}
               </label>
               <input
                 :id="phoneId"
@@ -952,15 +940,6 @@ async function copyBlueprint() {
           <a :href="mailtoHref" class="button_wrap is-full">
             <span class="button_text text-style-trim">{{ copy.emailBriefCta }}</span>
             <ButtonArrowBadge />
-          </a>
-
-          <a
-            :href="whatsappHref"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="trip-wizard_stub-link"
-          >
-            {{ copy.whatsappCta }}
           </a>
         </div>
       </aside>

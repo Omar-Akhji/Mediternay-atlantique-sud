@@ -10,7 +10,7 @@ interface Props extends HTMLAttributes<"form"> {
   render?: boolean;
   /** Form name. */
   name?: string;
-  /** Form endpoint. Omit to compose a direct email/WhatsApp brief. */
+  /** Form endpoint. Omit to compose a direct email brief. */
   action?: string;
   /** Message shown after submission. */
   successMessage?: string;
@@ -48,7 +48,6 @@ const content = await slotContent(Astro.slots);
     data-copy-label={ui.copyBrief}
     data-endpoint={action}
     data-fallback-email={BUSINESS_INFO.email}
-    data-fallback-whatsapp={BUSINESS_INFO.whatsappNumber}
     data-state="idle"
   >
     <form
@@ -73,15 +72,6 @@ const content = await slotContent(Astro.slots);
         >
           {ui.openEmail}
         </a>
-        <a
-          class="form_action-link form_whatsapp-link"
-          hidden
-          href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {ui.openWhatsapp}
-        </a>
         <button class="form_action-link form_copy-btn" hidden type="button">
           {ui.copyBrief}
         </button>
@@ -96,14 +86,6 @@ const content = await slotContent(Astro.slots);
     <noscript>
       <div class="form_noscript text-style-small">
         <a href={`mailto:${BUSINESS_INFO.email}`}>{ui.openEmail}</a>
-        {" · "}
-        <a
-          href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}`}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {ui.openWhatsapp}
-        </a>
       </div>
     </noscript>
   </div>
@@ -122,7 +104,6 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
   const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
   const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
-  const whatsappLink = form.querySelector<HTMLAnchorElement>(".form_whatsapp-link");
   const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
   const editBtn = form.querySelector<HTMLButtonElement>(".form_edit-btn");
 
@@ -192,17 +173,12 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
           .map(([key, val]) => `${key}: ${String(val)}`);
         lastBriefText = entries.join("\n");
         const recipient = form.dataset["fallbackEmail"] ?? "";
-        const whatsappNumber = form.dataset["fallbackWhatsapp"] ?? "";
         const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
         const body = encodeURIComponent(lastBriefText);
 
         if (mailtoLink) {
           mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
           mailtoLink.hidden = false;
-        }
-        if (whatsappLink && whatsappNumber) {
-          whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${body}`;
-          whatsappLink.hidden = false;
         }
         if (copyBtn) {
           copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";

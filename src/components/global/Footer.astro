@@ -1,15 +1,13 @@
 ---
-import clockCircleIcon from "@/assets/icons/clock-circle.svg";
 import compassIcon from "@/assets/icons/compass.svg";
 import letterIcon from "@/assets/icons/letter.svg";
 import smartphoneIcon from "@/assets/icons/smartphone.svg";
-import whatsAppIcon from "@/assets/icons/whatsapp.svg";
 import heroSahara from "@/assets/images/hero-sahara-erg-chebbi.webp";
 import Button from "@/components/Button.astro";
 import LanguageSwitcher from "@/components/global/LanguageSwitcher.astro";
 import Icon from "@/components/media/Icon.astro";
 import Img from "@/components/media/Img.astro";
-import { BUSINESS_INFO, buildWhatsAppUrl, SITE_NAME } from "@/consts.ts";
+import { BUSINESS_INFO, SITE_NAME } from "@/consts.ts";
 import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
 
 interface Props {
@@ -26,8 +24,6 @@ const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
 const currentYear = new Date().getFullYear();
-const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
-const aboutLabel = t.footer.about;
 
 const primaryFooterGroups = [
   {
@@ -121,15 +117,6 @@ const primaryFooterGroups = [
                 </p>
                 <nav aria-label={t.footer.ariaChannels} class="footer_channels">
                   <a
-                    aria-label={t.whatsapp.floatAria}
-                    class="footer_channel-btn"
-                    href={whatsappHref}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <Icon src={whatsAppIcon} />
-                  </a>
-                  <a
                     aria-label={`${t.nav.contact}: ${BUSINESS_INFO.email}`}
                     class="footer_channel-btn"
                     href={`mailto:${BUSINESS_INFO.email}`}
@@ -198,21 +185,6 @@ const primaryFooterGroups = [
                   </a>
                 </li>
 
-                <li>
-                  <a
-                    class="footer_contact-row"
-                    href={whatsappHref}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <span aria-hidden="true" class="footer_contact-icon">
-                      <Icon src={clockCircleIcon} />
-                    </span>
-                    <span class="footer_contact-text text-style-small">
-                      {t.footer.whatsappLabel} ({t.site.hoursDisplay})
-                    </span>
-                  </a>
-                </li>
               </ul>
             </address>
           </div>
@@ -235,19 +207,9 @@ const primaryFooterGroups = [
             &nbsp;
             {SITE_NAME}
           </small>
-          <LanguageSwitcher ariaLabel={t.nav.ariaLanguageFooter} {locale} variant="inline" />
           <nav aria-label={t.footer.ariaLegal} class="footer_bottom-links text-style-small">
-            <a class="footer_bottom-link" href={localizePath("/about", locale)}>
-              {aboutLabel}
-            </a>
-            <a class="footer_bottom-link" href={localizePath("/blog", locale)}>
-              {t.footer.travelBlog}
-            </a>
             <a class="footer_bottom-link" href={localizePath("/faq", locale)}>
               {t.pages.detail.faq}
-            </a>
-            <a class="footer_bottom-link" href={localizePath("/contact", locale)}>
-              {t.nav.contact}
             </a>
             <a class="footer_bottom-link" href={localizePath("/privacy-policy", locale)}>
               {t.footer.privacyPolicy}
@@ -266,6 +228,9 @@ const primaryFooterGroups = [
               {t.footer.cookiePreferences}
             </button>
           </nav>
+          <div class="footer_lang">
+            <LanguageSwitcher ariaLabel={t.nav.ariaLanguageFooter} {locale} variant="inline" />
+          </div>
         </div>
       </div>
     </div>
@@ -701,6 +666,10 @@ if (yearEl) {
     gap: 1rem;
   }
 
+  .footer_lang {
+    margin-inline-start: auto;
+  }
+
   .footer_copyright {
     color: var(--text-2);
     font-size: 0.75rem;
@@ -740,12 +709,17 @@ if (yearEl) {
     overflow: clip;
     pointer-events: none;
     user-select: none;
+    order: 3;
+
+    @media (width >= 64rem) {
+      order: 0;
+    }
   }
 
   .footer_wordmark-text {
     display: block;
     font-family: var(--primary-family);
-    font-size: clamp(3.5rem, calc(1rem + 13.5vw), 14rem);
+    font-size: clamp(2.75rem, calc(0.5rem + 14vw), 14rem);
     font-weight: var(--primary-bold);
     letter-spacing: -0.045em;
     line-height: 0.9;

@@ -11,22 +11,19 @@ interface Props extends HTMLAttributes<"div"> {
   render?: boolean;
   /** Trust pillar items displayed across the open hairline ledger. */
   items: readonly TrustItem[];
+  /** Horizontal alignment mode. Use `rail` under `HeroStage` to match the hero image's start edge. */
+  align?: "default" | "rail";
 }
 
-const { render = true, items, class: className, ...rest } = Astro.props;
+const { render = true, items, align = "default", class: className, ...rest } = Astro.props;
 ---
 
 {render && items.length > 0 && (
-  <div class:list={["trust-strip_wrap", className]} {...rest}>
+  <div class:list={["trust-strip_wrap", align === "rail" && "rail", className]} {...rest}>
     <dl class="trust-strip_list" data-stagger="step-unfold">
-      {items.map((item, idx) => (
+      {items.map((item) => (
         <div class="trust-strip_cell">
-          <dt class="trust-strip_label">
-            <span aria-hidden="true" class="trust-strip_index">
-              {String(idx + 1).padStart(2, "0")}
-            </span>
-            <span>{item.label}</span>
-          </dt>
+          <dt class="trust-strip_label">{item.label}</dt>
           <dd class="trust-strip_detail">{item.detail}</dd>
         </div>
       ))}
@@ -39,6 +36,16 @@ const { render = true, items, class: className, ...rest } = Astro.props;
   .trust-strip_wrap {
     inline-size: 100%;
     border-block: var(--border-width) solid var(--border);
+
+    &.rail {
+      inline-size: auto;
+      align-self: stretch;
+      margin-inline: var(--site-margin);
+
+      @media (width >= 48rem) {
+        margin-inline: var(--rail-width) var(--site-margin);
+      }
+    }
   }
 
   .trust-strip_list {
@@ -106,21 +113,11 @@ const { render = true, items, class: className, ...rest } = Astro.props;
   }
 
   .trust-strip_label {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4375rem;
     font-family: var(--primary-family);
     font-size: 0.8125rem;
     font-weight: var(--primary-semibold);
     color: var(--text);
     line-height: 1.35;
-  }
-
-  .trust-strip_index {
-    flex: none;
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--primary-semibold);
   }
 
   .trust-strip_detail {

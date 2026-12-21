@@ -171,11 +171,29 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
 
   it("imports Custom Element modules safely without HTMLElement and parses line indices", async () => {
     const { parseLineIndex, registerLineSidebar } = await import("@/scripts/line-sidebar.ts");
-    const { registerBlogAtlasFilter } = await import("@/scripts/blog-filter.ts");
+    const { registerBlogAtlasFilter, resolveBlogCardSlot } = await import(
+      "@/scripts/blog-filter.ts"
+    );
 
     expect(parseLineIndex("3")).toBe(3);
     expect(parseLineIndex("abc")).toBeNull();
     expect(parseLineIndex("")).toBeNull();
+    expect([0, 1, 2, 3, 4, 5, 6].map((idx) => resolveBlogCardSlot(idx, 7))).toEqual([
+      "big",
+      "small",
+      "small",
+      "big",
+      "big",
+      "small",
+      "full",
+    ]);
+    expect([0, 1, 2, 3].map((idx) => resolveBlogCardSlot(idx, 4))).toEqual([
+      "big",
+      "small",
+      "small",
+      "big",
+    ]);
+    expect(resolveBlogCardSlot(0, 1)).toBe("full");
     expect(() => {
       registerLineSidebar();
       registerBlogAtlasFilter();

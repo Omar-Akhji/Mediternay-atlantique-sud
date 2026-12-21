@@ -19,7 +19,6 @@ export const BUSINESS_INFO = {
   phoneDisplay: "+212 524 00 00 00",
   phoneHref: "tel:+212524000000",
   whatsappNumber: "212600000000",
-  whatsappDisplay: "+212 600 00 00 00",
   streetAddress: "Avenue Mohammed VI, Guéliz",
   city: "Marrakech",
   region: "Marrakech-Safi",

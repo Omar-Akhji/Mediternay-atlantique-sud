@@ -1,6 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
+import chevronRightIcon from "@/assets/icons/chevron-right.svg";
+import Icon from "@/components/media/Icon.astro";
 import { getTranslations, resolveLocale } from "@/i18n/index.ts";
 import type { BreadcrumbItem } from "@/utils/schema.ts";
 
@@ -27,9 +29,12 @@ const breadcrumbAria = getTranslations(resolveLocale(Astro.currentLocale)).nav.b
                 {item.name}
               </span>
             ) : (
-              <a class="breadcrumbs_link" href={item.path}>
-                {item.name}
-              </a>
+              <>
+                <a class="breadcrumbs_link" href={item.path}>
+                  {item.name}
+                </a>
+                <Icon class="breadcrumbs_sep" src={chevronRightIcon} variant="small" />
+              </>
             )}
           </li>
         );
@@ -56,10 +61,13 @@ const breadcrumbAria = getTranslations(resolveLocale(Astro.currentLocale)).nav.b
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+  }
 
-    &:not(:last-child)::after {
-      content: "/";
-      opacity: 0.5;
+  .breadcrumbs_sep {
+    opacity: 0.65;
+
+    [dir="rtl"] & {
+      transform: scaleX(-1);
     }
   }
 

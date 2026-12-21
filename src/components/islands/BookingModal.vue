@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
 
 import closeIconUrl from "@/assets/icons/close.svg?url";
-import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
+import { BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import { isValidEmail } from "@/utils/inquiry.ts";
@@ -90,12 +90,6 @@ const summaryText = computed(() =>
   ]
     .filter(Boolean)
     .join("\n"),
-);
-
-const whatsappHref = computed(() =>
-  buildWhatsAppUrl(
-    `Hello Mediterany Atlantic Sud, I would like a private quote:\n${summaryText.value}`,
-  ),
 );
 
 const mailtoHref = computed(() => {
@@ -246,15 +240,6 @@ onBeforeUnmount(() => {
         <p class="text-style-h5">{{ copy.readyTitle }}</p>
         <p class="text-style-small">{{ readyDescText }}</p>
         <div class="booking-modal_actions">
-          <a
-            :href="whatsappHref"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button_wrap is-full"
-          >
-            <span class="button_text text-style-trim">{{ copy.sendWhatsapp }}</span>
-            <ButtonArrowBadge />
-          </a>
           <a :href="mailtoHref" class="button_wrap secondary is-full">
             <span class="button_text text-style-trim">{{ copy.openEmail }}</span>
             <ButtonArrowBadge />
@@ -384,15 +369,6 @@ onBeforeUnmount(() => {
             <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
             <ButtonArrowBadge />
           </button>
-          <a
-            :href="whatsappHref"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button_wrap secondary is-full"
-          >
-            <span class="button_text text-style-trim">{{ copy.orWhatsapp }}</span>
-            <ButtonArrowBadge />
-          </a>
         </div>
       </form>
     </div>

@@ -5,17 +5,31 @@ function updateFilterButtons(buttons: readonly HTMLButtonElement[], activeCatego
   }
 }
 
+export function resolveBlogCardSlot(
+  visibleIndex: number,
+  visibleCount: number,
+): "big" | "small" | "full" {
+  if (visibleIndex === visibleCount - 1 && visibleCount % 2 === 1) {
+    return "full";
+  }
+  const cyclePos = visibleIndex % 4;
+  return cyclePos === 0 || cyclePos === 3 ? "big" : "small";
+}
+
 function updateCardVisibility(cards: readonly HTMLElement[], activeCategory: string): number {
-  let visibleCount = 0;
+  const visibleCards: HTMLElement[] = [];
   for (const card of cards) {
     const cardCategory = card.dataset["category"] ?? "";
     const matches = activeCategory === "all" || cardCategory === activeCategory;
     card.hidden = !matches;
     if (matches) {
-      visibleCount += 1;
+      visibleCards.push(card);
     }
   }
-  return visibleCount;
+  for (const [idx, card] of visibleCards.entries()) {
+    card.dataset["slot"] = resolveBlogCardSlot(idx, visibleCards.length);
+  }
+  return visibleCards.length;
 }
 
 function updateFilterStatus(status: HTMLElement | null, visibleCount: number): void {

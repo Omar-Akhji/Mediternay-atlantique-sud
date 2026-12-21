@@ -7,11 +7,10 @@ import clockCircleIcon from "@/assets/icons/clock-circle.svg";
 import compassIcon from "@/assets/icons/compass.svg";
 import letterIcon from "@/assets/icons/letter.svg";
 import smartphoneIcon from "@/assets/icons/smartphone.svg";
-import whatsAppIcon from "@/assets/icons/whatsapp.svg";
 import Button from "@/components/Button.astro";
 import Form from "@/components/form/Form.astro";
 import Icon from "@/components/media/Icon.astro";
-import { BUSINESS_INFO, buildWhatsAppUrl } from "@/consts.ts";
+import { BUSINESS_INFO } from "@/consts.ts";
 import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
@@ -26,7 +25,6 @@ const { render = true, locale: localeProp, class: className, ...rest } = Astro.p
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 const copy = t.contactDesk;
-const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
 ---
 
 {render && (
@@ -70,7 +68,7 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
                   />
                 </label>
                 <label class="contact-form_field">
-                  <span>{copy.phoneWhatsappLabel}</span>
+                  <span>{copy.phoneLabel}</span>
                   <input
                     autocomplete="tel"
                     inputmode="tel"
@@ -126,15 +124,6 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
               <Button class="is-full" element="button" type="submit">
                 {copy.submitLabel}
               </Button>
-              <Button
-                class="is-full"
-                emphasis="secondary"
-                href={whatsappHref}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {copy.orWhatsapp}
-              </Button>
             </div>
           </div>
         </Form>
@@ -183,20 +172,6 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
                 </span>
               </a>
 
-              <a
-                class="contact-section_tile"
-                href={whatsappHref}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="contact-section_tile-head">
-                  <Icon class="contact-section_tile-icon" src={whatsAppIcon} />
-                  <span class="contact-section_tile-label">{t.footer.whatsappLabel}</span>
-                </span>
-                <span class="contact-section_tile-value">
-                  <bdi dir="ltr">{BUSINESS_INFO.whatsappDisplay}</bdi>
-                </span>
-              </a>
             </div>
 
             <a
@@ -227,15 +202,6 @@ const whatsappHref = buildWhatsAppUrl(t.whatsapp.defaultMessage);
         <div class="contact-section_aside-actions">
           <Button class="is-full" href={BUSINESS_INFO.phoneHref}>
             {copy.callDesk}
-          </Button>
-          <Button
-            class="is-full"
-            emphasis="secondary"
-            href={whatsappHref}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {copy.openWhatsapp}
           </Button>
         </div>
       </aside>
