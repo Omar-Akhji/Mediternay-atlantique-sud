@@ -155,11 +155,11 @@ const safeDays = computed(() => clampDays(days.value));
 const safeTravelers = computed(() => clampTravelers(travelers.value));
 
 function adjustDays(delta: number) {
-  days.value = Math.min(16, Math.max(3, safeDays.value + delta));
+  days.value = clampDays(safeDays.value + delta);
 }
 
 function adjustTravelers(delta: number) {
-  travelers.value = Math.min(14, Math.max(1, safeTravelers.value + delta));
+  travelers.value = clampTravelers(safeTravelers.value + delta);
 }
 
 function normalizeTravelers() {

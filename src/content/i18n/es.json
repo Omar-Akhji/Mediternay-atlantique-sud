@@ -82,7 +82,10 @@
     "liveSummarySaved": "Guardado el {date}: esencial activo, preferencias {preferences}, medición {analytics}.",
     "statusOn": "activado",
     "statusOff": "desactivado",
-    "statusStorageError": "No se ha podido guardar tu preferencia de cookies. Vuelve a intentarlo."
+    "statusStorageError": "No se ha podido guardar tu preferencia de cookies. Vuelve a intentarlo.",
+    "announceAll": "Todas las categorías de cookies se han guardado.",
+    "announceEssential": "Solo se ha guardado el almacenamiento esencial.",
+    "announceSaved": "Tus preferencias de cookies se han guardado."
   },
   "tourFilter": {
     "all": "Todos",
@@ -453,7 +456,8 @@
     "editDetails": "Editar detalles",
     "errorFallback": "No se pudo preparar la consulta. Revise los campos e inténtelo de nuevo.",
     "openEmail": "Abrir en cliente de correo",
-    "successFallback": "Su consulta está lista. Ábrala en su correo o copie el texto a continuación."
+    "successFallback": "Su consulta está lista. Ábrala en su correo o copie el texto a continuación.",
+    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo."
   },
   "datePicker": {
     "placeholder": "Seleccionar fechas de viaje",

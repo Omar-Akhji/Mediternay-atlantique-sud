@@ -45,6 +45,7 @@ const content = await slotContent(Astro.slots);
   <div
     class:list={["form_wrap", className]}
     data-copied-label={ui.copied}
+    data-copy-failed-label={ui.copyFailed}
     data-copy-label={ui.copyBrief}
     data-endpoint={action}
     data-fallback-email={BUSINESS_INFO.email}

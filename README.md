@@ -12,8 +12,8 @@ Use **Bun** exclusively:
 - `bun run build` — build static production output into `dist/` and validate HTML
 - `bun run preview` — preview the built site locally
 - `bun run check` — run `astro check && tsc --noEmit`
-- `bun run lint` — run `oxlint`, `eslint`, and `stylelint`
-- `bun run format:check` / `bun run format` — verify or apply Prettier formatting
+- `bun run lint` — run `oxlint`, `biome check`, `eslint`, and `stylelint`
+- `bun run format:check` / `bun run format` — verify or apply Biome formatting
 - `bun run test` — run Vitest unit and Astro Container tests
 - `bun run test:e2e` — run Playwright end-to-end tests
 - `bun run validate` — full pre-ship gate (`format:check`, `lint`, `check`, `test`, `build`)
@@ -23,8 +23,10 @@ Use **Bun** exclusively:
 - `src/pages/[...locale]/` — localized static routes
 - `src/content/` — Content Layer collections (`tours`, `excursions`, `destinations`, `gateways`,
   `transfers`, `fleet`, `blog`) and i18n JSON dictionaries (`src/content/i18n/`)
-- `src/components/` — Lumos primitives, content blocks, and Vue interactive islands
-  (`src/components/islands/`)
+- `src/components/` — Lumos primitives, global chrome (`src/components/global/`), content blocks,
+  and Vue interactive islands (`src/components/islands/`)
+- `src/data/` — structural domain data constants
+- `src/i18n/` — locale configuration, formatting, and Zod schema validation
 - `src/scripts/` — bundled browser scripts and Custom Elements
 - `src/styles/` — Lumos four-layer CSS tokens and utilities (`base`, `patterns`, `components`,
   `utilities`)

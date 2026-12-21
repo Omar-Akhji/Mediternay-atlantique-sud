@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import { type Locale, localizePath } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+import { clamp } from "@/scripts/scroll-loop.ts";
+import { smootherstep } from "@/scripts/snake-grid.ts";
 
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
@@ -37,12 +39,6 @@ const STAGE_RATIOS = [0, 0.52, 1] as const;
 
 function stageToRatio(stageId: number): number {
   return STAGE_RATIOS[stageId] ?? 0;
-}
-
-/* Perlin C2 smootherstep for zero acceleration snaps during scroll transitions */
-function smootherstep(edge0: number, edge1: number, x: number): number {
-  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-  return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
 const activeStage = computed(() => {
@@ -200,7 +196,7 @@ function stepLerp(now: number) {
   }
   const target = scrollProgress.value;
 
-  const dt = lastFrameTime ? Math.max(0, Math.min(0.05, (now - lastFrameTime) / 1000)) : 0.016;
+  const dt = lastFrameTime ? clamp((now - lastFrameTime) / 1000, 0, 0.05) : 0.016;
   lastFrameTime = now;
 
   // Frame-rate-independent exponential smoothing (identical buttery feel at 60Hz and 144Hz)
@@ -239,7 +235,7 @@ function updateScroll() {
   if (scrollable <= 0) {
     return;
   }
-  const next = Math.max(0, Math.min(1, -rect.top / scrollable));
+  const next = clamp(-rect.top / scrollable, 0, 1);
   if (Math.abs(next - scrollProgress.value) > 0.0001) {
     scrollProgress.value = next;
     ensureLerp();

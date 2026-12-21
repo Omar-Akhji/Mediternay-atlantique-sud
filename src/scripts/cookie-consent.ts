@@ -16,6 +16,7 @@ interface ConsentDom {
   readonly analyticsLabel: HTMLElement | null;
   readonly analyticsToggle: HTMLInputElement | null;
   readonly banner: HTMLElement;
+  readonly bannerStatusEl: HTMLOutputElement | null;
   readonly dialog: HTMLDialogElement;
   readonly prefLabel: HTMLElement | null;
   readonly prefToggle: HTMLInputElement | null;
@@ -219,13 +220,18 @@ function closeConsentDialog(session: ConsentSession): void {
   session.lastTrigger = null;
 }
 
+function clearStatusMessage(el: HTMLOutputElement | null): void {
+  if (!el) {
+    return;
+  }
+  el.hidden = true;
+  el.textContent = "";
+}
+
 function openConsentDialog(session: ConsentSession, trigger: HTMLElement | null): void {
   session.lastTrigger = trigger;
   hydrateControls(session.dom, readConsent());
-  if (session.dom.statusEl) {
-    session.dom.statusEl.hidden = true;
-    session.dom.statusEl.textContent = "";
-  }
+  clearStatusMessage(session.dom.statusEl);
   if (!session.dom.dialog.open) {
     session.dom.dialog.showModal();
   }
@@ -247,30 +253,19 @@ function setStatusMessage(el: HTMLOutputElement | null, message: string): void {
 
 const DEFAULT_STORAGE_ERROR = "Applied for this visit only; browser storage is unavailable.";
 
-function clearStatusMessage(el: HTMLOutputElement | null): void {
-  if (!el) {
-    return;
-  }
-  el.hidden = true;
-  el.textContent = "";
-}
-
 function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
   const { persisted } = writeConsent(choice.preferences, choice.analytics);
   const storageError = session.dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR;
   const message = persisted ? choice.announcement : storageError;
-  const bannerStatusEl = session.dom.banner.querySelector<HTMLOutputElement>(
-    "[data-cookie-banner-status]",
-  );
 
   if (!persisted && !session.dom.dialog.open) {
     // Keep the banner visible so users see persistence errors triggered outside the dialog.
     session.dom.banner.hidden = false;
-    setStatusMessage(bannerStatusEl, message);
+    setStatusMessage(session.dom.bannerStatusEl, message);
     return;
   }
 
-  clearStatusMessage(bannerStatusEl);
+  clearStatusMessage(session.dom.bannerStatusEl);
   session.dom.banner.hidden = true;
   setStatusMessage(session.dom.statusEl, message);
   if (persisted && session.dom.dialog.open) {
@@ -296,12 +291,11 @@ function bindActionButtons(
 
 function handleResetConsent(dom: ConsentSession["dom"]): void {
   const { cleared } = clearConsent();
-  const bannerStatusEl = dom.banner.querySelector<HTMLOutputElement>("[data-cookie-banner-status]");
   if (cleared) {
-    clearStatusMessage(bannerStatusEl);
+    clearStatusMessage(dom.bannerStatusEl);
   } else {
     setStatusMessage(
-      bannerStatusEl,
+      dom.bannerStatusEl,
       dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR,
     );
   }
@@ -379,6 +373,7 @@ function queryConsentDom(): ConsentDom | null {
   }
   return {
     banner,
+    bannerStatusEl: banner.querySelector<HTMLOutputElement>("[data-cookie-banner-status]"),
     dialog,
     statusEl: document.querySelector<HTMLOutputElement>("[data-cookie-status]"),
     prefToggle: document.querySelector<HTMLInputElement>("#cookie-toggle-preferences"),

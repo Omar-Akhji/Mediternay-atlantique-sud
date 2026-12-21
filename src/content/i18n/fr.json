@@ -82,7 +82,10 @@
     "liveSummarySaved": "Enregistré le {date} : essentiel actif, préférences {preferences}, mesure d’audience {analytics}.",
     "statusOn": "activé",
     "statusOff": "désactivé",
-    "statusStorageError": "Impossible d'enregistrer votre préférence de cookies. Veuillez réessayer."
+    "statusStorageError": "Impossible d'enregistrer votre préférence de cookies. Veuillez réessayer.",
+    "announceAll": "Toutes les catégories de cookies ont été enregistrées.",
+    "announceEssential": "Seul le stockage essentiel a été enregistré.",
+    "announceSaved": "Vos préférences de cookies ont été enregistrées."
   },
   "tourFilter": {
     "all": "Tous",
@@ -453,7 +456,8 @@
     "editDetails": "Modifier les détails",
     "errorFallback": "Impossible de préparer la demande. Veuillez vérifier les champs.",
     "openEmail": "Ouvrir dans votre messagerie",
-    "successFallback": "Votre demande est prête. Ouvrez-la dans votre messagerie ou copiez le texte ci-dessous."
+    "successFallback": "Votre demande est prête. Ouvrez-la dans votre messagerie ou copiez le texte ci-dessous.",
+    "copyFailed": "Copie indisponible dans ce navigateur. Utilisez Ouvrir dans votre messagerie."
   },
   "datePicker": {
     "placeholder": "Choisir vos dates de voyage",

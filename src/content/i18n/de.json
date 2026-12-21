@@ -82,7 +82,10 @@
     "liveSummarySaved": "Gespeichert am {date}: Essenziell aktiv, Präferenzen {preferences}, Messung {analytics}.",
     "statusOn": "aktiviert",
     "statusOff": "aus",
-    "statusStorageError": "Ihre Cookie-Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    "statusStorageError": "Ihre Cookie-Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "announceAll": "Alle Cookie-Kategorien wurden gespeichert.",
+    "announceEssential": "Nur der erforderliche Speicher wurde gespeichert.",
+    "announceSaved": "Ihre Cookie-Einstellungen wurden gespeichert."
   },
   "tourFilter": {
     "all": "Alle",
@@ -453,7 +456,8 @@
     "editDetails": "Angaben bearbeiten",
     "errorFallback": "Die Anfrage konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
     "openEmail": "Im E-Mail-Programm öffnen",
-    "successFallback": "Ihre Anfrage ist fertig. Öffnen Sie sie in Ihrem E-Mail-Programm oder kopieren Sie den Text unten."
+    "successFallback": "Ihre Anfrage ist fertig. Öffnen Sie sie in Ihrem E-Mail-Programm oder kopieren Sie den Text unten.",
+    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen."
   },
   "datePicker": {
     "placeholder": "Reisedaten auswählen",

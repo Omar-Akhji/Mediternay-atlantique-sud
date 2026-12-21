@@ -23,6 +23,9 @@ const t = getTranslations(locale);
       aria-labelledby="cookie-consent-title"
       class="cookie-consent_wrap theme-dark"
       data-cookie-banner
+      data-announce-all={t.cookie.announceAll}
+      data-announce-essential={t.cookie.announceEssential}
+      data-announce-saved={t.cookie.announceSaved}
       data-status-off={t.cookie.statusOff}
       data-status-on={t.cookie.statusOn}
       data-status-storage-error={t.cookie.statusStorageError}
@@ -126,7 +129,7 @@ const t = getTranslations(locale);
                     <div class="cookie-consent_category-meta">
                       <h3 class="cookie-consent_category-label">{t.cookie.preferences}</h3>
                       <span class="cookie-consent_state-tag" data-cookie-label="preferences">
-                        Off
+                        {t.cookie.statusOff}
                       </span>
                     </div>
                     <TactileSwitch
@@ -144,7 +147,7 @@ const t = getTranslations(locale);
                     <div class="cookie-consent_category-meta">
                       <h3 class="cookie-consent_category-label">{t.cookie.analytics}</h3>
                       <span class="cookie-consent_state-tag" data-cookie-label="analytics">
-                        Off
+                        {t.cookie.statusOff}
                       </span>
                     </div>
                     <TactileSwitch ariaLabel={t.cookie.analytics} id="cookie-toggle-analytics" />

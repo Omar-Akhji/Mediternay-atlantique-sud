@@ -82,7 +82,10 @@
     "liveSummarySaved": "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
     "statusOn": "enabled",
     "statusOff": "off",
-    "statusStorageError": "Unable to save your cookie preference. Please try again."
+    "statusStorageError": "Unable to save your cookie preference. Please try again.",
+    "announceAll": "All cookie categories saved.",
+    "announceEssential": "Essential-only storage saved.",
+    "announceSaved": "Your cookie preferences were saved."
   },
   "tourFilter": {
     "all": "All",
@@ -453,7 +456,8 @@
     "editDetails": "Edit details",
     "errorFallback": "Could not prepare your request. Please check the fields and try again.",
     "openEmail": "Open in Email Client",
-    "successFallback": "Your inquiry brief is ready. Open it in your email app or copy the text below."
+    "successFallback": "Your inquiry brief is ready. Open it in your email app or copy the text below.",
+    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead."
   },
   "datePicker": {
     "placeholder": "Select travel dates",

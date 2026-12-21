@@ -112,6 +112,9 @@ const cookieSchema = z.object({
   statusOn: nonEmpty,
   statusOff: nonEmpty,
   statusStorageError: nonEmpty,
+  announceAll: nonEmpty,
+  announceEssential: nonEmpty,
+  announceSaved: nonEmpty,
 });
 
 const tourFilterSchema = z.object({
@@ -418,6 +421,7 @@ const fleetShowcaseSchema = z.object({
 const formUiSchema = z.object({
   copied: nonEmpty,
   copyBrief: nonEmpty,
+  copyFailed: nonEmpty,
   editDetails: nonEmpty,
   errorFallback: nonEmpty,
   openEmail: nonEmpty,
