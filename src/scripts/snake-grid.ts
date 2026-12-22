@@ -1,4 +1,6 @@
-import { clamp, createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
+import { clamp, lerp, parsePx, smootherstep } from "@/utils/math.ts";
+
+import { createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
 
 const SNAKE_MIN_HEIGHT = 672;
 const SNAKE_BEATS = 2;
@@ -38,20 +40,6 @@ interface SnakeRenderVars {
   imgY: number;
   pose: SnakePose;
   stateName: string;
-}
-
-export function lerp(from: number, to: number, t: number): number {
-  return from + (to - from) * t;
-}
-
-export function smootherstep(edge0: number, edge1: number, value: number): number {
-  const t = clamp((value - edge0) / Math.max(0.0001, edge1 - edge0), 0, 1);
-  return t * t * t * (t * (t * 6 - 15) + 10);
-}
-
-export function parsePx(raw: string, fallback: number): number {
-  const num = Number(raw.endsWith("px") ? raw.slice(0, -2) : raw);
-  return Number.isFinite(num) ? num : fallback;
 }
 
 export function getSlotPose(slot: number, metrics: SnakeSlotMetrics): SnakePose {

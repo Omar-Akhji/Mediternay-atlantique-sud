@@ -1,4 +1,6 @@
-import { clamp, createScrollLoop } from "./scroll-loop.ts";
+import { clamp } from "@/utils/math.ts";
+
+import { createScrollLoop } from "./scroll-loop.ts";
 
 const MARQUEE_MAX_BOOST = 3.4;
 const MARQUEE_VELOCITY_FACTOR = 0.85;

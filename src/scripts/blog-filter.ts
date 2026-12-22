@@ -1,19 +1,10 @@
+import { resolveBlogCardSlot } from "@/utils/blog-layout.ts";
+
 function updateFilterButtons(buttons: readonly HTMLButtonElement[], activeCategory: string): void {
   for (const button of buttons) {
     const isActive = (button.dataset["blogFilter"] ?? "all") === activeCategory;
     button.setAttribute("aria-pressed", isActive ? "true" : "false");
   }
-}
-
-export function resolveBlogCardSlot(
-  visibleIndex: number,
-  visibleCount: number,
-): "big" | "small" | "full" {
-  if (visibleIndex === visibleCount - 1 && visibleCount % 2 === 1) {
-    return "full";
-  }
-  const cyclePos = visibleIndex % 4;
-  return cyclePos === 0 || cyclePos === 3 ? "big" : "small";
 }
 
 function updateCardVisibility(cards: readonly HTMLElement[], activeCategory: string): number {

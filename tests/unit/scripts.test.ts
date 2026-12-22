@@ -14,17 +14,16 @@ import { initMarqueeVelocity } from "@/scripts/marquee-velocity.ts";
 import { initNavIndicators } from "@/scripts/nav-indicator.ts";
 import { initParallax } from "@/scripts/parallax.ts";
 import { initScrollAnimations } from "@/scripts/scroll-animate.ts";
-import { clamp, createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
+import { createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
 import { initScrollProgress } from "@/scripts/scroll-progress.ts";
 import {
   getSlotPose,
   getSnakeLag,
   initSnakeGrid,
-  lerp,
-  parsePx,
   resolveCardStateName,
-  smootherstep,
 } from "@/scripts/snake-grid.ts";
+import { resolveBlogCardSlot } from "@/utils/blog-layout.ts";
+import { clamp, lerp, parsePx, smootherstep } from "@/utils/math.ts";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -170,9 +169,7 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
 
   it("imports Custom Element modules safely without HTMLElement and parses line indices", async () => {
     const { parseLineIndex, registerLineSidebar } = await import("@/scripts/line-sidebar.ts");
-    const { registerBlogAtlasFilter, resolveBlogCardSlot } = await import(
-      "@/scripts/blog-filter.ts"
-    );
+    const { registerBlogAtlasFilter } = await import("@/scripts/blog-filter.ts");
 
     expect(parseLineIndex("3")).toBe(3);
     expect(parseLineIndex("abc")).toBeNull();

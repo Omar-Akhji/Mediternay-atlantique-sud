@@ -1,3 +1,5 @@
+import { parsePx } from "@/utils/math.ts";
+
 import { isReducedMotionPreferred } from "./scroll-loop.ts";
 
 const DEFAULT_ROOT_FONT_SIZE = 16;
@@ -27,8 +29,8 @@ function supportsNativeAnchor(): boolean {
 
 function getRootFontSize(): number {
   const raw = globalThis.getComputedStyle(document.documentElement).fontSize;
-  const parsed = Number(raw.endsWith("px") ? raw.slice(0, -2) : raw);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_ROOT_FONT_SIZE;
+  const parsed = parsePx(raw, DEFAULT_ROOT_FONT_SIZE);
+  return parsed > 0 ? parsed : DEFAULT_ROOT_FONT_SIZE;
 }
 
 function findActiveLink(menu: HTMLElement): HTMLAnchorElement | null {

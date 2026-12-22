@@ -1,4 +1,6 @@
-import { clamp, isReducedMotionPreferred } from "./scroll-loop.ts";
+import { clamp } from "@/utils/math.ts";
+
+import { isReducedMotionPreferred } from "./scroll-loop.ts";
 
 let progressRafId = 0;
 let progressController: AbortController | null = null;

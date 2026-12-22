@@ -1,4 +1,6 @@
-import { clamp, createScrollLoop } from "./scroll-loop.ts";
+import { clamp } from "@/utils/math.ts";
+
+import { createScrollLoop } from "./scroll-loop.ts";
 
 const SETTLE_EPSILON = 0.0005;
 

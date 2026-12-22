@@ -1,4 +1,6 @@
-import { clamp, createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
+import { clamp } from "@/utils/math.ts";
+
+import { createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
 
 const DESKTOP_MIN_HEIGHT = 576;
 const SETTLE_EPSILON = 0.0005;

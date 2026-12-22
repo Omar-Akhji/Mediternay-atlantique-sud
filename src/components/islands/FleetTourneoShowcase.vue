@@ -3,8 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import { type Locale, localizePath } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
-import { clamp } from "@/scripts/scroll-loop.ts";
-import { smootherstep } from "@/scripts/snake-grid.ts";
+import { clamp, smootherstep } from "@/utils/math.ts";
 
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 
