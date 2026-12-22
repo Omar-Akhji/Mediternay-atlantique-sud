@@ -236,7 +236,12 @@ const primaryFooterGroups = [
   </footer>
 )}
 
-<script src="../../scripts/footer-stack.ts"></script>
+<script>
+import { footerStackLoop } from "@/scripts/footer-stack.ts";
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+
+bindPageLifecycle(footerStackLoop);
+</script>
 
 <script>
 const yearEl = document.querySelector<HTMLTimeElement>("#year");

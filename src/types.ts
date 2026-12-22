@@ -28,7 +28,7 @@ export interface SeoProps {
    * top-level node when length is 1, prepending the default node when `schemaType !== "WebPage"`
    * and absent); an empty array or `false` omits JSON-LD. Always skipped on noindex pages.
    */
-  readonly schema?: Record<string, unknown> | Record<string, unknown>[] | false;
+  readonly schema?: Record<string, unknown> | readonly Record<string, unknown>[] | false;
   /** What kind of page this is, so search engines can describe it correctly. */
   readonly schemaType?: /** A standard page. The safe default. */
     | "WebPage"

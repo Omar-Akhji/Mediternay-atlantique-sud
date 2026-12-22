@@ -5,7 +5,13 @@ import closeIconUrl from "@/assets/icons/close.svg?url";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
-import { buildMailtoHref, clampTravelers, copyText, isValidEmail } from "@/utils/inquiry.ts";
+import {
+  buildMailtoHref,
+  clampTravelers,
+  copyText,
+  formatInquiryBrief,
+  isValidEmail,
+} from "@/utils/inquiry.ts";
 
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
@@ -77,19 +83,17 @@ function clearFieldError(field: Exclude<InvalidField, null>) {
 }
 
 const summaryText = computed(() =>
-  [
-    `Private Route Inquiry: ${destination.value}`,
-    fullName.value ? `Name: ${fullName.value}` : null,
-    phone.value ? `Phone: ${phone.value}` : null,
-    `Travelers: ${travelers.value}`,
-    date.value
-      ? `Preferred Dates: ${date.value}${endDate.value ? ` to ${endDate.value}` : ""}`
-      : null,
-    email.value ? `Reply Email: ${email.value}` : null,
-    notes.value ? `Notes: ${notes.value}` : null,
-  ]
-    .filter(Boolean)
-    .join("\n"),
+  formatInquiryBrief(`Private Route Inquiry: ${destination.value}`, [
+    ["Name", fullName.value],
+    ["Phone", phone.value],
+    ["Travelers", String(travelers.value)],
+    [
+      "Preferred Dates",
+      date.value ? `${date.value}${endDate.value ? ` to ${endDate.value}` : ""}` : "",
+    ],
+    ["Reply Email", email.value],
+    ["Notes", notes.value],
+  ]),
 );
 
 const mailtoHref = computed(() =>

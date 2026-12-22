@@ -63,7 +63,12 @@ const cards = destinations.slice(0, 6);
   </div>
 )}
 
-<script src="../../scripts/snake-grid.ts"></script>
+<script>
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+import { snakeGridLoop } from "@/scripts/snake-grid.ts";
+
+bindPageLifecycle(snakeGridLoop);
+</script>
 
 <style is:global>
 @layer components {

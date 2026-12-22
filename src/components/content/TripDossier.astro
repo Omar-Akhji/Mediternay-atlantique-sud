@@ -1,15 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-import { type Locale, resolveLocale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 import { slotContent } from "@/utils/slots.ts";
-
-const COPY = {
-  en: { asideLabel: "Trip details" },
-  fr: { asideLabel: "Détails du voyage" },
-  es: { asideLabel: "Detalles del viaje" },
-  de: { asideLabel: "Reisedetails" },
-} as const;
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -38,8 +31,7 @@ const {
 } = Astro.props;
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
-const copy = COPY[locale];
-const asideLabel = asideLabelProp ?? copy.asideLabel;
+const asideLabel = asideLabelProp ?? getTranslations(locale).pages.detail.asideLabel;
 const main = await slotContent(Astro.slots);
 const aside = await slotContent(Astro.slots, "aside");
 ---

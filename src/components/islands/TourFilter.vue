@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import { MOROCCO_REGIONS } from "@/data/morocco.ts";
 import {
   formatLocalePrice,
   formatMessage,
@@ -40,21 +41,13 @@ const customTripHref = computed(
   () => `${localizePath("/contact", props.locale)}#custom-trip-planner`,
 );
 
-const regions = [
-  "All",
-  "Mediterranean North",
-  "Chefchaouen & Rif",
-  "Imperial Cities",
-  "Marrakech & High Atlas",
-  "Sahara Desert",
-  "Atlantic South",
-] as const;
+const regions = ["All", ...MOROCCO_REGIONS] as const;
 
 function getRegionLabel(region: (typeof regions)[number]): string {
   if (region === "All") {
     return props.copy.all;
   }
-  return props.copy.regions[region] ?? region;
+  return props.copy.regions[region];
 }
 
 function formatDuration(daysCount: number): string {

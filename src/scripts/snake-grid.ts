@@ -315,8 +315,8 @@ export function bindSnakeInteractions(
 
 const activeSnakeStates: SnakeGridState[] = [];
 
-/** Initialize the sticky Golden Ratio serpentine 2x2 grid stack on `[data-snake-grid]`. */
-export const initSnakeGrid = createScrollLoop({
+/** Sticky Golden Ratio serpentine 2x2 grid stack controller on `[data-snake-grid]`. */
+export const snakeGridLoop = createScrollLoop({
   collect(observe, signal) {
     activeSnakeStates.length = 0;
     activeSnakeStates.push(...collectSnakeStates());
@@ -349,3 +349,5 @@ export const initSnakeGrid = createScrollLoop({
     return updateSnakeStates(activeSnakeStates, alpha);
   },
 });
+
+export const initSnakeGrid = snakeGridLoop.init;

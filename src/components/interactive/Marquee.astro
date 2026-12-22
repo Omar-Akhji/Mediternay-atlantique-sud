@@ -127,28 +127,53 @@ const locals = `--_count: ${count}`;
 )}
 
 <script>
-for (const marquee of document.querySelectorAll<HTMLElement>(".marquee_wrap")) {
-  const toggle = marquee.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
-  if (!toggle) {
-    continue;
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+
+let marqueeController: AbortController | null = null;
+
+function teardownMarquees(): void {
+  marqueeController?.abort();
+  marqueeController = null;
+}
+
+function initMarquees(): void {
+  teardownMarquees();
+  const marquees = document.querySelectorAll<HTMLElement>(".marquee_wrap");
+  if (marquees.length === 0) {
+    return;
   }
 
+  marqueeController = new AbortController();
+  const { signal } = marqueeController;
   const reduced = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
 
-  const setPlaying = (playing: boolean) => {
-    marquee.dataset["state"] = playing ? "playing" : "paused";
-    toggle.setAttribute("aria-pressed", String(playing));
-    toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
-  };
+  for (const marquee of marquees) {
+    const toggle = marquee.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
+    if (!toggle) {
+      continue;
+    }
 
-  /* Anyone who asked for less motion gets it still, and can start it. */
-  setPlaying(!reduced.matches);
-  reduced.addEventListener("change", () => setPlaying(!reduced.matches));
+    const setPlaying = (playing: boolean): void => {
+      marquee.dataset["state"] = playing ? "playing" : "paused";
+      toggle.setAttribute("aria-pressed", String(playing));
+      toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
+    };
 
-  toggle.addEventListener("click", () => {
-    setPlaying(marquee.dataset["state"] !== "playing");
-  });
+    /* Anyone who asked for less motion gets it still, and can start it. */
+    setPlaying(!reduced.matches);
+    reduced.addEventListener("change", () => setPlaying(!reduced.matches), { signal });
+
+    toggle.addEventListener(
+      "click",
+      () => {
+        setPlaying(marquee.dataset["state"] !== "playing");
+      },
+      { signal },
+    );
+  }
 }
+
+bindPageLifecycle({ init: initMarquees, teardown: teardownMarquees });
 </script>
 
 <style is:global>

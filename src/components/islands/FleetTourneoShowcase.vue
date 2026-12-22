@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import { type Locale, localizePath } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
+import { MAX_DT_SECONDS, MS_PER_SECOND } from "@/scripts/scroll-loop.ts";
 import { clamp, smootherstep } from "@/utils/math.ts";
 
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
@@ -187,6 +188,17 @@ let scrollRaf = 0;
 let lastFrameTime = 0;
 let motionQuery: MediaQueryList | null = null;
 
+function cancelAnimationFrames() {
+  if (animRaf) {
+    globalThis.cancelAnimationFrame(animRaf);
+    animRaf = 0;
+  }
+  if (scrollRaf) {
+    globalThis.cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+  }
+}
+
 function stepLerp(now: number) {
   animRaf = 0;
   if (reducedMotion.value) {
@@ -195,7 +207,9 @@ function stepLerp(now: number) {
   }
   const target = scrollProgress.value;
 
-  const dt = lastFrameTime ? clamp((now - lastFrameTime) / 1000, 0, 0.05) : 0.016;
+  const dt = lastFrameTime
+    ? clamp((now - lastFrameTime) / MS_PER_SECOND, 0, MAX_DT_SECONDS)
+    : 0.016;
   lastFrameTime = now;
 
   // Frame-rate-independent exponential smoothing (identical buttery feel at 60Hz and 144Hz)
@@ -209,20 +223,20 @@ function stepLerp(now: number) {
   }
 
   smoothProgress.value += diff * alpha;
-  animRaf = requestAnimationFrame(stepLerp);
+  animRaf = globalThis.requestAnimationFrame(stepLerp);
 }
 
 function ensureLerp() {
-  if (animRaf) {
+  if (animRaf || reducedMotion.value) {
     return;
   }
   lastFrameTime = 0;
-  animRaf = requestAnimationFrame(stepLerp);
+  animRaf = globalThis.requestAnimationFrame(stepLerp);
 }
 
 function updateScroll() {
   scrollRaf = 0;
-  if (globalThis.innerWidth < 1024) {
+  if (reducedMotion.value || globalThis.innerWidth < 1024) {
     return;
   }
   const el = trackRef.value;
@@ -242,10 +256,10 @@ function updateScroll() {
 }
 
 function onWindowScroll() {
-  if (scrollRaf) {
+  if (scrollRaf || reducedMotion.value) {
     return;
   }
-  scrollRaf = requestAnimationFrame(updateScroll);
+  scrollRaf = globalThis.requestAnimationFrame(updateScroll);
 }
 
 function selectStage(stageId: number) {
@@ -275,6 +289,14 @@ function selectStage(stageId: number) {
 
 function handleMotionChange(event: MediaQueryListEvent) {
   reducedMotion.value = event.matches;
+  if (event.matches) {
+    cancelAnimationFrames();
+    const ratio = stageToRatio(manualStage.value);
+    scrollProgress.value = ratio;
+    smoothProgress.value = ratio;
+  } else {
+    updateScroll();
+  }
 }
 
 onMounted(() => {
@@ -289,12 +311,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  if (animRaf) {
-    cancelAnimationFrame(animRaf);
-  }
-  if (scrollRaf) {
-    cancelAnimationFrame(scrollRaf);
-  }
+  cancelAnimationFrames();
   motionQuery?.removeEventListener("change", handleMotionChange);
   globalThis.removeEventListener("scroll", onWindowScroll);
   globalThis.removeEventListener("resize", onWindowScroll);

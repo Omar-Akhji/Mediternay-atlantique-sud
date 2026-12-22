@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import type { HTMLAttributes } from "astro/types";
 
 import Button from "@/components/Button.astro";
+import { BLOG_CATEGORIES } from "@/data/morocco.ts";
 import {
   formatMessage,
   formatPlural,
@@ -29,13 +30,6 @@ const t = getTranslations(locale).pages.blog;
 
 const sortedPosts = posts.toSorted((a, b) => a.data.order - b.data.order);
 
-const categoryOrder = [
-  "Imperial Cities",
-  "Rif & North",
-  "Atlantic Coast",
-  "Ancient Heritage",
-] as const;
-
 const dateFormatter = new Intl.DateTimeFormat(locale, {
   month: "short",
   day: "numeric",
@@ -48,9 +42,11 @@ for (const post of sortedPosts) {
   categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);
 }
 
-const filterTabs = categoryOrder
-  .map((key) => ({ key, label: t.categories[key] ?? key, count: categoryCounts.get(key) ?? 0 }))
-  .filter((tab) => tab.count > 0);
+const filterTabs = BLOG_CATEGORIES.map((key) => ({
+  key,
+  label: t.categories[key],
+  count: categoryCounts.get(key) ?? 0,
+})).filter((tab) => tab.count > 0);
 
 const initialStatus = formatPlural(sortedPosts.length, t.showingGuides, locale);
 const countOneTemplate = t.showingGuides.one;

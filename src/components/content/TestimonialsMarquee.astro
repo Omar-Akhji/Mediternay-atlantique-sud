@@ -271,27 +271,11 @@ const row2 = reviews.slice(midpoint);
   </div>
 )}
 
-<script src="../../scripts/marquee-velocity.ts"></script>
-
 <script>
-for (const root of document.querySelectorAll<HTMLElement>("[data-testimonials-marquee]")) {
-  const toggle = root.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
-  const label = root.querySelector<HTMLElement>("[data-marquee-toggle-label]");
-  if (!toggle || !label) {
-    continue;
-  }
+import { marqueeVelocityLoop } from "@/scripts/marquee-velocity.ts";
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
 
-  toggle.addEventListener("click", () => {
-    const nextPaused = root.dataset["paused"] !== "true";
-    root.dataset["paused"] = String(nextPaused);
-    toggle.setAttribute("aria-pressed", String(nextPaused));
-    toggle.setAttribute(
-      "aria-label",
-      nextPaused ? "Resume guest reviews marquee" : "Pause guest reviews marquee",
-    );
-    label.textContent = nextPaused ? "Resume" : "Pause";
-  });
-}
+bindPageLifecycle(marqueeVelocityLoop);
 </script>
 
 <style is:global>

@@ -1,8 +1,12 @@
 import { z } from "astro/zod";
 
+import { BLOG_CATEGORIES, MOROCCO_REGIONS } from "@/data/morocco.ts";
+
 const nonEmpty = z.string().min(1);
 const nonEmptyList = z.array(nonEmpty);
 const stringRecord = z.record(z.string(), z.string());
+const regionLabelsSchema = z.record(z.enum(MOROCCO_REGIONS), nonEmpty);
+const blogCategoryLabelsSchema = z.record(z.enum(BLOG_CATEGORIES), nonEmpty);
 
 const pluralFormsSchema = z.object({
   few: nonEmpty.optional(),
@@ -132,7 +136,7 @@ const tourFilterSchema = z.object({
   emptyText: nonEmpty,
   fromGuest: nonEmpty,
   nights: pluralFormsSchema,
-  regions: stringRecord,
+  regions: regionLabelsSchema,
   resetFilters: nonEmpty,
   showingRoutes: pluralFormsSchema,
 });
@@ -264,6 +268,11 @@ const contactPageSchema = z.object({
 });
 
 const detailPageSchema = z.object({
+  asideLabel: nonEmpty,
+  coverageHeading: nonEmpty,
+  includedTitle: nonEmpty,
+  excludedTitle: nonEmpty,
+  goodToKnowTitle: nonEmpty,
   routeIndex: nonEmpty,
   excursionIndex: nonEmpty,
   overview: nonEmpty,
@@ -329,7 +338,7 @@ const blogPageSchema = z.object({
   tableColDetails: nonEmpty,
   tableColTopic: nonEmpty,
   tableColGuidance: nonEmpty,
-  categories: stringRecord,
+  categories: blogCategoryLabelsSchema,
 });
 
 const pagesSchema = z.object({
@@ -448,12 +457,70 @@ const datePickerSchema = z.object({
   nightsCount: pluralFormsSchema,
 });
 
+const wizardRegionOptionSchema = z.object({ name: nonEmpty, stops: nonEmpty });
+
+const wizardStayTierSchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  rateNote: nonEmpty,
+});
+
 const tripWizardSchema = z.object({
   stepLabels: nonEmptyList.length(4),
+  stepperAria: nonEmpty,
+  progressAria: nonEmpty,
+  progressTemplate: nonEmpty,
+  formAria: nonEmpty,
+  summaryAria: nonEmpty,
+  priceAria: nonEmpty,
   step1Legend: nonEmpty,
+  step1Hint: nonEmpty,
+  corridorsLabel: nonEmpty,
+  selectedOfTemplate: nonEmpty,
+  arrivalCityLabel: nonEmpty,
   step2Legend: nonEmpty,
+  step2Hint: nonEmpty,
+  tripLengthLabel: nonEmpty,
+  decreaseDaysAria: nonEmpty,
+  increaseDaysAria: nonEmpty,
+  tripLengthAria: nonEmpty,
+  minDaysLabel: nonEmpty,
+  maxDaysLabel: nonEmpty,
+  travelersLabel: nonEmpty,
+  decreaseTravelersAria: nonEmpty,
+  increaseTravelersAria: nonEmpty,
+  travelersAria: nonEmpty,
+  privateVehicleNote: nonEmpty,
+  datesLabel: nonEmpty,
+  optionalTag: nonEmpty,
+  datesHint: nonEmpty,
   step3Legend: nonEmpty,
+  step3Hint: nonEmpty,
+  prioritiesLabel: nonEmpty,
+  selectedCountTemplate: nonEmpty,
   step4Legend: nonEmpty,
+  step4Hint: nonEmpty,
+  fullNameLabel: nonEmpty,
+  fullNamePlaceholder: nonEmpty,
+  emailLabel: nonEmpty,
+  emailPlaceholder: nonEmpty,
+  phonePlaceholder: nonEmpty,
+  notesLabel: nonEmpty,
+  notesPlaceholder: nonEmpty,
+  keepOneRegionHint: nonEmpty,
+  keepOnePriorityHint: nonEmpty,
+  readyTitle: nonEmpty,
+  readyDescTemplate: nonEmpty,
+  estPerTravelerUnit: nonEmpty,
+  estGroupTotalPrefix: nonEmpty,
+  estForTemplate: nonEmpty,
+  summaryNote: nonEmpty,
+  durationLabel: nonEmpty,
+  vehicleLabel: nonEmpty,
+  gatewayLabel: nonEmpty,
+  datesSummaryLabel: nonEmpty,
+  stayTierLabel: nonEmpty,
+  corridorsCountTemplate: nonEmpty,
   backLabel: nonEmpty,
   continueLabel: nonEmpty,
   submitLabel: nonEmpty,
@@ -471,6 +538,31 @@ const tripWizardSchema = z.object({
   daysCount: pluralFormsSchema,
   travelersCount: pluralFormsSchema,
   vehicles: z.object({ minibus: nonEmpty, suv: nonEmpty, vclass: nonEmpty }),
+  regions: z.object({
+    mediterranean: wizardRegionOptionSchema,
+    rif: wizardRegionOptionSchema,
+    imperial: wizardRegionOptionSchema,
+    marrakech: wizardRegionOptionSchema,
+    sahara: wizardRegionOptionSchema,
+    atlantic: wizardRegionOptionSchema,
+  }),
+  stayTiers: z.object({ boutique: wizardStayTierSchema, luxury: wizardStayTierSchema }),
+  interests: z.object({
+    riads: nonEmpty,
+    sahara: nonEmpty,
+    atlantic: nonEmpty,
+    historians: nonEmpty,
+    culinary: nonEmpty,
+    atlas: nonEmpty,
+  }),
+  arrivals: z.object({
+    marrakech: nonEmpty,
+    casablanca: nonEmpty,
+    tangier: nonEmpty,
+    fes: nonEmpty,
+    agadir: nonEmpty,
+    flexible: nonEmpty,
+  }),
 });
 
 const faqItemTranslationSchema = z.object({ question: nonEmpty, answer: nonEmpty });

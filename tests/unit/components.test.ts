@@ -15,6 +15,7 @@ import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astr
 import Footer from "@/components/global/Footer.astro";
 import Nav from "@/components/global/Nav.astro";
 import SkipLink from "@/components/global/SkipLink.astro";
+import { MOROCCO_REGIONS } from "@/data/morocco.ts";
 
 describe("Astro Container API component rendering", () => {
   it("renders localized SkipLink targeting #main and respects render={false}", async () => {
@@ -170,36 +171,32 @@ describe("Astro Container API component rendering", () => {
 
   it("renders GoldenSpiralShowcase with original card shapes and 6 serpentine stack cards", async () => {
     const container = await AstroContainer.create();
-    const regionKeys = [
-      "Mediterranean North",
-      "Chefchaouen & Rif",
-      "Imperial Cities",
-      "Marrakech & High Atlas",
-      "Sahara Desert",
-      "Atlantic South",
-    ] as const;
 
-    const sampleDestinations: CollectionEntry<"destinations">[] = regionKeys.map((name, idx) => ({
-      id: `region-${idx + 1}`,
-      collection: "destinations",
-      data: {
-        name,
-        regionKey: name,
-        tagline: `${name} coastal and mountain routes.`,
-        summary: `${name} route summary.`,
-        bestSeason: "April to October",
-        idealDuration: "3 to 4 days",
-        nearestAirports: "Marrakech (RAK)",
-        heroImage: heroMarrakech,
-        heroAlt: `${name} landscape photograph across Morocco`,
-        highlights: ["Highlight 1", "Highlight 2", "Highlight 3"],
-        touristTypes: ["Cultural Explorers"],
-        seasonalGuide: [{ season: "Spring", weather: "22°C", bestFor: "Touring" }],
-        localTips: ["Book early"],
-        order: idx + 1,
-        overview: ["Overview paragraph."],
-      },
-    }));
+    const sampleDestinations: CollectionEntry<"destinations">[] = MOROCCO_REGIONS.map(
+      (name, idx) => ({
+        id: `region-${idx + 1}`,
+        collection: "destinations",
+        data: {
+          name,
+          regionKey: name,
+          tagline: `${name} coastal and mountain routes.`,
+          summary: `${name} route summary.`,
+          metaDescription: `${name} regional travel guide across Morocco.`,
+          primaryGateway: { label: "Private tours from Marrakech", slug: "marrakech" },
+          bestSeason: "April to October",
+          idealDuration: "3 to 4 days",
+          nearestAirports: "Marrakech (RAK)",
+          heroImage: heroMarrakech,
+          heroAlt: `${name} landscape photograph across Morocco`,
+          highlights: ["Highlight 1", "Highlight 2", "Highlight 3"],
+          touristTypes: ["Cultural Explorers"],
+          seasonalGuide: [{ season: "Spring", weather: "22°C", bestFor: "Touring" }],
+          localTips: ["Book early"],
+          order: idx + 1,
+          overview: ["Overview paragraph."],
+        },
+      }),
+    );
 
     const html = await container.renderToString(GoldenSpiralShowcase, {
       props: { destinations: sampleDestinations, locale: "en" },

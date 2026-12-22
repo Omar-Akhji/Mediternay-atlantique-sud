@@ -531,44 +531,75 @@ function markChipActive(chipBtn: HTMLButtonElement): void {
   setActiveButton(siblings, chipBtn);
 }
 
+interface RouteMapDom {
+  readonly allChipBtns: readonly HTMLButtonElement[];
+  readonly consentBox: HTMLElement | null;
+  readonly corridorBtns: readonly HTMLButtonElement[];
+  readonly directionsLink: HTMLAnchorElement | null;
+  readonly distanceEl: HTMLElement | null;
+  readonly durationEl: HTMLElement | null;
+  readonly fallbackLink: HTMLAnchorElement | null;
+  readonly footnoteEl: HTMLElement | null;
+  readonly headingEl: HTMLElement | null;
+  readonly hubEl: HTMLElement | null;
+  readonly iframe: HTMLIFrameElement;
+  readonly layerBtns: readonly HTMLButtonElement[];
+  readonly layerSwitch: HTMLElement | null;
+  readonly loadBtn: HTMLButtonElement | null;
+  readonly statusEl: HTMLElement | null;
+  readonly stopGroups: readonly HTMLElement[];
+  readonly summaryEl: HTMLElement | null;
+}
+
+function queryRouteMapDom(root: HTMLElement): RouteMapDom | null {
+  const iframe = root.querySelector<HTMLIFrameElement>("[data-map-iframe]");
+  if (!iframe) {
+    return null;
+  }
+  return {
+    allChipBtns: [
+      ...root.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
+    ],
+    consentBox: root.querySelector<HTMLElement>("[data-map-consent]"),
+    corridorBtns: [...root.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")],
+    directionsLink: root.querySelector<HTMLAnchorElement>("[data-map-directions]"),
+    distanceEl: root.querySelector<HTMLElement>("[data-metric-distance]"),
+    durationEl: root.querySelector<HTMLElement>("[data-metric-duration]"),
+    fallbackLink: root.querySelector<HTMLAnchorElement>("[data-map-directions-fallback]"),
+    footnoteEl: root.querySelector<HTMLElement>("[data-map-footnote]"),
+    headingEl: root.querySelector<HTMLElement>("[data-map-heading]"),
+    hubEl: root.querySelector<HTMLElement>("[data-metric-hub]"),
+    iframe,
+    layerBtns: [...root.querySelectorAll<HTMLButtonElement>("[data-map-layer]")],
+    layerSwitch: root.querySelector<HTMLElement>("[data-map-layer-switch]"),
+    loadBtn: root.querySelector<HTMLButtonElement>("[data-map-load]"),
+    statusEl: root.querySelector<HTMLElement>("[data-map-status]"),
+    stopGroups: [...root.querySelectorAll<HTMLElement>("[data-corridor-stops]")],
+    summaryEl: root.querySelector<HTMLElement>("[data-map-summary]"),
+  };
+}
+
 class MoroccoRouteMapElement extends HTMLElement {
   private controller: AbortController | null = null;
   private currentLayer: MapLayer = "m";
   private currentTarget: MapTarget = { kind: "place", query: "Morocco", zoom: 6 };
+  private dom: RouteMapDom | null = null;
   private mapAllowed = false;
+  private mapLocale = "en";
 
   public connectedCallback(): void {
     this.controller?.abort();
-    const controller = new AbortController();
-    this.controller = controller;
-    const { signal } = controller;
-
-    const iframe = this.querySelector<HTMLIFrameElement>("[data-map-iframe]");
-    if (!iframe) {
+    const dom = queryRouteMapDom(this);
+    if (!dom) {
       return;
     }
 
-    const consentBox = this.querySelector<HTMLElement>("[data-map-consent]");
-    const loadBtn = this.querySelector<HTMLButtonElement>("[data-map-load]");
-    const layerSwitch = this.querySelector<HTMLElement>("[data-map-layer-switch]");
-    const corridorBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-corridor-btn]")];
-    const stopGroups = [...this.querySelectorAll<HTMLElement>("[data-corridor-stops]")];
-    const allChipBtns = [
-      ...this.querySelectorAll<HTMLButtonElement>("[data-full-route-btn], [data-stop-btn]"),
-    ];
-    const layerBtns = [...this.querySelectorAll<HTMLButtonElement>("[data-map-layer]")];
+    const controller = new AbortController();
+    this.controller = controller;
+    this.dom = dom;
+    this.mapLocale = this.dataset["mapLocale"] ?? "en";
 
-    const statusEl = this.querySelector<HTMLElement>("[data-map-status]");
-    const headingEl = this.querySelector<HTMLElement>("[data-map-heading]");
-    const summaryEl = this.querySelector<HTMLElement>("[data-map-summary]");
-    const durationEl = this.querySelector<HTMLElement>("[data-metric-duration]");
-    const distanceEl = this.querySelector<HTMLElement>("[data-metric-distance]");
-    const hubEl = this.querySelector<HTMLElement>("[data-metric-hub]");
-    const footnoteEl = this.querySelector<HTMLElement>("[data-map-footnote]");
-    const directionsLink = this.querySelector<HTMLAnchorElement>("[data-map-directions]");
-    const fallbackLink = this.querySelector<HTMLAnchorElement>("[data-map-directions-fallback]");
-
-    const activeBtn = corridorBtns.find((btn) => btn.classList.contains("is-active"));
+    const activeBtn = dom.corridorBtns.find((btn) => btn.classList.contains("is-active"));
     if (activeBtn) {
       const places = parsePlaces(activeBtn.dataset["corridorPlaces"]);
       if (places.length >= 2) {
@@ -576,125 +607,146 @@ class MoroccoRouteMapElement extends HTMLElement {
       }
     }
 
-    const mapLocale = this.dataset["mapLocale"] ?? "en";
-
-    const syncIframe = (): void => {
-      const nextUrl = buildMapEmbedUrl(this.currentTarget, this.currentLayer, mapLocale);
-      iframe.dataset["src"] = nextUrl;
-      if (!this.mapAllowed) {
-        return;
-      }
-      if (iframe.src !== nextUrl) {
-        iframe.src = nextUrl;
-      }
-    };
-
-    const enableMap = (): void => {
-      this.mapAllowed = true;
-      if (consentBox) {
-        consentBox.hidden = true;
-      }
-      iframe.hidden = false;
-      if (layerSwitch) {
-        layerSwitch.hidden = false;
-      }
-      syncIframe();
-    };
-
-    const disableMap = (): void => {
-      this.mapAllowed = false;
-      iframe.hidden = true;
-      iframe.removeAttribute("src");
-      if (layerSwitch) {
-        layerSwitch.hidden = true;
-      }
-      if (consentBox) {
-        consentBox.hidden = false;
-      }
-    };
-
     if (readConsent().record?.preferences === true) {
-      enableMap();
+      this.enableMap();
+    }
+    this.bindEvents(dom, controller.signal);
+  }
+
+  public disconnectedCallback(): void {
+    this.controller?.abort();
+    this.controller = null;
+    this.dom = null;
+  }
+
+  private syncIframe(): void {
+    const { dom } = this;
+    if (!dom) {
+      return;
+    }
+    const nextUrl = buildMapEmbedUrl(this.currentTarget, this.currentLayer, this.mapLocale);
+    dom.iframe.dataset["src"] = nextUrl;
+    if (this.mapAllowed && dom.iframe.src !== nextUrl) {
+      dom.iframe.src = nextUrl;
+    }
+  }
+
+  private enableMap(): void {
+    const { dom } = this;
+    if (!dom) {
+      return;
+    }
+    this.mapAllowed = true;
+    if (dom.consentBox) {
+      dom.consentBox.hidden = true;
+    }
+    dom.iframe.hidden = false;
+    if (dom.layerSwitch) {
+      dom.layerSwitch.hidden = false;
+    }
+    this.syncIframe();
+  }
+
+  private disableMap(): void {
+    const { dom } = this;
+    if (!dom) {
+      return;
+    }
+    this.mapAllowed = false;
+    dom.iframe.hidden = true;
+    dom.iframe.removeAttribute("src");
+    if (dom.layerSwitch) {
+      dom.layerSwitch.hidden = true;
+    }
+    if (dom.consentBox) {
+      dom.consentBox.hidden = false;
+    }
+  }
+
+  private activateChip(chipBtn: HTMLButtonElement, updateMap: boolean): void {
+    const { dom } = this;
+    if (!dom) {
+      return;
+    }
+    markChipActive(chipBtn);
+    setText(dom.hubEl, chipBtn.dataset["stopLabel"]);
+    setText(dom.footnoteEl, chipBtn.dataset["stopNote"]);
+
+    if (!updateMap) {
+      return;
     }
 
-    loadBtn?.addEventListener("click", enableMap, { signal });
+    if ("fullRouteBtn" in chipBtn.dataset) {
+      this.currentTarget = { kind: "route", places: parsePlaces(chipBtn.dataset["stopPlaces"]) };
+    } else {
+      const query = chipBtn.dataset["stopQuery"] ?? "Morocco";
+      const zoom = Number(chipBtn.dataset["stopZoom"] ?? "10") || 10;
+      this.currentTarget = { kind: "place", query, zoom };
+    }
+    this.syncIframe();
+  }
 
+  private selectCorridor(corridorBtn: HTMLButtonElement): void {
+    const { dom } = this;
+    if (!dom) {
+      return;
+    }
+    const corridorId = corridorBtn.dataset["corridorBtn"] ?? "";
+    setActiveButton(dom.corridorBtns, corridorBtn);
+
+    for (const group of dom.stopGroups) {
+      const isMatch = group.dataset["corridorStops"] === corridorId;
+      group.classList.toggle("is-active", isMatch);
+      group.hidden = !isMatch;
+      if (!isMatch) {
+        continue;
+      }
+      const fullRouteChip = group.querySelector<HTMLButtonElement>("[data-full-route-btn]");
+      if (fullRouteChip) {
+        this.activateChip(fullRouteChip, false);
+      }
+    }
+
+    setText(dom.statusEl, corridorBtn.dataset["corridorStatus"]);
+    setText(dom.headingEl, corridorBtn.dataset["corridorTitle"]);
+    setText(dom.summaryEl, corridorBtn.dataset["corridorSummary"]);
+    setText(dom.durationEl, corridorBtn.dataset["corridorDuration"]);
+    setText(dom.distanceEl, corridorBtn.dataset["corridorDistance"]);
+    setText(dom.footnoteEl, corridorBtn.dataset["corridorNote"]);
+    const nextDirections = corridorBtn.dataset["corridorDirections"];
+    if (nextDirections) {
+      if (dom.directionsLink) {
+        dom.directionsLink.href = nextDirections;
+      }
+      if (dom.fallbackLink) {
+        dom.fallbackLink.href = nextDirections;
+      }
+    }
+
+    this.currentTarget = {
+      kind: "route",
+      places: parsePlaces(corridorBtn.dataset["corridorPlaces"]),
+    };
+    this.syncIframe();
+  }
+
+  private bindEvents(dom: RouteMapDom, signal: AbortSignal): void {
+    dom.loadBtn?.addEventListener("click", () => this.enableMap(), { signal });
     onConsentChange((record) => {
       if (record?.preferences === true) {
-        enableMap();
+        this.enableMap();
       } else {
-        disableMap();
+        this.disableMap();
       }
     }, signal);
 
-    const activateChip = (chipBtn: HTMLButtonElement, updateMap: boolean): void => {
-      markChipActive(chipBtn);
-      setText(hubEl, chipBtn.dataset["stopLabel"]);
-      setText(footnoteEl, chipBtn.dataset["stopNote"]);
-
-      if (!updateMap) {
-        return;
-      }
-
-      if ("fullRouteBtn" in chipBtn.dataset) {
-        this.currentTarget = { kind: "route", places: parsePlaces(chipBtn.dataset["stopPlaces"]) };
-      } else {
-        const query = chipBtn.dataset["stopQuery"] ?? "Morocco";
-        const zoom = Number(chipBtn.dataset["stopZoom"] ?? "10") || 10;
-        this.currentTarget = { kind: "place", query, zoom };
-      }
-      syncIframe();
-    };
-
-    const selectCorridor = (corridorBtn: HTMLButtonElement): void => {
-      const corridorId = corridorBtn.dataset["corridorBtn"] ?? "";
-      setActiveButton(corridorBtns, corridorBtn);
-
-      for (const group of stopGroups) {
-        const isMatch = group.dataset["corridorStops"] === corridorId;
-        group.classList.toggle("is-active", isMatch);
-        group.hidden = !isMatch;
-        if (!isMatch) {
-          continue;
-        }
-        const fullRouteChip = group.querySelector<HTMLButtonElement>("[data-full-route-btn]");
-        if (fullRouteChip) {
-          activateChip(fullRouteChip, false);
-        }
-      }
-
-      setText(statusEl, corridorBtn.dataset["corridorStatus"]);
-      setText(headingEl, corridorBtn.dataset["corridorTitle"]);
-      setText(summaryEl, corridorBtn.dataset["corridorSummary"]);
-      setText(durationEl, corridorBtn.dataset["corridorDuration"]);
-      setText(distanceEl, corridorBtn.dataset["corridorDistance"]);
-      setText(footnoteEl, corridorBtn.dataset["corridorNote"]);
-      const nextDirections = corridorBtn.dataset["corridorDirections"];
-      if (nextDirections) {
-        if (directionsLink) {
-          directionsLink.href = nextDirections;
-        }
-        if (fallbackLink) {
-          fallbackLink.href = nextDirections;
-        }
-      }
-
-      this.currentTarget = {
-        kind: "route",
-        places: parsePlaces(corridorBtn.dataset["corridorPlaces"]),
-      };
-      syncIframe();
-    };
-
-    for (const btn of corridorBtns) {
-      btn.addEventListener("click", () => selectCorridor(btn), { signal });
+    for (const btn of dom.corridorBtns) {
+      btn.addEventListener("click", () => this.selectCorridor(btn), { signal });
     }
-
-    for (const chipBtn of allChipBtns) {
-      chipBtn.addEventListener("click", () => activateChip(chipBtn, true), { signal });
+    for (const chipBtn of dom.allChipBtns) {
+      chipBtn.addEventListener("click", () => this.activateChip(chipBtn, true), { signal });
     }
-
-    for (const layerBtn of layerBtns) {
+    for (const layerBtn of dom.layerBtns) {
       layerBtn.addEventListener(
         "click",
         () => {
@@ -703,17 +755,12 @@ class MoroccoRouteMapElement extends HTMLElement {
             return;
           }
           this.currentLayer = nextLayer;
-          setActiveButton(layerBtns, layerBtn);
-          syncIframe();
+          setActiveButton(dom.layerBtns, layerBtn);
+          this.syncIframe();
         },
         { signal },
       );
     }
-  }
-
-  public disconnectedCallback(): void {
-    this.controller?.abort();
-    this.controller = null;
   }
 }
 

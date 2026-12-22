@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import checkIcon from "@/assets/icons/check.svg";
 import closeIcon from "@/assets/icons/close.svg";
 import Icon from "@/components/media/Icon.astro";
-import { type Locale, resolveLocale } from "@/i18n/index.ts";
+import { getTranslations, type Locale, resolveLocale } from "@/i18n/index.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -23,33 +23,6 @@ interface Props extends HTMLAttributes<"div"> {
   locale?: Locale;
 }
 
-const COPY = {
-  en: {
-    excludedTitle: "Not included",
-    goodToKnowTitle: "Before you go",
-    heading: "Trip details",
-    includedTitle: "Included",
-  },
-  fr: {
-    excludedTitle: "Non compris",
-    goodToKnowTitle: "À savoir avant le départ",
-    heading: "Détails du voyage",
-    includedTitle: "Compris",
-  },
-  es: {
-    excludedTitle: "No incluye",
-    goodToKnowTitle: "Antes de viajar",
-    heading: "Detalles del viaje",
-    includedTitle: "Incluye",
-  },
-  de: {
-    excludedTitle: "Nicht im Preis enthalten",
-    goodToKnowTitle: "Gut zu wissen",
-    heading: "Reisedetails",
-    includedTitle: "Im Preis enthalten",
-  },
-} as const;
-
 const {
   render = true,
   chapterNumber = "03",
@@ -63,7 +36,13 @@ const {
 } = Astro.props;
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
-const copy = COPY[locale];
+const detailCopy = getTranslations(locale).pages.detail;
+const copy = {
+  excludedTitle: detailCopy.excludedTitle,
+  goodToKnowTitle: detailCopy.goodToKnowTitle,
+  heading: detailCopy.coverageHeading,
+  includedTitle: detailCopy.includedTitle,
+};
 const hasTable = included.length > 0 || excluded.length > 0;
 ---
 

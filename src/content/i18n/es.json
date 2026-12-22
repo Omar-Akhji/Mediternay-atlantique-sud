@@ -363,7 +363,12 @@
       "relatedRoutesEyebrow": "Rutas relacionadas",
       "relatedRoutesHeading": "Otros circuitos privados por Marruecos",
       "moreEscapesEyebrow": "Más escapadas de un día",
-      "moreEscapesHeading": "Otras excursiones privadas en Marruecos"
+      "moreEscapesHeading": "Otras excursiones privadas en Marruecos",
+      "asideLabel": "Detalles del viaje",
+      "coverageHeading": "Detalles del viaje",
+      "includedTitle": "Incluye",
+      "excludedTitle": "No incluye",
+      "goodToKnowTitle": "Antes de viajar"
     },
     "notFound": {
       "metaTitle": "Página no encontrada",
@@ -507,6 +512,95 @@
       "suv": "SUV o berlina privada",
       "vclass": "Mercedes Clase V privada",
       "minibus": "Minibús turístico privado"
+    },
+    "stepperAria": "Pasos del planificador de viaje",
+    "progressAria": "Progreso del planificador",
+    "progressTemplate": "Paso {step} de 4",
+    "formAria": "Planificador de ruta privada por Marruecos",
+    "summaryAria": "Resumen estimado del viaje",
+    "priceAria": "Precio estimado por viajero",
+    "step1Hint": "Seleccione las regiones que desea combinar, desde el Mediterráneo hasta el Sáhara y la costa atlántica.",
+    "corridorsLabel": "Regiones",
+    "selectedOfTemplate": "{selected} de {total} seleccionadas",
+    "arrivalCityLabel": "Ciudad de llegada",
+    "step2Hint": "Ajuste la duración y el tamaño del grupo para calcular un precio orientativo en EUR.",
+    "tripLengthLabel": "Duración del viaje",
+    "decreaseDaysAria": "Reducir la duración en 1 día",
+    "increaseDaysAria": "Aumentar la duración en 1 día",
+    "tripLengthAria": "Duración del viaje en días",
+    "minDaysLabel": "3 días",
+    "maxDaysLabel": "16 días",
+    "travelersLabel": "Viajeros",
+    "decreaseTravelersAria": "Reducir viajeros",
+    "increaseTravelersAria": "Aumentar viajeros",
+    "travelersAria": "Número de viajeros",
+    "privateVehicleNote": "Vehículo 100 % privado, nunca compartido",
+    "datesLabel": "Fechas preferidas",
+    "optionalTag": "(opcional)",
+    "datesHint": "Al elegir fechas la duración del viaje se actualiza automáticamente.",
+    "step3Hint": "Elija la categoría de alojamiento y sus prioridades durante la ruta.",
+    "prioritiesLabel": "Prioridades e intereses",
+    "selectedCountTemplate": "{count} seleccionadas",
+    "step4Hint": "Nuestro equipo en Marrakech y Tánger responde por correo en menos de 12 horas.",
+    "fullNameLabel": "Nombre completo",
+    "fullNamePlaceholder": "Lucía Navarro",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "lucia@ejemplo.es",
+    "phonePlaceholder": "+34 612 345 678",
+    "notesLabel": "Notas u ocasión",
+    "notesPlaceholder": "Luna de miel, edades de niños, dietas, tablas de surf o riads preferidos",
+    "keepOneRegionHint": "Mantenga al menos una región seleccionada.",
+    "keepOnePriorityHint": "Mantenga al menos una prioridad seleccionada.",
+    "readyTitle": "Su resumen de ruta está listo para enviar",
+    "readyDescTemplate": "Preparado para {name}: {days} para {travelers} por {regions}. Ábralo en su correo para recibir presupuesto escrito en 12 horas o copie el resumen abajo.",
+    "estPerTravelerUnit": "est. / viajero",
+    "estGroupTotalPrefix": "Total est. del grupo",
+    "estForTemplate": "para {travelers}",
+    "summaryNote": "Presupuesto escrito en EUR por correo · Vehículo y chófer privados",
+    "durationLabel": "Duración",
+    "vehicleLabel": "Vehículo",
+    "gatewayLabel": "Llegada",
+    "datesSummaryLabel": "Fechas",
+    "stayTierLabel": "Categoría",
+    "corridorsCountTemplate": "Regiones ({count})",
+    "regions": {
+      "mediterranean": { "name": "Norte Mediterráneo", "stops": "Tánger, Tetuán, Alhucemas" },
+      "rif": { "name": "Chefchaouen y Rif", "stops": "Medina azul, puertos de montaña" },
+      "imperial": { "name": "Ciudades Imperiales", "stops": "Fez, Mequinez, Rabat" },
+      "marrakech": {
+        "name": "Marrakech y Alto Atlas",
+        "stops": "Ciudad Roja, Ourika, Ait Ben Haddou"
+      },
+      "sahara": { "name": "Desierto del Sáhara", "stops": "Erg Chebbi, Erg Chigaga" },
+      "atlantic": { "name": "Atlántico Sur", "stops": "Essaouira, Taghazout, Legzira, Dajla" }
+    },
+    "stayTiers": {
+      "boutique": {
+        "title": "Riads boutique (4 estrellas)",
+        "description": "Riads con patio de 4 estrellas, kasbahs y campamento con baño privado.",
+        "rateNote": "Base desde 195 € / día"
+      },
+      "luxury": {
+        "title": "Lujo signature (5 estrellas)",
+        "description": "Palacios Relais & Châteaux, villas con piscina, suites en el desierto y asistencia privada.",
+        "rateNote": "Base desde 310 € / día"
+      }
+    },
+    "interests": {
+      "riads": "Riads boutique y arquitectura",
+      "sahara": "Campamento en el Sáhara y 4x4",
+      "atlantic": "Costa atlántica, surf y lagunas",
+      "historians": "Guías historiadores y medinas",
+      "culinary": "Gastronomía marroquí y cocina",
+      "atlas": "Caminatas por el Alto Atlas"
+    },
+    "arrivals": {
+      "marrakech": "Marrakech (RAK)",
+      "casablanca": "Casablanca (CMN)",
+      "tangier": "Tánger (TNG / Ferry desde España)",
+      "fes": "Fez (FEZ)",
+      "agadir": "Agadir / Essaouira (AGA / ESU)",
+      "flexible": "Flexible (Aconsejar el mejor aeropuerto)"
     }
   },
   "faqPage": {

@@ -41,9 +41,11 @@ const items = (
 )}
 
 <script>
-const accordions = document.querySelectorAll<HTMLElement>(".accordion_wrap");
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
 
-const sync = () => {
+let accordionWatcher: MutationObserver | null = null;
+
+function syncAccordions(accordions: NodeListOf<HTMLElement>): void {
   const designing = document.documentElement.classList.contains("stacki-designer");
 
   for (const accordion of accordions) {
@@ -54,8 +56,9 @@ const sync = () => {
         continue;
       }
 
-      if (preview && item.hasAttribute("name")) {
-        item.dataset["accordionName"] = item.getAttribute("name")!;
+      const name = item.getAttribute("name");
+      if (preview && name !== null) {
+        item.dataset["accordionName"] = name;
         item.removeAttribute("name");
       } else if (!preview && item.dataset["accordionName"]) {
         item.setAttribute("name", item.dataset["accordionName"]);
@@ -67,19 +70,35 @@ const sync = () => {
       }
     }
   }
-};
+}
 
-if (accordions.length > 0) {
-  sync();
+function teardownAccordionDesignerSync(): void {
+  accordionWatcher?.disconnect();
+  accordionWatcher = null;
+}
 
-  const watcher = new MutationObserver(sync);
+function initAccordionDesignerSync(): void {
+  teardownAccordionDesignerSync();
+  if (!document.documentElement.classList.contains("stacki-designer")) {
+    return;
+  }
+
+  const accordions = document.querySelectorAll<HTMLElement>(".accordion_wrap");
+  if (accordions.length === 0) {
+    return;
+  }
+
+  syncAccordions(accordions);
+
+  accordionWatcher = new MutationObserver(() => syncAccordions(accordions));
   const settings = { attributes: true, attributeFilter: ["class"] };
-
-  watcher.observe(document.documentElement, settings);
+  accordionWatcher.observe(document.documentElement, settings);
   for (const accordion of accordions) {
-    watcher.observe(accordion, { ...settings, subtree: true });
+    accordionWatcher.observe(accordion, { ...settings, subtree: true });
   }
 }
+
+bindPageLifecycle({ init: initAccordionDesignerSync, teardown: teardownAccordionDesignerSync });
 </script>
 
 <style is:global>

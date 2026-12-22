@@ -12,8 +12,8 @@ interface ParallaxState {
 
 const states: ParallaxState[] = [];
 
-/** Initialize scroll parallax `--_parallax` updates on `[data-parallax]` elements. */
-export const initParallax = createScrollLoop({
+/** Scroll parallax `--_parallax` controller on `[data-parallax]` elements. */
+export const parallaxLoop = createScrollLoop({
   collect(observe) {
     states.length = 0;
     for (const el of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
@@ -62,3 +62,5 @@ export const initParallax = createScrollLoop({
     return needsMore;
   },
 });
+
+export const initParallax = parallaxLoop.init;

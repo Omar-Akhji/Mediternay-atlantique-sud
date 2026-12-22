@@ -155,5 +155,12 @@ test.describe("Interactive Vue islands, localized pages, and consent map seam", 
       "data-src",
       /hl=fr/u,
     );
+
+    await page.goto("/fr/contact", { waitUntil: "networkidle" });
+    const frWizard = page.locator(".trip-wizard_shell");
+    await frWizard.scrollIntoViewIfNeeded();
+    await expect(frWizard).toContainText("Nord Méditerranéen");
+    await expect(frWizard).toContainText("Ville d'arrivée");
+    await expect(frWizard).not.toContainText("Arrival city");
   });
 });

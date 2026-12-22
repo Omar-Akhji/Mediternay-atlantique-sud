@@ -10,6 +10,7 @@ import {
   copyText,
   diffDays,
   formatDotDate,
+  formatInquiryBrief,
   getVehicleTier,
   groupDiscountFactor,
   isValidEmail,
@@ -182,6 +183,17 @@ describe("Inquiry date and email validation utilities", () => {
     expect(buildMapDirectionsUrl(["Tangier, Morocco", "Fes, Morocco"])).toBe(
       "https://www.google.com/maps/dir/Tangier%2C%20Morocco/Fes%2C%20Morocco",
     );
+  });
+
+  it("formats plain-text inquiry briefs while dropping blank entries", () => {
+    expect(
+      formatInquiryBrief("Private Route Inquiry", [
+        ["Name", "  Nadia  "],
+        ["Phone", " \t "],
+        ["Email", "nadia@example.com"],
+        ["Notes", undefined],
+      ]),
+    ).toBe("Private Route Inquiry\nName: Nadia\nEmail: nadia@example.com");
   });
 
   it("builds encoded mailto links and handles clipboard availability safely", async () => {

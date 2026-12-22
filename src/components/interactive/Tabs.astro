@@ -116,15 +116,30 @@ const panels = await slotContent(Astro.slots);
 </noscript>
 
 <script>
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+import { slug } from "@/utils/slug.ts";
+
 const INTERVAL = 6000;
 const SLIDE = 500;
 
-for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
+let tabsController: AbortController | null = null;
+const cleanups: (() => void)[] = [];
+
+function teardownTabs(): void {
+  for (const fn of cleanups) {
+    fn();
+  }
+  cleanups.length = 0;
+  tabsController?.abort();
+  tabsController = null;
+}
+
+function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | null {
   const links = [...tabs.querySelectorAll<HTMLButtonElement>(".tabs_link")];
   const panelList = tabs.querySelector<HTMLElement>(".tabs_panels");
   const panels = [...(panelList?.children ?? [])] as HTMLElement[];
   if (links.length === 0 || links.length !== panels.length) {
-    continue;
+    return null;
   }
 
   const uid = Math.random().toString(36).slice(2, 8);
@@ -132,7 +147,7 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
   const toggle = tabs.querySelector<HTMLButtonElement>("[data-toggle]");
   const bar = tabs.querySelector<HTMLElement>(".tabs_links");
 
-  const keepInView = (link: HTMLElement) => {
+  const keepInView = (link: HTMLElement): void => {
     if (!bar) {
       return;
     }
@@ -150,21 +165,15 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
   let paused = false;
 
   const key = tabs.id || "tab";
-  const slugs = links.map((link) =>
-    (link.textContent ?? "")
-      .trim()
-      .toLowerCase()
-      .replaceAll(/[^a-z0-9]+/gu, "-")
-      .replaceAll(/^-|-$/gu, ""),
-  );
+  const slugs = links.map((link) => slug(link.textContent ?? ""));
 
-  const remember = (index: number) => {
-    const slug = slugs[index];
-    if (slug === undefined) {
+  const remember = (index: number): void => {
+    const tabSlug = slugs[index];
+    if (tabSlug === undefined) {
       return;
     }
     const url = new URL(location.href);
-    url.searchParams.set(key, slug);
+    url.searchParams.set(key, tabSlug);
     history.replaceState(history.state, "", url);
   };
 
@@ -182,7 +191,7 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
     panel.tabIndex = 0;
   }
 
-  const restart = (onAdvance: () => void) => {
+  const restart = (onAdvance: () => void): void => {
     globalThis.clearTimeout(timer);
     if (!auto || paused) {
       return;
@@ -193,7 +202,7 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
     timer = globalThis.setTimeout(onAdvance, INTERVAL);
   };
 
-  const show = (next: number, focus = false, share = true) => {
+  const show = (next: number, focus = false, share = true): void => {
     const index = (next + links.length) % links.length;
     if (index !== current) {
       tabs.style.setProperty("--_dir", next > current ? "1" : "-1");
@@ -228,7 +237,7 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
     restart(() => show(current + 1, false, false));
   };
 
-  const onLinkClick = (event: Event) => {
+  const onLinkClick = (event: Event): void => {
     if (!(event.currentTarget instanceof HTMLButtonElement)) {
       return;
     }
@@ -238,7 +247,7 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
     }
   };
 
-  const onLinkKeydown = (event: KeyboardEvent) => {
+  const onLinkKeydown = (event: KeyboardEvent): void => {
     const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
     const back = event.key === "ArrowLeft" || event.key === "ArrowUp";
     if (!forward && !back) {
@@ -249,87 +258,132 @@ for (const tabs of document.querySelectorAll<HTMLElement>(".tabs_wrap")) {
   };
 
   for (const link of links) {
-    link.addEventListener("click", onLinkClick);
-    link.addEventListener("keydown", onLinkKeydown);
+    link.addEventListener("click", onLinkClick, { signal });
+    link.addEventListener("keydown", onLinkKeydown, { signal });
   }
 
-  const onStepClick = (event: Event) => {
-    if (!(event.currentTarget instanceof HTMLButtonElement)) {
-      return;
+  const onStepClick = (event: Event): void => {
+    if (event.currentTarget instanceof HTMLButtonElement) {
+      show(current + Number(event.currentTarget.dataset["step"]));
     }
-    show(current + Number(event.currentTarget.dataset["step"]));
   };
 
   for (const step of tabs.querySelectorAll<HTMLButtonElement>("[data-step]")) {
-    step.addEventListener("click", onStepClick);
+    step.addEventListener("click", onStepClick, { signal });
   }
 
-  const setPaused = (value: boolean) => {
-    paused = value;
-    tabs.classList.toggle("is-paused", value);
-    toggle?.setAttribute("aria-pressed", String(!value));
-    toggle?.setAttribute(
-      "aria-label",
-      value ? "Start automatic rotation" : "Pause automatic rotation",
+  const wanted = slugs.indexOf(new URLSearchParams(location.search).get(key) ?? "");
+  let observer: IntersectionObserver | null = null;
+
+  if (auto) {
+    const motion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+    const holds = {
+      motion: motion.matches,
+      focus: false,
+      offscreen: false,
+      asked: wanted !== -1,
+      userPaused: false,
+    };
+
+    const setPaused = (value: boolean): void => {
+      paused = value;
+      tabs.classList.toggle("is-paused", value);
+      toggle?.setAttribute("aria-pressed", String(!value));
+      toggle?.setAttribute(
+        "aria-label",
+        value ? "Start automatic rotation" : "Pause automatic rotation",
+      );
+      restart(() => show(current + 1, false, false));
+    };
+
+    const settle = (): void => setPaused(Object.values(holds).some(Boolean));
+
+    paused = Object.values(holds).some(Boolean);
+
+    toggle?.addEventListener(
+      "click",
+      () => {
+        holds.asked = false;
+        holds.userPaused = !holds.userPaused;
+        if (!holds.userPaused) {
+          holds.motion = false;
+        }
+        settle();
+      },
+      { signal },
     );
-    restart(() => show(current + 1, false, false));
-  };
+
+    motion.addEventListener(
+      "change",
+      (event) => {
+        holds.motion = event.matches;
+        settle();
+      },
+      { signal },
+    );
+    tabs.addEventListener(
+      "focusin",
+      (event) => {
+        if (toggle && event.target instanceof Node && toggle.contains(event.target)) {
+          return;
+        }
+        holds.focus = true;
+        settle();
+      },
+      { signal },
+    );
+    tabs.addEventListener(
+      "focusout",
+      (event) => {
+        if (event.relatedTarget instanceof Node && tabs.contains(event.relatedTarget)) {
+          return;
+        }
+        holds.focus = false;
+        settle();
+      },
+      { signal },
+    );
+    observer = new IntersectionObserver((entries) => {
+      const first = entries[0];
+      if (!first) {
+        return;
+      }
+      holds.offscreen = !first.isIntersecting;
+      settle();
+    });
+    observer.observe(tabs);
+
+    settle();
+  }
 
   tabs.classList.add("is-ready");
-
-  const wanted = slugs.indexOf(new URLSearchParams(location.search).get(key) ?? "");
   show(wanted === -1 ? 0 : wanted, false, false);
   if (wanted !== -1) {
     tabs.scrollIntoView({ block: "nearest" });
   }
 
-  if (!auto) {
-    continue;
-  }
-
-  const motion = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
-  const holds = {
-    motion: motion.matches,
-    focus: false,
-    offscreen: false,
-    asked: wanted !== -1,
-    userPaused: false,
+  return () => {
+    globalThis.clearTimeout(timer);
+    observer?.disconnect();
   };
-
-  const settle = () => setPaused(Object.values(holds).some(Boolean));
-
-  toggle?.addEventListener("click", () => {
-    holds.asked = false;
-    holds.userPaused = !paused;
-    settle();
-  });
-
-  motion.addEventListener("change", (event) => {
-    holds.motion = event.matches;
-    settle();
-  });
-  tabs.addEventListener("focusin", () => {
-    holds.focus = true;
-    settle();
-  });
-  tabs.addEventListener("focusout", (event) => {
-    if (event.relatedTarget instanceof Node && tabs.contains(event.relatedTarget)) {
-      return;
-    }
-    holds.focus = false;
-    settle();
-  });
-  new IntersectionObserver((entries) => {
-    const first = entries[0];
-    if (!first) {
-      return;
-    }
-    holds.offscreen = !first.isIntersecting;
-    settle();
-  }).observe(tabs);
-
-  settle();
 }
+
+function initTabs(): void {
+  teardownTabs();
+  const groups = document.querySelectorAll<HTMLElement>(".tabs_wrap");
+  if (groups.length === 0) {
+    return;
+  }
+  tabsController = new AbortController();
+  for (const tabs of groups) {
+    const cleanup = setupTabGroup(tabs, tabsController.signal);
+    if (cleanup) {
+      cleanups.push(cleanup);
+    }
+  }
+}
+
+bindPageLifecycle({ init: initTabs, teardown: teardownTabs });
 </script>
 
 <style is:global>

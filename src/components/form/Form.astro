@@ -105,13 +105,42 @@ const content = await slotContent(Astro.slots);
 )}
 
 <script>
-import { buildMailtoHref, copyText } from "@/utils/inquiry.ts";
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+import { buildMailtoHref, copyText, formatInquiryBrief } from "@/utils/inquiry.ts";
 
-function buildBriefFromForm(fields: HTMLFormElement): string {
-  return [...new FormData(fields)]
-    .filter(([, val]) => String(val).trim().length > 0)
-    .map(([key, val]) => `${key}: ${String(val)}`)
-    .join("\n");
+let formsController: AbortController | null = null;
+
+function resolveFieldLabel(fields: HTMLFormElement, key: string): string {
+  const control = fields.elements.namedItem(key);
+  if (
+    control instanceof HTMLInputElement ||
+    control instanceof HTMLSelectElement ||
+    control instanceof HTMLTextAreaElement
+  ) {
+    const explicit = control.dataset["briefLabel"]?.trim();
+    if (explicit) {
+      return explicit;
+    }
+    const labelText = control.labels?.[0]?.textContent
+      ?.replaceAll("*", "")
+      .replaceAll(/\s+/gu, " ")
+      .trim();
+    if (labelText) {
+      return labelText;
+    }
+    const ariaLabel = control.getAttribute("aria-label")?.trim();
+    if (ariaLabel) {
+      return ariaLabel;
+    }
+  }
+  return key;
+}
+
+function buildBriefFromForm(fields: HTMLFormElement, subject: string): string {
+  const entries = [...new FormData(fields)].map(
+    ([key, val]) => [resolveFieldLabel(fields, key), String(val)] as const,
+  );
+  return formatInquiryBrief(subject, entries);
 }
 
 function resolveSubmitErrorMessage(form: HTMLElement, error: unknown): string {
@@ -125,10 +154,10 @@ function resolveSubmitErrorMessage(form: HTMLElement, error: unknown): string {
   return fallback;
 }
 
-for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
+function bindFormElement(form: HTMLElement, signal: AbortSignal): void {
   const fields = form.querySelector<HTMLFormElement>(".form_fields");
   if (!fields) {
-    continue;
+    return;
   }
 
   const submit = fields.querySelector<HTMLButtonElement | HTMLInputElement>(
@@ -146,102 +175,130 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   let lastBriefText = "";
   let isSending = false;
 
-  copyBtn?.addEventListener("click", async () => {
-    if (!lastBriefText) {
-      return;
-    }
-    const ok = await copyText(lastBriefText);
-    if (copyStatus) {
-      copyStatus.hidden = false;
-      copyStatus.textContent = ok
-        ? (form.dataset["copiedLabel"] ?? "Copied")
-        : (form.dataset["copyFailedLabel"] ??
-          "Copy unavailable. Use Open in Email Client instead.");
-    }
-  });
-
-  editBtn?.addEventListener("click", () => {
-    form.dataset["state"] = "idle";
-    if (copyStatus) {
-      copyStatus.hidden = true;
-      copyStatus.textContent = "";
-    }
-    if (submit) {
-      submit.disabled = false;
-    }
-    const firstInput = fields.querySelector<HTMLElement>("input, select, textarea");
-    firstInput?.focus();
-  });
-
-  fields.addEventListener("submit", async (event) => {
-    if (isSending) {
-      event.preventDefault();
-      return;
-    }
-    const endpoint = form.dataset["endpoint"];
-
-    if (!fields.checkValidity()) {
-      event.preventDefault();
-      fields.reportValidity();
-      return;
-    }
-
-    event.preventDefault();
-    isSending = true;
-    form.dataset["state"] = "sending";
-    if (submit) {
-      submit.disabled = true;
-    }
-
-    const recipient = form.dataset["fallbackEmail"] ?? "";
-    const brief = buildBriefFromForm(fields);
-    const subject = `Website Inquiry (${fields.name})`;
-
-    try {
-      if (endpoint) {
-        const answer = await fetch(endpoint, {
-          method: fields.method || "post",
-          body: new FormData(fields),
-          headers: { Accept: "application/json" },
-          signal: AbortSignal.timeout(15_000),
-        });
-        if (!answer.ok) {
-          throw new Error(`Form endpoint responded with HTTP ${answer.status}`);
-        }
-        fields.reset();
-      } else {
-        lastBriefText = brief;
-        if (mailtoLink) {
-          mailtoLink.href = buildMailtoHref(recipient, subject, lastBriefText);
-          mailtoLink.hidden = false;
-        }
-        if (copyBtn) {
-          copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";
-          copyBtn.hidden = false;
-        }
+  copyBtn?.addEventListener(
+    "click",
+    async () => {
+      if (!lastBriefText) {
+        return;
       }
-      form.dataset["state"] = "sent";
-      isSending = false;
+      const ok = await copyText(lastBriefText);
+      if (copyStatus) {
+        copyStatus.hidden = false;
+        copyStatus.textContent = ok
+          ? (form.dataset["copiedLabel"] ?? "Copied")
+          : (form.dataset["copyFailedLabel"] ??
+            "Copy unavailable. Use Open in Email Client instead.");
+      }
+    },
+    { signal },
+  );
+
+  editBtn?.addEventListener(
+    "click",
+    () => {
+      form.dataset["state"] = "idle";
+      if (copyStatus) {
+        copyStatus.hidden = true;
+        copyStatus.textContent = "";
+      }
       if (submit) {
         submit.disabled = false;
       }
-      statusBox?.focus();
-    } catch (error) {
-      if (errorText) {
-        errorText.textContent = resolveSubmitErrorMessage(form, error);
+      const firstInput = fields.querySelector<HTMLElement>("input, select, textarea");
+      firstInput?.focus();
+    },
+    { signal },
+  );
+
+  fields.addEventListener(
+    "submit",
+    async (event) => {
+      if (isSending) {
+        event.preventDefault();
+        return;
       }
-      if (failedMailtoLink && recipient) {
-        failedMailtoLink.href = buildMailtoHref(recipient, subject, brief);
+      const endpoint = form.dataset["endpoint"];
+
+      if (!fields.checkValidity()) {
+        event.preventDefault();
+        fields.reportValidity();
+        return;
       }
-      form.dataset["state"] = "failed";
-      isSending = false;
+
+      event.preventDefault();
+      isSending = true;
+      form.dataset["state"] = "sending";
       if (submit) {
-        submit.disabled = false;
+        submit.disabled = true;
       }
-      errorBox?.focus();
-    }
-  });
+
+      const recipient = form.dataset["fallbackEmail"] ?? "";
+      const subject = `Website Inquiry (${fields.name})`;
+      const brief = buildBriefFromForm(fields, subject);
+
+      try {
+        if (endpoint) {
+          const answer = await fetch(endpoint, {
+            method: fields.method || "post",
+            body: new FormData(fields),
+            headers: { Accept: "application/json" },
+            signal: AbortSignal.timeout(15_000),
+          });
+          if (!answer.ok) {
+            throw new Error(`Form endpoint responded with HTTP ${answer.status}`);
+          }
+          fields.reset();
+        } else {
+          lastBriefText = brief;
+          if (mailtoLink) {
+            mailtoLink.href = buildMailtoHref(recipient, subject, lastBriefText);
+            mailtoLink.hidden = false;
+          }
+          if (copyBtn) {
+            copyBtn.textContent = form.dataset["copyLabel"] ?? "Copy";
+            copyBtn.hidden = false;
+          }
+        }
+        form.dataset["state"] = "sent";
+        statusBox?.focus();
+      } catch (error) {
+        if (errorText) {
+          errorText.textContent = resolveSubmitErrorMessage(form, error);
+        }
+        if (failedMailtoLink && recipient) {
+          failedMailtoLink.href = buildMailtoHref(recipient, subject, brief);
+        }
+        form.dataset["state"] = "failed";
+        errorBox?.focus();
+      } finally {
+        isSending = false;
+        if (submit) {
+          submit.disabled = false;
+        }
+      }
+    },
+    { signal },
+  );
 }
+
+function teardownForms(): void {
+  formsController?.abort();
+  formsController = null;
+}
+
+function initForms(): void {
+  teardownForms();
+  const forms = document.querySelectorAll<HTMLElement>(".form_wrap");
+  if (forms.length === 0) {
+    return;
+  }
+  formsController = new AbortController();
+  for (const form of forms) {
+    bindFormElement(form, formsController.signal);
+  }
+}
+
+bindPageLifecycle({ init: initForms, teardown: teardownForms });
 </script>
 
 <style is:global>

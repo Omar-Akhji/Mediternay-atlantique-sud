@@ -103,11 +103,17 @@ function processIntersectionEntries(
   return anyVisible;
 }
 
+export interface ScrollLoopController {
+  readonly init: () => void;
+  readonly teardown: () => void;
+}
+
 /**
  * Shared scroll-driven animation lifecycle (IntersectionObserver, rAF lerp, prefers-reduced-motion,
- * and bfcache pagehide/pageshow recovery).
+ * and bfcache pagehide/pageshow recovery). Returns `{ init, teardown }` without registering global
+ * listeners so callers bind lifecycle explicitly via `bindPageLifecycle(loop)`.
  */
-export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
+export function createScrollLoop(hooks: ScrollLoopHooks): ScrollLoopController {
   let lifecycleController: AbortController | null = null;
   let motionController: AbortController | null = null;
   let observer: IntersectionObserver | null = null;
@@ -151,7 +157,10 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     hooks.reset();
   }
 
-  function teardownAll(): void {
+  function teardown(): void {
+    if (typeof document === "undefined") {
+      return;
+    }
     motionController?.abort();
     motionController = null;
     cleanup();
@@ -165,11 +174,36 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     schedule();
   }
 
+  function bindMotionWatcher(onRestore: () => void): void {
+    if (typeof globalThis.matchMedia !== "function") {
+      return;
+    }
+    motionController?.abort();
+    motionController = new AbortController();
+    globalThis.matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+      "change",
+      (event: MediaQueryListEvent) => {
+        if (event.matches) {
+          cleanup();
+        } else {
+          onRestore();
+        }
+      },
+      { signal: motionController.signal },
+    );
+  }
+
   function init(): void {
     if (typeof document === "undefined") {
       return;
     }
     cleanup();
+    bindMotionWatcher(init);
+
+    if (isReducedMotionPreferred()) {
+      return;
+    }
+
     lifecycleController = new AbortController();
     const { signal } = lifecycleController;
 
@@ -188,24 +222,8 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     };
 
     const count = hooks.collect(observe, signal, schedule);
-
-    if (typeof globalThis.matchMedia === "function") {
-      motionController?.abort();
-      motionController = new AbortController();
-      globalThis.matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
-        "change",
-        (event: MediaQueryListEvent) => {
-          if (event.matches) {
-            cleanup();
-          } else {
-            init();
-          }
-        },
-        { signal: motionController.signal },
-      );
-    }
-
-    if (count === 0 || isReducedMotionPreferred()) {
+    if (count === 0) {
+      cleanup();
       return;
     }
 
@@ -214,7 +232,5 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     schedule();
   }
 
-  bindPageLifecycle({ init, teardown: teardownAll });
-
-  return init;
+  return { init, teardown };
 }

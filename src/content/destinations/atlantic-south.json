@@ -3,6 +3,8 @@
   "regionKey": "Atlantic South",
   "tagline": "Atlantic coast, surf towns, and desert lagoons",
   "summary": "Morocco's southern Atlantic coast runs from Essaouira's blue-and-white fortress and Taghazout's surf breaks past Mirleft's cliffs, Legzira's red sandstone arches, and Dakhla's desert lagoon.",
+  "metaDescription": "Morocco Atlantic South travel guide covering Essaouira, Taghazout surf breaks, Mirleft cliffs, Legzira arches, and Dakhla lagoon with seasonal timing.",
+  "primaryGateway": { "label": "Private tours from Marrakech", "slug": "marrakech" },
   "bestSeason": "Year-round (warmest: April to November, surf: October to March)",
   "idealDuration": "4 to 7 days",
   "nearestAirports": "Essaouira (ESU), Agadir Al Massira (AGA) & Dakhla (VIL)",

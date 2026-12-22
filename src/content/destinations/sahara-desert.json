@@ -3,6 +3,8 @@
   "regionKey": "Sahara Desert",
   "tagline": "Sahara dunes, kasbah valleys, and private desert camps",
   "summary": "Travel beyond the High Atlas along the Road of a Thousand Kasbahs, passing UNESCO Ait Benhaddou, Todra Gorges, and the palm-lined Draa Valley to reach Morocco's two main ergs: the 150-meter dunes of Erg Chebbi (Merzouga) and off-road Erg Chigaga.",
+  "metaDescription": "Morocco Sahara Desert travel guide comparing Erg Chebbi (Merzouga) and off-road Erg Chigaga, plus Ait Benhaddou, Todra Gorge, and best desert months.",
+  "primaryGateway": { "label": "Private tours from Marrakech", "slug": "marrakech" },
   "bestSeason": "October to April",
   "idealDuration": "3 to 5 days",
   "nearestAirports": "Ouarzazate (OZZ), Errachidia (ERH), Marrakech (RAK) & Fes (FEZ)",

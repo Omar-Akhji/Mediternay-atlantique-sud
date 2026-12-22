@@ -3,6 +3,8 @@
   "regionKey": "Chefchaouen & Rif",
   "tagline": "Chefchaouen and the Rif Mountains",
   "summary": "Chefchaouen sits between Jebel Tisouka and Jebel Megou in the Rif Mountains. Nearby Talassemtane National Park has waterfalls and cedar trails, and the town has local weaving workshops.",
+  "metaDescription": "Chefchaouen and Rif Mountains travel guide: blue medina alleys, Talassemtane National Park hikes, Akchour waterfalls, best seasons, and local tips.",
+  "primaryGateway": { "label": "Private tours from Tangier", "slug": "tangier" },
   "bestSeason": "March to June & September to November",
   "idealDuration": "2 to 3 days",
   "nearestAirports": "Tangier (TNG, 2h 15m) or Fes-Saïss (FEZ, 3h 30m)",

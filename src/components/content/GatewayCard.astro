@@ -76,7 +76,12 @@ const {
   </article>
 )}
 
-<script src="../../scripts/parallax.ts"></script>
+<script>
+import { parallaxLoop } from "@/scripts/parallax.ts";
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+
+bindPageLifecycle(parallaxLoop);
+</script>
 
 <style is:global>
 @layer components {

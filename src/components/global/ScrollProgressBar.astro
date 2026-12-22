@@ -59,4 +59,9 @@ const { render = true, class: className, ...rest } = Astro.props;
 }
 </style>
 
-<script src="../../scripts/scroll-progress.ts"></script>
+<script>
+import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
+import { initScrollProgress, teardownScrollProgress } from "@/scripts/scroll-progress.ts";
+
+bindPageLifecycle({ init: initScrollProgress, teardown: teardownScrollProgress });
+</script>

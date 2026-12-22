@@ -102,6 +102,21 @@ export function calculatePerPersonEur(
   return Math.round(days * dailyBase * groupDiscountFactor(travelers));
 }
 
+/** Build a plain-text inquiry brief from a title and label/value pairs, omitting blank entries. */
+export function formatInquiryBrief(
+  title: string,
+  entries: readonly (readonly [label: string, value: string | null | undefined])[],
+): string {
+  const lines = [title];
+  for (const [label, rawValue] of entries) {
+    const value = rawValue?.trim();
+    if (value) {
+      lines.push(`${label}: ${value}`);
+    }
+  }
+  return lines.join("\n");
+}
+
 /** Build a URL-encoded `mailto:` href for an inquiry subject and body. */
 export function buildMailtoHref(recipient: string, subject: string, body: string): string {
   return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

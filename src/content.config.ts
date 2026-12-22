@@ -3,19 +3,13 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+import { BLOG_CATEGORIES, MOROCCO_REGIONS } from "./data/morocco.ts";
 import { translationDictionarySchema } from "./i18n/schema.ts";
 
 const stringList = z.array(z.string());
 const overviewList = z.array(z.string().min(1)).min(1);
 
-const regionEnum = z.enum([
-  "Mediterranean North",
-  "Chefchaouen & Rif",
-  "Imperial Cities",
-  "Marrakech & High Atlas",
-  "Sahara Desert",
-  "Atlantic South",
-]);
+const regionEnum = z.enum(MOROCCO_REGIONS);
 
 const styleEnum = z.enum([
   "Private Luxury",
@@ -65,6 +59,11 @@ const drivingBenchmarkSchema = z.object({ destination: z.string(), duration: z.s
 
 const faqItemSchema = z.object({ question: z.string(), answer: z.string() });
 
+const gatewayDestinationLinkSchema = z.object({
+  label: z.string().min(1),
+  slug: z.string().min(1),
+});
+
 const gatewaySchema = z.object({
   id: gatewayCityEnum,
   slug: gatewayCityEnum,
@@ -73,8 +72,12 @@ const gatewaySchema = z.object({
   arrivalHub: z.string(),
   headline: z.string(),
   intro: z.string(),
+  metaDescription: z.string().min(1),
   logisticsNote: z.string(),
   bestRoutes: stringList,
+  localBrief: stringList.min(1),
+  pacingChecklist: stringList.min(1),
+  destinationLinks: z.array(gatewayDestinationLinkSchema).min(1),
   drivingBenchmarks: z.array(drivingBenchmarkSchema),
   faqs: z.array(faqItemSchema),
 });
@@ -97,12 +100,7 @@ const fleetVehicleSchema = z.object({
   features: stringList,
 });
 
-const blogCategoryEnum = z.enum([
-  "Imperial Cities",
-  "Rif & North",
-  "Atlantic Coast",
-  "Ancient Heritage",
-]);
+const blogCategoryEnum = z.enum(BLOG_CATEGORIES);
 
 const blogCardVariantEnum = z.enum([
   "lead",
@@ -135,6 +133,8 @@ const tours = defineCollection({
     z.object({
       title: z.string(),
       shortTitle: z.string(),
+      metaTitle: z.string().min(1),
+      metaDescription: z.string().min(1),
       region: regionEnum,
       regionsCovered: stringList,
       style: styleEnum,
@@ -171,6 +171,8 @@ const destinations = defineCollection({
       regionKey: regionEnum,
       tagline: z.string(),
       summary: z.string(),
+      metaDescription: z.string().min(1),
+      primaryGateway: z.object({ label: z.string().min(1), slug: gatewayCityEnum }),
       bestSeason: z.string(),
       idealDuration: z.string(),
       nearestAirports: z.string(),
@@ -190,6 +192,8 @@ const excursions = defineCollection({
   schema: ({ image }: SchemaContext) =>
     z.object({
       title: z.string(),
+      metaTitle: z.string().min(1),
+      metaDescription: z.string().min(1),
       departureCity: z.enum(["Marrakech", "Tangier", "Casablanca", "Essaouira & Agadir"]),
       location: z.string(),
       durationLabel: z.string(),

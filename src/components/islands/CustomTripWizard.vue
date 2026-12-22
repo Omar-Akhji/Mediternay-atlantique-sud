@@ -2,7 +2,13 @@
 import { computed, nextTick, ref, useId } from "vue";
 
 import { BUSINESS_INFO } from "@/consts.ts";
-import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
+import {
+  formatLocalePrice,
+  formatMessage,
+  formatPlural,
+  LOCALE_META,
+  type Locale,
+} from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import {
   buildMailtoHref,
@@ -11,6 +17,7 @@ import {
   clampTravelers,
   copyText,
   diffDays,
+  formatInquiryBrief,
   getVehicleTier,
   isValidEmail,
   parseIsoDate,
@@ -29,18 +36,39 @@ const props = withDefaults(defineProps<Props>(), { locale: "en" });
 
 const formatPrice = (eurAmount: number): string => formatLocalePrice(eurAmount, props.locale);
 
-interface RegionOption {
-  readonly id: string;
-  readonly name: string;
-  readonly stops: string;
-}
+type RegionId = keyof TranslationDictionary["tripWizard"]["regions"];
+type InterestId = keyof TranslationDictionary["tripWizard"]["interests"];
+type ArrivalId = keyof TranslationDictionary["tripWizard"]["arrivals"];
+type StayTierId = keyof TranslationDictionary["tripWizard"]["stayTiers"];
 
-interface StayTierOption {
-  readonly description: string;
-  readonly id: "boutique" | "luxury";
-  readonly rateNote: string;
-  readonly title: string;
-}
+const REGION_IDS: readonly RegionId[] = [
+  "mediterranean",
+  "rif",
+  "imperial",
+  "marrakech",
+  "sahara",
+  "atlantic",
+] as const;
+
+const STAY_TIER_IDS: readonly StayTierId[] = ["boutique", "luxury"] as const;
+
+const INTEREST_IDS: readonly InterestId[] = [
+  "riads",
+  "sahara",
+  "atlantic",
+  "historians",
+  "culinary",
+  "atlas",
+] as const;
+
+const ARRIVAL_IDS: readonly ArrivalId[] = [
+  "marrakech",
+  "casablanca",
+  "tangier",
+  "fes",
+  "agadir",
+  "flexible",
+] as const;
 
 type InvalidField = "fullName" | "email" | null;
 
@@ -53,59 +81,39 @@ const wizardSteps = computed(() => [
   { id: 4, num: "04", label: props.copy.stepLabels[3] },
 ]);
 
-const regionOptions: readonly RegionOption[] = [
-  { id: "mediterranean", name: "Mediterranean North", stops: "Tangier, Tetouan, Al Hoceima" },
-  { id: "rif", name: "Chefchaouen & Rif", stops: "Blue medina, mountain passes" },
-  { id: "imperial", name: "Imperial Cities", stops: "Fes, Meknes, Rabat" },
-  { id: "marrakech", name: "Marrakech & High Atlas", stops: "Red City, Ourika, Ait Benhaddou" },
-  { id: "sahara", name: "Sahara Desert", stops: "Erg Chebbi, Erg Chigaga" },
-  { id: "atlantic", name: "Atlantic South", stops: "Essaouira, Taghazout, Legzira, Dakhla" },
-] as const;
+const regionOptions = computed(() =>
+  REGION_IDS.map((id) => ({
+    id,
+    name: props.copy.regions[id].name,
+    stops: props.copy.regions[id].stops,
+  })),
+);
 
-const stayTiers: readonly StayTierOption[] = [
-  {
-    id: "boutique",
-    title: "Boutique riads (4-star)",
-    description: "4-star courtyard riads, kasbah lodges, and an en-suite desert camp.",
-    rateNote: "From €195 / day base",
-  },
-  {
-    id: "luxury",
-    title: "Signature luxury (5-star)",
-    description: "Relais & Châteaux palaces, pool villas, desert suites, and private concierge.",
-    rateNote: "From €310 / day base",
-  },
-] as const;
+const stayTiers = computed(() =>
+  STAY_TIER_IDS.map((id) => ({
+    id,
+    title: props.copy.stayTiers[id].title,
+    description: props.copy.stayTiers[id].description,
+    rateNote: props.copy.stayTiers[id].rateNote,
+  })),
+);
 
-const interestOptions = [
-  "Boutique riads & architecture",
-  "Sahara camp & 4x4 crossing",
-  "Atlantic drives, surf & lagoons",
-  "Licensed historians & medinas",
-  "Moroccan table & cooking",
-  "High Atlas valley walks",
-] as const;
+const interestOptions = computed(() =>
+  INTEREST_IDS.map((id) => ({ id, label: props.copy.interests[id] })),
+);
 
-const arrivalOptions = [
-  "Marrakech (RAK)",
-  "Casablanca (CMN)",
-  "Tangier (TNG / Spain Ferry)",
-  "Fes (FEZ)",
-  "Agadir / Essaouira (AGA / ESU)",
-  "Flexible (Advise best airport)",
-] as const;
+const arrivalOptions = computed(() =>
+  ARRIVAL_IDS.map((id) => ({ id, label: props.copy.arrivals[id] })),
+);
 
-const selectedRegions = ref<string[]>(["Marrakech & High Atlas", "Sahara Desert"]);
-const arrivalCity = ref<string>("Marrakech (RAK)");
+const selectedRegions = ref<RegionId[]>(["marrakech", "sahara"]);
+const arrivalCity = ref<ArrivalId>("marrakech");
 const days = ref(8);
 const travelers = ref(2);
 const startDate = ref("");
 const endDate = ref("");
-const comfortTier = ref<"boutique" | "luxury">("boutique");
-const selectedInterests = ref<string[]>([
-  "Boutique riads & architecture",
-  "Sahara camp & 4x4 crossing",
-]);
+const comfortTier = ref<StayTierId>("boutique");
+const selectedInterests = ref<InterestId[]>(["riads", "sahara"]);
 
 const fullName = ref("");
 const email = ref("");
@@ -178,7 +186,7 @@ function syncDaysFromRange(payload: { endDate: string; startDate: string }) {
   }
 }
 
-function toggleItem(list: string[], value: string, kind: "region" | "interest") {
+function toggleItem<T extends string>(list: T[], value: T, kind: "region" | "interest") {
   const idx = list.indexOf(value);
   if (idx === -1) {
     list.push(value);
@@ -191,9 +199,7 @@ function toggleItem(list: string[], value: string, kind: "region" | "interest") 
     return;
   }
   selectionHint.value =
-    kind === "region"
-      ? "Keep at least one region selected."
-      : "Keep at least one priority selected.";
+    kind === "region" ? props.copy.keepOneRegionHint : props.copy.keepOnePriorityHint;
 }
 
 function clearFieldError(field: Exclude<InvalidField, null>) {
@@ -211,23 +217,54 @@ const estimatedTotalEur = computed(() => estimatedPerPersonEur.value * safeTrave
 
 const vehicleNote = computed(() => props.copy.vehicles[getVehicleTier(safeTravelers.value)]);
 
+const selectedRegionNames = computed(() =>
+  selectedRegions.value.map((id) => props.copy.regions[id].name),
+);
+
+const selectedInterestLabels = computed(() =>
+  selectedInterests.value.map((id) => props.copy.interests[id]),
+);
+
+const selectedArrivalLabel = computed(() => props.copy.arrivals[arrivalCity.value]);
+const selectedStayTierLabel = computed(() => props.copy.stayTiers[comfortTier.value].title);
+
+const formattedDaysText = computed(() =>
+  formatPlural(safeDays.value, props.copy.daysCount, props.locale),
+);
+
+const formattedTravelersText = computed(() =>
+  formatPlural(safeTravelers.value, props.copy.travelersCount, props.locale),
+);
+
+const readyDescText = computed(() =>
+  formatMessage(props.copy.readyDescTemplate, {
+    days: formattedDaysText.value,
+    name: fullName.value.trim(),
+    regions: selectedRegionNames.value.join(", "),
+    travelers: formattedTravelersText.value,
+  }),
+);
+
 const blueprintText = computed(() =>
-  [
-    "Custom Morocco Route Brief",
-    `Name: ${fullName.value.trim() || "Traveler"}`,
-    email.value.trim() ? `Email: ${email.value.trim()}` : null,
-    phone.value.trim() ? `Phone: ${phone.value.trim()}` : null,
-    `Gateway: ${arrivalCity.value}`,
-    `Duration: ${safeDays.value} days, ${safeTravelers.value} ${safeTravelers.value === 1 ? "traveler" : "travelers"} (${vehicleNote.value})`,
-    `Dates: ${formattedDateRange.value}`,
-    `Regions: ${selectedRegions.value.join(", ")}`,
-    `Stay tier: ${comfortTier.value === "luxury" ? "Signature luxury (5-star)" : "Boutique riads (4-star)"}`,
-    `Priorities: ${selectedInterests.value.join(", ")}`,
-    `Indicative estimate: ${formatPrice(estimatedPerPersonEur.value)} / person (${formatPrice(estimatedTotalEur.value)} total in EUR)`,
-    notes.value.trim() ? `Notes: ${notes.value.trim()}` : null,
-  ]
-    .filter(Boolean)
-    .join("\n"),
+  formatInquiryBrief("Custom Morocco Route Brief", [
+    ["Name", fullName.value.trim() || "Traveler"],
+    ["Email", email.value],
+    ["Phone", phone.value],
+    ["Gateway", selectedArrivalLabel.value],
+    [
+      "Duration",
+      `${formattedDaysText.value}, ${formattedTravelersText.value} (${vehicleNote.value})`,
+    ],
+    ["Dates", formattedDateRange.value],
+    ["Regions", selectedRegionNames.value.join(", ")],
+    ["Stay tier", selectedStayTierLabel.value],
+    ["Priorities", selectedInterestLabels.value.join(", ")],
+    [
+      "Indicative estimate",
+      `${formatPrice(estimatedPerPersonEur.value)} / person (${formatPrice(estimatedTotalEur.value)} total in EUR)`,
+    ],
+    ["Notes", notes.value],
+  ]),
 );
 
 const mailtoHref = computed(() =>
@@ -295,7 +332,7 @@ async function copyBlueprint() {
     <div class="trip-wizard_wrap">
       <div class="trip-wizard_main">
         <div class="trip-wizard_stepper">
-          <nav aria-label="Trip builder steps" class="trip-wizard_stepper-nav">
+          <nav :aria-label="copy.stepperAria" class="trip-wizard_stepper-nav">
             <ol class="trip-wizard_steps" role="list">
               <template v-for="(s, idx) in wizardSteps" :key="s.id">
                 <li class="trip-wizard_step-item">
@@ -337,21 +374,18 @@ async function copyBlueprint() {
             </ol>
           </nav>
 
-          <progress class="sr-only" aria-label="Trip builder progress" :value="step" max="4">
-            Step {{ step }} of 4
+          <progress class="sr-only" :aria-label="copy.progressAria" :value="step" max="4">
+            {{ formatMessage(copy.progressTemplate, { step }) }}
           </progress>
         </div>
 
         <div v-if="submitted" class="trip-wizard_success" role="status">
           <hgroup class="trip-wizard_success-head">
             <h2 ref="statusRef" tabindex="-1" class="trip-wizard_legend">
-              Your route brief is ready to send
+              {{ copy.readyTitle }}
             </h2>
             <p class="trip-wizard_hint">
-              Prepared for <strong>{{ fullName }}</strong>: {{ safeDays }} days for
-              {{ safeTravelers }} {{ safeTravelers === 1 ? "traveler" : "travelers" }} across
-              {{ selectedRegions.join(", ") }}. Open it in your email app for a written quote within
-              12 hours, or copy the brief below.
+              {{ readyDescText }}
             </p>
           </hgroup>
 
@@ -390,22 +424,26 @@ async function copyBlueprint() {
         <form
           v-else
           class="trip-wizard_panel"
-          aria-label="Custom Morocco trip builder"
+          :aria-label="copy.formAria"
           novalidate
           @submit.prevent="handleSubmit"
         >
           <fieldset v-show="step === 1" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step1Legend }}</legend>
             <p class="trip-wizard_hint">
-              Select all corridors you want to link, from Mediterranean coves to the Sahara and
-              Atlantic South.
+              {{ copy.step1Hint }}
             </p>
 
             <div class="trip-wizard_group">
               <div class="trip-wizard_group-bar">
-                <span class="trip-wizard_group-label">Corridors</span>
+                <span class="trip-wizard_group-label">{{ copy.corridorsLabel }}</span>
                 <span class="trip-wizard_group-count">
-                  {{ selectedRegions.length }} of {{ regionOptions.length }} selected
+                  {{
+                    formatMessage(copy.selectedOfTemplate, {
+                      selected: selectedRegions.length,
+                      total: regionOptions.length,
+                    })
+                  }}
                 </span>
               </div>
 
@@ -415,15 +453,15 @@ async function copyBlueprint() {
                   :key="region.id"
                   type="button"
                   class="trip-wizard_option-card"
-                  :class="{ 'is-selected': selectedRegions.includes(region.name) }"
-                  :aria-pressed="selectedRegions.includes(region.name)"
-                  @click="toggleItem(selectedRegions, region.name, 'region')"
+                  :class="{ 'is-selected': selectedRegions.includes(region.id) }"
+                  :aria-pressed="selectedRegions.includes(region.id)"
+                  @click="toggleItem(selectedRegions, region.id, 'region')"
                 >
                   <span class="trip-wizard_option-top">
                     <span class="trip-wizard_option-title">{{ region.name }}</span>
                     <span class="trip-wizard_check" aria-hidden="true">
                       <svg
-                        v-if="selectedRegions.includes(region.name)"
+                        v-if="selectedRegions.includes(region.id)"
                         class="solar solar-check-broken"
                         width="24"
                         height="24"
@@ -447,11 +485,13 @@ async function copyBlueprint() {
             </div>
 
             <div class="trip-wizard_field">
-              <label :for="arrivalSelectId" class="trip-wizard_field-label"> Arrival city </label>
+              <label :for="arrivalSelectId" class="trip-wizard_field-label">
+                {{ copy.arrivalCityLabel }}
+              </label>
               <div class="trip-wizard_select-wrap">
                 <select :id="arrivalSelectId" v-model="arrivalCity">
-                  <option v-for="city in arrivalOptions" :key="city" :value="city">
-                    {{ city }}
+                  <option v-for="city in arrivalOptions" :key="city.id" :value="city.id">
+                    {{ city.label }}
                   </option>
                 </select>
                 <svg
@@ -495,23 +535,21 @@ async function copyBlueprint() {
           <fieldset v-show="step === 2" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step2Legend }}</legend>
             <p class="trip-wizard_hint">
-              Adjust trip length and party size to calculate your indicative EUR tariff.
+              {{ copy.step2Hint }}
             </p>
 
             <div class="trip-wizard_deck">
               <div class="trip-wizard_control-card">
                 <div class="trip-wizard_control-head">
-                  <span class="trip-wizard_field-label">Trip length</span>
-                  <strong class="trip-wizard_readout">{{
-                    formatPlural(safeDays, copy.daysCount, props.locale)
-                  }}</strong>
+                  <span class="trip-wizard_field-label">{{ copy.tripLengthLabel }}</span>
+                  <strong class="trip-wizard_readout">{{ formattedDaysText }}</strong>
                 </div>
 
                 <div class="trip-wizard_range-row">
                   <button
                     type="button"
                     class="trip-wizard_step-btn-sm"
-                    aria-label="Decrease trip length by 1 day"
+                    :aria-label="copy.decreaseDaysAria"
                     :disabled="safeDays <= 3"
                     @click="adjustDays(-1)"
                   >
@@ -536,14 +574,14 @@ async function copyBlueprint() {
                     type="range"
                     min="3"
                     max="16"
-                    aria-label="Trip length in days"
+                    :aria-label="copy.tripLengthAria"
                     class="trip-wizard_range"
                   />
 
                   <button
                     type="button"
                     class="trip-wizard_step-btn-sm"
-                    aria-label="Increase trip length by 1 day"
+                    :aria-label="copy.increaseDaysAria"
                     :disabled="safeDays >= 16"
                     @click="adjustDays(1)"
                   >
@@ -565,14 +603,14 @@ async function copyBlueprint() {
                 </div>
 
                 <div class="trip-wizard_control-foot">
-                  <span>3 days</span>
-                  <span>16 days</span>
+                  <span>{{ copy.minDaysLabel }}</span>
+                  <span>{{ copy.maxDaysLabel }}</span>
                 </div>
               </div>
 
               <div class="trip-wizard_control-card">
                 <div class="trip-wizard_control-head">
-                  <span class="trip-wizard_field-label">Travelers</span>
+                  <span class="trip-wizard_field-label">{{ copy.travelersLabel }}</span>
                   <span class="trip-wizard_vehicle-note">{{ vehicleNote }}</span>
                 </div>
 
@@ -580,7 +618,7 @@ async function copyBlueprint() {
                   <button
                     type="button"
                     class="trip-wizard_step-btn-sm"
-                    aria-label="Decrease travelers"
+                    :aria-label="copy.decreaseTravelersAria"
                     :disabled="safeTravelers <= 1"
                     @click="adjustTravelers(-1)"
                   >
@@ -606,7 +644,7 @@ async function copyBlueprint() {
                     inputmode="numeric"
                     min="1"
                     max="14"
-                    aria-label="Number of travelers"
+                    :aria-label="copy.travelersAria"
                     class="trip-wizard_num-input"
                     required
                     @blur="normalizeTravelers"
@@ -615,7 +653,7 @@ async function copyBlueprint() {
                   <button
                     type="button"
                     class="trip-wizard_step-btn-sm"
-                    aria-label="Increase travelers"
+                    :aria-label="copy.increaseTravelersAria"
                     :disabled="safeTravelers >= 14"
                     @click="adjustTravelers(1)"
                   >
@@ -637,14 +675,14 @@ async function copyBlueprint() {
                 </div>
 
                 <div class="trip-wizard_control-foot">
-                  <span>100% private vehicle, never shared</span>
+                  <span>{{ copy.privateVehicleNote }}</span>
                 </div>
               </div>
             </div>
 
             <div class="trip-wizard_dates-block">
               <span :id="wizardDateLabelId" class="trip-wizard_field-label">
-                Preferred travel dates <span class="trip-wizard_opt">(optional)</span>
+                {{ copy.datesLabel }} <span class="trip-wizard_opt">{{ copy.optionalTag }}</span>
               </span>
               <BookingDateRangePicker
                 v-model:start-date="startDate"
@@ -656,7 +694,7 @@ async function copyBlueprint() {
                 @save="syncDaysFromRange"
               />
               <p class="trip-wizard_field-hint">
-                Selecting dates updates your trip length automatically.
+                {{ copy.datesHint }}
               </p>
             </div>
           </fieldset>
@@ -664,7 +702,7 @@ async function copyBlueprint() {
           <fieldset v-show="step === 3" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step3Legend }}</legend>
             <p class="trip-wizard_hint">
-              Choose your riad standard and what matters most along the road.
+              {{ copy.step3Hint }}
             </p>
 
             <div class="trip-wizard_tier-grid">
@@ -688,27 +726,29 @@ async function copyBlueprint() {
 
             <div class="trip-wizard_group">
               <div class="trip-wizard_group-bar">
-                <span class="trip-wizard_group-label">Priorities &amp; interests</span>
+                <span class="trip-wizard_group-label">{{ copy.prioritiesLabel }}</span>
                 <span class="trip-wizard_group-count">
-                  {{ selectedInterests.length }} selected
+                  {{
+                    formatMessage(copy.selectedCountTemplate, { count: selectedInterests.length })
+                  }}
                 </span>
               </div>
 
               <div class="trip-wizard_interest-grid">
                 <button
                   v-for="interest in interestOptions"
-                  :key="interest"
+                  :key="interest.id"
                   type="button"
                   class="trip-wizard_option-card is-compact"
-                  :class="{ 'is-selected': selectedInterests.includes(interest) }"
-                  :aria-pressed="selectedInterests.includes(interest)"
-                  @click="toggleItem(selectedInterests, interest, 'interest')"
+                  :class="{ 'is-selected': selectedInterests.includes(interest.id) }"
+                  :aria-pressed="selectedInterests.includes(interest.id)"
+                  @click="toggleItem(selectedInterests, interest.id, 'interest')"
                 >
                   <span class="trip-wizard_option-top">
-                    <span class="trip-wizard_option-title">{{ interest }}</span>
+                    <span class="trip-wizard_option-title">{{ interest.label }}</span>
                     <span class="trip-wizard_check" aria-hidden="true">
                       <svg
-                        v-if="selectedInterests.includes(interest)"
+                        v-if="selectedInterests.includes(interest.id)"
                         class="solar solar-check-broken"
                         width="24"
                         height="24"
@@ -734,13 +774,13 @@ async function copyBlueprint() {
           <fieldset v-show="step === 4" class="trip-wizard_stage">
             <legend class="trip-wizard_legend">{{ copy.step4Legend }}</legend>
             <p class="trip-wizard_hint">
-              Our Marrakech and Tangier planners reply by email within 12 hours.
+              {{ copy.step4Hint }}
             </p>
 
             <div class="trip-wizard_grid">
               <div class="trip-wizard_field">
                 <label :for="fullNameId" class="trip-wizard_field-label">
-                  Full name <abbr aria-hidden="true">*</abbr>
+                  {{ copy.fullNameLabel }} <abbr aria-hidden="true">*</abbr>
                 </label>
                 <input
                   :id="fullNameId"
@@ -749,7 +789,7 @@ async function copyBlueprint() {
                   type="text"
                   autocomplete="name"
                   required
-                  placeholder="Nadia Benali"
+                  :placeholder="copy.fullNamePlaceholder"
                   :aria-invalid="invalidField === 'fullName' ? 'true' : undefined"
                   :aria-describedby="invalidField === 'fullName' ? errorNameId : undefined"
                   @input="clearFieldError('fullName')"
@@ -766,7 +806,7 @@ async function copyBlueprint() {
 
               <div class="trip-wizard_field">
                 <label :for="emailId" class="trip-wizard_field-label">
-                  Email address <abbr aria-hidden="true">*</abbr>
+                  {{ copy.emailLabel }} <abbr aria-hidden="true">*</abbr>
                 </label>
                 <input
                   :id="emailId"
@@ -776,7 +816,7 @@ async function copyBlueprint() {
                   autocomplete="email"
                   inputmode="email"
                   required
-                  placeholder="nadia@example.com"
+                  :placeholder="copy.emailPlaceholder"
                   :aria-invalid="invalidField === 'email' ? 'true' : undefined"
                   :aria-describedby="invalidField === 'email' ? errorEmailId : undefined"
                   @input="clearFieldError('email')"
@@ -802,20 +842,20 @@ async function copyBlueprint() {
                 type="tel"
                 autocomplete="tel"
                 inputmode="tel"
-                placeholder="+44 7700 900123"
+                :placeholder="copy.phonePlaceholder"
               />
             </div>
 
             <div class="trip-wizard_field">
               <label :for="notesId" class="trip-wizard_field-label">
-                Notes or occasion <span class="trip-wizard_opt">(optional)</span>
+                {{ copy.notesLabel }} <span class="trip-wizard_opt">{{ copy.optionalTag }}</span>
               </label>
               <textarea
                 :id="notesId"
                 v-model="notes"
                 rows="3"
                 enterkeyhint="send"
-                placeholder="Honeymoon, children's ages, dietary notes, surf gear, or preferred riads"
+                :placeholder="copy.notesPlaceholder"
               />
             </div>
           </fieldset>
@@ -864,63 +904,63 @@ async function copyBlueprint() {
         </form>
       </div>
 
-      <aside class="trip-wizard_summary theme-dark" aria-label="Live trip estimate summary">
+      <aside class="trip-wizard_summary theme-dark" :aria-label="copy.summaryAria">
         <div class="trip-wizard_summary-head">
           <h2 class="trip-wizard_summary-title">{{ copy.summaryTitle }}</h2>
           <span class="trip-wizard_draft-tag">0{{ step }} / 04</span>
         </div>
 
         <div class="trip-wizard_tariff">
-          <output class="trip-wizard_price" aria-label="Estimated price per traveler">
+          <output class="trip-wizard_price" :aria-label="copy.priceAria">
             <data :value="estimatedPerPersonEur">{{ formatPrice(estimatedPerPersonEur) }}</data>
-            <span class="trip-wizard_price-unit">est. / traveler</span>
+            <span class="trip-wizard_price-unit">{{ copy.estPerTravelerUnit }}</span>
           </output>
           <p class="trip-wizard_total">
-            Est. group total
+            {{ copy.estGroupTotalPrefix }}
             <strong class="trip-wizard_total-val">{{ formatPrice(estimatedTotalEur) }}</strong>
-            for {{ safeTravelers }} {{ safeTravelers === 1 ? "traveler" : "travelers" }}
+            {{ formatMessage(copy.estForTemplate, { travelers: formattedTravelersText }) }}
           </p>
           <p class="trip-wizard_note">
-            Written EUR quote confirmed by email · 100% private vehicle &amp; driver
+            {{ copy.summaryNote }}
           </p>
         </div>
 
         <div class="trip-wizard_telemetry">
           <div class="trip-wizard_telemetry-cell">
-            <span class="trip-wizard_telemetry-label">Duration</span>
-            <span class="trip-wizard_telemetry-val">{{
-              formatPlural(safeDays, copy.daysCount, props.locale)
-            }}</span>
+            <span class="trip-wizard_telemetry-label">{{ copy.durationLabel }}</span>
+            <span class="trip-wizard_telemetry-val">{{ formattedDaysText }}</span>
           </div>
           <div class="trip-wizard_telemetry-cell">
-            <span class="trip-wizard_telemetry-label">Vehicle</span>
+            <span class="trip-wizard_telemetry-label">{{ copy.vehicleLabel }}</span>
             <span class="trip-wizard_telemetry-val">{{ vehicleNote }}</span>
           </div>
         </div>
 
         <dl class="trip-wizard_recap">
           <div class="trip-wizard_recap-row">
-            <dt>Gateway</dt>
-            <dd>{{ arrivalCity }}</dd>
+            <dt>{{ copy.gatewayLabel }}</dt>
+            <dd>{{ selectedArrivalLabel }}</dd>
           </div>
           <div class="trip-wizard_recap-row">
-            <dt>Dates</dt>
+            <dt>{{ copy.datesSummaryLabel }}</dt>
             <dd>{{ formattedDateRange }}</dd>
           </div>
           <div class="trip-wizard_recap-row">
-            <dt>Stay tier</dt>
-            <dd>
-              {{
-                comfortTier === "luxury" ? "Signature luxury (5-star)" : "Boutique riads (4-star)"
-              }}
-            </dd>
+            <dt>{{ copy.stayTierLabel }}</dt>
+            <dd>{{ selectedStayTierLabel }}</dd>
           </div>
           <div class="trip-wizard_recap-corridors">
-            <dt>Corridors ({{ selectedRegions.length }})</dt>
+            <dt>
+              {{ formatMessage(copy.corridorsCountTemplate, { count: selectedRegions.length }) }}
+            </dt>
             <dd>
               <ul class="trip-wizard_tag-list" role="list">
-                <li v-for="region in selectedRegions" :key="region" class="trip-wizard_tag">
-                  {{ region }}
+                <li
+                  v-for="regionName in selectedRegionNames"
+                  :key="regionName"
+                  class="trip-wizard_tag"
+                >
+                  {{ regionName }}
                 </li>
               </ul>
             </dd>

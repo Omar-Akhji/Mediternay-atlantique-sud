@@ -363,7 +363,12 @@
       "relatedRoutesEyebrow": "Ähnliche Routen",
       "relatedRoutesHeading": "Weitere private Marokko-Rundreisen",
       "moreEscapesEyebrow": "Weitere Tagesausflüge",
-      "moreEscapesHeading": "Weitere private Ausflüge in Marokko"
+      "moreEscapesHeading": "Weitere private Ausflüge in Marokko",
+      "asideLabel": "Reisedetails",
+      "coverageHeading": "Reisedetails",
+      "includedTitle": "Im Preis enthalten",
+      "excludedTitle": "Nicht im Preis enthalten",
+      "goodToKnowTitle": "Gut zu wissen"
     },
     "notFound": {
       "metaTitle": "Seite nicht gefunden",
@@ -507,6 +512,95 @@
       "suv": "Privater SUV oder Limousine",
       "vclass": "Private Mercedes V-Klasse",
       "minibus": "Privater Reise-Minibus"
+    },
+    "stepperAria": "Schritte des Reiseplaners",
+    "progressAria": "Fortschritt des Reiseplaners",
+    "progressTemplate": "Schritt {step} von 4",
+    "formAria": "Individueller Marokko-Reiseplaner",
+    "summaryAria": "Live-Reisekostenschätzung",
+    "priceAria": "Geschätzter Preis pro Reisendem",
+    "step1Hint": "Wählen Sie alle Regionen, die Sie verbinden möchten – vom Mittelmeer bis in die Sahara und an den Südatlantik.",
+    "corridorsLabel": "Regionen",
+    "selectedOfTemplate": "{selected} von {total} ausgewählt",
+    "arrivalCityLabel": "Ankunftsstadt",
+    "step2Hint": "Passen Sie Reisedauer und Gruppengröße an, um Ihren Richtpreis in EUR zu berechnen.",
+    "tripLengthLabel": "Reisedauer",
+    "decreaseDaysAria": "Reisedauer um 1 Tag verkürzen",
+    "increaseDaysAria": "Reisedauer um 1 Tag verlängern",
+    "tripLengthAria": "Reisedauer in Tagen",
+    "minDaysLabel": "3 Tage",
+    "maxDaysLabel": "16 Tage",
+    "travelersLabel": "Reisende",
+    "decreaseTravelersAria": "Reisende verringern",
+    "increaseTravelersAria": "Reisende erhöhen",
+    "travelersAria": "Anzahl der Reisenden",
+    "privateVehicleNote": "100 % privates Fahrzeug, nie geteilt",
+    "datesLabel": "Bevorzugte Reisedaten",
+    "optionalTag": "(optional)",
+    "datesHint": "Die Datumsauswahl passt Ihre Reisedauer automatisch an.",
+    "step3Hint": "Wählen Sie Ihren Riad-Standard und Ihre Schwerpunkte unterwegs.",
+    "prioritiesLabel": "Schwerpunkte & Interessen",
+    "selectedCountTemplate": "{count} ausgewählt",
+    "step4Hint": "Unsere Planer in Marrakesch und Tanger antworten innerhalb von 12 Stunden per E-Mail.",
+    "fullNameLabel": "Vollständiger Name",
+    "fullNamePlaceholder": "Hannah Weber",
+    "emailLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "hannah@beispiel.de",
+    "phonePlaceholder": "+49 170 1234567",
+    "notesLabel": "Hinweise oder Anlass",
+    "notesPlaceholder": "Flitterwochen, Alter der Kinder, Ernährung, Surfbretter oder Wunsch-Riads",
+    "keepOneRegionHint": "Bitte mindestens eine Region ausgewählt lassen.",
+    "keepOnePriorityHint": "Bitte mindestens einen Schwerpunkt ausgewählt lassen.",
+    "readyTitle": "Ihr Routenentwurf ist versandbereit",
+    "readyDescTemplate": "Erstellt für {name}: {days} für {travelers} durch {regions}. Öffnen Sie den Entwurf im E-Mail-Programm für ein schriftliches Angebot binnen 12 Stunden oder kopieren Sie den Text.",
+    "estPerTravelerUnit": "ca. / Person",
+    "estGroupTotalPrefix": "Ca. Gesamtpreis",
+    "estForTemplate": "für {travelers}",
+    "summaryNote": "Schriftliches EUR-Angebot per E-Mail · Privates Fahrzeug & Fahrer",
+    "durationLabel": "Dauer",
+    "vehicleLabel": "Fahrzeug",
+    "gatewayLabel": "Ankunft",
+    "datesSummaryLabel": "Daten",
+    "stayTierLabel": "Unterkunft",
+    "corridorsCountTemplate": "Regionen ({count})",
+    "regions": {
+      "mediterranean": { "name": "Mittelmeer-Norden", "stops": "Tanger, Tétouan, Al Hoceïma" },
+      "rif": { "name": "Chefchaouen & Rif", "stops": "Blaue Medina, Bergpässe" },
+      "imperial": { "name": "Königsstädte", "stops": "Fès, Meknès, Rabat" },
+      "marrakech": {
+        "name": "Marrakesch & Hoher Atlas",
+        "stops": "Rote Stadt, Ourika, Aït Ben Haddou"
+      },
+      "sahara": { "name": "Sahara-Wüste", "stops": "Erg Chebbi, Erg Chigaga" },
+      "atlantic": { "name": "Atlantik-Süden", "stops": "Essaouira, Taghazout, Legzira, Dakhla" }
+    },
+    "stayTiers": {
+      "boutique": {
+        "title": "Boutique-Riads (4 Sterne)",
+        "description": "4-Sterne-Riads mit Innenhof, Kasbah-Lodges und privates Wüstencamp mit eigenem Bad.",
+        "rateNote": "Ab 195 € / Tag Basis"
+      },
+      "luxury": {
+        "title": "Signature-Luxus (5 Sterne)",
+        "description": "Relais & Châteaux-Paläste, Pool-Villen, Wüstensuiten und persönlicher Concierge.",
+        "rateNote": "Ab 310 € / Tag Basis"
+      }
+    },
+    "interests": {
+      "riads": "Boutique-Riads & Architektur",
+      "sahara": "Sahara-Camp & 4x4-Durchquerung",
+      "atlantic": "Atlantikküste, Surfen & Lagunen",
+      "historians": "Lizensierte Historiker & Medinas",
+      "culinary": "Marokkanische Küche & Kochkurse",
+      "atlas": "Wanderungen im Hohen Atlas"
+    },
+    "arrivals": {
+      "marrakech": "Marrakesch (RAK)",
+      "casablanca": "Casablanca (CMN)",
+      "tangier": "Tanger (TNG / Fähre Spanien)",
+      "fes": "Fès (FEZ)",
+      "agadir": "Agadir / Essaouira (AGA / ESU)",
+      "flexible": "Flexibel (Besten Flughafen empfehlen)"
     }
   },
   "faqPage": {

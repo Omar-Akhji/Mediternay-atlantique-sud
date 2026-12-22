@@ -8,7 +8,7 @@ import { initNavIndicators } from "@/scripts/nav-indicator.ts";
 import { initParallax } from "@/scripts/parallax.ts";
 import { initScrollAnimations } from "@/scripts/scroll-animate.ts";
 import { createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
-import { initScrollProgress } from "@/scripts/scroll-progress.ts";
+import { initScrollProgress, teardownScrollProgress } from "@/scripts/scroll-progress.ts";
 import {
   getSlotPose,
   getSnakeLag,
@@ -146,6 +146,7 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
     }).not.toThrow();
     expect(() => {
       initScrollProgress();
+      teardownScrollProgress();
     }).not.toThrow();
     expect(() => {
       initFooterStack();
@@ -168,7 +169,8 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
       step: () => false,
     });
     expect(() => {
-      noopLoop();
+      noopLoop.init();
+      noopLoop.teardown();
     }).not.toThrow();
   });
 

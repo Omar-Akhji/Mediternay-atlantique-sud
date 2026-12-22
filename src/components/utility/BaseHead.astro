@@ -94,9 +94,6 @@ const buildSchemaPayload = (): Record<string, unknown> | null => {
     const needsPageNode =
       schemaType !== "WebPage" && nodes.every((item) => item["@type"] !== schemaType);
     const graph = needsPageNode ? [defaultNode, ...nodes] : nodes;
-    if (graph.length === 0) {
-      return null;
-    }
     if (graph.length === 1) {
       return { "@context": "https://schema.org", ...graph[0] };
     }
@@ -160,7 +157,7 @@ const speculationRules = JSON.stringify({
   name="robots"
 />
 {!isNoindex &&
-  alternates?.map((alt) => <link href={alt.href} hreflang={alt.hreflang} rel="alternate" />)}
+  alternates.map((alt) => <link href={alt.href} hreflang={alt.hreflang} rel="alternate" />)}
 
 <meta content={ogLocale} property="og:locale" />
 {ogAlternateLocales.map((altLocale) => <meta content={altLocale} property="og:locale:alternate" />)}

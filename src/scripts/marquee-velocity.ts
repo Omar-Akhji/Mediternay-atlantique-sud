@@ -72,8 +72,42 @@ function stepSingleMarquee(
   return needsMore;
 }
 
-/** Initialize scroll-velocity playback boost on `[data-testimonials-marquee]`. */
-export const initMarqueeVelocity = createScrollLoop({
+function bindMarqueePauseToggle(
+  root: HTMLElement,
+  signal: AbortSignal,
+  schedule: () => void,
+): void {
+  const toggle = root.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
+  const label = root.querySelector<HTMLElement>("[data-marquee-toggle-label]");
+  if (!toggle || !label) {
+    return;
+  }
+
+  toggle.addEventListener(
+    "click",
+    () => {
+      const nextPaused = root.dataset["paused"] !== "true";
+      root.dataset["paused"] = String(nextPaused);
+      toggle.setAttribute("aria-pressed", String(nextPaused));
+      toggle.setAttribute(
+        "aria-label",
+        nextPaused
+          ? (toggle.dataset["resumeAria"] ?? "Resume guest reviews marquee")
+          : (toggle.dataset["pauseAria"] ?? "Pause guest reviews marquee"),
+      );
+      label.textContent = nextPaused
+        ? (toggle.dataset["resumeLabel"] ?? "Resume")
+        : (toggle.dataset["pauseLabel"] ?? "Pause");
+      if (!nextPaused) {
+        schedule();
+      }
+    },
+    { signal },
+  );
+}
+
+/** Scroll-velocity playback boost and pause toggle controller on `[data-testimonials-marquee]`. */
+export const marqueeVelocityLoop = createScrollLoop({
   collect(observe, signal, schedule) {
     states.length = 0;
     lastScrollY = globalThis.scrollY || document.documentElement.scrollTop || 0;
@@ -89,6 +123,7 @@ export const initMarqueeVelocity = createScrollLoop({
       observe(root, (visible) => {
         state.visible = visible;
       });
+      bindMarqueePauseToggle(root, signal, schedule);
       for (const row of root.querySelectorAll<HTMLElement>(".testimonials-marquee_row")) {
         row.addEventListener("pointerleave", schedule, { signal });
       }
@@ -137,3 +172,5 @@ export const initMarqueeVelocity = createScrollLoop({
     return needsMore;
   },
 });
+
+export const initMarqueeVelocity = marqueeVelocityLoop.init;

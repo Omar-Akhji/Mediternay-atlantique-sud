@@ -359,12 +359,15 @@ export default defineConfig(
   },
   {
     files: [
+      "src/components/content/GatewayCard.astro",
+      "src/components/content/GoldenSpiralShowcase.astro",
       "src/components/content/MoroccoRouteMap.astro",
       "src/components/content/TestimonialsMarquee.astro",
       "src/components/form/Form.astro",
       "src/components/form/Range.astro",
       "src/components/global/Footer.astro",
       "src/components/global/Nav.astro",
+      "src/components/global/ScrollProgressBar.astro",
       "src/components/interactive/Accordion.astro",
       "src/components/interactive/Dropdown.astro",
       "src/components/interactive/Marquee.astro",

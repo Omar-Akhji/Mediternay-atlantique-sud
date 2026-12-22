@@ -3,6 +3,8 @@
   "regionKey": "Mediterranean North",
   "tagline": "Tangier, Tetouan, and Morocco's Mediterranean coast",
   "summary": "From Tangier and Cap Spartel, the coast passes Tetouan's UNESCO-listed medina, the hotels of Tamuda Bay, and the coves of Al Hoceima National Park. The region combines Spanish-Moorish architecture with warm water for swimming.",
+  "metaDescription": "Morocco Mediterranean North guide from Tangier and Cap Spartel to Tetouan's UNESCO medina, Tamuda Bay, and Al Hoceima coves with best travel months.",
+  "primaryGateway": { "label": "Private tours from Tangier", "slug": "tangier" },
   "bestSeason": "May to October",
   "idealDuration": "3 to 5 days",
   "nearestAirports": "Tangier Ibn Battouta (TNG), Tetouan (TTU), Al Hoceima (AHU) & Tangier Ville Ferry",

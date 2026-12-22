@@ -1,9 +1,10 @@
 import { clamp } from "@/utils/math.ts";
 
-import { bindPageLifecycle, isReducedMotionPreferred } from "./scroll-loop.ts";
+import { isReducedMotionPreferred } from "./scroll-loop.ts";
 
 let progressRafId = 0;
 let progressController: AbortController | null = null;
+let cachedBar: HTMLElement | null = null;
 
 function supportsScrollTimeline(): boolean {
   return typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()");
@@ -11,7 +12,7 @@ function supportsScrollTimeline(): boolean {
 
 function updateProgress(): void {
   progressRafId = 0;
-  const bar = document.querySelector<HTMLElement>("#scroll-progress-bar");
+  const bar = cachedBar;
   if (!bar) {
     return;
   }
@@ -20,7 +21,6 @@ function updateProgress(): void {
   const totalHeight = doc.scrollHeight - globalThis.innerHeight;
 
   if (totalHeight <= 0) {
-    bar.style.transformOrigin = "top center";
     bar.style.transform = "scaleY(0)";
     bar.style.opacity = "0";
     return;
@@ -29,7 +29,6 @@ function updateProgress(): void {
   const scrollY = globalThis.scrollY || doc.scrollTop || 0;
   const progress = clamp(scrollY / totalHeight, 0, 1);
 
-  bar.style.transformOrigin = "top center";
   bar.style.transform = `scaleY(${progress})`;
   bar.style.opacity = progress > 0.001 ? "1" : "0";
 }
@@ -105,13 +104,14 @@ function bindTrackScrubbing(track: HTMLElement, signal: AbortSignal): void {
   );
 }
 
-function teardownScrollProgress(): void {
+export function teardownScrollProgress(): void {
   if (progressRafId !== 0) {
     globalThis.cancelAnimationFrame(progressRafId);
     progressRafId = 0;
   }
   progressController?.abort();
   progressController = null;
+  cachedBar = null;
 }
 
 export function initScrollProgress(): void {
@@ -119,21 +119,28 @@ export function initScrollProgress(): void {
     return;
   }
   teardownScrollProgress();
+
+  const track = document.querySelector<HTMLElement>("#scroll-progress-track");
+  const bar = document.querySelector<HTMLElement>("#scroll-progress-bar");
+  const needsJsProgress = bar !== null && !supportsScrollTimeline();
+  if (!track && !needsJsProgress) {
+    return;
+  }
+
   progressController = new AbortController();
   const { signal } = progressController;
 
-  const track = document.querySelector<HTMLElement>("#scroll-progress-track");
   if (track) {
     bindTrackScrubbing(track, signal);
   }
 
-  if (supportsScrollTimeline()) {
+  if (!needsJsProgress) {
     return;
   }
 
+  cachedBar = bar;
+  bar.style.transformOrigin = "top center";
   updateProgress();
   globalThis.addEventListener("scroll", onScroll, { passive: true, signal });
   globalThis.addEventListener("resize", onScroll, { passive: true, signal });
 }
-
-bindPageLifecycle({ init: initScrollProgress, teardown: teardownScrollProgress });

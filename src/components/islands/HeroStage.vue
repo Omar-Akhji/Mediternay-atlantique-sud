@@ -44,13 +44,12 @@ let bookingLoadAttempts = 0;
 
 const BookingModal = defineAsyncComponent({
   loader: () => import("./BookingModal.vue"),
-  onError(error, retry, fail) {
+  onError(_error, retry, fail) {
     bookingLoadAttempts += 1;
     if (bookingLoadAttempts <= 1) {
       retry();
       return;
     }
-    console.error("Failed to load booking modal:", error);
     bookingLoadFailed.value = true;
     bookingOpen.value = false;
     hasOpenedBooking.value = false;
@@ -80,7 +79,7 @@ const localizedSlides = computed(() => {
   });
 });
 
-let autoplayTimer: ReturnType<typeof setInterval> | null = null;
+let autoplayTimer: ReturnType<typeof globalThis.setInterval> | null = null;
 let motionQuery: MediaQueryList | null = null;
 
 const activeSlide = computed(() => {
@@ -101,7 +100,7 @@ function toggleAutoplay() {
 
 function stopAutoplay() {
   if (autoplayTimer !== null) {
-    clearInterval(autoplayTimer);
+    globalThis.clearInterval(autoplayTimer);
     autoplayTimer = null;
   }
 }
@@ -115,7 +114,7 @@ function restartAutoplay() {
   if (!shouldAutoplay.value) {
     return;
   }
-  autoplayTimer = setInterval(advanceSlide, AUTOPLAY_INTERVAL_MS);
+  autoplayTimer = globalThis.setInterval(advanceSlide, AUTOPLAY_INTERVAL_MS);
 }
 
 function selectSlide(index: number) {

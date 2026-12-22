@@ -24,8 +24,8 @@ function setFooterVars(
   el.style.setProperty("--_card-enter", vars.cardEnter.toFixed(4));
 }
 
-/** Initialize the sticky curtain stack animation on `[data-footer-stack]`. */
-export const initFooterStack = createScrollLoop({
+/** Sticky curtain stack controller on `[data-footer-stack]`. */
+export const footerStackLoop = createScrollLoop({
   collect(observe) {
     states.length = 0;
     for (const el of document.querySelectorAll<HTMLElement>("[data-footer-stack]")) {
@@ -97,3 +97,5 @@ export const initFooterStack = createScrollLoop({
     return needsMore;
   },
 });
+
+export const initFooterStack = footerStackLoop.init;
