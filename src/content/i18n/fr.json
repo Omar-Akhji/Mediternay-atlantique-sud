@@ -133,7 +133,8 @@
         "description": "Franchissez les cols du Haut Atlas en 4x4 privé, dînez en bivouac berbère avec salle de bain privée et observez le lever du soleil sur les dunes.",
         "destination": "Désert du Sahara, Merzouga",
         "alt": "Coucher de soleil sur les dunes d’Erg Chebbi avec caravane et bivouac dans le désert",
-        "ctaLabel": "Créer mon parcours Sahara"
+        "ctaLabel": "Créer mon parcours Sahara",
+        "id": "sahara-erg-chebbi"
       },
       {
         "eyebrow": "Nord méditerranéen",
@@ -143,7 +144,8 @@
         "description": "Suivez la côte méditerranéenne du détroit de Gibraltar aux criques calmes du Rif, entre médinas andalouses et villes balnéaires.",
         "destination": "Nord méditerranéen, Tanger",
         "alt": "Crique turquoise de Méditerranée et falaises calcaires sur la côte nord du Maroc",
-        "ctaLabel": "Découvrir la côte Nord"
+        "ctaLabel": "Découvrir la côte Nord",
+        "id": "mediterranean-north"
       },
       {
         "eyebrow": "Villes impériales",
@@ -153,7 +155,8 @@
         "description": "Séjournez dans des riads restaurés en cèdre et zellige, parcourez les médinas avec des guides historiens agréés et goûtez la cuisine marocaine de saison.",
         "destination": "Marrakech et Haut Atlas",
         "alt": "Terrasse ensoleillée d’un riad de Marrakech face aux toits ocre et au Haut Atlas",
-        "ctaLabel": "Explorer les villes impériales"
+        "ctaLabel": "Explorer les villes impériales",
+        "id": "imperial-marrakech"
       },
       {
         "eyebrow": "Sud atlantique",
@@ -163,9 +166,12 @@
         "description": "Descendez vers le sud par les remparts d’Essaouira, les spots de surf de Taghazout, les arches de grès rouge de Legzira et la lagune de Dakhla.",
         "destination": "Sud atlantique, Legzira et Dakhla",
         "alt": "Arche naturelle de grès rouge sur la plage de Legzira au sud atlantique du Maroc",
-        "ctaLabel": "Explorer le Sud atlantique"
+        "ctaLabel": "Explorer le Sud atlantique",
+        "id": "atlantic-south"
       }
-    ]
+    ],
+    "bookingLoadError": "Impossible d’ouvrir la fenêtre de demande.",
+    "bookingLoadFallbackLink": "Aller à la page contact"
   },
   "home": {
     "metaTitle": "Circuits Privés au Maroc & Sahara",
@@ -392,7 +398,8 @@
     "submitLabel": "Préparer ma demande privée",
     "travelersCount": { "one": "{count} voyageur", "other": "{count} voyageurs" },
     "travelersLabel": "Nombre de voyageurs",
-    "tripLegend": "Détails du voyage"
+    "tripLegend": "Détails du voyage",
+    "copyFailed": "Copie indisponible dans ce navigateur. Utilisez Ouvrir dans votre messagerie."
   },
   "bookingAside": {
     "heading": "Retrouvez-nous sur TripAdvisor",
@@ -492,7 +499,8 @@
     "errName": "Indiquez votre nom complet avant de préparer votre proposition.",
     "errEmail": "Indiquez une adresse e-mail valide pour recevoir votre devis.",
     "daysCount": { "one": "{count} jour", "other": "{count} jours" },
-    "travelersCount": { "one": "{count} voyageur", "other": "{count} voyageurs" }
+    "travelersCount": { "one": "{count} voyageur", "other": "{count} voyageurs" },
+    "copyFailed": "Copie indisponible dans ce navigateur. Utilisez Ouvrir dans votre messagerie."
   },
   "faqPage": {
     "breadcrumb": "FAQ",
@@ -504,7 +512,63 @@
     "nextHeading": "Vous hésitez entre deux itinéraires ?",
     "nextLead": "Indiquez votre ville d'arrivée, vos dates et la taille de votre groupe pour recevoir un devis écrit en euros.",
     "ctaContact": "Contacter notre bureau",
-    "ctaTours": "Voir nos 9 circuits"
+    "ctaTours": "Voir nos 9 circuits",
+    "categories": [
+      {
+        "id": "booking",
+        "title": "Réservation, tarifs et personnalisation",
+        "items": [
+          {
+            "question": "Tous les circuits Mediterany Atlantic Sud sont-ils privés et modulables ?",
+            "answer": "Oui. Chaque itinéraire publié sert de base de travail et s’adapte à votre ville d’arrivée, votre rythme quotidien, votre catégorie de riads (4 étoiles de charme ou 5 étoiles), vos besoins alimentaires et vos étapes côtières ou désertiques."
+          },
+          {
+            "question": "Pourquoi les prix sont-ils affichés en euros (EUR) ?",
+            "answer": "L’euro est la devise de référence pour l’hôtellerie et le transport touristique agréé au Maroc. Chaque réservation est confirmée par un devis écrit détaillant le transport, les guides, les riads et la taxe de séjour."
+          },
+          {
+            "question": "Quelles sont vos conditions d’acompte et d’annulation ?",
+            "answer": "Un acompte de 25 % permet de bloquer les riads, les bivouacs et le transport agréé ; le solde est dû 30 jours avant l’arrivée. Toute annulation effectuée au moins 30 jours avant le départ est remboursée intégralement hors frais bancaires. Consultez nos CGV pour le barème complet."
+          }
+        ]
+      },
+      {
+        "id": "logistics",
+        "title": "Sécurité, transport et meilleure saison",
+        "items": [
+          {
+            "question": "Quelle est la meilleure saison pour visiter les côtes et le Sahara ?",
+            "answer": "Le printemps (mars à mai) et l’automne (septembre à novembre) offrent des températures agréables dans les villes impériales, le Haut Atlas et le Sahara. L’été convient à la côte méditerranéenne (Tanger, Tamuda Bay, Al Hoceima) et à l’Atlantique venté (Essaouira, Taghazout, Dakhla), tandis que l’hiver reste ensoleillé à Marrakech et dans le Sud."
+          },
+          {
+            "question": "Vos véhicules et guides disposent-ils des licences officielles au Maroc ?",
+            "answer": "Oui. Conformément à la loi marocaine n° 11-16, nos trajets s’effectuent en véhicules de transport touristique agréés avec assurance passagers complète, et les visites de médinas sont encadrées par des Guides Touristiques Nationaux certifiés."
+          },
+          {
+            "question": "Le Maroc est-il sûr pour les voyageurs solos, les couples et les familles ?",
+            "answer": "Le Maroc accueille toute l’année les voyageurs solos, les couples et les familles. Un chauffeur privé local, des riads sélectionnés, des devis écrits en euros et une assistance WhatsApp 24 h/24 facilitent chaque étape."
+          }
+        ]
+      },
+      {
+        "id": "practical",
+        "title": "Visas, espèces, bagages et culture",
+        "items": [
+          {
+            "question": "Faut-il un visa pour voyager au Maroc ?",
+            "answer": "Les ressortissants de l’UE, du Royaume-Uni, des États-Unis, du Canada, d’Australie, du Japon et de nombreux autres pays bénéficient d’un séjour touristique sans visa jusqu’à 90 jours avec un passeport valide au moins 6 mois. Les autres nationalités peuvent vérifier leur éligibilité sur le portail officiel acces-maroc.ma."
+          },
+          {
+            "question": "Comment fonctionnent les paiements, distributeurs et pourboires au Maroc ?",
+            "answer": "Le dirham marocain (MAD) est une devise non convertible, idéale à retirer aux distributeurs bancaires à l’aéroport ou en centre-ville. Les cartes sont acceptées dans les hôtels et restaurants, tandis que de petites coupures (20 à 100 MAD) restent utiles pour les souks, cafés et pourboires."
+          },
+          {
+            "question": "Que faut-il emporter pour un itinéraire entre côtes et Sahara ?",
+            "answer": "Prévoyez des vêtements légers en fibres naturelles pour la journée, une couche chaude coupe-vent pour les nuits au Sahara et les soirées à Essaouira, des chaussures fermées confortables pour les médinas pavées, une tenue couvrant épaules et genoux dans les quartiers historiques, ainsi qu’une protection solaire."
+          }
+        ]
+      }
+    ]
   },
   "aboutPage": {
     "breadcrumb": "À propos",
@@ -553,7 +617,27 @@
     },
     "ctaTours": "Voir les circuits privés",
     "ctaContact": "Composer un itinéraire",
-    "ctaFaq": "Lire la FAQ Maroc"
+    "ctaFaq": "Lire la FAQ Maroc",
+    "reviewStandards": [
+      {
+        "id": "verified-only",
+        "label": "Politique d’avis",
+        "title": "Nous publions uniquement des avis vérifiés",
+        "detail": "Nous publions un avis uniquement après la fin d’un itinéraire privé et avec l’accord écrit du voyageur. Nous n’utilisons ni citations anonymes ni témoignages génériques."
+      },
+      {
+        "id": "direct-references",
+        "label": "Références clients",
+        "title": "Demandez des références d’anciens voyageurs",
+        "detail": "Pour un circuit de plusieurs semaines ou un voyage en famille, demandez à notre bureau de Marrakech ou de Tanger des références récentes et des exemples d’itinéraires jour par jour."
+      },
+      {
+        "id": "clear-pricing",
+        "label": "Devis écrits",
+        "title": "Chaque poste est détaillé dans le devis",
+        "detail": "Nos devis écrits détaillent le transport, les guides officiels, les riads, les bivouacs du désert et la taxe de séjour. Aucun arrêt shopping imposé sur nos circuits."
+      }
+    ]
   },
   "transfersForm": {
     "cardEyebrow": "Sans frais cachés",
@@ -576,5 +660,48 @@
     "phoneLabel": "WhatsApp / Téléphone",
     "quoteIntro": "Indiquez votre numéro de vol ou ferry ainsi que vos bagages. Nous confirmons le tarif fixe et les coordonnées WhatsApp du chauffeur avant votre arrivée.",
     "submitLabel": "Préparer la demande de transfert"
+  },
+  "desertComparison": {
+    "eyebrow": "Comparatif déserts du Maroc",
+    "heading": "Erg Chebbi (Merzouga), Erg Chigaga ou Agafay : quel désert marocain choisir ?",
+    "lead": "Depuis Marrakech, trois zones désertiques très différentes sont accessibles. L'Erg Chebbi offre des dunes orangées de 150 m en bord de route goudronnée (3 à 4 jours), l'Erg Chigaga demande un 4x4 sur 60 km de piste pour des horizons sauvages (3 jours), et Agafay est un désert de pierre à 40 km idéal pour une soirée de 6 heures sans dunes de sable.",
+    "caption": "Comparaison des trois principaux déserts du Maroc au départ de Marrakech",
+    "headers": [
+      "Désert",
+      "Distance & Trajet",
+      "Relief & Dunes",
+      "Véhicule",
+      "Durée idéale",
+      "À partir de"
+    ],
+    "rows": [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8 h 30 à 9 h (en 2 étapes)",
+        "Grandes dunes dorées du Sahara jusqu'à 150 m",
+        "Route goudronnée : 4x4 ou van Mercedes",
+        "3 à 4 jours (ou 3 jours vers Fès)",
+        "Dès 295 € / pers."
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km route + 60 km de piste",
+        "Dunes sauvages sur 40 km jusqu'à 300 m, très isolé",
+        "4x4 Toyota Land Cruiser obligatoire",
+        "3 jours via Zagora et le lac Iriqui",
+        "Dès 340 € / pers."
+      ],
+      [
+        "Désert d'Agafay",
+        "40 km au sud-ouest · 45 min",
+        "Collines pierreuses sans dunes, vue Haut Atlas",
+        "Tout véhicule climatisé privé",
+        "Soirée de 6 h (dromadaire + dîner)",
+        "Dès 55 € / pers."
+      ]
+    ],
+    "ctaMerzouga": "Circuit Merzouga 3 jours",
+    "ctaChigaga": "Expédition 4x4 Chigaga",
+    "ctaAgafay": "Soirée désert d'Agafay"
   }
 }

@@ -1,10 +1,10 @@
 export interface ConsentRecord {
-  analytics: boolean;
-  essential: true;
-  expiresAt: number;
-  preferences: boolean;
-  updatedAt: string;
-  version: number;
+  readonly analytics: boolean;
+  readonly essential: true;
+  readonly expiresAt: number;
+  readonly preferences: boolean;
+  readonly updatedAt: string;
+  readonly version: number;
 }
 
 export interface WriteConsentResult {
@@ -12,11 +12,21 @@ export interface WriteConsentResult {
   readonly record: ConsentRecord;
 }
 
+export const CONSENT_CHANGE_EVENT = "mas:consent-change";
+
 const STORAGE_KEY = "mas_cookie_consent";
 const CONSENT_TTL_DAYS = 180;
 const SECONDS_PER_DAY = 86_400;
 const MS_PER_SECOND = 1000;
 const MAX_AGE_MS = CONSENT_TTL_DAYS * SECONDS_PER_DAY * MS_PER_SECOND;
+
+function tryRemoveStoredConsent(): void {
+  try {
+    globalThis.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore cleanup failures in restricted storage contexts.
+  }
+}
 
 export function isConsentRecord(value: unknown): value is ConsentRecord {
   if (typeof value !== "object" || value === null) {
@@ -35,6 +45,20 @@ export function isConsentRecord(value: unknown): value is ConsentRecord {
     typeof value.updatedAt === "string" &&
     "expiresAt" in value &&
     typeof value.expiresAt === "number"
+  );
+}
+
+export function onConsentChange(
+  listener: (record: ConsentRecord | null) => void,
+  signal: AbortSignal,
+): void {
+  globalThis.addEventListener(
+    CONSENT_CHANGE_EVENT,
+    (event: Event) => {
+      const detail = event instanceof CustomEvent ? (event.detail as unknown) : null;
+      listener(isConsentRecord(detail) ? detail : null);
+    },
+    { signal },
   );
 }
 
@@ -62,16 +86,13 @@ export function readConsent(now = Date.now()): ConsentRecord | null {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!isConsentRecord(parsed) || now > parsed.expiresAt) {
+      tryRemoveStoredConsent();
       return null;
     }
     return parsed;
   } catch (error) {
     if (error instanceof SyntaxError) {
-      try {
-        globalThis.localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore cleanup failures in restricted storage contexts.
-      }
+      tryRemoveStoredConsent();
     }
     return null;
   }

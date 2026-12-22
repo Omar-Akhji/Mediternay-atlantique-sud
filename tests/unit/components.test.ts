@@ -10,6 +10,7 @@ import heroMarrakech from "@/assets/images/hero-marrakech-atlas.webp";
 import BlogAtlasGrid from "@/components/content/BlogAtlasGrid.astro";
 import BookingSection from "@/components/content/BookingSection.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
+import DesertComparisonSection from "@/components/content/DesertComparisonSection.astro";
 import GoldenSpiralShowcase from "@/components/content/GoldenSpiralShowcase.astro";
 import Footer from "@/components/global/Footer.astro";
 import Nav from "@/components/global/Nav.astro";
@@ -151,9 +152,7 @@ describe("Astro Container API component rendering", () => {
     expect(enHtml).toContain("data-footer-stack");
     expect(enHtml.match(/<footer\b/gu)?.length).toBe(1);
     expect(enHtml).toContain("Plan your private Morocco route with our local desk");
-    expect(enHtml).toContain("footer_pre");
-    expect(enHtml).toContain("footer_card");
-    expect(enHtml).toContain("footer_under");
+    expect(enHtml).toContain("Mediterranean North to Atlantic South");
 
     const frHtml = await container.renderToString(Footer, { props: { locale: "fr" } });
     expect(frHtml).toContain("Planifiez votre itinéraire privé au Maroc avec notre équipe locale");
@@ -161,13 +160,12 @@ describe("Astro Container API component rendering", () => {
     const noPreHtml = await container.renderToString(Footer, {
       props: { locale: "en", showPreFooter: false },
     });
-    expect(noPreHtml).not.toContain("footer_pre");
-    expect(noPreHtml).toContain("footer_card");
+    expect(noPreHtml).not.toContain("Plan your private Morocco route with our local desk");
+    expect(noPreHtml).toContain("<footer");
 
     const hiddenHtml = await container.renderToString(Footer, { props: { render: false } });
     expect(hiddenHtml).not.toContain("<footer");
-    expect(hiddenHtml).not.toContain("footer_pre");
-    expect(hiddenHtml).not.toContain("footer_card");
+    expect(hiddenHtml).not.toContain("Plan your private Morocco route with our local desk");
   });
 
   it("renders GoldenSpiralShowcase with original card shapes and 6 serpentine stack cards", async () => {
@@ -220,13 +218,13 @@ describe("Astro Container API component rendering", () => {
     expect(hiddenHtml).not.toContain("data-snake-card");
   });
 
-  it("renders Nav hero variant with /blog link and ChecklistCard in items mode", async () => {
+  it("renders Nav hero variant with /blog link, ChecklistCard in items mode, and localized DesertComparisonSection", async () => {
     const container = await AstroContainer.create();
 
     const heroNavHtml = await container.renderToString(Nav, {
       props: { locale: "en", variant: "hero" },
     });
-    expect(heroNavHtml).toContain("travel-hero_header");
+    expect(heroNavHtml).toContain("<header");
     expect(heroNavHtml).toContain('href="/blog"');
     expect(heroNavHtml).toContain('href="/tours"');
 
@@ -235,5 +233,11 @@ describe("Astro Container API component rendering", () => {
     });
     expect(itemsHtml).toContain("<ol");
     expect(itemsHtml).toContain("Private 4x4");
+
+    const desertFrHtml = await container.renderToString(DesertComparisonSection, {
+      props: { locale: "fr" },
+    });
+    expect(desertFrHtml).toContain("Comparatif déserts du Maroc");
+    expect(desertFrHtml).toContain('href="/fr/tours/sahara-erg-chebbi-3-days-marrakech"');
   });
 });

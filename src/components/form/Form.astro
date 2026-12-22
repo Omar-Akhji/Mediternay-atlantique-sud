@@ -82,9 +82,17 @@ const content = await slotContent(Astro.slots);
       </div>
       <span aria-live="polite" class="form_copy-status text-style-small" hidden role="status" />
     </div>
-    <p class="form_note form_note-failed text-style-main" role="alert" tabindex="-1">
-      {resolvedError}
-    </p>
+    <div class="form_note form_note-failed text-style-main" role="alert" tabindex="-1">
+      <p>{resolvedError}</p>
+      <div class="form_note-actions">
+        <a
+          class="form_action-link is-primary form_failed-mailto"
+          href={`mailto:${BUSINESS_INFO.email}`}
+        >
+          {ui.openEmail}
+        </a>
+      </div>
+    </div>
     <noscript>
       <div class="form_noscript text-style-small">
         <a href={`mailto:${BUSINESS_INFO.email}`}>{ui.openEmail}</a>
@@ -94,6 +102,15 @@ const content = await slotContent(Astro.slots);
 )}
 
 <script>
+import { buildMailtoHref, copyText } from "@/utils/inquiry.ts";
+
+function buildBriefFromForm(fields: HTMLFormElement): string {
+  return [...new FormData(fields)]
+    .filter(([, val]) => String(val).trim().length > 0)
+    .map(([key, val]) => `${key}: ${String(val)}`)
+    .join("\n");
+}
+
 for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   const fields = form.querySelector<HTMLFormElement>(".form_fields");
   if (!fields) {
@@ -105,6 +122,7 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   );
   const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
   const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
+  const failedMailtoLink = form.querySelector<HTMLAnchorElement>(".form_failed-mailto");
   const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
   const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
   const copyStatus = form.querySelector<HTMLElement>(".form_copy-status");
@@ -117,18 +135,13 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
     if (!lastBriefText) {
       return;
     }
-    try {
-      await navigator.clipboard.writeText(lastBriefText);
-      if (copyStatus) {
-        copyStatus.hidden = false;
-        copyStatus.textContent = form.dataset["copiedLabel"] ?? "Copied";
-      }
-    } catch {
-      if (copyStatus) {
-        copyStatus.hidden = false;
-        copyStatus.textContent =
-          form.dataset["copyFailedLabel"] ?? "Copy unavailable. Use Open in Email Client instead.";
-      }
+    const ok = await copyText(lastBriefText);
+    if (copyStatus) {
+      copyStatus.hidden = false;
+      copyStatus.textContent = ok
+        ? (form.dataset["copiedLabel"] ?? "Copied")
+        : (form.dataset["copyFailedLabel"] ??
+          "Copy unavailable. Use Open in Email Client instead.");
     }
   });
 
@@ -165,6 +178,10 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
       submit.disabled = true;
     }
 
+    const recipient = form.dataset["fallbackEmail"] ?? "";
+    const brief = buildBriefFromForm(fields);
+    const subject = `Website Inquiry (${fields.name})`;
+
     try {
       if (endpoint) {
         const answer = await fetch(endpoint, {
@@ -178,16 +195,9 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
         }
         fields.reset();
       } else {
-        const entries = [...new FormData(fields)]
-          .filter(([, val]) => String(val).trim().length > 0)
-          .map(([key, val]) => `${key}: ${String(val)}`);
-        lastBriefText = entries.join("\n");
-        const recipient = form.dataset["fallbackEmail"] ?? "";
-        const subject = encodeURIComponent(`Website Inquiry (${fields.name})`);
-        const body = encodeURIComponent(lastBriefText);
-
+        lastBriefText = brief;
         if (mailtoLink) {
-          mailtoLink.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+          mailtoLink.href = buildMailtoHref(recipient, subject, lastBriefText);
           mailtoLink.hidden = false;
         }
         if (copyBtn) {
@@ -203,6 +213,9 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
       statusBox?.focus();
     } catch (error) {
       console.error("Form submission failed:", error);
+      if (failedMailtoLink && recipient) {
+        failedMailtoLink.href = buildMailtoHref(recipient, subject, brief);
+      }
       form.dataset["state"] = "failed";
       isSending = false;
       if (submit) {

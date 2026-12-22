@@ -1,6 +1,6 @@
 import { parsePx } from "@/utils/math.ts";
 
-import { isReducedMotionPreferred } from "./scroll-loop.ts";
+import { bindPageLifecycle, isReducedMotionPreferred } from "./scroll-loop.ts";
 
 const DEFAULT_ROOT_FONT_SIZE = 16;
 const LEAVE_DELAY_MS = 120;
@@ -107,8 +107,10 @@ function handlePointerLeave(ctx: MenuIndicatorContext, event: PointerEvent): voi
   }
   clearLeaveTimer(ctx.state);
   ctx.state.leaveTimer = globalThis.setTimeout(() => {
+    ctx.state.leaveTimer = null;
     ctx.state.hoveredLink = null;
-    moveIndicatorTo(ctx, ctx.state.activeLink, false);
+    const focusedLink = ctx.menu.querySelector<HTMLAnchorElement>("a.nav_link:focus");
+    moveIndicatorTo(ctx, focusedLink ?? ctx.state.activeLink, false);
   }, LEAVE_DELAY_MS);
 }
 
@@ -259,19 +261,8 @@ export function initNavIndicators(): void {
   }
 }
 
-function handleNavPageshow(event: PageTransitionEvent): void {
-  if (event.persisted) {
-    initNavIndicators();
-  }
-}
-
-if (typeof document !== "undefined" && !supportsNativeAnchor()) {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initNavIndicators, { once: true });
-  } else {
-    initNavIndicators();
-  }
-
-  globalThis.addEventListener("pagehide", teardownNavIndicators);
-  globalThis.addEventListener("pageshow", handleNavPageshow);
-}
+bindPageLifecycle({
+  guard: () => !supportsNativeAnchor(),
+  init: initNavIndicators,
+  teardown: teardownNavIndicators,
+});

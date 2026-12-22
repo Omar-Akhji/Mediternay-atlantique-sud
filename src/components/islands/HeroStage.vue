@@ -58,23 +58,27 @@ const BookingModal = defineAsyncComponent({
   },
 });
 
-const localizedSlides = computed(() =>
-  HERO_SLIDES.map((slide, idx) => {
-    const tr = props.heroCopy.slides[idx];
+const localizedSlides = computed(() => {
+  const translationsById = new Map(props.heroCopy.slides.map((item) => [item.id, item]));
+  return HERO_SLIDES.map((slide, idx) => {
+    const tr = translationsById.get(slide.id) ?? props.heroCopy.slides[idx];
+    if (!tr) {
+      throw new Error(`Missing hero slide translation for "${slide.id}".`);
+    }
     return {
       ...slide,
-      alt: tr?.alt ?? slide.alt,
-      ctaLabel: tr?.ctaLabel ?? slide.ctaLabel,
-      description: tr?.description ?? slide.description,
-      destination: tr?.destination ?? slide.destination,
-      eyebrow: tr?.eyebrow ?? slide.eyebrow,
+      alt: tr.alt,
+      ctaLabel: tr.ctaLabel,
+      description: tr.description,
+      destination: tr.destination,
+      eyebrow: tr.eyebrow,
       href: localizePath(slide.href, props.locale),
-      subtitle: tr?.subtitle ?? slide.subtitle,
-      titleLeft: tr?.titleLeft ?? slide.titleLeft,
-      titleRight: tr?.titleRight ?? slide.titleRight,
+      subtitle: tr.subtitle,
+      titleLeft: tr.titleLeft,
+      titleRight: tr.titleRight,
     };
-  }),
-);
+  });
+});
 
 let autoplayTimer: ReturnType<typeof setInterval> | null = null;
 let motionQuery: MediaQueryList | null = null;
@@ -315,8 +319,8 @@ onBeforeUnmount(() => {
           <ButtonArrowBadge />
         </button>
         <p v-if="bookingLoadFailed" role="alert" class="travel-hero_desc">
-          Unable to open the booking dialog.
-          <a :href="contactHref">Go to contact page</a>
+          {{ props.heroCopy.bookingLoadError }}
+          <a :href="contactHref">{{ props.heroCopy.bookingLoadFallbackLink }}</a>
         </p>
       </div>
     </div>

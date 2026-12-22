@@ -25,6 +25,46 @@ export function isReducedMotionPreferred(): boolean {
   );
 }
 
+export interface PageLifecycleOptions {
+  readonly guard?: () => boolean;
+  readonly init: () => void;
+  readonly teardown?: () => void;
+}
+
+function isDocumentPrerendering(): boolean {
+  return "prerendering" in document && Reflect.get(document, "prerendering") === true;
+}
+
+/**
+ * Shared client script bootstrap handling Speculation Rules prerendering,
+ * `DOMContentLoaded`, and bfcache `pagehide`/`pageshow` teardown & re-init.
+ */
+export function bindPageLifecycle(options: PageLifecycleOptions): void {
+  if (typeof document === "undefined") {
+    return;
+  }
+  if (options.guard && !options.guard()) {
+    return;
+  }
+
+  if (isDocumentPrerendering()) {
+    document.addEventListener("prerenderingchange", options.init, { once: true });
+  } else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", options.init, { once: true });
+  } else {
+    options.init();
+  }
+
+  if (options.teardown) {
+    globalThis.addEventListener("pagehide", options.teardown);
+  }
+  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
+    if (event.persisted) {
+      options.init();
+    }
+  });
+}
+
 function processIntersectionEntries(
   entries: readonly IntersectionObserverEntry[],
   visibilityHandlers: ReadonlyMap<HTMLElement, (visible: boolean) => void>,
@@ -157,22 +197,7 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
     schedule();
   }
 
-  function handlePageshow(event: PageTransitionEvent): void {
-    if (event.persisted) {
-      init();
-    }
-  }
-
-  if (typeof document !== "undefined") {
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", init, { once: true });
-    } else {
-      init();
-    }
-
-    globalThis.addEventListener("pagehide", teardownAll);
-    globalThis.addEventListener("pageshow", handlePageshow);
-  }
+  bindPageLifecycle({ init, teardown: teardownAll });
 
   return init;
 }

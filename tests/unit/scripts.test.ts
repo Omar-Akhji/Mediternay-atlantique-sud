@@ -81,9 +81,11 @@ describe("cookie-consent record validation and storage reads", () => {
     );
   });
 
-  it("reads valid records and rejects expired or corrupted localStorage entries without mutating", () => {
+  it("reads valid records and cleans up expired or corrupted localStorage entries consistently", () => {
     const store = new Map<string, string>();
-    const removeItem = vi.fn();
+    const removeItem = vi.fn((key: string) => {
+      store.delete(key);
+    });
     vi.stubGlobal("localStorage", {
       getItem: (key: string) => store.get(key) ?? null,
       setItem: (key: string, val: string) => store.set(key, val),
@@ -93,10 +95,11 @@ describe("cookie-consent record validation and storage reads", () => {
     store.set("mas_cookie_consent", JSON.stringify(validRecord));
     expect(readConsent(Date.UTC(2026, 11, 15))).toEqual(validRecord);
     expect(readConsent(Date.UTC(2028, 0, 1))).toBeNull();
-    expect(removeItem).not.toHaveBeenCalled();
+    expect(removeItem).toHaveBeenCalledWith("mas_cookie_consent");
 
     store.set("mas_cookie_consent", "{broken-json");
     expect(readConsent()).toBeNull();
+    expect(removeItem).toHaveBeenCalledTimes(2);
 
     const saved = writeConsent(true, false, Date.UTC(2026, 11, 15));
     expect(saved.persisted).toBe(true);

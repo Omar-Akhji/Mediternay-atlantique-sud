@@ -222,7 +222,7 @@ function ensureLerp() {
 
 function updateScroll() {
   scrollRaf = 0;
-  if (window.innerWidth < 1024) {
+  if (globalThis.innerWidth < 1024) {
     return;
   }
   const el = trackRef.value;
@@ -230,7 +230,7 @@ function updateScroll() {
     return;
   }
   const rect = el.getBoundingClientRect();
-  const scrollable = el.offsetHeight - window.innerHeight;
+  const scrollable = el.offsetHeight - globalThis.innerHeight;
   if (scrollable <= 0) {
     return;
   }
@@ -258,7 +258,7 @@ function selectStage(stageId: number) {
     return;
   }
 
-  if (window.innerWidth < 1024) {
+  if (globalThis.innerWidth < 1024) {
     scrollProgress.value = targetRatio;
     ensureLerp();
     return;
@@ -268,9 +268,9 @@ function selectStage(stageId: number) {
   if (!el) {
     return;
   }
-  const scrollable = el.offsetHeight - window.innerHeight;
-  const top = window.scrollY + el.getBoundingClientRect().top + scrollable * targetRatio;
-  window.scrollTo({ top, behavior: "smooth" });
+  const scrollable = el.offsetHeight - globalThis.innerHeight;
+  const top = globalThis.scrollY + el.getBoundingClientRect().top + scrollable * targetRatio;
+  globalThis.scrollTo({ top, behavior: "smooth" });
 }
 
 function handleMotionChange(event: MediaQueryListEvent) {
@@ -284,8 +284,8 @@ onMounted(() => {
 
   updateScroll();
   smoothProgress.value = scrollProgress.value;
-  window.addEventListener("scroll", onWindowScroll, { passive: true });
-  window.addEventListener("resize", onWindowScroll, { passive: true });
+  globalThis.addEventListener("scroll", onWindowScroll, { passive: true });
+  globalThis.addEventListener("resize", onWindowScroll, { passive: true });
 });
 
 onBeforeUnmount(() => {
@@ -296,8 +296,8 @@ onBeforeUnmount(() => {
     cancelAnimationFrame(scrollRaf);
   }
   motionQuery?.removeEventListener("change", handleMotionChange);
-  window.removeEventListener("scroll", onWindowScroll);
-  window.removeEventListener("resize", onWindowScroll);
+  globalThis.removeEventListener("scroll", onWindowScroll);
+  globalThis.removeEventListener("resize", onWindowScroll);
 });
 </script>
 

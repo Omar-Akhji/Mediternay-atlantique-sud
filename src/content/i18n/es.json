@@ -133,7 +133,8 @@
         "description": "Cruza los puertos del Alto Atlas en 4x4 privado, cena en un campamento bereber con baño privado y contempla el amanecer sobre las dunas.",
         "destination": "Desierto del Sahara, Merzouga",
         "alt": "Atardecer sobre las dunas de Erg Chebbi con caravana de dromedarios y campamento",
-        "ctaLabel": "Planificar ruta Sahara"
+        "ctaLabel": "Planificar ruta Sahara",
+        "id": "sahara-erg-chebbi"
       },
       {
         "eyebrow": "Norte mediterráneo",
@@ -143,7 +144,8 @@
         "description": "Conduce por la costa mediterránea desde el estrecho de Gibraltar hasta calas tranquilas del Rif, medinas andalusíes y pueblos costeros.",
         "destination": "Norte mediterráneo, Tánger",
         "alt": "Cala turquesa del Mediterráneo y acantilados calizos en la costa norte de Marruecos",
-        "ctaLabel": "Planificar costa Norte"
+        "ctaLabel": "Planificar costa Norte",
+        "id": "mediterranean-north"
       },
       {
         "eyebrow": "Ciudades imperiales",
@@ -153,7 +155,8 @@
         "description": "Alójate en riads restaurados de cedro y zellige, recorre las medinas con historiadores oficiales y prueba la cocina marroquí de temporada.",
         "destination": "Marrakech y Alto Atlas",
         "alt": "Terraza soleada de un riad en Marrakech con vistas a los tejados terracota y el Alto Atlas",
-        "ctaLabel": "Planificar ruta imperial"
+        "ctaLabel": "Planificar ruta imperial",
+        "id": "imperial-marrakech"
       },
       {
         "eyebrow": "Sur atlántico",
@@ -163,9 +166,12 @@
         "description": "Viaja hacia el sur pasando por las murallas de Esauira, las olas de Taghazout, los arcos de arenisca roja de Legzira y la laguna de Dajla.",
         "destination": "Sur atlántico, Legzira y Dajla",
         "alt": "Arco natural de arenisca roja en la playa de Legzira en el sur atlántico de Marruecos",
-        "ctaLabel": "Planificar sur atlántico"
+        "ctaLabel": "Planificar sur atlántico",
+        "id": "atlantic-south"
       }
-    ]
+    ],
+    "bookingLoadError": "No se pudo abrir el formulario de reserva.",
+    "bookingLoadFallbackLink": "Ir a la página de contacto"
   },
   "home": {
     "metaTitle": "Circuitos Privados Marruecos",
@@ -392,7 +398,8 @@
     "submitLabel": "Preparar solicitud privada",
     "travelersCount": { "one": "{count} viajero", "other": "{count} viajeros" },
     "travelersLabel": "Número de viajeros",
-    "tripLegend": "Detalles del viaje"
+    "tripLegend": "Detalles del viaje",
+    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo."
   },
   "bookingAside": {
     "heading": "Encuéntrenos en TripAdvisor",
@@ -492,7 +499,8 @@
     "errName": "Introduce tu nombre completo antes de preparar la propuesta.",
     "errEmail": "Introduce un correo electrónico válido para responder con presupuesto.",
     "daysCount": { "one": "{count} día", "other": "{count} días" },
-    "travelersCount": { "one": "{count} viajero", "other": "{count} viajeros" }
+    "travelersCount": { "one": "{count} viajero", "other": "{count} viajeros" },
+    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo."
   },
   "faqPage": {
     "breadcrumb": "Preguntas frecuentes",
@@ -504,7 +512,63 @@
     "nextHeading": "¿Aún comparando fechas o rutas?",
     "nextLead": "Envía tu ciudad de llegada, fechas y número de viajeros a nuestro equipo en Marrakech para recibir una propuesta escrita en euros.",
     "ctaContact": "Escribir a nuestro equipo",
-    "ctaTours": "Ver los 9 circuitos"
+    "ctaTours": "Ver los 9 circuitos",
+    "categories": [
+      {
+        "id": "booking",
+        "title": "Reservas, precios y personalización",
+        "items": [
+          {
+            "question": "¿Todas las rutas de Mediterany Atlantic Sud son privadas y personalizables?",
+            "answer": "Sí. Cada itinerario publicado sirve como punto de partida y se adapta a tu ciudad de llegada, ritmo diario, categoría de riads (boutique 4 estrellas o 5 estrellas), necesidades dietéticas y paradas en la costa o el desierto."
+          },
+          {
+            "question": "¿Por qué los precios aparecen en euros (EUR)?",
+            "answer": "El euro es la moneda de referencia para la hotelería y el transporte turístico con licencia en Marruecos. Cada reserva se confirma mediante una propuesta escrita que desglosa transporte, guías, riads y la tasa turística local."
+          },
+          {
+            "question": "¿Cuál es la política de depósito y cancelación?",
+            "answer": "Solicitamos un depósito del 25 % para reservar riads, campamentos en el desierto y transporte autorizado, con el saldo pendiente 30 días antes de la llegada. Las cancelaciones con 30 o más días de antelación reciben reembolso completo menos comisiones bancarias. Consulta las Condiciones Generales para el detalle."
+          }
+        ]
+      },
+      {
+        "id": "logistics",
+        "title": "Seguridad, transporte y mejor época",
+        "items": [
+          {
+            "question": "¿Cuál es la mejor temporada para recorrer las costas y el Sáhara?",
+            "answer": "La primavera (marzo a mayo) y el otoño (septiembre a noviembre) ofrecen clima suave en las Ciudades Imperiales, el Alto Atlas y el Sáhara. El verano es ideal para el norte mediterráneo (Tánger, Tamuda Bay, Alhucemas) y la costa atlántica (Essaouira, Taghazout, Dajla), mientras que el invierno trae días soleados en Marrakech y el sur."
+          },
+          {
+            "question": "¿Cuentan vuestros vehículos y guías con licencia oficial en Marruecos?",
+            "answer": "Sí. Según la Ley marroquí n.º 11-16, todos los traslados se realizan en vehículos de transporte turístico autorizados con seguro completo de pasajeros, y las visitas urbanas las dirigen Guías Turísticos Nacionales acreditados."
+          },
+          {
+            "question": "¿Es Marruecos seguro para viajeros solos, parejas y familias?",
+            "answer": "Marruecos recibe todo el año a viajeros solos, parejas y familias. Contar con conductor privado local, riads verificados, presupuestos escritos en euros y soporte WhatsApp 24/7 simplifica el transporte y la logística."
+          }
+        ]
+      },
+      {
+        "id": "practical",
+        "title": "Visados, efectivo, equipaje y cultura",
+        "items": [
+          {
+            "question": "¿Se necesita visado para entrar en Marruecos?",
+            "answer": "Los ciudadanos de la UE, Reino Unido, EE. UU., Canadá, Australia, Japón y otros países pueden viajar sin visado hasta 90 días con pasaporte válido al menos 6 meses. Otras nacionalidades pueden comprobar el portal oficial acces-maroc.ma antes de reservar."
+          },
+          {
+            "question": "¿Cómo funcionan el dinero, los cajeros y las propinas en Marruecos?",
+            "answer": "El dírham marroquí (MAD) es una moneda cerrada que conviene retirar en cajeros bancarios al llegar al aeropuerto o en el centro. Las tarjetas se aceptan en hoteles y restaurantes, pero los billetes pequeños (20–100 MAD) son indispensables para zocos, cafés y propinas."
+          },
+          {
+            "question": "¿Qué llevar en la maleta para una ruta de costa y Sáhara?",
+            "answer": "Lleva tejidos naturales transpirables para el día, una capa de abrigo cortavientos para las noches en el Sáhara y las tardes en Essaouira, calzado cerrado cómodo para medinas empedradas, prendas que cubran hombros y rodillas en barrios históricos y protección solar alta."
+          }
+        ]
+      }
+    ]
   },
   "aboutPage": {
     "breadcrumb": "Nosotros",
@@ -553,7 +617,27 @@
     },
     "ctaTours": "Ver circuitos privados",
     "ctaContact": "Diseñar ruta a medida",
-    "ctaFaq": "Leer preguntas frecuentes"
+    "ctaFaq": "Leer preguntas frecuentes",
+    "reviewStandards": [
+      {
+        "id": "verified-only",
+        "label": "Política de reseñas",
+        "title": "Publicamos solo reseñas verificadas",
+        "detail": "Publicamos una reseña únicamente después de que el viajero completa su ruta privada y da permiso por escrito. No usamos citas anónimas ni testimonios de relleno."
+      },
+      {
+        "id": "direct-references",
+        "label": "Referencias de viajeros",
+        "title": "Pide referencias de viajeros anteriores",
+        "detail": "Para una ruta de varias semanas o un viaje en familia, solicita a nuestra oficina de Marrakech o Tánger referencias recientes y ejemplos de itinerarios día a día."
+      },
+      {
+        "id": "clear-pricing",
+        "label": "Presupuestos por escrito",
+        "title": "Cada presupuesto detalla los costes",
+        "detail": "Nuestros presupuestos escritos desglosan el transporte, los guías oficiales, los riads, los campamentos en el desierto y la tasa turística local. Sin paradas comerciales obligatorias."
+      }
+    ]
   },
   "transfersForm": {
     "cardEyebrow": "Sin costes ocultos",
@@ -576,5 +660,48 @@
     "phoneLabel": "WhatsApp / Teléfono",
     "quoteIntro": "Incluya su número de vuelo o ferry y el equipaje. Confirmamos la tarifa fija y el WhatsApp de su conductor antes de aterrizar.",
     "submitLabel": "Preparar solicitud de traslado"
+  },
+  "desertComparison": {
+    "eyebrow": "Comparativa de desiertos",
+    "heading": "Erg Chebbi (Merzouga), Erg Chigaga o Agafay: ¿qué desierto de Marruecos elegir?",
+    "lead": "Desde Marrakech se accede a tres desiertos distintos. Erg Chebbi ofrece dunas anaranjadas de 150 m junto a carretera asfaltada (3 a 4 días), Erg Chigaga exige un 4x4 por 60 km de pista para horizontes aislados (3 días), y Agafay es una meseta rocosa a 40 km ideal para una salida de 6 horas sin dunas de arena.",
+    "caption": "Comparativa de las tres principales zonas desérticas de Marruecos desde Marrakech",
+    "headers": [
+      "Desierto",
+      "Distancia y ruta",
+      "Relieve y dunas",
+      "Vehículo",
+      "Duración ideal",
+      "Desde"
+    ],
+    "rows": [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8,5 a 9 h (en 2 etapas)",
+        "Altas dunas del Sáhara de hasta 150 m",
+        "Asfalto: 4x4 o furgoneta Mercedes",
+        "3 a 4 días (o 3 días hacia Fez)",
+        "Desde 295 € / pers."
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km asfalto + 60 km pista",
+        "Mar de dunas de 40 km hasta 300 m, muy remoto",
+        "4x4 Toyota Land Cruiser obligatorio",
+        "3 días vía Zagora y lago Iriqui",
+        "Desde 340 € / pers."
+      ],
+      [
+        "Desierto de Agafay",
+        "40 km al suroeste · 45 min",
+        "Colinas de piedra sin dunas, vistas al Atlas",
+        "Cualquier vehículo privado con A/C",
+        "Tarde y cena de 6 h",
+        "Desde 55 € / pers."
+      ]
+    ],
+    "ctaMerzouga": "Ruta Merzouga 3 días",
+    "ctaChigaga": "Expedición 4x4 Chigaga",
+    "ctaAgafay": "Atardecer en Agafay"
   }
 }

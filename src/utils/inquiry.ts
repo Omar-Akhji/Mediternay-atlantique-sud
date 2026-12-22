@@ -98,6 +98,21 @@ export function calculatePerPersonEur(
   return Math.round(days * dailyBase * groupDiscountFactor(travelers));
 }
 
+/** Build a URL-encoded `mailto:` href for an inquiry subject and body. */
+export function buildMailtoHref(recipient: string, subject: string, body: string): string {
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Copy text via the Clipboard API, returning `false` when unavailable or rejected. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Determine vehicle type based on traveler count. */
 export function getVehicleNote(travelers: number): string {
   if (travelers <= 3) {

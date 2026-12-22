@@ -1,36 +1,36 @@
 /** Alternate locale URL for hreflang annotations. */
 export interface AlternateLocale {
   /** Absolute canonical URL for this locale variant. */
-  href: string;
+  readonly href: string;
   /** ISO 639-1 language code or language-REGION (e.g., `en`, `fr`, `x-default`). */
-  hreflang: string;
+  readonly hreflang: string;
 }
 
 /** Page metadata for `BaseHead` and layouts. */
 export interface SeoProps {
   /** Optional hreflang alternate links for multilingual pages. */
-  alternates?: AlternateLocale[];
+  readonly alternates?: AlternateLocale[];
   /** Page and social description. Defaults to the active locale's `site.defaultDescription`. */
-  description?: string;
+  readonly description?: string;
   /** Social image. Defaults to `/og-image.jpg`. */
-  image?: string;
+  readonly image?: string;
   /** Accessible alt text for `og:image:alt` and `twitter:image:alt`. */
-  imageAlt?: string;
+  readonly imageAlt?: string;
   /** Social image intrinsic height in pixels (defaults to 630 for `/og-image.jpg`). */
-  imageHeight?: number;
+  readonly imageHeight?: number;
   /** Social image intrinsic width in pixels (defaults to 1200 for `/og-image.jpg`). */
-  imageWidth?: number;
+  readonly imageWidth?: number;
   /** Override `NOINDEX_ROUTES` for this page's robots tag. */
-  noindex?: boolean;
+  readonly noindex?: boolean;
   /**
    * Advanced override for structured data JSON-LD. Leave omitted to emit the default `schemaType`
    * node. An object merges into that default node; an array emits a single `@graph` block (or one
    * top-level node when length is 1, prepending the default node when `schemaType !== "WebPage"`
    * and absent); an empty array or `false` omits JSON-LD. Always skipped on noindex pages.
    */
-  schema?: Record<string, unknown> | Record<string, unknown>[] | false;
+  readonly schema?: Record<string, unknown> | Record<string, unknown>[] | false;
   /** What kind of page this is, so search engines can describe it correctly. */
-  schemaType?: /** A standard page. The safe default. */
+  readonly schemaType?: /** A standard page. The safe default. */
     | "WebPage"
     /** Tells search engines this page is about your company or team. */
     | "AboutPage"
@@ -43,22 +43,22 @@ export interface SeoProps {
     /** A blog post or travel guide. Includes the headline and social image. */
     | "BlogPosting";
   /** Page title. The site name is appended. */
-  title?: string;
+  readonly title?: string;
   /** Open Graph type. */
-  type?: "website" | "article";
+  readonly type?: "website" | "article";
 }
 
 /** Client-safe tour or excursion summary passed into interactive catalog islands. */
 export interface SerializedTour {
-  departureCity?: string;
-  durationDays?: number;
-  imageAlt: string;
-  imageSrc: string;
-  priceEur: number;
-  region?: string;
-  regionsCovered?: string[];
-  shortTitle: string;
-  slug: string;
-  startCityLabel: string;
-  summary: string;
+  readonly departureCity?: string;
+  readonly durationDays?: number;
+  readonly imageAlt: string;
+  readonly imageSrc: string;
+  readonly priceEur: number;
+  readonly region?: string;
+  readonly regionsCovered?: string[];
+  readonly shortTitle: string;
+  readonly slug: string;
+  readonly startCityLabel: string;
+  readonly summary: string;
 }

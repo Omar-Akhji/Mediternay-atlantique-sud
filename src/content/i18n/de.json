@@ -133,7 +133,8 @@
         "description": "Überqueren Sie die Pässe des Hohen Atlas im privaten 4x4, essen Sie im Wüstencamp mit eigenem Bad zu Abend und erleben Sie den Sonnenaufgang über den Dünen.",
         "destination": "Sahara-Wüste, Merzouga",
         "alt": "Sonnenuntergang über den Erg-Chebbi-Dünen in der Sahara mit Kamelkarawane und Camp",
-        "ctaLabel": "Sahara-Route planen"
+        "ctaLabel": "Sahara-Route planen",
+        "id": "sahara-erg-chebbi"
       },
       {
         "eyebrow": "Mittelmeer-Norden",
@@ -143,7 +144,8 @@
         "description": "Fahren Sie entlang der Mittelmeerküste von der Straße von Gibraltar zu ruhigen Rif-Buchten, andalusischen Medinas und kleinen Küstenorten.",
         "destination": "Mittelmeer-Norden, Tanger",
         "alt": "Türkisfarbene Mittelmeerbucht und Kalksteinklippen an der Nordküste Marokkos",
-        "ctaLabel": "Nordküste planen"
+        "ctaLabel": "Nordküste planen",
+        "id": "mediterranean-north"
       },
       {
         "eyebrow": "Königsstädte",
@@ -153,7 +155,8 @@
         "description": "Übernachten Sie in restaurierten Zedernholz- und Zellige-Riads, erkunden Sie historische Medinas mit lizenzierten Kulturführern und probieren Sie saisonale marokkanische Küche.",
         "destination": "Marrakesch & Hoher Atlas",
         "alt": "Sonnige Riad-Dachterrasse in Marrakesch mit Blick über Terrakottadächer auf den Hohen Atlas",
-        "ctaLabel": "Königsstädte-Route planen"
+        "ctaLabel": "Königsstädte-Route planen",
+        "id": "imperial-marrakech"
       },
       {
         "eyebrow": "Atlantik-Süden",
@@ -163,9 +166,12 @@
         "description": "Fahren Sie südwärts vorbei an den Festungsmauern von Essaouira, den Surfspots in Taghazout, den roten Sandsteinbögen von Legzira und der Lagune von Dakhla.",
         "destination": "Atlantik-Süden, Legzira & Dakhla",
         "alt": "Roter Sandstein-Felsbogen am Strand von Legzira an Marokkos südlicher Atlantikküste",
-        "ctaLabel": "Atlantik-Süden planen"
+        "ctaLabel": "Atlantik-Süden planen",
+        "id": "atlantic-south"
       }
-    ]
+    ],
+    "bookingLoadError": "Das Buchungsfenster konnte nicht geöffnet werden.",
+    "bookingLoadFallbackLink": "Zur Kontaktseite"
   },
   "home": {
     "metaTitle": "Private Marokko-Touren & Sahara",
@@ -392,7 +398,8 @@
     "submitLabel": "Private Anfrage vorbereiten",
     "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" },
     "travelersLabel": "Anzahl der Reisenden",
-    "tripLegend": "Reisedetails"
+    "tripLegend": "Reisedetails",
+    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen."
   },
   "bookingAside": {
     "heading": "Finden Sie uns auf TripAdvisor",
@@ -492,7 +499,8 @@
     "errName": "Bitte geben Sie Ihren vollständigen Namen an.",
     "errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
     "daysCount": { "one": "{count} Tag", "other": "{count} Tage" },
-    "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" }
+    "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" },
+    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen."
   },
   "faqPage": {
     "breadcrumb": "FAQ",
@@ -504,7 +512,63 @@
     "nextHeading": "Noch unsicher bei Route oder Reisedauer?",
     "nextLead": "Senden Sie Ankunftsort, Reisedaten und Gruppengröße an unser Büro in Marrakesch für ein schriftliches Euro-Angebot.",
     "ctaContact": "Büro in Marrakesch fragen",
-    "ctaTours": "Alle 9 Rundreisen ansehen"
+    "ctaTours": "Alle 9 Rundreisen ansehen",
+    "categories": [
+      {
+        "id": "booking",
+        "title": "Buchung, Preise & Anpassung",
+        "items": [
+          {
+            "question": "Sind alle Touren von Mediterany Atlantic Sud privat und individuell anpassbar?",
+            "answer": "Ja. Jede veröffentlichte Route dient als Grundlage und wird an Ihren Ankunftsort, Ihr Reisetempo, Ihre Riad-Kategorie (4-Sterne-Boutique bis 5-Sterne), Ernährungsbedürfnisse sowie Küsten- oder Wüstenstopps angepasst."
+          },
+          {
+            "question": "Warum werden die Preise in Euro (EUR) angegeben?",
+            "answer": "Euro ist die Referenzwährung für marokkanische Riads und lizenzierten Touristentransport. Jede Buchung wird mit einem schriftlichen Angebot bestätigt, das Transport, Stadtführer, Riads und die lokale Kurtaxe (Taxe de Séjour) einzeln aufführt."
+          },
+          {
+            "question": "Wie lauten Ihre Anzahlungs- und Stornierungsbedingungen?",
+            "answer": "Für die Reservierung von Riads, Wüstencamps und lizenzierten Fahrzeugen bitten wir um 25 % Anzahlung; der Restbetrag ist 30 Tage vor Anreise fällig. Stornierungen mindestens 30 Tage vor Abreise werden abzüglich Bankgebühren vollständig erstattet. Details finden Sie in unseren AGB."
+          }
+        ]
+      },
+      {
+        "id": "logistics",
+        "title": "Sicherheit, Transport & beste Reisezeit",
+        "items": [
+          {
+            "question": "Wann ist die beste Jahreszeit für Marokkos Küsten und die Sahara?",
+            "answer": "Frühling (März bis Mai) und Herbst (September bis November) bieten milde Temperaturen in den Königsstädten, im Hohen Atlas und in der Sahara. Der Sommer eignet sich für den Mittelmeernorden (Tanger, Tamuda Bay, Al Hoceima) und die Atlantikküste (Essaouira, Taghazout, Dakhla), während der Winter sonnige Tage in Marrakesch und im Süden bringt."
+          },
+          {
+            "question": "Sind Ihre Fahrzeuge und Stadtführer in Marokko offiziell lizenziert?",
+            "answer": "Ja. Gemäß marokkanischem Gesetz Nr. 11-16 fahren alle Touren in ministeriell zugelassenen Touristenfahrzeugen mit voller Fahrgastversicherung, und Stadtbesichtigungen werden von staatlich geprüften Guides Touristiques Nationaux geleitet."
+          },
+          {
+            "question": "Ist Marokko sicher für Alleinreisende, Paare und Familien?",
+            "answer": "Marokko empfängt das ganze Jahr über Alleinreisende, Paare und Familien. Ein privater lokaler Fahrer, geprüfte Riads, schriftliche Euro-Angebote und WhatsApp-Unterstützung rund um die Uhr sorgen für verlässliche Abläufe."
+          }
+        ]
+      },
+      {
+        "id": "practical",
+        "title": "Visum, Bargeld, Gepäck & Kultur",
+        "items": [
+          {
+            "question": "Benötigen Reisende ein Visum für Marokko?",
+            "answer": "Staatsbürger der EU, Großbritanniens, der USA, Kanadas, Australiens, Japans und vieler weiterer Länder reisen bis zu 90 Tage visumfrei mit einem mindestens 6 Monate gültigen Reisepass ein. Andere Nationalitäten prüfen vorab das offizielle Portal acces-maroc.ma."
+          },
+          {
+            "question": "Wie funktionieren Geldautomaten, Zahlungen und Trinkgeld in Marokko?",
+            "answer": "Der Marokkanische Dirham (MAD) ist eine geschlossene Währung und wird am besten direkt nach Ankunft am Flughafen oder in der Stadt am Geldautomaten abgehoben. Kartenzahlung ist in Hotels und Restaurants verbreitet, kleine Scheine (20–100 MAD) sind jedoch für Souks, Cafés und Trinkgelder unverzichtbar."
+          },
+          {
+            "question": "Was sollte ich für eine Küsten- und Sahara-Route einpacken?",
+            "answer": "Empfehlenswert sind atmungsaktive Naturstoffe für den Tag, eine warme winddichte Jacke für kühle Sahara-Nächte und windige Abende in Essaouira, geschlossene bequeme Schuhe für gepflasterte Medinas, schulter- und kniebedeckende Kleidung für Altstadtviertel sowie hoher Sonnenschutz."
+          }
+        ]
+      }
+    ]
   },
   "aboutPage": {
     "breadcrumb": "Über uns",
@@ -553,7 +617,27 @@
     },
     "ctaTours": "Private Rundreisen ansehen",
     "ctaContact": "Individuelle Route planen",
-    "ctaFaq": "Marokko-FAQ lesen"
+    "ctaFaq": "Marokko-FAQ lesen",
+    "reviewStandards": [
+      {
+        "id": "verified-only",
+        "label": "Bewertungsrichtlinie",
+        "title": "Wir veröffentlichen nur verifizierte Bewertungen",
+        "detail": "Eine Bewertung erscheint erst nach Abschluss einer privaten Rundreise und mit schriftlicher Zustimmung der Gäste. Wir verwenden keine anonymen Zitate oder Platzhalter-Referenzen."
+      },
+      {
+        "id": "direct-references",
+        "label": "Gästereferenzen",
+        "title": "Referenzen früherer Reisender auf Anfrage",
+        "detail": "Für mehrwöchige Routen oder Familienreisen stellt unser Büro in Marrakesch oder Tanger auf Wunsch aktuelle Gästereferenzen und detaillierte Beispiel-Tagesabläufe bereit."
+      },
+      {
+        "id": "clear-pricing",
+        "label": "Schriftliche Angebote",
+        "title": "Alle Kosten klar aufgeschlüsselt",
+        "detail": "Unsere schriftlichen Angebote listen Transport, staatlich geprüfte Stadtführer, Riads, Wüstencamps und die lokale Kurtaxe (Taxe de Séjour) einzeln auf – ohne Pflicht-Verkaufsstopps."
+      }
+    ]
   },
   "transfersForm": {
     "cardEyebrow": "Keine versteckten Gebühren",
@@ -576,5 +660,48 @@
     "phoneLabel": "WhatsApp / Telefon",
     "quoteIntro": "Nennen Sie Flug- oder Fährnummer und Gepäckumfang. Wir bestätigen den Festpreis und den Fahrer-Kontakt vor Ihrer Landung.",
     "submitLabel": "Transfer-Anfrage vorbereiten"
+  },
+  "desertComparison": {
+    "eyebrow": "Wüsten-Vergleich Marokko",
+    "heading": "Erg Chebbi (Merzouga), Erg Chigaga oder Agafay: Welche Wüste passt zu Ihrer Reise?",
+    "lead": "Ab Marrakesch sind drei sehr unterschiedliche Wüstenregionen erreichbar. Erg Chebbi bietet bis zu 150 m hohe Sanddünen direkt an asphaltierten Straßen (3 bis 4 Tage), Erg Chigaga erfordert einen Geländewagen über 60 km Sandpiste für echte Abgeschiedenheit (3 Tage), und Agafay ist eine Steinwüste 40 km vor Marrakesch für einen 6-Stunden-Abend ohne Sanddünen.",
+    "caption": "Vergleich der drei wichtigsten Wüstengebiete Marokkos ab Marrakesch",
+    "headers": [
+      "Wüstengebiet",
+      "Distanz & Fahrzeit",
+      "Landschaft & Dünen",
+      "Fahrzeug",
+      "Ideale Dauer",
+      "Ab (EUR)"
+    ],
+    "rows": [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8,5 bis 9 Std. (auf 2 Tage)",
+        "Hohe orange Sahara-Sanddünen bis 150 m",
+        "Asphalt: 4x4 oder Mercedes-Van",
+        "3 bis 4 Tage (oder 3 Tage nach Fès)",
+        "Ab 295 € p.P."
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km Asphalt + 60 km Piste",
+        "40 km breites Dünenfeld bis 300 m, abgelegen",
+        "Toyota Land Cruiser 4x4 zwingend",
+        "3 Tage über Zagora & Lac Iriqui",
+        "Ab 340 € p.P."
+      ],
+      [
+        "Steinwüste Agafay",
+        "40 km südwestlich · 45 Min.",
+        "Helle Steinhügel (keine Sanddünen), Atlasblick",
+        "Jedes klimatisierte Privatfahrzeug",
+        "6-Stunden-Ausflug mit Abendessen",
+        "Ab 55 € p.P."
+      ]
+    ],
+    "ctaMerzouga": "3 Tage Merzouga",
+    "ctaChigaga": "3 Tage Erg Chigaga 4x4",
+    "ctaAgafay": "Agafay-Abendausflug"
   }
 }

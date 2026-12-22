@@ -5,9 +5,11 @@ import { BUSINESS_INFO } from "@/consts.ts";
 import { formatLocalePrice, formatPlural, LOCALE_META, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
 import {
+  buildMailtoHref,
   calculatePerPersonEur,
   clampDays,
   clampTravelers,
+  copyText,
   diffDays,
   getVehicleNote,
   isValidEmail,
@@ -228,13 +230,13 @@ const blueprintText = computed(() =>
     .join("\n"),
 );
 
-const mailtoHref = computed(() => {
-  const subject = encodeURIComponent(
+const mailtoHref = computed(() =>
+  buildMailtoHref(
+    BUSINESS_INFO.email,
     `Custom Morocco Route (${safeDays.value} days, ${safeTravelers.value} travelers)`,
-  );
-  const body = encodeURIComponent(blueprintText.value);
-  return `mailto:${BUSINESS_INFO.email}?subject=${subject}&body=${body}`;
-});
+    blueprintText.value,
+  ),
+);
 
 function nextStep() {
   if (step.value < 4) {
@@ -282,14 +284,9 @@ async function handleSubmit() {
 }
 
 async function copyBlueprint() {
-  try {
-    await navigator.clipboard.writeText(blueprintText.value);
-    copied.value = true;
-    copyStatus.value = "Route brief copied to clipboard.";
-  } catch {
-    copied.value = false;
-    copyStatus.value = "Copy unavailable in this browser. Use Open in email client instead.";
-  }
+  const ok = await copyText(blueprintText.value);
+  copied.value = ok;
+  copyStatus.value = ok ? props.copy.copiedLabel : props.copy.copyFailed;
 }
 </script>
 

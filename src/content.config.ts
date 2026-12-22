@@ -123,6 +123,7 @@ const blogAttractionSchema = z.object({
   bullets: z.array(blogDetailItemSchema).optional(),
 });
 
+// Validates `src/content/i18n/*.json` at build time; `src/i18n/index.ts` imports them synchronously.
 const i18n = defineCollection({
   loader: glob({ base: "./src/content/i18n", pattern: "**/*.json" }),
   schema: translationDictionarySchema,

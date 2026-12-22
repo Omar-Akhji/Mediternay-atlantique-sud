@@ -89,6 +89,9 @@ export const initMarqueeVelocity = createScrollLoop({
       observe(root, (visible) => {
         state.visible = visible;
       });
+      for (const row of root.querySelectorAll<HTMLElement>(".testimonials-marquee_row")) {
+        row.addEventListener("pointerleave", schedule, { signal });
+      }
       root.addEventListener("pointerleave", schedule, { signal });
       root.addEventListener("focusout", schedule, { signal });
     }
@@ -109,6 +112,7 @@ export const initMarqueeVelocity = createScrollLoop({
       marquee.dirSign = 1;
       setTracksPlaybackRate(marquee.tracks, 1);
     }
+    states.length = 0;
   },
   step(_alpha, dt) {
     let needsMore = false;

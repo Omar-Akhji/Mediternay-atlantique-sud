@@ -12,6 +12,7 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"], ...(!process.env["CI"] && { channel: "chrome" }) },
     },
+    ...(process.env["CI"] ? [{ name: "webkit", use: { ...devices["Desktop Safari"] } }] : []),
   ],
   webServer: {
     command: "bunx astro preview --host 127.0.0.1 --port 4322 --ignore-lock",

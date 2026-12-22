@@ -1,6 +1,6 @@
 import { clamp } from "@/utils/math.ts";
 
-import { isReducedMotionPreferred } from "./scroll-loop.ts";
+import { bindPageLifecycle, isReducedMotionPreferred } from "./scroll-loop.ts";
 
 let progressRafId = 0;
 let progressController: AbortController | null = null;
@@ -114,7 +114,7 @@ function teardownScrollProgress(): void {
   progressController = null;
 }
 
-function initScrollProgress(): void {
+export function initScrollProgress(): void {
   if (typeof document === "undefined") {
     return;
   }
@@ -136,21 +136,4 @@ function initScrollProgress(): void {
   globalThis.addEventListener("resize", onScroll, { passive: true, signal });
 }
 
-function handleScrollProgressPageshow(event: PageTransitionEvent): void {
-  if (event.persisted) {
-    initScrollProgress();
-  }
-}
-
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initScrollProgress, { once: true });
-  } else {
-    initScrollProgress();
-  }
-
-  globalThis.addEventListener("pagehide", teardownScrollProgress);
-  globalThis.addEventListener("pageshow", handleScrollProgressPageshow);
-}
-
-export { initScrollProgress };
+bindPageLifecycle({ init: initScrollProgress, teardown: teardownScrollProgress });

@@ -14,6 +14,7 @@ const pluralFormsSchema = z.object({
 });
 
 const heroSlideTranslationSchema = z.object({
+  id: nonEmpty,
   alt: nonEmpty,
   ctaLabel: nonEmpty,
   description: nonEmpty,
@@ -142,6 +143,8 @@ const heroSchema = z.object({
   ariaSection: nonEmpty,
   ariaControls: nonEmpty,
   ariaSlides: nonEmpty,
+  bookingLoadError: nonEmpty,
+  bookingLoadFallbackLink: nonEmpty,
   pauseLabel: nonEmpty,
   playLabel: nonEmpty,
   nextSlideAria: nonEmpty,
@@ -345,6 +348,7 @@ const bookingModalSchema = z.object({
   closeAria: nonEmpty,
   copied: nonEmpty,
   copyBrief: nonEmpty,
+  copyFailed: nonEmpty,
   datesLabel: nonEmpty,
   editDetails: nonEmpty,
   emailLabel: nonEmpty,
@@ -457,6 +461,7 @@ const tripWizardSchema = z.object({
   openEmailCta: nonEmpty,
   copyBriefLabel: nonEmpty,
   copiedLabel: nonEmpty,
+  copyFailed: nonEmpty,
   editRouteLabel: nonEmpty,
   flexibleDates: nonEmpty,
   errName: nonEmpty,
@@ -465,8 +470,36 @@ const tripWizardSchema = z.object({
   travelersCount: pluralFormsSchema,
 });
 
+const faqItemTranslationSchema = z.object({ question: nonEmpty, answer: nonEmpty });
+
+const faqCategoryTranslationSchema = z.object({
+  id: nonEmpty,
+  title: nonEmpty,
+  items: z.array(faqItemTranslationSchema).min(1),
+});
+
+const reviewStandardTranslationSchema = z.object({
+  id: nonEmpty,
+  label: nonEmpty,
+  title: nonEmpty,
+  detail: nonEmpty,
+});
+
+const desertComparisonSchema = z.object({
+  caption: nonEmpty,
+  ctaAgafay: nonEmpty,
+  ctaChigaga: nonEmpty,
+  ctaMerzouga: nonEmpty,
+  eyebrow: nonEmpty,
+  headers: nonEmptyList.length(6),
+  heading: nonEmpty,
+  lead: nonEmpty,
+  rows: z.array(nonEmptyList.length(6)).length(3),
+});
+
 const faqPageSchema = z.object({
   breadcrumb: nonEmpty,
+  categories: z.array(faqCategoryTranslationSchema).min(3),
   ctaContact: nonEmpty,
   ctaTours: nonEmpty,
   description: nonEmpty,
@@ -509,6 +542,7 @@ const aboutPageSchema = z.object({
     register: nonEmpty,
   }),
   operatorValues: z.object({ hours: nonEmpty, languages: nonEmpty }),
+  reviewStandards: z.array(reviewStandardTranslationSchema).min(3),
   standardsHeading: nonEmpty,
   title: nonEmpty,
 });
@@ -549,6 +583,7 @@ export const translationDictionarySchema = z.object({
   tripWizard: tripWizardSchema,
   faqPage: faqPageSchema,
   aboutPage: aboutPageSchema,
+  desertComparison: desertComparisonSchema,
   transfersForm: transfersFormSchema,
 });
 

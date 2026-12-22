@@ -1,10 +1,10 @@
-import { isReducedMotionPreferred } from "./scroll-loop.ts";
+import { bindPageLifecycle, isReducedMotionPreferred } from "./scroll-loop.ts";
 
 const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
 const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
-const activeRevealTimers = new Set<ReturnType<typeof globalThis.setTimeout>>();
+const activeRevealTimers = new Map<ReturnType<typeof globalThis.setTimeout>, HTMLElement>();
 
 function markVisible(el: HTMLElement, batchIdx?: number): void {
   if (el.classList.contains("is-visible")) {
@@ -19,7 +19,7 @@ function markVisible(el: HTMLElement, batchIdx?: number): void {
     activeRevealTimers.delete(cleanupTimer);
     el.classList.add("is-done");
   }, REVEAL_CLEANUP_TIMEOUT_MS);
-  activeRevealTimers.add(cleanupTimer);
+  activeRevealTimers.set(cleanupTimer, el);
 
   el.addEventListener(
     "animationend",
@@ -93,14 +93,15 @@ function startObserving(): void {
 function cleanup(): void {
   revealObserver?.disconnect();
   revealObserver = undefined;
-  for (const timer of activeRevealTimers) {
+  for (const [timer, el] of activeRevealTimers) {
     globalThis.clearTimeout(timer);
+    el.classList.add("is-done");
   }
   activeRevealTimers.clear();
   document.documentElement.classList.remove("scroll-init");
 }
 
-function init(): void {
+export function initScrollAnimations(): void {
   if (typeof document === "undefined") {
     return;
   }
@@ -111,25 +112,4 @@ function init(): void {
   startObserving();
 }
 
-function isDocumentPrerendering(): boolean {
-  return "prerendering" in document && Reflect.get(document, "prerendering") === true;
-}
-
-if (typeof document !== "undefined") {
-  if (isDocumentPrerendering()) {
-    document.addEventListener("prerenderingchange", init, { once: true });
-  } else if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init, { once: true });
-  } else {
-    init();
-  }
-
-  globalThis.addEventListener("pagehide", cleanup);
-  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
-    if (event.persisted) {
-      init();
-    }
-  });
-}
-
-export { init as initScrollAnimations };
+bindPageLifecycle({ init: initScrollAnimations, teardown: cleanup });

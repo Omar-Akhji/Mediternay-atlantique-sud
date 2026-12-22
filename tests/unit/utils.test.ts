@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { BUSINESS_INFO, buildWhatsAppUrl, NOINDEX_ROUTES, SITE_NAME, SITE_URL } from "@/consts.ts";
-import { FAQ_CATEGORIES, HERO_SLIDES, REVIEW_STANDARDS, ROUTE_MAP_NODES } from "@/data/morocco.ts";
+import { HERO_SLIDES, ROUTE_MAP_NODES } from "@/data/morocco.ts";
 import {
+  buildMailtoHref,
   calculatePerPersonEur,
   clampDays,
   clampTravelers,
+  copyText,
   diffDays,
   formatDotDate,
   getVehicleNote,
@@ -34,9 +36,8 @@ describe("consts and Morocco domain data invariants", () => {
   it("maintains non-empty Morocco domain datasets with unique identifiers", () => {
     expect(HERO_SLIDES.length).toBeGreaterThanOrEqual(4);
     expect(new Set(HERO_SLIDES.map((slide) => slide.id)).size).toBe(HERO_SLIDES.length);
-    expect(REVIEW_STANDARDS.length).toBeGreaterThan(0);
-    expect(FAQ_CATEGORIES.length).toBeGreaterThan(0);
     expect(ROUTE_MAP_NODES.length).toBeGreaterThan(0);
+    expect(new Set(ROUTE_MAP_NODES.map((node) => node.id)).size).toBe(ROUTE_MAP_NODES.length);
   });
 });
 
@@ -154,6 +155,26 @@ describe("Inquiry date and email validation utilities", () => {
     expect(getVehicleNote(6)).toBe("Private Mercedes V-Class");
     expect(getVehicleNote(7)).toBe("Private touring minibus");
     expect(getVehicleNote(14)).toBe("Private touring minibus");
+  });
+
+  it("builds encoded mailto links and handles clipboard availability safely", async () => {
+    expect(buildMailtoHref("desk@example.com", "Sahara & Atlas", "Line 1\nLine 2")).toBe(
+      "mailto:desk@example.com?subject=Sahara%20%26%20Atlas&body=Line%201%0ALine%202",
+    );
+
+    vi.stubGlobal("navigator", {});
+    expect(await copyText("hello")).toBe(false);
+
+    const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue();
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    expect(await copyText("hello")).toBe(true);
+    expect(writeText).toHaveBeenCalledWith("hello");
+
+    vi.stubGlobal("navigator", {
+      clipboard: { writeText: vi.fn<() => Promise<void>>().mockRejectedValue(new Error("Denied")) },
+    });
+    expect(await copyText("hello")).toBe(false);
+    vi.unstubAllGlobals();
   });
 });
 

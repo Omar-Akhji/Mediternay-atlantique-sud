@@ -1,3 +1,5 @@
+import { isReducedMotionPreferred } from "./scroll-loop.ts";
+
 const MS_PER_SECOND = 1000;
 const MAX_DT_SECONDS = 0.05;
 const SETTLE_EPSILON = 0.0015;
@@ -17,7 +19,7 @@ export function parseLineIndex(raw: string | undefined): number | null {
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
 
-function closestSidebarLink(target: EventTarget | null): HTMLAnchorElement | null {
+function findClosestSidebarLink(target: EventTarget | null): HTMLAnchorElement | null {
   return target instanceof Element
     ? target.closest<HTMLAnchorElement>("a.line-sidebar_link")
     : null;
@@ -76,7 +78,6 @@ export function registerLineSidebar(): void {
     private links: HTMLAnchorElement[] = [];
     private observer: IntersectionObserver | null = null;
     private rafId: number | null = null;
-    private reducedMotionQuery: MediaQueryList | null = null;
     private suppressSpyUntil = 0;
     private targets: number[] = [];
 
@@ -131,7 +132,7 @@ export function registerLineSidebar(): void {
     };
 
     private startLoop(): void {
-      if (this.reducedMotionQuery?.matches) {
+      if (isReducedMotionPreferred()) {
         if (this.rafId !== null) {
           cancelAnimationFrame(this.rafId);
           this.rafId = null;
@@ -181,12 +182,12 @@ export function registerLineSidebar(): void {
       listEl.addEventListener(
         "focusin",
         (event) => {
-          const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
-          if (idx === null) {
+          const index = parseLineIndex(findClosestSidebarLink(event.target)?.dataset["lineIndex"]);
+          if (index === null) {
             return;
           }
           this.targets.fill(0);
-          this.targets[idx] = 1;
+          this.targets[index] = 1;
           this.startLoop();
         },
         { signal },
@@ -206,12 +207,12 @@ export function registerLineSidebar(): void {
       listEl.addEventListener(
         "click",
         (event) => {
-          const idx = parseLineIndex(closestSidebarLink(event.target)?.dataset["lineIndex"]);
-          if (idx === null) {
+          const index = parseLineIndex(findClosestSidebarLink(event.target)?.dataset["lineIndex"]);
+          if (index === null) {
             return;
           }
           this.suppressSpyUntil = performance.now() + CLICK_SPY_SUPPRESS_MS;
-          this.setActiveIndex(idx);
+          this.setActiveIndex(index);
         },
         { signal },
       );
@@ -268,7 +269,15 @@ export function registerLineSidebar(): void {
 
       const controller = new AbortController();
       this.controller = controller;
-      this.reducedMotionQuery = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
+      if (typeof globalThis.matchMedia === "function") {
+        globalThis.matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+          "change",
+          () => {
+            this.startLoop();
+          },
+          { signal: controller.signal },
+        );
+      }
       this.targets = Array.from({ length: this.items.length }, () => 0);
       this.currentEffects = Array.from({ length: this.items.length }, () => 0);
       this.activeIndex = 0;

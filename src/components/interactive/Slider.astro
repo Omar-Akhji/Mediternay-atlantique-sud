@@ -126,6 +126,8 @@ const slides = await slotContent(Astro.slots);
 )}
 
 <script>
+import { parsePx } from "@/utils/math.ts";
+
 const THRESHOLD = 4;
 
 for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
@@ -147,7 +149,7 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
     slide.setAttribute("aria-label", `${i + 1} of ${slides.length}`);
   }
 
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const reduced = globalThis.matchMedia("(prefers-reduced-motion: reduce)");
   const behavior = () => (reduced.matches ? "auto" : "smooth");
 
   const stride = () => {
@@ -165,8 +167,8 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
 
   const view = () => {
     const box = getComputedStyle(list);
-    const padStart = Number(box.paddingInlineStart.replace(/px$/u, "")) || 0;
-    const padEnd = Number(box.paddingInlineEnd.replace(/px$/u, "")) || 0;
+    const padStart = parsePx(box.paddingInlineStart, 0);
+    const padEnd = parsePx(box.paddingInlineEnd, 0);
     return list.clientWidth - padStart - padEnd;
   };
 
@@ -297,7 +299,7 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
   list.addEventListener("pointerup", release);
   list.addEventListener("pointercancel", release);
   list.addEventListener("lostpointercapture", release);
-  window.addEventListener("blur", release);
+  globalThis.addEventListener("blur", release);
   list.addEventListener("dragstart", (event) => event.preventDefault());
 
   list.addEventListener(

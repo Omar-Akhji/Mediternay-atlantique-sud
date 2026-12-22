@@ -44,6 +44,7 @@ export const initFooterStack = createScrollLoop({
       state.cardEnter = 1;
       setFooterVars(state.el, state);
     }
+    states.length = 0;
   },
   step(alpha) {
     let needsMore = false;

@@ -5,7 +5,7 @@ import closeIconUrl from "@/assets/icons/close.svg?url";
 import { BUSINESS_INFO } from "@/consts.ts";
 import { formatMessage, formatPlural, type Locale } from "@/i18n/config.ts";
 import type { TranslationDictionary } from "@/i18n/schema.ts";
-import { clampTravelers, isValidEmail } from "@/utils/inquiry.ts";
+import { buildMailtoHref, clampTravelers, copyText, isValidEmail } from "@/utils/inquiry.ts";
 
 import BookingDateRangePicker from "./BookingDateRangePicker.vue";
 import ButtonArrowBadge from "./ButtonArrowBadge.vue";
@@ -92,11 +92,13 @@ const summaryText = computed(() =>
     .join("\n"),
 );
 
-const mailtoHref = computed(() => {
-  const subject = encodeURIComponent(`Private Route Inquiry: ${destination.value}`);
-  const body = encodeURIComponent(summaryText.value);
-  return `mailto:${BUSINESS_INFO.email}?subject=${subject}&body=${body}`;
-});
+const mailtoHref = computed(() =>
+  buildMailtoHref(
+    BUSINESS_INFO.email,
+    `Private Route Inquiry: ${destination.value}`,
+    summaryText.value,
+  ),
+);
 
 watch(
   () => props.initialDestination,
@@ -163,14 +165,9 @@ async function handleSubmit() {
 }
 
 async function copySummary() {
-  try {
-    await navigator.clipboard.writeText(summaryText.value);
-    copied.value = true;
-    copyStatus.value = props.copy.copied;
-  } catch {
-    copied.value = false;
-    copyStatus.value = "Copy unavailable in this browser. Use Open in Email Client instead.";
-  }
+  const ok = await copyText(summaryText.value);
+  copied.value = ok;
+  copyStatus.value = ok ? props.copy.copied : props.copy.copyFailed;
 }
 
 let pointerDownOnBackdrop = false;

@@ -2,7 +2,7 @@ import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 
 import { BUSINESS_INFO, SITE_NAME, SITE_URL } from "@/consts.ts";
-import { FAQ_CATEGORIES } from "@/data/morocco.ts";
+import { getTranslations } from "@/i18n/index.ts";
 
 export async function buildLlmsFullTxt(site?: URL): Promise<string> {
   const baseUrl = site ?? new URL(SITE_URL);
@@ -16,6 +16,10 @@ export async function buildLlmsFullTxt(site?: URL): Promise<string> {
 
   const sortedTours = tours.toSorted((a, b) => a.data.durationDays - b.data.durationDays);
   const sortedExcursions = excursions.toSorted((a, b) => a.data.order - b.data.order);
+  const en = getTranslations("en");
+  const desertHeaderRow = `| ${en.desertComparison.headers.join(" | ")} |`;
+  const desertDividerRow = `|${en.desertComparison.headers.map(() => "---").join("|")}|`;
+  const desertDataRows = en.desertComparison.rows.map((row) => `| ${row.join(" | ")} |`);
 
   const lines: string[] = [
     `# ${SITE_NAME}: Full Route, Excursion & Logistics Reference`,
@@ -24,11 +28,9 @@ export async function buildLlmsFullTxt(site?: URL): Promise<string> {
     "",
     "## Morocco Desert Comparison (From Marrakech)",
     "",
-    "| Desert Zone | Distance & Drive | Terrain & Dunes | Vehicle Required | Ideal Length | Starting Price |",
-    "|---|---|---|---|---|---|",
-    "| Erg Chebbi (Merzouga) | 560 km, 8.5 to 9h (split over 2 days) | Orange Sahara sand dunes up to 150 m | Paved road (4x4 or Mercedes van) | 3 to 4 days (or 3 days to Fes) | From EUR 295 pp |",
-    "| Erg Chigaga (M'Hamid) | 460 km paved + 60 km off-road piste | 40 km wide wild dunes up to 300 m, remote | 4x4 Toyota Land Cruiser mandatory | 3 days via Zagora and Lake Iriqui | From EUR 340 pp |",
-    "| Agafay Desert | 40 km southwest, 45 min each way | Pale rocky hamada hills (no sand dunes), Atlas views | Any private A/C vehicle | 6-hour sunset camel ride & dinner | From EUR 55 pp |",
+    desertHeaderRow,
+    desertDividerRow,
+    ...desertDataRows,
     "",
     "## Multi-Day Private Tours (Full Itineraries)",
     "",
@@ -104,7 +106,7 @@ export async function buildLlmsFullTxt(site?: URL): Promise<string> {
   }
 
   lines.push("", "## General Morocco Travel FAQs", "");
-  for (const cat of FAQ_CATEGORIES) {
+  for (const cat of en.faqPage.categories) {
     for (const item of cat.items) {
       lines.push(`- Q: ${item.question} A: ${item.answer}`);
     }

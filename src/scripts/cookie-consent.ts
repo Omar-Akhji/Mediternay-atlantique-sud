@@ -1,4 +1,6 @@
+import { formatMessage } from "@/i18n/config.ts";
 import {
+  CONSENT_CHANGE_EVENT,
   type ConsentRecord,
   clearConsentRecord,
   readConsent,
@@ -6,6 +8,8 @@ import {
   type WriteConsentResult,
   writeConsentRecord,
 } from "@/utils/consent.ts";
+
+import { bindPageLifecycle } from "./scroll-loop.ts";
 
 interface ConsentDom {
   readonly analyticsLabel: HTMLElement | null;
@@ -23,15 +27,24 @@ interface ConsentSession {
   lastTrigger: HTMLElement | null;
 }
 
-let consentController: AbortController | null = null;
-
-function getConsentLabels(banner: HTMLElement | null): {
+interface ConsentLabels {
+  readonly announceAll: string;
+  readonly announceEssential: string;
+  readonly announceSaved: string;
   readonly emptyTemplate: string;
   readonly offLabel: string;
   readonly onLabel: string;
   readonly savedTemplate: string;
-} {
+  readonly storageError: string;
+}
+
+let consentController: AbortController | null = null;
+
+function getConsentLabels(banner: HTMLElement | null): ConsentLabels {
   return {
+    announceAll: banner?.dataset["announceAll"] ?? "All cookie categories saved.",
+    announceEssential: banner?.dataset["announceEssential"] ?? "Essential-only storage saved.",
+    announceSaved: banner?.dataset["announceSaved"] ?? "Your cookie preferences were saved.",
     emptyTemplate:
       banner?.dataset["summaryEmpty"] ??
       "No consent choice saved yet. Only essential storage is active until you choose an option.",
@@ -40,6 +53,9 @@ function getConsentLabels(banner: HTMLElement | null): {
       "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
     onLabel: banner?.dataset["statusOn"] ?? "enabled",
     offLabel: banner?.dataset["statusOff"] ?? "off",
+    storageError:
+      banner?.dataset["statusStorageError"] ??
+      "Applied for this visit only; browser storage is unavailable.",
   };
 }
 
@@ -59,10 +75,11 @@ function syncLiveSummaries(record: ConsentRecord | null): void {
     const prefText = record.preferences ? labels.onLabel : labels.offLabel;
     const analyticsText = record.analytics ? labels.onLabel : labels.offLabel;
     const dateText = record.updatedAt.slice(0, 10);
-    el.textContent = labels.savedTemplate
-      .replaceAll("{date}", () => dateText)
-      .replaceAll("{preferences}", () => prefText)
-      .replaceAll("{analytics}", () => analyticsText);
+    el.textContent = formatMessage(labels.savedTemplate, {
+      analytics: analyticsText,
+      date: dateText,
+      preferences: prefText,
+    });
   }
 }
 
@@ -72,7 +89,7 @@ function applyConsentState(record: ConsentRecord): void {
   }
   document.documentElement.dataset["cookieConsent"] = resolveConsentMode(record);
   syncLiveSummaries(record);
-  globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: record }));
+  globalThis.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: record }));
 }
 
 export function writeConsent(
@@ -91,7 +108,7 @@ export function clearConsent(): { readonly cleared: boolean } {
   if (typeof document !== "undefined") {
     delete document.documentElement.dataset["cookieConsent"];
     syncLiveSummaries(null);
-    globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: null }));
+    globalThis.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: null }));
   }
   return result;
 }
@@ -161,11 +178,9 @@ function setStatusMessage(el: HTMLOutputElement | null, message: string): void {
   el.textContent = message;
 }
 
-const DEFAULT_STORAGE_ERROR = "Applied for this visit only; browser storage is unavailable.";
-
 function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
   const { persisted } = writeConsent(choice.preferences, choice.analytics);
-  const storageError = session.dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR;
+  const { storageError } = getConsentLabels(session.dom.banner);
   const message = persisted ? choice.announcement : storageError;
 
   if (!persisted && !session.dom.dialog.open) {
@@ -204,10 +219,7 @@ function handleResetConsent(dom: ConsentSession["dom"]): void {
   if (cleared) {
     clearStatusMessage(dom.bannerStatusEl);
   } else {
-    setStatusMessage(
-      dom.bannerStatusEl,
-      dom.banner.dataset["statusStorageError"] ?? DEFAULT_STORAGE_ERROR,
-    );
+    setStatusMessage(dom.bannerStatusEl, getConsentLabels(dom.banner).storageError);
   }
   hydrateControls(dom, null);
   dom.banner.hidden = false;
@@ -215,6 +227,7 @@ function handleResetConsent(dom: ConsentSession["dom"]): void {
 
 function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
   const { dom } = session;
+  const labels = getConsentLabels(dom.banner);
   const onToggleChange = (): void => {
     syncToggleLabels(dom);
   };
@@ -225,21 +238,21 @@ function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
     commitConsentChoice(session, {
       preferences: true,
       analytics: true,
-      announcement: dom.banner.dataset["announceAll"] ?? "All cookie categories saved.",
+      announcement: labels.announceAll,
     });
   });
   bindActionButtons("[data-cookie-essential]", signal, () => {
     commitConsentChoice(session, {
       preferences: false,
       analytics: false,
-      announcement: dom.banner.dataset["announceEssential"] ?? "Essential-only storage saved.",
+      announcement: labels.announceEssential,
     });
   });
   bindActionButtons("[data-cookie-save]", signal, () => {
     commitConsentChoice(session, {
       preferences: dom.prefToggle?.checked ?? false,
       analytics: dom.analyticsToggle?.checked ?? false,
-      announcement: dom.banner.dataset["announceSaved"] ?? "Your cookie preferences were saved.",
+      announcement: labels.announceSaved,
     });
   });
   bindActionButtons("[data-cookie-close]", signal, () => {
@@ -293,7 +306,12 @@ function queryConsentDom(): ConsentDom | null {
   };
 }
 
-function initCookieConsent(): void {
+function teardownCookieConsent(): void {
+  consentController?.abort();
+  consentController = null;
+}
+
+export function initCookieConsent(): void {
   if (typeof document === "undefined") {
     return;
   }
@@ -302,7 +320,7 @@ function initCookieConsent(): void {
     return;
   }
 
-  consentController?.abort();
+  teardownCookieConsent();
   consentController = new AbortController();
 
   const session: ConsentSession = { dom, lastTrigger: null };
@@ -319,12 +337,4 @@ function initCookieConsent(): void {
   bindConsentEvents(session, consentController.signal);
 }
 
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCookieConsent, { once: true });
-  } else {
-    initCookieConsent();
-  }
-}
-
-export { initCookieConsent };
+bindPageLifecycle({ init: initCookieConsent, teardown: teardownCookieConsent });

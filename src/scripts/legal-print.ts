@@ -1,22 +1,29 @@
+import { bindPageLifecycle } from "./scroll-loop.ts";
+
+let legalPrintController: AbortController | null = null;
+
+function teardownLegalPrint(): void {
+  legalPrintController?.abort();
+  legalPrintController = null;
+}
+
 export function initLegalPrint(): void {
   if (typeof document === "undefined") {
     return;
   }
+  teardownLegalPrint();
+  legalPrintController = new AbortController();
+  const { signal } = legalPrintController;
+
   for (const printBtn of document.querySelectorAll<HTMLButtonElement>("[data-legal-print]")) {
-    if (printBtn.dataset["bound"] === "true") {
-      continue;
-    }
-    printBtn.dataset["bound"] = "true";
-    printBtn.addEventListener("click", () => {
-      globalThis.print();
-    });
+    printBtn.addEventListener(
+      "click",
+      () => {
+        globalThis.print();
+      },
+      { signal },
+    );
   }
 }
 
-if (typeof document !== "undefined") {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initLegalPrint, { once: true });
-  } else {
-    initLegalPrint();
-  }
-}
+bindPageLifecycle({ init: initLegalPrint, teardown: teardownLegalPrint });

@@ -540,7 +540,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 )}
 
 <script>
-import { type ConsentRecord, readConsent } from "@/utils/consent.ts";
+import { onConsentChange, readConsent } from "@/utils/consent.ts";
 
 type MapLayer = "k" | "m";
 
@@ -676,22 +676,31 @@ class MoroccoRouteMapElement extends HTMLElement {
       syncIframe();
     };
 
+    const disableMap = (): void => {
+      this.mapAllowed = false;
+      iframe.hidden = true;
+      iframe.removeAttribute("src");
+      if (layerSwitch) {
+        layerSwitch.hidden = true;
+      }
+      if (consentBox) {
+        consentBox.hidden = false;
+      }
+    };
+
     if (readConsent()?.preferences === true) {
       enableMap();
     }
 
     loadBtn?.addEventListener("click", enableMap, { signal });
 
-    globalThis.addEventListener(
-      "mas:consent-change",
-      (event: Event) => {
-        const detail = (event as CustomEvent<ConsentRecord | null>).detail;
-        if (detail?.preferences === true) {
-          enableMap();
-        }
-      },
-      { signal },
-    );
+    onConsentChange((record) => {
+      if (record?.preferences === true) {
+        enableMap();
+      } else {
+        disableMap();
+      }
+    }, signal);
 
     const activateChip = (chipBtn: HTMLButtonElement, updateMap: boolean): void => {
       markChipActive(chipBtn);

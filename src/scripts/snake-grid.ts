@@ -20,12 +20,12 @@ export interface SnakeGridState {
 }
 
 export interface SnakePose {
-  opacity: number;
-  scale: number;
-  veil: number;
-  w: number;
-  x: number;
-  y: number;
+  readonly opacity: number;
+  readonly scale: number;
+  readonly veil: number;
+  readonly w: number;
+  readonly x: number;
+  readonly y: number;
 }
 
 export interface SnakeSlotMetrics {
@@ -168,8 +168,8 @@ function renderSnakeCards(state: SnakeGridState): void {
   const beat = state.progress < 1 ? 0 : 1;
   const localT = state.progress - beat;
 
-  for (const [idx, card] of state.cards.entries()) {
-    const fromSlot = idx - beat;
+  for (const [index, card] of state.cards.entries()) {
+    const fromSlot = index - beat;
     const toSlot = fromSlot - 1;
     const lag = getSnakeLag(fromSlot);
     const u = fromSlot > 4 ? 0 : smootherstep(lag, lag + SNAKE_SPAN, localT);
@@ -269,7 +269,7 @@ export function bindSnakeInteractions(
   signal: AbortSignal,
 ): void {
   for (const state of states) {
-    for (const [idx, card] of state.cards.entries()) {
+    for (const [index, card] of state.cards.entries()) {
       card.addEventListener(
         "focusin",
         () => {
@@ -280,7 +280,7 @@ export function bindSnakeInteractions(
           if (cardState !== "stacked" && cardState !== "queued") {
             return;
           }
-          const targetBeat = idx <= 1 ? 0 : idx >= 4 ? 2 : 1;
+          const targetBeat = index <= 1 ? 0 : index >= 4 ? 2 : 1;
           scrollToSnakeBeat(state, targetBeat);
         },
         { signal },
@@ -308,6 +308,7 @@ export const initSnakeGrid = createScrollLoop({
     for (const state of activeSnakeStates) {
       resetSnakeState(state);
     }
+    activeSnakeStates.length = 0;
   },
   step(alpha) {
     return updateSnakeStates(activeSnakeStates, alpha);

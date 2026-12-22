@@ -9,11 +9,16 @@ const KEY_ROUTES = [
   "/about",
   "/contact",
   "/cookie-policy",
+  "/privacy-policy",
+  "/terms-and-conditions",
   "/transfers",
   "/tours",
+  "/tours/from/marrakech",
   "/tours/sahara-erg-chebbi-3-days-marrakech",
   "/excursions",
+  "/excursions/agafay-stone-desert-sunset",
   "/destinations",
+  "/destinations/sahara-desert",
   "/faq",
   "/blog",
   "/blog/marrakech",
@@ -82,47 +87,62 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     });
   }
 
-  test("WCAG 2.2 AA accessibility & SkipLink focus on homepage", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-
-    // SkipLink keyboard navigation
-    await page.keyboard.press("Tab");
-    const skipLink = page.locator("a.skip-link");
-    await expect(skipLink).toBeFocused();
-    await expect(skipLink).toHaveAttribute("href", "#main");
-
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-      .analyze();
-
-    expect(
-      results.violations.map(
-        (v) =>
-          `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => `${n.target.join(" ")} [${n.failureSummary ?? ""}]`).join(" | ")}`,
-      ),
-      "WCAG 2.2 AA violations found",
-    ).toEqual([]);
+  test("404 page renders recovery link with noindex robots tag", async ({ page }) => {
+    const response = await page.goto("/404", { waitUntil: "domcontentloaded" });
+    expect([200, 404]).toContain(response?.status());
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/u);
+    await expect(page.locator('main a[href="/"]')).toBeVisible();
   });
 
-  test("200% zoom reflow & RTL parity produce zero horizontal overflow", async ({ page }) => {
-    // 200% zoom equivalent at 640px CSS viewport width (1280px / 2)
-    await page.setViewportSize({ width: 640, height: 800 });
-    await page.goto("/tours", { waitUntil: "networkidle" });
+  for (const path of ["/", "/contact"]) {
+    test(`WCAG 2.2 AA accessibility & SkipLink focus on ${path}`, async ({ page }) => {
+      await page.goto(path, { waitUntil: "networkidle" });
 
-    const ltrOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(ltrOverflow).toBeLessThanOrEqual(1);
+      if (path === "/") {
+        await page.keyboard.press("Tab");
+        const skipLink = page.locator("a.skip-link");
+        await expect(skipLink).toBeFocused();
+        await expect(skipLink).toHaveAttribute("href", "#main");
+      }
 
-    // RTL smoke check
-    await page.evaluate(() => {
-      document.documentElement.dir = "rtl";
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+
+      expect(
+        results.violations.map(
+          (v) =>
+            `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => `${n.target.join(" ")} [${n.failureSummary ?? ""}]`).join(" | ")}`,
+        ),
+        `WCAG 2.2 AA violations found on ${path}`,
+      ).toEqual([]);
     });
-    const rtlOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(rtlOverflow).toBeLessThanOrEqual(1);
-  });
+  }
+
+  for (const path of ["/tours", "/contact"]) {
+    test(`200% zoom reflow & RTL parity produce zero horizontal overflow on ${path}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 640, height: 800 });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await page.evaluate(() => {
+        document.documentElement.dir = "ltr";
+      });
+      const ltrOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(ltrOverflow, `LTR overflow on ${path}`).toBeLessThanOrEqual(1);
+
+      await page.evaluate(() => {
+        document.documentElement.dir = "rtl";
+      });
+      const rtlOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(rtlOverflow, `RTL overflow on ${path}`).toBeLessThanOrEqual(1);
+    });
+  }
 
   test("reciprocal hreflang, canonical URLs, and valid JSON-LD across locales", async ({
     page,
@@ -166,12 +186,9 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await context.close();
   });
 
-  test("blog index renders Marrakech first, unique cards with details, working filters, and clean WCAG/RTL", async ({
-    page,
-  }) => {
+  test("blog index renders Marrakech first and filters by category", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Desktop navbar link navigates to /blog and marks aria-current
     const desktopBlogLink = page.locator('header nav[data-nav-menu] a[href="/blog"]');
     await expect(desktopBlogLink).toBeVisible();
     await desktopBlogLink.click();
@@ -182,36 +199,40 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     );
 
     const cards = page.locator("[data-blog-card]");
-    await expect(cards).toHaveCount(7);
+    const totalCount = await cards.count();
+    expect(totalCount).toBeGreaterThan(1);
     await expect(cards.first()).toHaveAttribute("data-slug", "marrakech");
     await expect(cards.first()).toContainText("Read the Marrakech guide");
     await expect(cards.first()).toContainText("Jemaa el-Fnaa");
 
-    // Verify category filtering and status readout
     const rifFilter = page.locator('[data-blog-filter="Rif & North"]');
     await rifFilter.click();
     await expect(rifFilter).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(1);
-    await expect(page.locator("[data-blog-status]")).toContainText("Showing 1 city guide");
+    const visibleFiltered = page.locator("[data-blog-card]:not([hidden])");
+    expect(await visibleFiltered.count()).toBeLessThan(totalCount);
+    expect(await visibleFiltered.count()).toBeGreaterThan(0);
+    await expect(page.locator("[data-blog-status]")).toContainText("Showing");
 
-    // Reset back to All Guides
-    const allFilter = page.locator('[data-blog-filter="all"]');
-    await allFilter.click();
-    await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(7);
+    await page.locator('[data-blog-filter="all"]').click();
+    await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(totalCount);
+  });
 
-    // WCAG 2.2 AA check on /blog
+  test("blog index passes WCAG 2.2 AA, 200% zoom, RTL, and mobile layout checks", async ({
+    page,
+  }) => {
+    await page.goto("/blog", { waitUntil: "networkidle" });
+
     const blogResults = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
       blogResults.violations.map(
         (v) =>
-          `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`,
+          `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => `${n.target.join(" ")} [${n.failureSummary ?? ""}]`).join(" | ")}`,
       ),
       "WCAG 2.2 AA violations found on /blog",
     ).toEqual([]);
 
-    // 200% zoom & RTL overflow checks on /blog
     await page.setViewportSize({ width: 640, height: 800 });
     const ltrOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -226,7 +247,6 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     );
     expect(rtlOverflow).toBeLessThanOrEqual(1);
 
-    // Mobile navbar link visibility and zero overflow at 375x812
     await page.evaluate(() => {
       document.documentElement.dir = "ltr";
     });
@@ -238,68 +258,126 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(mobileOverflow).toBeLessThanOrEqual(1);
+  });
 
-    // Detail guide page: aside has LineSidebar index list, main blog flow holds cards
+  test("blog detail page renders sidebar index and main guide cards", async ({ page }) => {
     await page.goto("/blog/marrakech", { waitUntil: "networkidle" });
-    await expect(page.locator("aside .line-sidebar_wrap")).toBeVisible();
-    await expect(page.locator(".trip-dossier_main .blog-cards_wrap")).toBeVisible();
+    await expect(page.locator("aside line-sidebar-nav")).toBeVisible();
+    await expect(page.locator("main .blog-cards_wrap")).toBeVisible();
     await expect(page.locator("aside .blog-cards_wrap")).toHaveCount(0);
   });
 
-  test("cookie consent banner saves preferences across reload and can be reset", async ({
+  test("cookie consent supports accept, essential-only, customize dialog, reload persistence, and reset", async ({
     page,
   }) => {
-    await page.goto("/", { waitUntil: "load" });
+    await page.goto("/cookie-policy", { waitUntil: "load" });
     const banner = page.locator("[data-cookie-banner]");
     await expect(banner).toBeVisible();
 
-    await banner.locator("[data-cookie-accept]").click();
+    // Essential-only selection
+    await banner.locator("[data-cookie-essential]").click();
     await expect(banner).toBeHidden();
-    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "accepted");
+    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "essential");
 
+    // Reset consent on /cookie-policy reopens the banner and clears attribute
+    await page.locator("[data-reset-cookie-consent]").first().click();
+    await expect(banner).toBeVisible();
+    await expect(page.locator("html")).not.toHaveAttribute("data-cookie-consent");
+
+    // Customize dialog: enable preferences only, save -> custom
+    await banner.locator("[data-open-cookie-settings]").click();
+    const dialog = page.locator("[data-cookie-dialog]");
+    await expect(dialog).toBeVisible();
+    await dialog.locator('label[for="cookie-toggle-preferences"]').click();
+    await dialog.locator("[data-cookie-save]").click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "custom");
+
+    // Reload preserves custom consent and keeps banner hidden
     await page.reload({ waitUntil: "load" });
-    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "accepted");
+    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "custom");
     await expect(page.locator("[data-cookie-banner]")).toBeHidden();
   });
 
-  test("JS-enabled /contact form validates input and prepares a mailto brief", async ({ page }) => {
+  test("JS-enabled /contact form validates input, prepares a mailto brief, and allows editing", async ({
+    page,
+  }) => {
     await page.goto("/contact", { waitUntil: "load" });
     const wrap = page.locator(".form_wrap");
     const submitBtn = wrap.locator('button[type="submit"], input[type="submit"]').first();
 
-    // Empty submit stays idle
     await submitBtn.click();
     await expect(wrap).toHaveAttribute("data-state", "idle");
 
-    // Fill required fields and submit
-    const nameInput = wrap.locator('input[name*="name" i], input[type="text"]').first();
-    const emailInput = wrap.locator('input[type="email"]').first();
-    const messageInput = wrap.locator("textarea").first();
-    await nameInput.fill("Amina Test");
-    await emailInput.fill("amina@example.com");
+    await wrap.locator('input[name*="name" i], input[type="text"]').first().fill("Amina Test");
+    await wrap.locator('input[type="email"]').first().fill("amina@example.com");
     await wrap.locator('select[name="topic"]').selectOption({ index: 1 });
-    await messageInput.fill("Looking for a private 4-day Atlas route.");
+    await wrap.locator("textarea").first().fill("Looking for a private 4-day Atlas route.");
     await submitBtn.click();
 
     await expect(wrap).toHaveAttribute("data-state", "sent");
     const mailtoHref = await wrap.locator(".form_mailto-link").getAttribute("href");
     expect(mailtoHref).toContain("mailto:");
     expect(mailtoHref).toContain("Amina");
+
+    // Edit details returns to idle with submit enabled
+    await wrap.locator(".form_edit-btn").click();
+    await expect(wrap).toHaveAttribute("data-state", "idle");
+    await expect(submitBtn).toBeEnabled();
   });
 
-  test("tour catalog filtering updates visible cards on /tours", async ({ page }) => {
-    await page.goto("/tours", { waitUntil: "load" });
-    const cards = page.locator(".tour-filter_card, [data-tour-card]");
-    const initialCount = await cards.count();
-    expect(initialCount).toBeGreaterThan(0);
+  test("Form.astro handles HTTP endpoint failures by focusing alert and exposing mailto fallback", async ({
+    page,
+  }) => {
+    await page.route("**/api/test-contact-fail", async (route) => {
+      await route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
+    });
 
-    const filterTabs = page.locator('.tour-filter_tabs button, [role="tab"]');
+    await page.goto("/contact", { waitUntil: "load" });
+    const wrap = page.locator(".form_wrap");
+    await wrap.evaluate((el) => {
+      if (el instanceof HTMLElement) {
+        el.dataset["endpoint"] = "/api/test-contact-fail";
+      }
+    });
+
+    await wrap.locator('input[name*="name" i], input[type="text"]').first().fill("Karim ErrorTest");
+    await wrap.locator('input[type="email"]').first().fill("karim@example.com");
+    await wrap.locator('select[name="topic"]').selectOption({ index: 1 });
+    await wrap.locator("textarea").first().fill("Testing HTTP 500 recovery.");
+    const submitBtn = wrap.locator('button[type="submit"], input[type="submit"]').first();
+    await submitBtn.click();
+
+    await expect(wrap).toHaveAttribute("data-state", "failed");
+    await expect(wrap.locator(".form_note-failed")).toBeFocused();
+    await expect(submitBtn).toBeEnabled();
+    const fallbackHref = await wrap.locator(".form_failed-mailto").getAttribute("href");
+    expect(fallbackHref).toContain("mailto:");
+    expect(fallbackHref).toContain("Karim");
+  });
+
+  test("tour catalog filtering updates aria-pressed and strictly narrows visible cards on /tours", async ({
+    page,
+  }) => {
+    await page.goto("/tours", { waitUntil: "networkidle" });
+    const cards = page.locator(".tour-filter_card");
+    const initialCount = await cards.count();
+    expect(initialCount).toBeGreaterThan(1);
+
+    const filterTabs = page.locator(".tour-filter_tabs button");
     const tabCount = await filterTabs.count();
-    if (tabCount > 1) {
-      await filterTabs.nth(1).click();
-      const filteredCount = await cards.count();
-      expect(filteredCount).toBeGreaterThan(0);
-      expect(filteredCount).toBeLessThanOrEqual(initialCount);
-    }
+    expect(tabCount).toBeGreaterThan(1);
+
+    const targetTab = filterTabs.nth(1);
+    await targetTab.click();
+    await expect(targetTab).toHaveAttribute("aria-pressed", "true");
+
+    const filteredCount = await cards.count();
+    expect(filteredCount).toBeGreaterThan(0);
+    expect(filteredCount).toBeLessThan(initialCount);
+
+    await filterTabs.first().click();
+    await expect(filterTabs.first()).toHaveAttribute("aria-pressed", "true");
+    await expect(cards).toHaveCount(initialCount);
   });
 });

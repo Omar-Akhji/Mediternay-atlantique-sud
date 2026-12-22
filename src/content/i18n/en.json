@@ -133,7 +133,8 @@
         "description": "Cross the High Atlas passes by private 4x4, eat dinner at an en-suite Berber desert camp, and watch sunrise over the dunes.",
         "destination": "Sahara Desert, Merzouga",
         "alt": "Sunset over Erg Chebbi Sahara sand dunes with camel caravan and desert camp",
-        "ctaLabel": "Plan Sahara Route"
+        "ctaLabel": "Plan Sahara Route",
+        "id": "sahara-erg-chebbi"
       },
       {
         "eyebrow": "Mediterranean North",
@@ -143,7 +144,8 @@
         "description": "Drive the northern Mediterranean coast from the Strait of Gibraltar to quiet Rif coves, Andalusian medinas, and seaside towns.",
         "destination": "Mediterranean North, Tangier",
         "alt": "Turquoise Mediterranean cove and limestone cliffs along northern Morocco coast",
-        "ctaLabel": "Plan Northern Coast"
+        "ctaLabel": "Plan Northern Coast",
+        "id": "mediterranean-north"
       },
       {
         "eyebrow": "Imperial Cities",
@@ -153,7 +155,8 @@
         "description": "Stay in restored cedar and zellige riads, walk historic medinas with state-licensed local historians, and eat seasonal Moroccan food.",
         "destination": "Marrakech & High Atlas",
         "alt": "Sunlit Marrakech riad terrace overlooking terracotta roofs and High Atlas peaks",
-        "ctaLabel": "Plan Imperial Route"
+        "ctaLabel": "Plan Imperial Route",
+        "id": "imperial-marrakech"
       },
       {
         "eyebrow": "Atlantic South",
@@ -163,9 +166,12 @@
         "description": "Drive south past Essaouira's ramparts, Taghazout's surf breaks, Legzira's red sandstone arches, and the Dakhla lagoon.",
         "destination": "Atlantic South, Legzira & Dakhla",
         "alt": "Red sandstone natural sea arch at Legzira Beach along Morocco southern Atlantic coast",
-        "ctaLabel": "Plan Atlantic South"
+        "ctaLabel": "Plan Atlantic South",
+        "id": "atlantic-south"
       }
-    ]
+    ],
+    "bookingLoadError": "Unable to open the booking dialog.",
+    "bookingLoadFallbackLink": "Go to contact page"
   },
   "home": {
     "metaTitle": "Private Morocco Tours & Sahara",
@@ -392,7 +398,8 @@
     "submitLabel": "Prepare Private Request",
     "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" },
     "travelersLabel": "Number of travelers",
-    "tripLegend": "Trip details"
+    "tripLegend": "Trip details",
+    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead."
   },
   "bookingAside": {
     "heading": "Find Us on TripAdvisor",
@@ -492,7 +499,8 @@
     "errName": "Enter your full name before preparing your proposal.",
     "errEmail": "Enter a valid email address so we can reply with a quote.",
     "daysCount": { "one": "{count} day", "other": "{count} days" },
-    "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" }
+    "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" },
+    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead."
   },
   "faqPage": {
     "breadcrumb": "FAQ",
@@ -504,7 +512,63 @@
     "nextHeading": "Still comparing dates or routes?",
     "nextLead": "Send your arrival city, travel window, and group size to our Marrakech desk for a written day-by-day EUR estimate.",
     "ctaContact": "Ask Our Marrakech Desk",
-    "ctaTours": "Browse All 9 Tours"
+    "ctaTours": "Browse All 9 Tours",
+    "categories": [
+      {
+        "id": "booking",
+        "title": "Booking, Pricing & Customization",
+        "items": [
+          {
+            "question": "Are all Mediterany Atlantic Sud tours private and customizable?",
+            "answer": "Yes. We treat every published route as a starting point and adapt it around your arrival city, daily pace, riad tier (4-star boutique riads to 5-star palaces), dietary needs, and coastal or desert stops."
+          },
+          {
+            "question": "Why are prices listed in EUR?",
+            "answer": "EUR is the reference currency for Moroccan hospitality and licensed transport tariffs. Every booking is confirmed via a written email proposal that itemizes transport, guides, riads, and local Tourist Tax (Taxe de Séjour)."
+          },
+          {
+            "question": "What is your deposit and cancellation policy?",
+            "answer": "We request a 25% deposit to hold boutique riads, desert camps, and licensed transport, with the balance due 30 days before arrival. Cancellations made 30 or more days before departure receive a full refund minus bank transfer fees. Check our Terms & Conditions (CGV) for the full schedule."
+          }
+        ]
+      },
+      {
+        "id": "logistics",
+        "title": "Safety, Transport & Best Time to Visit",
+        "items": [
+          {
+            "question": "When is the best season to visit Morocco's coasts and Sahara?",
+            "answer": "Spring (March to May) and Autumn (September to November) have mild weather across the Imperial Cities, High Atlas, and Sahara Desert. Summer (June to August) suits the Mediterranean North (Tangier, Tamuda Bay, Al Hoceima) and breezy Atlantic South (Essaouira, Taghazout, Dakhla), while Winter (December to February) brings sunny days in Marrakech and the deep South."
+          },
+          {
+            "question": "Are your vehicles and guides officially licensed in Morocco?",
+            "answer": "Yes. Under Moroccan Law No. 11-16, all transport runs in green-plated Ministry-licensed Tourist Transport vehicles with full passenger insurance, and city tours are led by state-certified Guides Touristiques Nationaux."
+          },
+          {
+            "question": "Is Morocco safe for solo travelers, couples, and families?",
+            "answer": "Morocco welcomes solo travelers, couples, and families year-round. A private local driver, pre-vetted medina riads, written quotes in euros, and 24/7 WhatsApp support give you help with transport and planning."
+          }
+        ]
+      },
+      {
+        "id": "practical",
+        "title": "Visas, Local Cash, Packing & Culture",
+        "items": [
+          {
+            "question": "Do travelers need a visa for Morocco?",
+            "answer": "Citizens of the EU, UK, USA, Canada, Australia, Japan, and many other countries enjoy visa-free tourism stays up to 90 days with a passport valid for at least 6 months. Other nationalities can check Morocco's official e-Visa portal (acces-maroc.ma) before booking."
+          },
+          {
+            "question": "How do money, ATMs, and tipping work in Morocco?",
+            "answer": "The Moroccan Dirham (MAD) is a closed currency best withdrawn from bank ATMs upon arrival at the airport or city centers. Credit cards are widely accepted in upscale hotels and restaurants, while small cash notes (20–100 MAD) are essential for medina souks, cafes, and customary hospitality tips."
+          },
+          {
+            "question": "What should I pack for a coastal-and-Sahara itinerary?",
+            "answer": "Pack breathable natural fabrics for daytime sun, a warm windproof layer for Sahara desert nights and breezy Atlantic evenings in Essaouira, comfortable closed-toe shoes for cobbled medinas, modest shoulder/knee-covering outfits for religious heritage quarters, and high-SPF sun protection."
+          }
+        ]
+      }
+    ]
   },
   "aboutPage": {
     "breadcrumb": "About",
@@ -553,7 +617,27 @@
     },
     "ctaTours": "Browse Private Tours",
     "ctaContact": "Plan a Custom Route",
-    "ctaFaq": "Read Travel FAQ"
+    "ctaFaq": "Read Travel FAQ",
+    "reviewStandards": [
+      {
+        "id": "verified-only",
+        "label": "Review policy",
+        "title": "We publish only verified reviews",
+        "detail": "We publish a review only after a guest completes a private itinerary and gives written permission. We do not use anonymous quotes or placeholder testimonials."
+      },
+      {
+        "id": "direct-references",
+        "label": "Guest references",
+        "title": "Ask for references from past travelers",
+        "detail": "For a multi-week route or family trip, ask our Marrakech or Tangier desk for recent guest references and sample day-by-day itineraries."
+      },
+      {
+        "id": "clear-pricing",
+        "label": "Written quotes",
+        "title": "Quotes list each cost",
+        "detail": "Our written quotes list transport, licensed city guides, riads, desert camps, and local Tourist Tax (Taxe de Séjour). Routes have no required shopping stops."
+      }
+    ]
   },
   "transfersForm": {
     "cardEyebrow": "Zero Hidden Fees",
@@ -576,5 +660,48 @@
     "phoneLabel": "WhatsApp / Phone",
     "quoteIntro": "Include your flight or ferry number and luggage/surfboard count. We confirm fixed pricing and driver WhatsApp details before you land.",
     "submitLabel": "Prepare Transfer Quote Request"
+  },
+  "desertComparison": {
+    "eyebrow": "Sahara & desert comparison",
+    "heading": "Erg Chebbi (Merzouga) vs. Erg Chigaga vs. Agafay: which Morocco desert fits your trip?",
+    "lead": "Morocco has three distinct desert zones reached from Marrakech. Erg Chebbi offers 150-meter orange sand dunes beside paved roads (3 to 4 days), Erg Chigaga requires a 4x4 across 60 km of off-road sand tracks for empty horizons (3 days), and Agafay is a rocky stone plateau 40 km from Marrakech built for a 6-hour sunset evening with no sand dunes.",
+    "caption": "Comparison of Morocco's three main desert regions from Marrakech",
+    "headers": [
+      "Desert Zone",
+      "Distance & Drive",
+      "Terrain & Dunes",
+      "Vehicle",
+      "Ideal Length",
+      "From (EUR)"
+    ],
+    "rows": [
+      [
+        "Erg Chebbi (Merzouga)",
+        "560 km · 8.5 to 9h (split over 2 days)",
+        "Tall orange Sahara sand dunes up to 150 m",
+        "Paved road: 4x4 or Mercedes van",
+        "3 to 4 days (or 3 days to Fes)",
+        "From €295 pp"
+      ],
+      [
+        "Erg Chigaga (M'Hamid)",
+        "460 km paved + 60 km off-road piste",
+        "40 km wide wild Sahara dunes up to 300 m, remote",
+        "4x4 Toyota Land Cruiser mandatory",
+        "3 days via Zagora & Lake Iriqui",
+        "From €340 pp"
+      ],
+      [
+        "Agafay Desert",
+        "40 km southwest · 45 min each way",
+        "Pale rocky hamada hills (no sand dunes), Atlas views",
+        "Any private A/C vehicle",
+        "6-hour afternoon & dinner escape",
+        "From €55 pp"
+      ]
+    ],
+    "ctaMerzouga": "3-Day Merzouga Route",
+    "ctaChigaga": "3-Day Wild Chigaga 4x4",
+    "ctaAgafay": "Agafay Sunset Evening"
   }
 }

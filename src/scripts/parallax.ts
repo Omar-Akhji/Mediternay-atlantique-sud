@@ -32,6 +32,7 @@ export const initParallax = createScrollLoop({
       item.el.style.setProperty("--_parallax", "0");
       item.el.style.willChange = "auto";
     }
+    states.length = 0;
   },
   step(alpha) {
     let needsMore = false;

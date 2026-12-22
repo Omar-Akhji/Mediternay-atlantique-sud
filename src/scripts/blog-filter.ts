@@ -1,3 +1,4 @@
+import { formatMessage } from "@/i18n/config.ts";
 import { resolveBlogCardSlot } from "@/utils/blog-layout.ts";
 
 function updateFilterButtons(buttons: readonly HTMLButtonElement[], activeCategory: string): void {
@@ -17,8 +18,8 @@ function updateCardVisibility(cards: readonly HTMLElement[], activeCategory: str
       visibleCards.push(card);
     }
   }
-  for (const [idx, card] of visibleCards.entries()) {
-    card.dataset["slot"] = resolveBlogCardSlot(idx, visibleCards.length);
+  for (const [index, card] of visibleCards.entries()) {
+    card.dataset["slot"] = resolveBlogCardSlot(index, visibleCards.length);
   }
   return visibleCards.length;
 }
@@ -31,7 +32,7 @@ function updateFilterStatus(status: HTMLElement | null, visibleCount: number): v
     visibleCount === 1
       ? (status.dataset["countOne"] ?? "Showing {count} city guide")
       : (status.dataset["countOther"] ?? "Showing {count} city guides");
-  status.textContent = template.replace("{count}", () => String(visibleCount));
+  status.textContent = formatMessage(template, { count: visibleCount });
 }
 
 interface BlogFilterElements {

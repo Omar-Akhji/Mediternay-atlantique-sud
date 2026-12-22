@@ -11,7 +11,6 @@ import Paragraph from "@/components/typography/Paragraph.astro";
 import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Section from "@/components/wrapper/Section.astro";
-import { FAQ_CATEGORIES } from "@/data/morocco.ts";
 import {
   getLocaleStaticPaths,
   getTranslations,
@@ -34,7 +33,7 @@ const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 const copy = t.faqPage;
 const faqPath = localizePath("/faq", locale);
-const allFaqItems = FAQ_CATEGORIES.flatMap((category) => category.items);
+const allFaqItems = copy.categories.flatMap((category) => category.items);
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },
@@ -61,7 +60,7 @@ const schema = [
     variant="editorial"
   />
 
-  {FAQ_CATEGORIES.map((category, idx) => (
+  {copy.categories.map((category, idx) => (
     <Section
       id={category.id}
       paddingBottom="medium"
