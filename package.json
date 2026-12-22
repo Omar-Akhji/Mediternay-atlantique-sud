@@ -43,7 +43,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/ts-plugin": "^1.11.1",
     "@axe-core/playwright": "^4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.66.1",
@@ -73,7 +73,9 @@
     "vue-eslint-parser": "^10.5.1"
   },
   "packageManager": "bun@1.5.0",
-  "engines": { "bun": ">=1.4.5" },
+  "engines": {
+    "bun": ">=1.4.5"
+  },
   "lumos": {
     "version": "1.0.5",
     "commit": "beb916464f45d44230fceb42fcf945b1951cc318",
