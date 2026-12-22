@@ -113,6 +113,7 @@ function handlePointerLeave(ctx: MenuIndicatorContext, event: PointerEvent): voi
 }
 
 function handleFocusIn(ctx: MenuIndicatorContext, event: FocusEvent): void {
+  clearLeaveTimer(ctx.state);
   const link = findClosestNavLink(event.target);
   if (link) {
     moveIndicatorTo(ctx, link, false);
@@ -126,6 +127,7 @@ function handleFocusOut(ctx: MenuIndicatorContext): void {
 }
 
 function handleMenuClick(ctx: MenuIndicatorContext, event: MouseEvent): void {
+  clearLeaveTimer(ctx.state);
   const link = findClosestNavLink(event.target);
   if (!link) {
     return;

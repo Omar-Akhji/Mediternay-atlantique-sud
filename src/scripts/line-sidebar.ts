@@ -68,7 +68,7 @@ export function registerLineSidebar(): void {
   }
 
   class LineSidebarNavElement extends HTMLElement {
-    private activeIndex: number | null = 0;
+    private activeIndex = 0;
     private controller: AbortController | null = null;
     private currentEffects: number[] = [];
     private items: HTMLLIElement[] = [];
@@ -146,7 +146,7 @@ export function registerLineSidebar(): void {
       this.rafId = requestAnimationFrame(this.runFrame);
     }
 
-    private setActiveIndex(nextIndex: number | null): void {
+    private setActiveIndex(nextIndex: number): void {
       if (this.activeIndex === nextIndex) {
         return;
       }

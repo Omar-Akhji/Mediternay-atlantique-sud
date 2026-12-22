@@ -114,6 +114,8 @@ describe("Inquiry date and email validation utilities", () => {
     expect(clampDays(100)).toBe(16);
     expect(clampDays(0)).toBe(3);
     expect(clampDays(-5)).toBe(3);
+    expect(clampDays(Number("invalid"))).toBe(3);
+    expect(clampDays(Number("Infinity"))).toBe(3);
 
     expect(clampTravelers(0)).toBe(1);
     expect(clampTravelers(1)).toBe(1);
@@ -122,6 +124,8 @@ describe("Inquiry date and email validation utilities", () => {
     expect(clampTravelers(15)).toBe(14);
     expect(clampTravelers(100)).toBe(14);
     expect(clampTravelers(-3)).toBe(1);
+    expect(clampTravelers(Number("invalid"))).toBe(1);
+    expect(clampTravelers(Number("-Infinity"))).toBe(1);
   });
 
   it("applies group discount factors for per-person pricing", () => {

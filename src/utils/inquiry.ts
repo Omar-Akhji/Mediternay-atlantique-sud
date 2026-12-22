@@ -69,11 +69,17 @@ export function isValidEmail(raw: string): boolean {
 
 /** Clamp day count to the valid booking range [3, 16]. */
 export function clampDays(raw: number): number {
+  if (!Number.isFinite(raw)) {
+    return 3;
+  }
   return Math.min(16, Math.max(3, Math.round(raw)));
 }
 
 /** Clamp traveler count to the valid booking range [1, 14]. */
 export function clampTravelers(raw: number): number {
+  if (!Number.isFinite(raw)) {
+    return 1;
+  }
   return Math.min(14, Math.max(1, Math.round(raw)));
 }
 

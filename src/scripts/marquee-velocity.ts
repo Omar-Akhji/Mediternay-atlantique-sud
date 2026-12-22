@@ -74,7 +74,7 @@ function stepSingleMarquee(
 
 /** Initialize scroll-velocity playback boost on `[data-testimonials-marquee]`. */
 export const initMarqueeVelocity = createScrollLoop({
-  collect(observe) {
+  collect(observe, signal, schedule) {
     states.length = 0;
     lastScrollY = globalThis.scrollY || document.documentElement.scrollTop || 0;
     lastScrollTime = performance.now();
@@ -89,6 +89,8 @@ export const initMarqueeVelocity = createScrollLoop({
       observe(root, (visible) => {
         state.visible = visible;
       });
+      root.addEventListener("pointerleave", schedule, { signal });
+      root.addEventListener("focusout", schedule, { signal });
     }
     return states.length;
   },
@@ -100,6 +102,8 @@ export const initMarqueeVelocity = createScrollLoop({
   },
   reset() {
     currentScrollVelocity = 0;
+    lastScrollY = 0;
+    lastScrollTime = 0;
     for (const marquee of states) {
       marquee.boost = 1;
       marquee.dirSign = 1;

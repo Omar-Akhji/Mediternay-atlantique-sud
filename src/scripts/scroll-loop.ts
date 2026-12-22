@@ -11,6 +11,7 @@ export interface ScrollLoopHooks {
   readonly collect: (
     observe: (el: HTMLElement, onVisible: (visible: boolean) => void) => void,
     signal: AbortSignal,
+    schedule: () => void,
   ) => number;
   readonly onScroll?: (scrollY: number, now: number) => void;
   readonly reset: () => void;
@@ -129,8 +130,7 @@ export function createScrollLoop(hooks: ScrollLoopHooks): () => void {
       observer?.observe(el);
     };
 
-    const count = hooks.collect(observe, signal);
-    hooks.reset();
+    const count = hooks.collect(observe, signal, schedule);
 
     if (typeof globalThis.matchMedia === "function") {
       motionController?.abort();
