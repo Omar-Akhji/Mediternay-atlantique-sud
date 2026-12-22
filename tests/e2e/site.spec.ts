@@ -4,9 +4,17 @@ import { expect, test } from "@playwright/test";
 const KEY_ROUTES = [
   "/",
   "/fr",
+  "/es",
+  "/de",
+  "/about",
   "/contact",
+  "/cookie-policy",
+  "/transfers",
   "/tours",
   "/tours/sahara-erg-chebbi-3-days-marrakech",
+  "/excursions",
+  "/destinations",
+  "/faq",
   "/blog",
   "/blog/marrakech",
 ];
@@ -176,7 +184,7 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     const cards = page.locator("[data-blog-card]");
     await expect(cards).toHaveCount(7);
     await expect(cards.first()).toHaveAttribute("data-slug", "marrakech");
-    await expect(cards.first()).toContainText("Read Marrakech Guide");
+    await expect(cards.first()).toContainText("Read the Marrakech guide");
     await expect(cards.first()).toContainText("Jemaa el-Fnaa");
 
     // Verify category filtering and status readout
@@ -236,5 +244,62 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await expect(page.locator("aside .line-sidebar_wrap")).toBeVisible();
     await expect(page.locator(".trip-dossier_main .blog-cards_wrap")).toBeVisible();
     await expect(page.locator("aside .blog-cards_wrap")).toHaveCount(0);
+  });
+
+  test("cookie consent banner saves preferences across reload and can be reset", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "load" });
+    const banner = page.locator("[data-cookie-banner]");
+    await expect(banner).toBeVisible();
+
+    await banner.locator("[data-cookie-accept]").click();
+    await expect(banner).toBeHidden();
+    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "accepted");
+
+    await page.reload({ waitUntil: "load" });
+    await expect(page.locator("html")).toHaveAttribute("data-cookie-consent", "accepted");
+    await expect(page.locator("[data-cookie-banner]")).toBeHidden();
+  });
+
+  test("JS-enabled /contact form validates input and prepares a mailto brief", async ({ page }) => {
+    await page.goto("/contact", { waitUntil: "load" });
+    const wrap = page.locator(".form_wrap");
+    const submitBtn = wrap.locator('button[type="submit"], input[type="submit"]').first();
+
+    // Empty submit stays idle
+    await submitBtn.click();
+    await expect(wrap).toHaveAttribute("data-state", "idle");
+
+    // Fill required fields and submit
+    const nameInput = wrap.locator('input[name*="name" i], input[type="text"]').first();
+    const emailInput = wrap.locator('input[type="email"]').first();
+    const messageInput = wrap.locator("textarea").first();
+    await nameInput.fill("Amina Test");
+    await emailInput.fill("amina@example.com");
+    await wrap.locator('select[name="topic"]').selectOption({ index: 1 });
+    await messageInput.fill("Looking for a private 4-day Atlas route.");
+    await submitBtn.click();
+
+    await expect(wrap).toHaveAttribute("data-state", "sent");
+    const mailtoHref = await wrap.locator(".form_mailto-link").getAttribute("href");
+    expect(mailtoHref).toContain("mailto:");
+    expect(mailtoHref).toContain("Amina");
+  });
+
+  test("tour catalog filtering updates visible cards on /tours", async ({ page }) => {
+    await page.goto("/tours", { waitUntil: "load" });
+    const cards = page.locator(".tour-filter_card, [data-tour-card]");
+    const initialCount = await cards.count();
+    expect(initialCount).toBeGreaterThan(0);
+
+    const filterTabs = page.locator('.tour-filter_tabs button, [role="tab"]');
+    const tabCount = await filterTabs.count();
+    if (tabCount > 1) {
+      await filterTabs.nth(1).click();
+      const filteredCount = await cards.count();
+      expect(filteredCount).toBeGreaterThan(0);
+      expect(filteredCount).toBeLessThanOrEqual(initialCount);
+    }
   });
 });

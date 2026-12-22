@@ -1,0 +1,112 @@
+export interface ConsentRecord {
+  analytics: boolean;
+  essential: true;
+  expiresAt: number;
+  preferences: boolean;
+  updatedAt: string;
+  version: number;
+}
+
+export interface WriteConsentResult {
+  readonly persisted: boolean;
+  readonly record: ConsentRecord;
+}
+
+const STORAGE_KEY = "mas_cookie_consent";
+const CONSENT_TTL_DAYS = 180;
+const SECONDS_PER_DAY = 86_400;
+const MS_PER_SECOND = 1000;
+const MAX_AGE_MS = CONSENT_TTL_DAYS * SECONDS_PER_DAY * MS_PER_SECOND;
+
+export function isConsentRecord(value: unknown): value is ConsentRecord {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  return (
+    "version" in value &&
+    value.version === 1 &&
+    "essential" in value &&
+    value.essential === true &&
+    "preferences" in value &&
+    typeof value.preferences === "boolean" &&
+    "analytics" in value &&
+    typeof value.analytics === "boolean" &&
+    "updatedAt" in value &&
+    typeof value.updatedAt === "string" &&
+    "expiresAt" in value &&
+    typeof value.expiresAt === "number"
+  );
+}
+
+export function resolveConsentMode(record: ConsentRecord): "accepted" | "custom" | "essential" {
+  if (record.preferences && record.analytics) {
+    return "accepted";
+  }
+  if (record.preferences || record.analytics) {
+    return "custom";
+  }
+  return "essential";
+}
+
+export function readConsent(now = Date.now()): ConsentRecord | null {
+  let raw: string | null;
+  try {
+    raw = globalThis.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // Storage access can throw SecurityError in restricted/private browser contexts.
+    return null;
+  }
+  if (!raw) {
+    return null;
+  }
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!isConsentRecord(parsed) || now > parsed.expiresAt) {
+      return null;
+    }
+    return parsed;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      try {
+        globalThis.localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore cleanup failures in restricted storage contexts.
+      }
+    }
+    return null;
+  }
+}
+
+export function writeConsentRecord(
+  preferences: boolean,
+  analytics: boolean,
+  now = Date.now(),
+): WriteConsentResult {
+  const record: ConsentRecord = {
+    analytics,
+    essential: true,
+    expiresAt: now + MAX_AGE_MS,
+    preferences,
+    updatedAt: new Date(now).toISOString(),
+    version: 1,
+  };
+
+  let persisted = true;
+  try {
+    globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+  } catch {
+    persisted = false;
+  }
+
+  return { persisted, record };
+}
+
+export function clearConsentRecord(): { readonly cleared: boolean } {
+  let cleared = true;
+  try {
+    globalThis.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    cleared = false;
+  }
+  return { cleared };
+}

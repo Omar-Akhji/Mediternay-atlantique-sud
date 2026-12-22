@@ -1,16 +1,11 @@
-export interface ConsentRecord {
-  analytics: boolean;
-  essential: true;
-  expiresAt: number;
-  preferences: boolean;
-  updatedAt: string;
-  version: number;
-}
-
-export interface WriteConsentResult {
-  readonly persisted: boolean;
-  readonly record: ConsentRecord;
-}
+import {
+  type ConsentRecord,
+  clearConsentRecord,
+  readConsent,
+  resolveConsentMode,
+  type WriteConsentResult,
+  writeConsentRecord,
+} from "@/utils/consent.ts";
 
 interface ConsentDom {
   readonly analyticsLabel: HTMLElement | null;
@@ -28,43 +23,7 @@ interface ConsentSession {
   lastTrigger: HTMLElement | null;
 }
 
-const STORAGE_KEY = "mas_cookie_consent";
-const CONSENT_TTL_DAYS = 180;
-const SECONDS_PER_DAY = 86_400;
-const MS_PER_SECOND = 1000;
-const MAX_AGE_MS = CONSENT_TTL_DAYS * SECONDS_PER_DAY * MS_PER_SECOND;
-
 let consentController: AbortController | null = null;
-
-export function isConsentRecord(value: unknown): value is ConsentRecord {
-  if (typeof value !== "object" || value === null) {
-    return false;
-  }
-  return (
-    "version" in value &&
-    value.version === 1 &&
-    "essential" in value &&
-    value.essential === true &&
-    "preferences" in value &&
-    typeof value.preferences === "boolean" &&
-    "analytics" in value &&
-    typeof value.analytics === "boolean" &&
-    "updatedAt" in value &&
-    typeof value.updatedAt === "string" &&
-    "expiresAt" in value &&
-    typeof value.expiresAt === "number"
-  );
-}
-
-export function resolveConsentMode(record: ConsentRecord): "accepted" | "custom" | "essential" {
-  if (record.preferences && record.analytics) {
-    return "accepted";
-  }
-  if (record.preferences || record.analytics) {
-    return "custom";
-  }
-  return "essential";
-}
 
 function getConsentLabels(banner: HTMLElement | null): {
   readonly emptyTemplate: string;
@@ -116,74 +75,25 @@ function applyConsentState(record: ConsentRecord): void {
   globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: record }));
 }
 
-export function readConsent(now = Date.now()): ConsentRecord | null {
-  let raw: string | null;
-  try {
-    raw = globalThis.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    // Storage access can throw SecurityError in restricted/private browser contexts.
-    return null;
-  }
-  if (!raw) {
-    return null;
-  }
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!isConsentRecord(parsed) || now > parsed.expiresAt) {
-      return null;
-    }
-    return parsed;
-  } catch (error) {
-    if (error instanceof SyntaxError) {
-      try {
-        globalThis.localStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore cleanup failures in restricted storage contexts.
-      }
-    }
-    return null;
-  }
-}
-
 export function writeConsent(
   preferences: boolean,
   analytics: boolean,
   now = Date.now(),
 ): WriteConsentResult {
-  const record: ConsentRecord = {
-    analytics,
-    essential: true,
-    expiresAt: now + MAX_AGE_MS,
-    preferences,
-    updatedAt: new Date(now).toISOString(),
-    version: 1,
-  };
-
-  let persisted = true;
-  try {
-    globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-  } catch {
-    persisted = false;
-  }
-
-  applyConsentState(record);
-  return { persisted, record };
+  const result = writeConsentRecord(preferences, analytics, now);
+  applyConsentState(result.record);
+  return result;
 }
 
 export function clearConsent(): { readonly cleared: boolean } {
-  let cleared = true;
-  try {
-    globalThis.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    cleared = false;
-  }
+  const result = clearConsentRecord();
 
   if (typeof document !== "undefined") {
     delete document.documentElement.dataset["cookieConsent"];
     syncLiveSummaries(null);
     globalThis.dispatchEvent(new CustomEvent("mas:consent-change", { detail: null }));
   }
-  return { cleared };
+  return result;
 }
 
 function syncToggleLabels(dom: ConsentDom): void {

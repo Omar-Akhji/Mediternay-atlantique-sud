@@ -1,13 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  clearConsent,
-  initCookieConsent,
-  isConsentRecord,
-  readConsent,
-  resolveConsentMode,
-  writeConsent,
-} from "@/scripts/cookie-consent.ts";
+import { clearConsent, initCookieConsent, writeConsent } from "@/scripts/cookie-consent.ts";
 import { initFooterStack } from "@/scripts/footer-stack.ts";
 import { initLegalPrint } from "@/scripts/legal-print.ts";
 import { initMarqueeVelocity } from "@/scripts/marquee-velocity.ts";
@@ -23,6 +16,7 @@ import {
   resolveCardStateName,
 } from "@/scripts/snake-grid.ts";
 import { resolveBlogCardSlot } from "@/utils/blog-layout.ts";
+import { isConsentRecord, readConsent, resolveConsentMode } from "@/utils/consent.ts";
 import { clamp, lerp, parsePx, smootherstep } from "@/utils/math.ts";
 
 afterEach(() => {
