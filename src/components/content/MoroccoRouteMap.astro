@@ -3,7 +3,14 @@ import type { HTMLAttributes } from "astro/types";
 
 import Button from "@/components/Button.astro";
 import { ROUTE_MAP_NODES } from "@/data/morocco.ts";
-import { getTranslations, type Locale, localizePath, resolveLocale } from "@/i18n/index.ts";
+import {
+  formatMessage,
+  getTranslations,
+  type Locale,
+  localizePath,
+  resolveLocale,
+} from "@/i18n/index.ts";
+import { buildMapDirectionsUrl, buildMapEmbedUrl } from "@/utils/map.ts";
 
 interface Props extends HTMLAttributes<"div"> {
   /** Set to `false` to omit the component. */
@@ -19,7 +26,7 @@ interface Props extends HTMLAttributes<"div"> {
 const {
   render = true,
   activeStops = [],
-  caption = "Driving routes across Morocco, from Tangier and Chefchaouen in the north to Merzouga, Marrakech, Essaouira, and Dakhla in the south.",
+  caption: captionProp,
   locale: localeProp,
   class: className,
   ...rest
@@ -27,6 +34,8 @@ const {
 
 const locale = localeProp ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
+const rm = t.routeMap;
+const caption = captionProp ?? rm.caption;
 
 interface MapWaypoint {
   readonly driveNote: string;
@@ -129,35 +138,6 @@ function dedupeRoutePlaces(places: readonly string[]): string[] {
   return unique.slice(0, 6);
 }
 
-function buildRouteEmbedUrl(places: readonly string[], mapType: "k" | "m" = "m"): string {
-  const [origin, ...stops] = places;
-  if (!origin || stops.length === 0) {
-    const fallback = new URLSearchParams({
-      hl: "en",
-      output: "embed",
-      q: origin ?? "Morocco",
-      t: mapType,
-      z: "7",
-    });
-    return `https://maps.google.com/maps?${fallback.toString()}`;
-  }
-  const params = new URLSearchParams({
-    daddr: stops.join(" to:"),
-    f: "d",
-    hl: "en",
-    output: "embed",
-    saddr: origin,
-    source: "s_d",
-    t: mapType,
-  });
-  return `https://maps.google.com/maps?${params.toString()}`;
-}
-
-function buildDirectionsUrl(places: readonly string[]): string {
-  const encoded = places.map((place) => encodeURIComponent(place));
-  return `https://www.google.com/maps/dir/${encoded.join("/")}`;
-}
-
 type RouteNode = (typeof ROUTE_MAP_NODES)[number];
 const nodeById = new Map<RouteNode["id"], RouteNode>(
   ROUTE_MAP_NODES.map((node) => [node.id, node]),
@@ -175,7 +155,7 @@ function toWaypoints(ids: readonly RouteNode["id"][]): MapWaypoint[] {
       label: node.label,
       query: resolveRoutePlace(node.label),
       zoom: 10,
-      driveNote: node.driveNote,
+      driveNote: rm.nodeNotes[node.id] ?? node.label,
     });
   }
   return result;
@@ -189,33 +169,41 @@ const tourRoutePlaces = hasActiveTour
 const tourCorridor: MapCorridor | null = hasActiveTour
   ? {
       id: "active-itinerary",
-      title: "This route",
-      summary: `Driving route from ${activeStops[0]} to ${activeStops.at(-1)}. Select a stop to view it on the map, or choose the full route.`,
-      duration: "Private 4x4",
-      distance: `${activeStops.length} stops`,
-      statusTag: `${activeStops.length} route stops`,
+      title: rm.tourCorridorTitle,
+      summary: formatMessage(rm.tourCorridorSummaryTemplate, {
+        end: activeStops.at(-1) ?? "",
+        start: activeStops[0] ?? "",
+      }),
+      duration: rm.tourCorridorDuration,
+      distance: formatMessage(rm.tourCorridorStopsTemplate, { count: activeStops.length }),
+      statusTag: formatMessage(rm.tourCorridorStatusTemplate, { count: activeStops.length }),
       routePlaces: tourRoutePlaces,
-      routeNote: `Driving route: ${activeStops.join(" → ")}`,
-      directionsUrl: buildDirectionsUrl(tourRoutePlaces),
+      routeNote: formatMessage(rm.tourCorridorRouteNoteTemplate, {
+        route: activeStops.join(" → "),
+      }),
+      directionsUrl: buildMapDirectionsUrl(tourRoutePlaces),
       waypoints: activeStops.map((stop: string, idx: number) => ({
         id: `stop-${idx + 1}`,
         label: stop,
         query: resolveRoutePlace(stop),
         zoom: 10,
-        driveNote: `Stop ${String(idx + 1).padStart(2, "0")} of ${activeStops.length} · ${stop}`,
+        driveNote: formatMessage(rm.tourCorridorStopNoteTemplate, {
+          index: String(idx + 1).padStart(2, "0"),
+          stop,
+          total: activeStops.length,
+        }),
       })),
     }
   : null;
 
-const NATIONAL_CORRIDORS: readonly MapCorridor[] = [
+const CORRIDOR_SPECS: readonly {
+  readonly id: keyof typeof rm.corridors;
+  readonly places: readonly string[];
+  readonly waypointIds: readonly RouteNode["id"][];
+}[] = [
   {
     id: "all-morocco",
-    title: "Tangier to Essaouira",
-    summary: "Travel from Tangier through Chefchaouen, Fes, Merzouga, and Marrakech to Essaouira.",
-    duration: "8–12 days",
-    distance: "1,750 km",
-    statusTag: "Morocco circuit",
-    routePlaces: [
+    places: [
       "Tangier, Morocco",
       "Chefchaouen, Morocco",
       "Fes, Morocco",
@@ -223,91 +211,57 @@ const NATIONAL_CORRIDORS: readonly MapCorridor[] = [
       "Marrakech, Morocco",
       "Essaouira, Morocco",
     ],
-    routeNote: "Grand circuit: Tangier → Chefchaouen → Fes → Merzouga → Marrakech → Essaouira",
-    directionsUrl: buildDirectionsUrl([
-      "Tangier, Morocco",
-      "Chefchaouen, Morocco",
-      "Fes, Morocco",
-      "Merzouga, Morocco",
-      "Marrakech, Morocco",
-      "Essaouira, Morocco",
-    ]),
-    waypoints: toWaypoints(["tangier", "chefchaouen", "fes", "merzouga", "marrakech", "essaouira"]),
+    waypointIds: ["tangier", "chefchaouen", "fes", "merzouga", "marrakech", "essaouira"],
   },
   {
     id: "sahara-crossing",
-    title: "Marrakech → Merzouga",
-    summary:
-      "Cross the High Atlas Tizi n'Tichka pass via Ait Benhaddou, Ouarzazate, Dades and Todra Gorges to Erg Chebbi dunes and onward to Fes.",
-    duration: "8h drive",
-    distance: "560 km",
-    statusTag: "Sahara & Atlas",
-    routePlaces: [
+    places: [
       "Marrakech, Morocco",
       "Ait Benhaddou, Morocco",
       "Boumalne Dades, Morocco",
       "Merzouga, Morocco",
     ],
-    routeNote: "Sahara route: Marrakech → Ait Benhaddou → Dades Valley → Merzouga",
-    directionsUrl: buildDirectionsUrl([
-      "Marrakech, Morocco",
-      "Ait Benhaddou, Morocco",
-      "Boumalne Dades, Morocco",
-      "Merzouga, Morocco",
-    ]),
-    waypoints: toWaypoints(["marrakech", "ouarzazate", "merzouga", "chigaga", "fes"]),
+    waypointIds: ["marrakech", "ouarzazate", "merzouga", "chigaga", "fes"],
   },
   {
     id: "north-imperial",
-    title: "Tangier → Chefchaouen → Fes",
-    summary:
-      "Connect Tangier ferry and airport gateways with Chefchaouen's blue Rif medina, UNESCO Fes, Rabat, and Casablanca along the northern imperial highway.",
-    duration: "5h45",
-    distance: "340 km",
-    statusTag: "Imperial & Rif",
-    routePlaces: [
+    places: [
       "Tangier, Morocco",
       "Chefchaouen, Morocco",
       "Fes, Morocco",
       "Rabat, Morocco",
       "Casablanca, Morocco",
     ],
-    routeNote: "Imperial route: Tangier → Chefchaouen → Fes → Rabat → Casablanca",
-    directionsUrl: buildDirectionsUrl([
-      "Tangier, Morocco",
-      "Chefchaouen, Morocco",
-      "Fes, Morocco",
-      "Rabat, Morocco",
-      "Casablanca, Morocco",
-    ]),
-    waypoints: toWaypoints(["tangier", "alhoceima", "chefchaouen", "fes", "rabat", "casablanca"]),
+    waypointIds: ["tangier", "alhoceima", "chefchaouen", "fes", "rabat", "casablanca"],
   },
   {
     id: "atlantic-south",
-    title: "Essaouira → Legzira → Dakhla",
-    summary:
-      "Follow the Atlantic coastal highway from Marrakech and Essaouira past Taghazout surf cliffs and Legzira sea arches south toward Dakhla Lagoon.",
-    duration: "2d+ coast",
-    distance: "1,480 km",
-    statusTag: "Atlantic South",
-    routePlaces: [
+    places: [
       "Marrakech, Morocco",
       "Essaouira, Morocco",
       "Taghazout, Morocco",
       "Legzira Beach, Morocco",
       "Dakhla, Morocco",
     ],
-    routeNote: "Atlantic South route: Marrakech → Essaouira → Taghazout → Legzira → Dakhla",
-    directionsUrl: buildDirectionsUrl([
-      "Marrakech, Morocco",
-      "Essaouira, Morocco",
-      "Taghazout, Morocco",
-      "Legzira Beach, Morocco",
-      "Dakhla, Morocco",
-    ]),
-    waypoints: toWaypoints(["marrakech", "essaouira", "taghazout", "dakhla"]),
+    waypointIds: ["marrakech", "essaouira", "taghazout", "dakhla"],
   },
 ];
+
+const NATIONAL_CORRIDORS: readonly MapCorridor[] = CORRIDOR_SPECS.map((spec) => {
+  const copy = rm.corridors[spec.id];
+  return {
+    id: spec.id,
+    title: copy.title,
+    summary: copy.summary,
+    duration: copy.duration,
+    distance: copy.distance,
+    statusTag: copy.statusTag,
+    routePlaces: spec.places,
+    routeNote: copy.routeNote,
+    directionsUrl: buildMapDirectionsUrl(spec.places),
+    waypoints: toWaypoints(spec.waypointIds),
+  };
+});
 
 const CORRIDORS: readonly MapCorridor[] = tourCorridor
   ? [tourCorridor, ...NATIONAL_CORRIDORS.slice(1)]
@@ -318,7 +272,11 @@ if (!firstCorridor) {
   throw new Error("Expected at least one route corridor.");
 }
 const defaultCorridor = firstCorridor;
-const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
+const initialEmbedUrl = buildMapEmbedUrl(
+  { kind: "route", places: defaultCorridor.routePlaces },
+  "m",
+  locale,
+);
 ---
 
 {render && (
@@ -326,18 +284,19 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
     class:list={["route-map_wrap", className]}
     data-animate="curtain-up"
     data-default-corridor={defaultCorridor.id}
+    data-map-locale={locale}
     {...rest}
   >
     {/* Outer Shell Header Bar — exact TourFilter card chrome */}
     <header class="route-map_bar-head">
       <div class="route-map_bar-title">
         <span class="route-map_region">
-          {hasActiveTour ? "Itinerary" : "Routes across Morocco"}
+          {hasActiveTour ? rm.barRegionItinerary : rm.barRegionNational}
         </span>
         <span aria-hidden="true" class="route-map_slash">
           /
         </span>
-        <span class="route-map_style">Driving routes</span>
+        <span class="route-map_style">{rm.barStyle}</span>
       </div>
       <span class="route-map_status-tag" data-map-status>
         {defaultCorridor.statusTag}
@@ -350,7 +309,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       <div class="route-map_details theme-light">
         {/* 2. Signature Ticket-Stub Body Band */}
         <div class="route-map_body">
-          <div aria-label="Choose a route" class="route-map_tabs" role="group">
+          <div aria-label={rm.chooseRouteAria} class="route-map_tabs" role="group">
             {CORRIDORS.map((corridor) => {
               const isSelected = corridor.id === defaultCorridor.id;
               return (
@@ -389,7 +348,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               const isSelected = corridor.id === defaultCorridor.id;
               return (
                 <div
-                  aria-label={`Route and stops for ${corridor.title}`}
+                  aria-label={formatMessage(rm.stopsAriaTemplate, { title: corridor.title })}
                   class:list={["route-map_stops", isSelected && "is-active"]}
                   data-corridor-stops={corridor.id}
                   hidden={!isSelected}
@@ -399,15 +358,15 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
                     aria-pressed={isSelected}
                     class:list={["route-map_stop-chip is-route-btn", isSelected && "is-active"]}
                     data-full-route-btn
-                    data-stop-label="Full Route"
+                    data-stop-label={rm.fullRouteLabel}
                     data-stop-note={corridor.routeNote}
                     data-stop-places={corridor.routePlaces.join("|")}
                     type="button"
                   >
                     <span aria-hidden="true" class="route-map_stop-num">
-                      Route
+                      {rm.fullRouteTag}
                     </span>
-                    <span class="route-map_stop-name">Full route</span>
+                    <span class="route-map_stop-name">{rm.fullRouteLabel}</span>
                   </button>
                   {corridor.waypoints.map((wp, idx) => (
                     <button
@@ -435,21 +394,21 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         {/* 3. Exact 3-Column Hairline Metrics Strip (matches TourFilter) */}
         <dl class="route-map_metrics">
           <div class="route-map_metric">
-            <dt class="route-map_metric-label">Drive time</dt>
+            <dt class="route-map_metric-label">{rm.driveTimeLabel}</dt>
             <dd class="route-map_metric-val" data-metric-duration>
               {defaultCorridor.duration}
             </dd>
           </div>
           <div class="route-map_metric is-accent">
-            <dt class="route-map_metric-label">Distance</dt>
+            <dt class="route-map_metric-label">{rm.distanceLabel}</dt>
             <dd class="route-map_metric-val" data-metric-distance>
               {defaultCorridor.distance}
             </dd>
           </div>
           <div class="route-map_metric">
-            <dt class="route-map_metric-label">Map view</dt>
+            <dt class="route-map_metric-label">{rm.mapViewLabel}</dt>
             <dd class="route-map_metric-val" data-metric-hub>
-              Full Route
+              {rm.fullRouteLabel}
             </dd>
           </div>
         </dl>
@@ -468,7 +427,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               rel="noopener noreferrer"
               target="_blank"
             >
-              View in Google Maps
+              {rm.viewGoogleMaps}
             </a>
             <Button
               class="is-compact"
@@ -483,14 +442,11 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
       {/* Right Column on Desktop (Top on Mobile): Consent-Gated Google Maps Route Viewport */}
       <figure class="route-map_media">
         <div class="route-map_consent" data-map-consent>
-          <p class="route-map_consent-title text-style-h6">Map preview</p>
-          <p class="route-map_consent-copy text-style-small">
-            Loading the map connects to Google Maps. Allow it in cookie preferences or load it once
-            here.
-          </p>
+          <p class="route-map_consent-title text-style-h6">{rm.consentTitle}</p>
+          <p class="route-map_consent-copy text-style-small">{rm.consentCopy}</p>
           <div class="route-map_consent-actions">
             <button class="button_wrap is-compact" data-map-load type="button">
-              <span class="button_text text-style-trim">Load map</span>
+              <span class="button_text text-style-trim">{rm.loadMap}</span>
             </button>
             <a
               class="route-map_external-link"
@@ -499,7 +455,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
               rel="noopener noreferrer"
               target="_blank"
             >
-              View in Google Maps
+              {rm.viewGoogleMaps}
             </a>
           </div>
         </div>
@@ -516,7 +472,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
         />
 
         <div
-          aria-label="Google Map view style"
+          aria-label={rm.layerSwitchAria}
           class="route-map_layer-switch"
           data-map-layer-switch
           hidden
@@ -528,10 +484,10 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
             data-map-layer="m"
             type="button"
           >
-            Map
+            {rm.layerMap}
           </button>
           <button aria-pressed="false" class="route-map_layer-btn" data-map-layer="k" type="button">
-            Satellite
+            {rm.layerSatellite}
           </button>
         </div>
       </figure>
@@ -541,11 +497,7 @@ const initialEmbedUrl = buildRouteEmbedUrl(defaultCorridor.routePlaces, "m");
 
 <script>
 import { onConsentChange, readConsent } from "@/utils/consent.ts";
-
-type MapLayer = "k" | "m";
-
-type MapTarget =
-  { kind: "route"; places: string[] } | { kind: "place"; query: string; zoom: number };
+import { buildMapEmbedUrl, type MapLayer, type MapTarget } from "@/utils/map.ts";
 
 function setText(el: HTMLElement | null, value: string | undefined): void {
   if (el) {
@@ -559,35 +511,6 @@ function setActiveButton(buttons: readonly HTMLButtonElement[], active: HTMLButt
     btn.classList.toggle("is-active", isMatch);
     btn.setAttribute("aria-pressed", String(isMatch));
   }
-}
-
-function buildTargetEmbedUrl(target: MapTarget, layer: MapLayer): string {
-  if (target.kind === "route" && target.places.length >= 2) {
-    const [origin, ...stops] = target.places;
-    if (origin) {
-      const params = new URLSearchParams({
-        daddr: stops.join(" to:"),
-        f: "d",
-        hl: "en",
-        output: "embed",
-        saddr: origin,
-        source: "s_d",
-        t: layer,
-      });
-      return `https://maps.google.com/maps?${params.toString()}`;
-    }
-  }
-
-  const query = target.kind === "place" ? target.query : (target.places[0] ?? "Morocco");
-  const zoom = target.kind === "place" ? target.zoom : 7;
-  const params = new URLSearchParams({
-    hl: "en",
-    output: "embed",
-    q: query,
-    t: layer,
-    z: String(zoom),
-  });
-  return `https://maps.google.com/maps?${params.toString()}`;
 }
 
 function parsePlaces(raw: string | undefined): string[] {
@@ -653,8 +576,10 @@ class MoroccoRouteMapElement extends HTMLElement {
       }
     }
 
+    const mapLocale = this.dataset["mapLocale"] ?? "en";
+
     const syncIframe = (): void => {
-      const nextUrl = buildTargetEmbedUrl(this.currentTarget, this.currentLayer);
+      const nextUrl = buildMapEmbedUrl(this.currentTarget, this.currentLayer, mapLocale);
       iframe.dataset["src"] = nextUrl;
       if (!this.mapAllowed) {
         return;
@@ -688,7 +613,7 @@ class MoroccoRouteMapElement extends HTMLElement {
       }
     };
 
-    if (readConsent()?.preferences === true) {
+    if (readConsent().record?.preferences === true) {
       enableMap();
     }
 

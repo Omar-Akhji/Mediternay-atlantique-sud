@@ -39,12 +39,12 @@ export function formatDotDate(iso: string): string {
   return `${day}.${month}.${parsed.getFullYear()}`;
 }
 
-/** Whole-day difference between two `YYYY-MM-DD` dates (`0` when either date is invalid). */
-export function diffDays(startIso: string, endIso: string): number {
+/** Whole-day difference between two `YYYY-MM-DD` dates (`null` when either date is invalid). */
+export function diffDays(startIso: string, endIso: string): number | null {
   const start = parseIsoDate(startIso);
   const end = parseIsoDate(endIso);
   if (!start || !end) {
-    return 0;
+    return null;
   }
   return Math.round((end.getTime() - start.getTime()) / MS_PER_DAY);
 }
@@ -63,8 +63,12 @@ export function isValidEmail(raw: string): boolean {
   if (!local || !domain?.includes(".")) {
     return false;
   }
-  const tld = domain.slice(domain.lastIndexOf(".") + 1);
-  return tld.length >= 2 && !domain.startsWith(".");
+  const labels = domain.split(".");
+  if (labels.some((label) => label.length === 0)) {
+    return false;
+  }
+  const tld = labels.at(-1) ?? "";
+  return tld.length >= 2;
 }
 
 /** Clamp day count to the valid booking range [3, 16]. */
@@ -113,13 +117,15 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Determine vehicle type based on traveler count. */
-export function getVehicleNote(travelers: number): string {
+export type VehicleTier = "minibus" | "suv" | "vclass";
+
+/** Determine locale-neutral vehicle tier based on traveler count. */
+export function getVehicleTier(travelers: number): VehicleTier {
   if (travelers <= 3) {
-    return "Private SUV or sedan";
+    return "suv";
   }
   if (travelers <= 6) {
-    return "Private Mercedes V-Class";
+    return "vclass";
   }
-  return "Private touring minibus";
+  return "minibus";
 }

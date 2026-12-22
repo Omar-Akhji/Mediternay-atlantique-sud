@@ -428,6 +428,8 @@ const formUiSchema = z.object({
   copyFailed: nonEmpty,
   editDetails: nonEmpty,
   errorFallback: nonEmpty,
+  errorNetwork: nonEmpty,
+  errorTimeout: nonEmpty,
   openEmail: nonEmpty,
   successFallback: nonEmpty,
 });
@@ -468,6 +470,7 @@ const tripWizardSchema = z.object({
   errEmail: nonEmpty,
   daysCount: pluralFormsSchema,
   travelersCount: pluralFormsSchema,
+  vehicles: z.object({ minibus: nonEmpty, suv: nonEmpty, vclass: nonEmpty }),
 });
 
 const faqItemTranslationSchema = z.object({ question: nonEmpty, answer: nonEmpty });
@@ -564,6 +567,50 @@ const transfersFormSchema = z.object({
   submitLabel: nonEmpty,
 });
 
+const routeMapCorridorSchema = z.object({
+  distance: nonEmpty,
+  duration: nonEmpty,
+  routeNote: nonEmpty,
+  statusTag: nonEmpty,
+  summary: nonEmpty,
+  title: nonEmpty,
+});
+
+const routeMapSchema = z.object({
+  barRegionItinerary: nonEmpty,
+  barRegionNational: nonEmpty,
+  barStyle: nonEmpty,
+  caption: nonEmpty,
+  chooseRouteAria: nonEmpty,
+  consentCopy: nonEmpty,
+  consentTitle: nonEmpty,
+  corridors: z.object({
+    "all-morocco": routeMapCorridorSchema,
+    "atlantic-south": routeMapCorridorSchema,
+    "north-imperial": routeMapCorridorSchema,
+    "sahara-crossing": routeMapCorridorSchema,
+  }),
+  distanceLabel: nonEmpty,
+  driveTimeLabel: nonEmpty,
+  fullRouteLabel: nonEmpty,
+  fullRouteTag: nonEmpty,
+  layerMap: nonEmpty,
+  layerSatellite: nonEmpty,
+  layerSwitchAria: nonEmpty,
+  loadMap: nonEmpty,
+  mapViewLabel: nonEmpty,
+  nodeNotes: stringRecord,
+  stopsAriaTemplate: nonEmpty,
+  tourCorridorDuration: nonEmpty,
+  tourCorridorRouteNoteTemplate: nonEmpty,
+  tourCorridorStatusTemplate: nonEmpty,
+  tourCorridorStopNoteTemplate: nonEmpty,
+  tourCorridorStopsTemplate: nonEmpty,
+  tourCorridorSummaryTemplate: nonEmpty,
+  tourCorridorTitle: nonEmpty,
+  viewGoogleMaps: nonEmpty,
+});
+
 export const translationDictionarySchema = z.object({
   site: siteSchema,
   nav: navSchema,
@@ -584,6 +631,7 @@ export const translationDictionarySchema = z.object({
   faqPage: faqPageSchema,
   aboutPage: aboutPageSchema,
   desertComparison: desertComparisonSchema,
+  routeMap: routeMapSchema,
   transfersForm: transfersFormSchema,
 });
 

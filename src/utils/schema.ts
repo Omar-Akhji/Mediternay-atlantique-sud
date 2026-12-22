@@ -4,8 +4,8 @@ import { type Locale, SUPPORTED_LOCALES } from "@/i18n/config.ts";
 const SCHEMA_IN_STOCK = "https://schema.org/InStock";
 
 export interface BreadcrumbItem {
-  name: string;
-  path: string;
+  readonly name: string;
+  readonly path: string;
 }
 
 /** Resolve an absolute URL against the canonical site origin with consistent trailingSlash: "never". */

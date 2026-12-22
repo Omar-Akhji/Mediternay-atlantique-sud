@@ -121,7 +121,7 @@ export function formatLocalePrice(eurAmount: number, locale: Locale): string {
 /** Interpolate `{key}` placeholders in a full localized template (never concatenate fragments). */
 export function formatMessage(template: string, params: Record<string, string | number>): string {
   return template.replaceAll(/\{(\w+)\}/gu, (_, key: string) =>
-    key in params ? String(params[key]) : `{${key}}`,
+    Object.hasOwn(params, key) ? String(params[key]) : `{${key}}`,
   );
 }
 

@@ -1,21 +1,21 @@
-import { isReducedMotionPreferred } from "./scroll-loop.ts";
+import { isReducedMotionPreferred, MAX_DT_SECONDS, MS_PER_SECOND } from "./scroll-loop.ts";
 
-const MS_PER_SECOND = 1000;
-const MAX_DT_SECONDS = 0.05;
 const SETTLE_EPSILON = 0.0015;
 const CLICK_SPY_SUPPRESS_MS = 600;
 const PROXIMITY_RADIUS_PX = 100;
 const SMOOTHING_TAU_SECONDS = 0.1;
+const NON_NEGATIVE_INT_PATTERN = /^\d+$/u;
 
 function smoothstep(progress: number): number {
   return progress * progress * (3 - 2 * progress);
 }
 
 export function parseLineIndex(raw: string | undefined): number | null {
-  if (!raw) {
+  const trimmed = raw?.trim() ?? "";
+  if (!NON_NEGATIVE_INT_PATTERN.test(trimmed)) {
     return null;
   }
-  const parsed = Math.trunc(Number(raw));
+  const parsed = Number(trimmed);
   return Number.isSafeInteger(parsed) ? parsed : null;
 }
 
@@ -87,7 +87,7 @@ export function registerLineSidebar(): void {
       this.observer?.disconnect();
       this.observer = null;
       if (this.rafId !== null) {
-        cancelAnimationFrame(this.rafId);
+        globalThis.cancelAnimationFrame(this.rafId);
         this.rafId = null;
       }
     }
@@ -128,13 +128,13 @@ export function registerLineSidebar(): void {
         }
       }
 
-      this.rafId = moving ? requestAnimationFrame(this.runFrame) : null;
+      this.rafId = moving ? globalThis.requestAnimationFrame(this.runFrame) : null;
     };
 
     private startLoop(): void {
       if (isReducedMotionPreferred()) {
         if (this.rafId !== null) {
-          cancelAnimationFrame(this.rafId);
+          globalThis.cancelAnimationFrame(this.rafId);
           this.rafId = null;
         }
         this.applyEffectsImmediately();
@@ -144,7 +144,7 @@ export function registerLineSidebar(): void {
         return;
       }
       this.lastFrameTime = performance.now();
-      this.rafId = requestAnimationFrame(this.runFrame);
+      this.rafId = globalThis.requestAnimationFrame(this.runFrame);
     }
 
     private setActiveIndex(nextIndex: number): void {
@@ -183,7 +183,7 @@ export function registerLineSidebar(): void {
         "focusin",
         (event) => {
           const index = parseLineIndex(findClosestSidebarLink(event.target)?.dataset["lineIndex"]);
-          if (index === null) {
+          if (index === null || index >= this.items.length) {
             return;
           }
           this.targets.fill(0);
@@ -208,7 +208,7 @@ export function registerLineSidebar(): void {
         "click",
         (event) => {
           const index = parseLineIndex(findClosestSidebarLink(event.target)?.dataset["lineIndex"]);
-          if (index === null) {
+          if (index === null || index >= this.links.length) {
             return;
           }
           this.suppressSpyUntil = performance.now() + CLICK_SPY_SUPPRESS_MS;

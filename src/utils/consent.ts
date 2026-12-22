@@ -12,6 +12,10 @@ export interface WriteConsentResult {
   readonly record: ConsentRecord;
 }
 
+export type ReadConsentResult =
+  | { readonly record: ConsentRecord; readonly status: "ok" }
+  | { readonly record: null; readonly status: "expired" | "invalid" | "missing" | "unavailable" };
+
 export const CONSENT_CHANGE_EVENT = "mas:consent-change";
 
 const STORAGE_KEY = "mas_cookie_consent";
@@ -72,29 +76,31 @@ export function resolveConsentMode(record: ConsentRecord): "accepted" | "custom"
   return "essential";
 }
 
-export function readConsent(now = Date.now()): ConsentRecord | null {
+export function readConsent(now = Date.now()): ReadConsentResult {
   let raw: string | null;
   try {
     raw = globalThis.localStorage.getItem(STORAGE_KEY);
   } catch {
     // Storage access can throw SecurityError in restricted/private browser contexts.
-    return null;
+    return { status: "unavailable", record: null };
   }
   if (!raw) {
-    return null;
+    return { status: "missing", record: null };
   }
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!isConsentRecord(parsed) || now > parsed.expiresAt) {
+    if (!isConsentRecord(parsed)) {
       tryRemoveStoredConsent();
-      return null;
+      return { status: "invalid", record: null };
     }
-    return parsed;
-  } catch (error) {
-    if (error instanceof SyntaxError) {
+    if (now > parsed.expiresAt) {
       tryRemoveStoredConsent();
+      return { status: "expired", record: null };
     }
-    return null;
+    return { status: "ok", record: parsed };
+  } catch {
+    tryRemoveStoredConsent();
+    return { status: "invalid", record: null };
   }
 }
 

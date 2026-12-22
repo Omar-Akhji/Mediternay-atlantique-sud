@@ -464,7 +464,9 @@
     "errorFallback": "No se pudo preparar la consulta. Revise los campos e inténtelo de nuevo.",
     "openEmail": "Abrir en cliente de correo",
     "successFallback": "Su consulta está lista. Ábrala en su correo o copie el texto a continuación.",
-    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo."
+    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo.",
+    "errorNetwork": "Error de conexión. Usa Abrir en el correo abajo para enviar tu consulta.",
+    "errorTimeout": "Se agotó el tiempo de espera. Usa Abrir en el correo abajo o inténtalo de nuevo."
   },
   "datePicker": {
     "placeholder": "Seleccionar fechas de viaje",
@@ -500,7 +502,12 @@
     "errEmail": "Introduce un correo electrónico válido para responder con presupuesto.",
     "daysCount": { "one": "{count} día", "other": "{count} días" },
     "travelersCount": { "one": "{count} viajero", "other": "{count} viajeros" },
-    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo."
+    "copyFailed": "No se puede copiar en este navegador. Use Abrir en cliente de correo.",
+    "vehicles": {
+      "suv": "SUV o berlina privada",
+      "vclass": "Mercedes Clase V privada",
+      "minibus": "Minibús turístico privado"
+    }
   },
   "faqPage": {
     "breadcrumb": "Preguntas frecuentes",
@@ -703,5 +710,81 @@
     "ctaMerzouga": "Ruta Merzouga 3 días",
     "ctaChigaga": "Expedición 4x4 Chigaga",
     "ctaAgafay": "Atardecer en Agafay"
+  },
+  "routeMap": {
+    "caption": "Rutas por carretera en Marruecos, desde Tánger y Chefchaouen al norte hasta Merzouga, Marrakech, Essaouira y Dajla al sur.",
+    "barRegionItinerary": "Itinerario",
+    "barRegionNational": "Rutas por Marruecos",
+    "barStyle": "Rutas por carretera",
+    "chooseRouteAria": "Elegir una ruta",
+    "stopsAriaTemplate": "Ruta y paradas para {title}",
+    "fullRouteTag": "Ruta",
+    "fullRouteLabel": "Ruta completa",
+    "driveTimeLabel": "Tiempo de ruta",
+    "distanceLabel": "Distancia",
+    "mapViewLabel": "Vista del mapa",
+    "viewGoogleMaps": "Ver en Google Maps",
+    "consentTitle": "Vista previa del mapa",
+    "consentCopy": "Cargar el mapa conecta con Google Maps. Permítelo en preferencias de cookies o cárgalo una vez aquí.",
+    "loadMap": "Cargar mapa",
+    "layerSwitchAria": "Estilo de vista de Google Maps",
+    "layerMap": "Mapa",
+    "layerSatellite": "Satélite",
+    "tourCorridorTitle": "Esta ruta",
+    "tourCorridorSummaryTemplate": "Ruta por carretera de {start} a {end}. Selecciona una parada para verla en el mapa o elige la ruta completa.",
+    "tourCorridorDuration": "4x4 privado",
+    "tourCorridorStopsTemplate": "{count} paradas",
+    "tourCorridorStatusTemplate": "{count} paradas de ruta",
+    "tourCorridorRouteNoteTemplate": "Ruta por carretera: {route}",
+    "tourCorridorStopNoteTemplate": "Parada {index} de {total} · {stop}",
+    "nodeNotes": {
+      "tangier": "Puerto de ferris y aeropuerto · 2 h 15 min a Chefchaouen",
+      "alhoceima": "Calas mediterráneas · 3 h 15 min desde Chefchaouen",
+      "chefchaouen": "Medina del Rif · 3 h 30 min a Fez",
+      "rabat": "Capital · 1 h 15 min a Casablanca, 2 h 30 min a Fez",
+      "casablanca": "Aeropuerto CMN · 2 h 45 min a Marrakech",
+      "fes": "Medina UNESCO · 7 h 15 min a Merzouga",
+      "marrakech": "Aeropuerto RAK · 2 h 45 min a Essaouira, 3 h 45 min a Ait Benhaddou",
+      "ouarzazate": "Puerta a Ait Benhaddou y Dadès · 4 h 30 min a Merzouga",
+      "merzouga": "Dunas de Erg Chebbi · crestas de hasta 150 m",
+      "chigaga": "Dunas de Erg Chigaga · 40 km de pista",
+      "essaouira": "Murallas atlánticas y vientos alisios · 2 h 45 min a Taghazout",
+      "taghazout": "Acantilados de surf y arcos de piedra roja · hacia Sidi Ifni",
+      "dakhla": "Laguna sahariana · vuelos directos desde CMN y RAK"
+    },
+    "corridors": {
+      "all-morocco": {
+        "title": "Tánger a Essaouira",
+        "summary": "Recorre Marruecos desde Tánger por Chefchaouen, Fez, Merzouga y Marrakech hasta Essaouira.",
+        "duration": "8–12 días",
+        "distance": "1.750 km",
+        "statusTag": "Gran circuito",
+        "routeNote": "Gran circuito: Tánger → Chefchaouen → Fez → Merzouga → Marrakech → Essaouira"
+      },
+      "sahara-crossing": {
+        "title": "Marrakech → Merzouga",
+        "summary": "Cruza el puerto de Tizi n'Tichka por Ait Benhaddou, Ouarzazate y las gargantas del Dadès y Todra hasta Erg Chebbi y Fez.",
+        "duration": "8 h de ruta",
+        "distance": "560 km",
+        "statusTag": "Sáhara y Atlas",
+        "routeNote": "Ruta del Sáhara: Marrakech → Ait Benhaddou → Valle del Dadès → Merzouga"
+      },
+      "north-imperial": {
+        "title": "Tánger → Chefchaouen → Fez",
+        "summary": "Conecta los accesos de Tánger con la medina azul de Chefchaouen, Fez, Rabat y Casablanca por el eje imperial del norte.",
+        "duration": "5 h 45",
+        "distance": "340 km",
+        "statusTag": "Imperiales y Rif",
+        "routeNote": "Ruta imperial: Tánger → Chefchaouen → Fez → Rabat → Casablanca"
+      },
+      "atlantic-south": {
+        "title": "Essaouira → Legzira → Dajla",
+        "summary": "Sigue la costa atlántica desde Marrakech y Essaouira pasando por Taghazout y los arcos de Legzira hacia la laguna de Dajla.",
+        "duration": "2 d+ costa",
+        "distance": "1.480 km",
+        "statusTag": "Sur Atlántico",
+        "routeNote": "Sur Atlántico: Marrakech → Essaouira → Taghazout → Legzira → Dajla"
+      }
+    }
   }
 }

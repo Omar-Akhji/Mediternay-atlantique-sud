@@ -10,12 +10,13 @@ import {
   copyText,
   diffDays,
   formatDotDate,
-  getVehicleNote,
+  getVehicleTier,
   groupDiscountFactor,
   isValidEmail,
   parseIsoDate,
   toIsoDate,
 } from "@/utils/inquiry.ts";
+import { buildMapDirectionsUrl, buildMapEmbedUrl } from "@/utils/map.ts";
 import { slotContent } from "@/utils/slots.ts";
 import { slug } from "@/utils/slug.ts";
 import { mergeStyle } from "@/utils/style.ts";
@@ -92,7 +93,8 @@ describe("Inquiry date and email validation utilities", () => {
     expect(parseIsoDate("2026--01")).toBeNull();
     expect(parseIsoDate("2026-05-10-extra")).toBeNull();
     expect(diffDays("2026-12-15", "2026-12-18")).toBe(3);
-    expect(diffDays("", "2026-12-18")).toBe(0);
+    expect(diffDays("2026-12-15", "2026-12-15")).toBe(0);
+    expect(diffDays("", "2026-12-18")).toBeNull();
   });
 
   it("validates traveler email addresses strictly", () => {
@@ -102,6 +104,7 @@ describe("Inquiry date and email validation utilities", () => {
     expect(isValidEmail("missing-at.com")).toBe(false);
     expect(isValidEmail("no-tld@localhost")).toBe(false);
     expect(isValidEmail("bad@.example.com")).toBe(false);
+    expect(isValidEmail("bad@example..com")).toBe(false);
     expect(isValidEmail("has space@example.com")).toBe(false);
   });
 
@@ -148,13 +151,37 @@ describe("Inquiry date and email validation utilities", () => {
     expect(calculatePerPersonEur(5, 4, "luxury")).toBe(Math.round(5 * 310 * 0.88));
   });
 
-  it("determines vehicle note by traveler count", () => {
-    expect(getVehicleNote(1)).toBe("Private SUV or sedan");
-    expect(getVehicleNote(3)).toBe("Private SUV or sedan");
-    expect(getVehicleNote(4)).toBe("Private Mercedes V-Class");
-    expect(getVehicleNote(6)).toBe("Private Mercedes V-Class");
-    expect(getVehicleNote(7)).toBe("Private touring minibus");
-    expect(getVehicleNote(14)).toBe("Private touring minibus");
+  it("determines locale-neutral vehicle tier by traveler count", () => {
+    expect(getVehicleTier(1)).toBe("suv");
+    expect(getVehicleTier(3)).toBe("suv");
+    expect(getVehicleTier(4)).toBe("vclass");
+    expect(getVehicleTier(6)).toBe("vclass");
+    expect(getVehicleTier(7)).toBe("minibus");
+    expect(getVehicleTier(14)).toBe("minibus");
+  });
+
+  it("builds Google Maps embed and directions URLs with locale", () => {
+    const routeUrl = buildMapEmbedUrl(
+      { kind: "route", places: ["Marrakech, Morocco", "Merzouga, Morocco"] },
+      "m",
+      "fr",
+    );
+    expect(routeUrl).toContain("hl=fr");
+    expect(routeUrl).toContain("saddr=Marrakech");
+    expect(routeUrl).toContain("daddr=Merzouga");
+
+    const placeUrl = buildMapEmbedUrl(
+      { kind: "place", query: "Fes, Morocco", zoom: 10 },
+      "k",
+      "de",
+    );
+    expect(placeUrl).toContain("hl=de");
+    expect(placeUrl).toContain("t=k");
+    expect(placeUrl).toContain("z=10");
+
+    expect(buildMapDirectionsUrl(["Tangier, Morocco", "Fes, Morocco"])).toBe(
+      "https://www.google.com/maps/dir/Tangier%2C%20Morocco/Fes%2C%20Morocco",
+    );
   });
 
   it("builds encoded mailto links and handles clipboard availability safely", async () => {

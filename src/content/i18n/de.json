@@ -464,7 +464,9 @@
     "errorFallback": "Die Anfrage konnte nicht erstellt werden. Bitte prüfen Sie Ihre Angaben.",
     "openEmail": "Im E-Mail-Programm öffnen",
     "successFallback": "Ihre Anfrage ist fertig. Öffnen Sie sie in Ihrem E-Mail-Programm oder kopieren Sie den Text unten.",
-    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen."
+    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen.",
+    "errorNetwork": "Netzwerkverbindung fehlgeschlagen. Nutzen Sie unten Im E-Mail-Programm öffnen.",
+    "errorTimeout": "Zeitüberschreitung der Anfrage. Nutzen Sie unten Im E-Mail-Programm öffnen oder versuchen Sie es erneut."
   },
   "datePicker": {
     "placeholder": "Reisedaten auswählen",
@@ -500,7 +502,12 @@
     "errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
     "daysCount": { "one": "{count} Tag", "other": "{count} Tage" },
     "travelersCount": { "one": "{count} Reisender", "other": "{count} Reisende" },
-    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen."
+    "copyFailed": "Kopieren in diesem Browser nicht verfügbar. Nutzen Sie Im E-Mail-Programm öffnen.",
+    "vehicles": {
+      "suv": "Privater SUV oder Limousine",
+      "vclass": "Private Mercedes V-Klasse",
+      "minibus": "Privater Reise-Minibus"
+    }
   },
   "faqPage": {
     "breadcrumb": "FAQ",
@@ -703,5 +710,81 @@
     "ctaMerzouga": "3 Tage Merzouga",
     "ctaChigaga": "3 Tage Erg Chigaga 4x4",
     "ctaAgafay": "Agafay-Abendausflug"
+  },
+  "routeMap": {
+    "caption": "Fahrrouten durch Marokko, von Tanger und Chefchaouen im Norden bis Merzouga, Marrakesch, Essaouira und Dakhla im Süden.",
+    "barRegionItinerary": "Route",
+    "barRegionNational": "Routen durch Marokko",
+    "barStyle": "Fahrstrecken",
+    "chooseRouteAria": "Route auswählen",
+    "stopsAriaTemplate": "Route und Etappen für {title}",
+    "fullRouteTag": "Route",
+    "fullRouteLabel": "Gesamte Route",
+    "driveTimeLabel": "Fahrzeit",
+    "distanceLabel": "Distanz",
+    "mapViewLabel": "Kartenansicht",
+    "viewGoogleMaps": "In Google Maps öffnen",
+    "consentTitle": "Kartenvorschau",
+    "consentCopy": "Das Laden der Karte verbindet sich mit Google Maps. Erlauben Sie dies in den Cookie-Einstellungen oder laden Sie sie einmalig hier.",
+    "loadMap": "Karte laden",
+    "layerSwitchAria": "Google-Maps-Ansicht",
+    "layerMap": "Karte",
+    "layerSatellite": "Satellit",
+    "tourCorridorTitle": "Diese Route",
+    "tourCorridorSummaryTemplate": "Fahrroute von {start} nach {end}. Wählen Sie einen Halt für die Karte oder die gesamte Strecke.",
+    "tourCorridorDuration": "Privater 4x4",
+    "tourCorridorStopsTemplate": "{count} Etappen",
+    "tourCorridorStatusTemplate": "{count} Routen-Etappen",
+    "tourCorridorRouteNoteTemplate": "Fahrstrecke: {route}",
+    "tourCorridorStopNoteTemplate": "Etappe {index} von {total} · {stop}",
+    "nodeNotes": {
+      "tangier": "Fährhafen und Flughafen · 2 Std. 15 Min. nach Chefchaouen",
+      "alhoceima": "Mittelmeerbuchten · 3 Std. 15 Min. ab Chefchaouen",
+      "chefchaouen": "Rif-Medina · 3 Std. 30 Min. nach Fès",
+      "rabat": "Hauptstadt · 1 Std. 15 Min. nach Casablanca, 2 Std. 30 Min. nach Fès",
+      "casablanca": "Flughafen CMN · 2 Std. 45 Min. nach Marrakesch",
+      "fes": "UNESCO-Medina · 7 Std. 15 Min. nach Merzouga",
+      "marrakech": "Flughafen RAK · 2 Std. 45 Min. nach Essaouira, 3 Std. 45 Min. nach Aït Benhaddou",
+      "ouarzazate": "Tor zu Aït Benhaddou und Dadès · 4 Std. 30 Min. nach Merzouga",
+      "merzouga": "Erg-Chebbi-Dünen · bis zu 150 m hoch",
+      "chigaga": "Erg-Chigaga-Dünen · 40 km Geländepiste",
+      "essaouira": "Atlantik-Stadtmauern & Passatwind · 2 Std. 45 Min. nach Taghazout",
+      "taghazout": "Surfklippen und rote Sandsteinbögen · Richtung Sidi Ifni",
+      "dakhla": "Sahara-Lagune · Direktflüge ab CMN und RAK"
+    },
+    "corridors": {
+      "all-morocco": {
+        "title": "Tanger bis Essaouira",
+        "summary": "Reisen Sie von Tanger über Chefchaouen, Fès, Merzouga und Marrakesch bis nach Essaouira.",
+        "duration": "8–12 Tage",
+        "distance": "1.750 km",
+        "statusTag": "Marokko-Rundreise",
+        "routeNote": "Große Rundreise: Tanger → Chefchaouen → Fès → Merzouga → Marrakesch → Essaouira"
+      },
+      "sahara-crossing": {
+        "title": "Marrakesch → Merzouga",
+        "summary": "Überqueren Sie den Tizi-n'Tichka-Pass via Aït Benhaddou, Ouarzazate sowie Dadès- und Todra-Schlucht bis zum Erg Chebbi und Fès.",
+        "duration": "8 Std. Fahrt",
+        "distance": "560 km",
+        "statusTag": "Sahara & Atlas",
+        "routeNote": "Sahara-Route: Marrakesch → Aït Benhaddou → Dadès-Tal → Merzouga"
+      },
+      "north-imperial": {
+        "title": "Tanger → Chefchaouen → Fès",
+        "summary": "Verbinden Sie Fährhafen und Flughafen Tanger mit Chefchaouen, Fès, Rabat und Casablanca entlang der nördlichen Königsroute.",
+        "duration": "5 Std. 45",
+        "distance": "340 km",
+        "statusTag": "Königsstädte & Rif",
+        "routeNote": "Königsroute: Tanger → Chefchaouen → Fès → Rabat → Casablanca"
+      },
+      "atlantic-south": {
+        "title": "Essaouira → Legzira → Dakhla",
+        "summary": "Folgen Sie der Atlantikküste ab Marrakesch und Essaouira vorbei an Taghazout und den Felsbögen von Legzira bis zur Lagune von Dakhla.",
+        "duration": "2 T.+ Küste",
+        "distance": "1.480 km",
+        "statusTag": "Südlicher Atlantik",
+        "routeNote": "Südlicher Atlantik: Marrakesch → Essaouira → Taghazout → Legzira → Dakhla"
+      }
+    }
   }
 }

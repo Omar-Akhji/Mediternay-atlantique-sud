@@ -464,7 +464,9 @@
     "errorFallback": "Could not prepare your request. Please check the fields and try again.",
     "openEmail": "Open in Email Client",
     "successFallback": "Your inquiry brief is ready. Open it in your email app or copy the text below.",
-    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead."
+    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead.",
+    "errorNetwork": "Network connection failed. Use Open in Email Client below to send your inquiry.",
+    "errorTimeout": "The request timed out. Use Open in Email Client below or try again."
   },
   "datePicker": {
     "placeholder": "Select travel dates",
@@ -500,7 +502,12 @@
     "errEmail": "Enter a valid email address so we can reply with a quote.",
     "daysCount": { "one": "{count} day", "other": "{count} days" },
     "travelersCount": { "one": "{count} traveler", "other": "{count} travelers" },
-    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead."
+    "copyFailed": "Copy unavailable in this browser. Use Open in Email Client instead.",
+    "vehicles": {
+      "suv": "Private SUV or sedan",
+      "vclass": "Private Mercedes V-Class",
+      "minibus": "Private touring minibus"
+    }
   },
   "faqPage": {
     "breadcrumb": "FAQ",
@@ -703,5 +710,81 @@
     "ctaMerzouga": "3-Day Merzouga Route",
     "ctaChigaga": "3-Day Wild Chigaga 4x4",
     "ctaAgafay": "Agafay Sunset Evening"
+  },
+  "routeMap": {
+    "caption": "Driving routes across Morocco, from Tangier and Chefchaouen in the north to Merzouga, Marrakech, Essaouira, and Dakhla in the south.",
+    "barRegionItinerary": "Itinerary",
+    "barRegionNational": "Routes across Morocco",
+    "barStyle": "Driving routes",
+    "chooseRouteAria": "Choose a route",
+    "stopsAriaTemplate": "Route and stops for {title}",
+    "fullRouteTag": "Route",
+    "fullRouteLabel": "Full route",
+    "driveTimeLabel": "Drive time",
+    "distanceLabel": "Distance",
+    "mapViewLabel": "Map view",
+    "viewGoogleMaps": "View in Google Maps",
+    "consentTitle": "Map preview",
+    "consentCopy": "Loading the map connects to Google Maps. Allow it in cookie preferences or load it once here.",
+    "loadMap": "Load map",
+    "layerSwitchAria": "Google Map view style",
+    "layerMap": "Map",
+    "layerSatellite": "Satellite",
+    "tourCorridorTitle": "This route",
+    "tourCorridorSummaryTemplate": "Driving route from {start} to {end}. Select a stop to view it on the map, or choose the full route.",
+    "tourCorridorDuration": "Private 4x4",
+    "tourCorridorStopsTemplate": "{count} stops",
+    "tourCorridorStatusTemplate": "{count} route stops",
+    "tourCorridorRouteNoteTemplate": "Driving route: {route}",
+    "tourCorridorStopNoteTemplate": "Stop {index} of {total} · {stop}",
+    "nodeNotes": {
+      "tangier": "Ferry port and airport · 2h 15m to Chefchaouen",
+      "alhoceima": "Coastal coves · 3h 15m from Chefchaouen",
+      "chefchaouen": "Rif medina · 3h 30m to Fes",
+      "rabat": "Capital · 1h 15m to Casablanca, 2h 30m to Fes",
+      "casablanca": "CMN airport · 2h 45m to Marrakech",
+      "fes": "UNESCO-listed medina · 7h 15m to Merzouga",
+      "marrakech": "RAK airport · 2h 45m to Essaouira, 3h 45m to Ait Benhaddou",
+      "ouarzazate": "Gateway to Ait Benhaddou and Dades · 4h 30m to Merzouga",
+      "merzouga": "Erg Chebbi dunes · sand ridges up to 150 m",
+      "chigaga": "Erg Chigaga dunes · 40 km off-road",
+      "essaouira": "Coastal ramparts and trade winds · 2h 45m to Taghazout",
+      "taghazout": "Surf cliffs and red sandstone arches · south toward Sidi Ifni",
+      "dakhla": "Saharan lagoon · direct flights from CMN and RAK"
+    },
+    "corridors": {
+      "all-morocco": {
+        "title": "Tangier to Essaouira",
+        "summary": "Travel from Tangier through Chefchaouen, Fes, Merzouga, and Marrakech to Essaouira.",
+        "duration": "8–12 days",
+        "distance": "1,750 km",
+        "statusTag": "Morocco circuit",
+        "routeNote": "Grand circuit: Tangier → Chefchaouen → Fes → Merzouga → Marrakech → Essaouira"
+      },
+      "sahara-crossing": {
+        "title": "Marrakech → Merzouga",
+        "summary": "Cross the High Atlas Tizi n'Tichka pass via Ait Benhaddou, Ouarzazate, Dades and Todra Gorges to Erg Chebbi dunes and onward to Fes.",
+        "duration": "8h drive",
+        "distance": "560 km",
+        "statusTag": "Sahara & Atlas",
+        "routeNote": "Sahara route: Marrakech → Ait Benhaddou → Dades Valley → Merzouga"
+      },
+      "north-imperial": {
+        "title": "Tangier → Chefchaouen → Fes",
+        "summary": "Connect Tangier ferry and airport gateways with Chefchaouen's blue Rif medina, UNESCO Fes, Rabat, and Casablanca along the northern imperial highway.",
+        "duration": "5h45",
+        "distance": "340 km",
+        "statusTag": "Imperial & Rif",
+        "routeNote": "Imperial route: Tangier → Chefchaouen → Fes → Rabat → Casablanca"
+      },
+      "atlantic-south": {
+        "title": "Essaouira → Legzira → Dakhla",
+        "summary": "Follow the Atlantic coastal highway from Marrakech and Essaouira past Taghazout surf cliffs and Legzira sea arches south toward Dakhla Lagoon.",
+        "duration": "2d+ coast",
+        "distance": "1,480 km",
+        "statusTag": "Atlantic South",
+        "routeNote": "Atlantic South route: Marrakech → Essaouira → Taghazout → Legzira → Dakhla"
+      }
+    }
   }
 }

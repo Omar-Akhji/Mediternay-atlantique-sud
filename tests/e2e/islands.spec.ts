@@ -148,5 +148,12 @@ test.describe("Interactive Vue islands, localized pages, and consent map seam", 
     await page.goto("/fr/about", { waitUntil: "networkidle" });
     await expect(page.locator("main")).toContainText("Nous publions uniquement des avis vérifiés");
     await expect(page.locator("main")).not.toContainText("We publish only verified reviews");
+
+    await page.goto("/fr/destinations", { waitUntil: "networkidle" });
+    await expect(page.locator("morocco-route-map")).toContainText("Routes du Maroc");
+    await expect(page.locator("morocco-route-map [data-map-iframe]")).toHaveAttribute(
+      "data-src",
+      /hl=fr/u,
+    );
   });
 });

@@ -42,6 +42,7 @@ describe("i18n formatting, CLDR plurals, and paths", () => {
       "From Marrakech (4)",
     );
     expect(formatMessage("Keep {missing}", {})).toBe("Keep {missing}");
+    expect(formatMessage("Safe {toString}", {})).toBe("Safe {toString}");
   });
 
   it("handles zero, one, and other CLDR plural rules", () => {

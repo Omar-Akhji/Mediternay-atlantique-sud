@@ -1,5 +1,5 @@
-const MAX_DT_SECONDS = 0.05;
-const MS_PER_SECOND = 1000;
+export const MAX_DT_SECONDS = 0.05;
+export const MS_PER_SECOND = 1000;
 const LERP_DECAY = 12;
 const DESKTOP_MIN_WIDTH = 1024;
 
@@ -38,31 +38,48 @@ function isDocumentPrerendering(): boolean {
 /**
  * Shared client script bootstrap handling Speculation Rules prerendering,
  * `DOMContentLoaded`, and bfcache `pagehide`/`pageshow` teardown & re-init.
+ * Returns a disposer that removes all registered lifecycle listeners.
  */
-export function bindPageLifecycle(options: PageLifecycleOptions): void {
+export function bindPageLifecycle(options: PageLifecycleOptions): () => void {
   if (typeof document === "undefined") {
-    return;
+    return () => {
+      // No-op in non-DOM runtimes.
+    };
   }
   if (options.guard && !options.guard()) {
-    return;
+    return () => {
+      // Skipped by feature guard.
+    };
   }
 
+  const controller = new AbortController();
+  const { signal } = controller;
+
   if (isDocumentPrerendering()) {
-    document.addEventListener("prerenderingchange", options.init, { once: true });
+    document.addEventListener("prerenderingchange", options.init, { once: true, signal });
   } else if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", options.init, { once: true });
+    document.addEventListener("DOMContentLoaded", options.init, { once: true, signal });
   } else {
     options.init();
   }
 
   if (options.teardown) {
-    globalThis.addEventListener("pagehide", options.teardown);
+    globalThis.addEventListener("pagehide", options.teardown, { signal });
   }
-  globalThis.addEventListener("pageshow", (event: PageTransitionEvent) => {
-    if (event.persisted) {
-      options.init();
-    }
-  });
+  globalThis.addEventListener(
+    "pageshow",
+    (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        options.init();
+      }
+    },
+    { signal },
+  );
+
+  return () => {
+    controller.abort();
+    options.teardown?.();
+  };
 }
 
 function processIntersectionEntries(

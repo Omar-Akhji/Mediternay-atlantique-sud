@@ -24,6 +24,7 @@ interface ConsentDom {
 
 interface ConsentSession {
   readonly dom: ConsentDom;
+  readonly labels: ConsentLabels;
   lastTrigger: HTMLElement | null;
 }
 
@@ -113,24 +114,27 @@ export function clearConsent(): { readonly cleared: boolean } {
   return result;
 }
 
-function syncToggleLabels(dom: ConsentDom): void {
-  const { onLabel, offLabel } = getConsentLabels(dom.banner);
+function syncToggleLabels(dom: ConsentDom, labels: ConsentLabels): void {
   if (dom.prefToggle && dom.prefLabel) {
-    dom.prefLabel.textContent = dom.prefToggle.checked ? onLabel : offLabel;
+    dom.prefLabel.textContent = dom.prefToggle.checked ? labels.onLabel : labels.offLabel;
   }
   if (dom.analyticsToggle && dom.analyticsLabel) {
-    dom.analyticsLabel.textContent = dom.analyticsToggle.checked ? onLabel : offLabel;
+    dom.analyticsLabel.textContent = dom.analyticsToggle.checked ? labels.onLabel : labels.offLabel;
   }
 }
 
-function hydrateControls(dom: ConsentDom, record: ConsentRecord | null): void {
+function hydrateControls(
+  dom: ConsentDom,
+  labels: ConsentLabels,
+  record: ConsentRecord | null,
+): void {
   if (dom.prefToggle) {
     dom.prefToggle.checked = record?.preferences ?? false;
   }
   if (dom.analyticsToggle) {
     dom.analyticsToggle.checked = record?.analytics ?? false;
   }
-  syncToggleLabels(dom);
+  syncToggleLabels(dom, labels);
 }
 
 function restoreFocus(trigger: HTMLElement | null): void {
@@ -157,7 +161,7 @@ function clearStatusMessage(el: HTMLOutputElement | null): void {
 
 function openConsentDialog(session: ConsentSession, trigger: HTMLElement | null): void {
   session.lastTrigger = trigger;
-  hydrateControls(session.dom, readConsent());
+  hydrateControls(session.dom, session.labels, readConsent().record);
   clearStatusMessage(session.dom.statusEl);
   if (!session.dom.dialog.open) {
     session.dom.dialog.showModal();
@@ -180,8 +184,7 @@ function setStatusMessage(el: HTMLOutputElement | null, message: string): void {
 
 function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): void {
   const { persisted } = writeConsent(choice.preferences, choice.analytics);
-  const { storageError } = getConsentLabels(session.dom.banner);
-  const message = persisted ? choice.announcement : storageError;
+  const message = persisted ? choice.announcement : session.labels.storageError;
 
   if (!persisted && !session.dom.dialog.open) {
     // Keep the banner visible so users see persistence errors triggered outside the dialog.
@@ -214,22 +217,22 @@ function bindActionButtons(
   }
 }
 
-function handleResetConsent(dom: ConsentSession["dom"]): void {
+function handleResetConsent(session: ConsentSession): void {
+  const { dom, labels } = session;
   const { cleared } = clearConsent();
   if (cleared) {
     clearStatusMessage(dom.bannerStatusEl);
   } else {
-    setStatusMessage(dom.bannerStatusEl, getConsentLabels(dom.banner).storageError);
+    setStatusMessage(dom.bannerStatusEl, labels.storageError);
   }
-  hydrateControls(dom, null);
+  hydrateControls(dom, labels, null);
   dom.banner.hidden = false;
 }
 
 function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
-  const { dom } = session;
-  const labels = getConsentLabels(dom.banner);
+  const { dom, labels } = session;
   const onToggleChange = (): void => {
-    syncToggleLabels(dom);
+    syncToggleLabels(dom, labels);
   };
   dom.prefToggle?.addEventListener("change", onToggleChange, { signal });
   dom.analyticsToggle?.addEventListener("change", onToggleChange, { signal });
@@ -262,7 +265,7 @@ function bindConsentEvents(session: ConsentSession, signal: AbortSignal): void {
     openConsentDialog(session, btn);
   });
   bindActionButtons("[data-reset-cookie-consent]", signal, () => {
-    handleResetConsent(dom);
+    handleResetConsent(session);
   });
 
   dom.dialog.addEventListener(
@@ -323,13 +326,15 @@ export function initCookieConsent(): void {
   teardownCookieConsent();
   consentController = new AbortController();
 
-  const session: ConsentSession = { dom, lastTrigger: null };
+  const labels = getConsentLabels(dom.banner);
+  const session: ConsentSession = { dom, labels, lastTrigger: null };
   const existing = readConsent();
-  if (existing) {
-    applyConsentState(existing);
-    hydrateControls(dom, existing);
+  if (existing.status === "ok") {
+    dom.banner.hidden = true;
+    applyConsentState(existing.record);
+    hydrateControls(dom, labels, existing.record);
   } else {
-    hydrateControls(dom, null);
+    hydrateControls(dom, labels, null);
     syncLiveSummaries(null);
     dom.banner.hidden = false;
   }

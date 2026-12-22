@@ -33,6 +33,9 @@ describe("snake-grid pure geometry and state transitions", () => {
     expect(smootherstep(0, 1, 1)).toBe(1);
     expect(parsePx("24px", 16)).toBe(24);
     expect(parsePx("auto", 16)).toBe(16);
+    expect(parsePx("", 16)).toBe(16);
+    expect(parsePx(" \t ", 16)).toBe(16);
+    expect(parsePx("px", 16)).toBe(16);
   });
 
   it("computes slot poses, progressive lag, and card state names across beats", () => {
@@ -92,24 +95,28 @@ describe("cookie-consent record validation and storage reads", () => {
       removeItem,
     });
 
+    expect(readConsent(Date.UTC(2026, 11, 15))).toEqual({ status: "missing", record: null });
+
     store.set("mas_cookie_consent", JSON.stringify(validRecord));
-    expect(readConsent(Date.UTC(2026, 11, 15))).toEqual(validRecord);
-    expect(readConsent(Date.UTC(2028, 0, 1))).toBeNull();
+    expect(readConsent(Date.UTC(2026, 11, 15))).toEqual({ status: "ok", record: validRecord });
+    expect(readConsent(Date.UTC(2028, 0, 1))).toEqual({ status: "expired", record: null });
     expect(removeItem).toHaveBeenCalledWith("mas_cookie_consent");
 
     store.set("mas_cookie_consent", "{broken-json");
-    expect(readConsent()).toBeNull();
+    expect(readConsent()).toEqual({ status: "invalid", record: null });
     expect(removeItem).toHaveBeenCalledTimes(2);
 
     const saved = writeConsent(true, false, Date.UTC(2026, 11, 15));
     expect(saved.persisted).toBe(true);
     expect(saved.record.preferences).toBe(true);
-    expect(readConsent(Date.UTC(2026, 11, 15))?.preferences).toBe(true);
+    expect(readConsent(Date.UTC(2026, 11, 15)).record?.preferences).toBe(true);
     expect(clearConsent()).toEqual({ cleared: true });
     expect(removeItem).toHaveBeenCalledWith("mas_cookie_consent");
 
     vi.stubGlobal("localStorage", {
-      getItem: () => null,
+      getItem: () => {
+        throw new Error("SecurityError");
+      },
       setItem: () => {
         throw new Error("QuotaExceededError");
       },
@@ -117,6 +124,7 @@ describe("cookie-consent record validation and storage reads", () => {
         throw new Error("SecurityError");
       },
     });
+    expect(readConsent()).toEqual({ status: "unavailable", record: null });
     expect(writeConsent(false, false, Date.UTC(2026, 11, 15)).persisted).toBe(false);
     expect(clearConsent()).toEqual({ cleared: false });
   });
@@ -171,6 +179,9 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
     expect(parseLineIndex("3")).toBe(3);
     expect(parseLineIndex("abc")).toBeNull();
     expect(parseLineIndex("")).toBeNull();
+    expect(parseLineIndex(" \t ")).toBeNull();
+    expect(parseLineIndex("1.9")).toBeNull();
+    expect(parseLineIndex("-1")).toBeNull();
     expect([0, 1, 2, 3, 4, 5, 6].map((idx) => resolveBlogCardSlot(idx, 7))).toEqual([
       "big",
       "small",

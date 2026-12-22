@@ -152,14 +152,14 @@ const nightsCount = computed(() => {
   if (!draftStart.value || !draftEnd.value) {
     return 0;
   }
-  return Math.max(0, diffDays(draftStart.value, draftEnd.value));
+  return Math.max(0, diffDays(draftStart.value, draftEnd.value) ?? 0);
 });
 
 const savedNightsCount = computed(() => {
   if (!props.startDate || !props.endDate) {
     return 0;
   }
-  return Math.max(0, diffDays(props.startDate, props.endDate));
+  return Math.max(0, diffDays(props.startDate, props.endDate) ?? 0);
 });
 
 const triggerText = computed(() => {

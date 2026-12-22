@@ -48,6 +48,9 @@ const content = await slotContent(Astro.slots);
     data-copy-failed-label={ui.copyFailed}
     data-copy-label={ui.copyBrief}
     data-endpoint={action}
+    data-error-fallback={resolvedError}
+    data-error-network={ui.errorNetwork}
+    data-error-timeout={ui.errorTimeout}
     data-fallback-email={BUSINESS_INFO.email}
     data-state="idle"
   >
@@ -83,7 +86,7 @@ const content = await slotContent(Astro.slots);
       <span aria-live="polite" class="form_copy-status text-style-small" hidden role="status" />
     </div>
     <div class="form_note form_note-failed text-style-main" role="alert" tabindex="-1">
-      <p>{resolvedError}</p>
+      <p class="form_failed-text">{resolvedError}</p>
       <div class="form_note-actions">
         <a
           class="form_action-link is-primary form_failed-mailto"
@@ -111,6 +114,17 @@ function buildBriefFromForm(fields: HTMLFormElement): string {
     .join("\n");
 }
 
+function resolveSubmitErrorMessage(form: HTMLElement, error: unknown): string {
+  const fallback = form.dataset["errorFallback"] ?? "";
+  if (error instanceof DOMException && error.name === "TimeoutError") {
+    return form.dataset["errorTimeout"] ?? fallback;
+  }
+  if (error instanceof TypeError) {
+    return form.dataset["errorNetwork"] ?? fallback;
+  }
+  return fallback;
+}
+
 for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   const fields = form.querySelector<HTMLFormElement>(".form_fields");
   if (!fields) {
@@ -122,6 +136,7 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
   );
   const statusBox = form.querySelector<HTMLElement>(".form_note-sent");
   const errorBox = form.querySelector<HTMLElement>(".form_note-failed");
+  const errorText = form.querySelector<HTMLElement>(".form_failed-text");
   const failedMailtoLink = form.querySelector<HTMLAnchorElement>(".form_failed-mailto");
   const mailtoLink = form.querySelector<HTMLAnchorElement>(".form_mailto-link");
   const copyBtn = form.querySelector<HTMLButtonElement>(".form_copy-btn");
@@ -212,7 +227,9 @@ for (const form of document.querySelectorAll<HTMLElement>(".form_wrap")) {
       }
       statusBox?.focus();
     } catch (error) {
-      console.error("Form submission failed:", error);
+      if (errorText) {
+        errorText.textContent = resolveSubmitErrorMessage(form, error);
+      }
       if (failedMailtoLink && recipient) {
         failedMailtoLink.href = buildMailtoHref(recipient, subject, brief);
       }

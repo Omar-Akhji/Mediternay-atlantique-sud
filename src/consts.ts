@@ -22,7 +22,6 @@ export const BUSINESS_INFO = {
   country: "MA",
   countryName: "Morocco",
   geo: { latitude: 31.63416, longitude: -8.01247 },
-  hoursDisplay: "Daily, 08:00 – 20:00 (GMT+1)",
   openingHoursSpecification: {
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "08:00",

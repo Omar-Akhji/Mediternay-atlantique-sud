@@ -60,8 +60,8 @@ const BookingModal = defineAsyncComponent({
 
 const localizedSlides = computed(() => {
   const translationsById = new Map(props.heroCopy.slides.map((item) => [item.id, item]));
-  return HERO_SLIDES.map((slide, idx) => {
-    const tr = translationsById.get(slide.id) ?? props.heroCopy.slides[idx];
+  return HERO_SLIDES.map((slide) => {
+    const tr = translationsById.get(slide.id);
     if (!tr) {
       throw new Error(`Missing hero slide translation for "${slide.id}".`);
     }

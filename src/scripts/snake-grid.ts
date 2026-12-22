@@ -1,6 +1,10 @@
 import { clamp, lerp, parsePx, smootherstep } from "@/utils/math.ts";
 
-import { createScrollLoop, isDesktopStickyEligible } from "./scroll-loop.ts";
+import {
+  createScrollLoop,
+  isDesktopStickyEligible,
+  isReducedMotionPreferred,
+} from "./scroll-loop.ts";
 
 const SNAKE_MIN_HEIGHT = 672;
 const SNAKE_BEATS = 2;
@@ -12,10 +16,13 @@ const SETTLE_EPSILON = 0.0005;
 
 export interface SnakeGridState {
   cards: HTMLElement[];
+  columnGap: number;
+  dirFactor: -1 | 1;
   el: HTMLElement;
   progress: number;
   stage: HTMLElement;
   sticky: HTMLElement;
+  stickyTop: number;
   visible: boolean;
 }
 
@@ -151,10 +158,16 @@ function applySnakeCardStyles(card: HTMLElement, vars: SnakeRenderVars): void {
   card.dataset["snakeState"] = vars.stateName;
 }
 
-function renderSnakeCards(state: SnakeGridState): void {
+function syncSnakeLayoutMetrics(state: SnakeGridState): void {
   const stageStyle = globalThis.getComputedStyle(state.stage);
-  const gap = parsePx(stageStyle.columnGap, 24);
-  const dirFactor = stageStyle.direction === "rtl" ? -1 : 1;
+  state.columnGap = parsePx(stageStyle.columnGap, 24);
+  state.dirFactor = stageStyle.direction === "rtl" ? -1 : 1;
+  state.stickyTop = parsePx(globalThis.getComputedStyle(state.sticky).top, 0);
+}
+
+function renderSnakeCards(state: SnakeGridState): void {
+  const gap = state.columnGap;
+  const { dirFactor } = state;
   const stageWidth = Math.max(1, state.stage.clientWidth);
   const stageHeight = Math.max(1, state.stage.clientHeight);
   const usableWidth = Math.max(1, stageWidth - gap);
@@ -205,9 +218,22 @@ export function collectSnakeStates(): SnakeGridState[] {
     const sticky = el.querySelector<HTMLElement>(".golden-spiral_sticky");
     const stage = el.querySelector<HTMLElement>("[data-snake-stage]");
     const cards = [...el.querySelectorAll<HTMLElement>("[data-snake-card]")];
-    if (sticky && stage && cards.length >= 5) {
-      collected.push({ el, sticky, stage, cards, progress: 0, visible: false });
+    if (!sticky || !stage || cards.length < 5) {
+      continue;
     }
+    const state: SnakeGridState = {
+      cards,
+      columnGap: 24,
+      dirFactor: 1,
+      el,
+      progress: 0,
+      stage,
+      sticky,
+      stickyTop: 0,
+      visible: false,
+    };
+    syncSnakeLayoutMetrics(state);
+    collected.push(state);
   }
   return collected;
 }
@@ -238,9 +264,8 @@ export function updateSnakeStates(
     }
 
     const rect = state.el.getBoundingClientRect();
-    const stickyTop = parsePx(globalThis.getComputedStyle(state.sticky).top, 0);
     const travel = Math.max(1, state.el.offsetHeight - state.sticky.offsetHeight);
-    const target = clamp((stickyTop - rect.top) / travel, 0, 1) * SNAKE_BEATS;
+    const target = clamp((state.stickyTop - rect.top) / travel, 0, 1) * SNAKE_BEATS;
     const diff = target - state.progress;
 
     if (forceAll || becameActive || Math.abs(diff) <= SETTLE_EPSILON) {
@@ -258,10 +283,9 @@ export function updateSnakeStates(
 
 function scrollToSnakeBeat(state: SnakeGridState, beat: number): void {
   const rect = state.el.getBoundingClientRect();
-  const stickyTop = parsePx(globalThis.getComputedStyle(state.sticky).top, 0);
   const travel = Math.max(1, state.el.offsetHeight - state.sticky.offsetHeight);
-  const targetY = globalThis.scrollY + rect.top - stickyTop + travel * (beat / SNAKE_BEATS);
-  globalThis.scrollTo({ top: targetY, behavior: "smooth" });
+  const targetY = globalThis.scrollY + rect.top - state.stickyTop + travel * (beat / SNAKE_BEATS);
+  globalThis.scrollTo({ top: targetY, behavior: isReducedMotionPreferred() ? "auto" : "smooth" });
 }
 
 export function bindSnakeInteractions(
@@ -302,6 +326,17 @@ export const initSnakeGrid = createScrollLoop({
       });
     }
     bindSnakeInteractions(activeSnakeStates, signal);
+    if (activeSnakeStates.length > 0) {
+      globalThis.addEventListener(
+        "resize",
+        () => {
+          for (const state of activeSnakeStates) {
+            syncSnakeLayoutMetrics(state);
+          }
+        },
+        { passive: true, signal },
+      );
+    }
     return activeSnakeStates.length;
   },
   reset() {

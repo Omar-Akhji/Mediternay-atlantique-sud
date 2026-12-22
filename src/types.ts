@@ -9,7 +9,7 @@ export interface AlternateLocale {
 /** Page metadata for `BaseHead` and layouts. */
 export interface SeoProps {
   /** Optional hreflang alternate links for multilingual pages. */
-  readonly alternates?: AlternateLocale[];
+  readonly alternates?: readonly AlternateLocale[];
   /** Page and social description. Defaults to the active locale's `site.defaultDescription`. */
   readonly description?: string;
   /** Social image. Defaults to `/og-image.jpg`. */
@@ -56,7 +56,7 @@ export interface SerializedTour {
   readonly imageSrc: string;
   readonly priceEur: number;
   readonly region?: string;
-  readonly regionsCovered?: string[];
+  readonly regionsCovered?: readonly string[];
   readonly shortTitle: string;
   readonly slug: string;
   readonly startCityLabel: string;

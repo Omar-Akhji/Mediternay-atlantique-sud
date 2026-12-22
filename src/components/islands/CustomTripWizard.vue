@@ -11,7 +11,7 @@ import {
   clampTravelers,
   copyText,
   diffDays,
-  getVehicleNote,
+  getVehicleTier,
   isValidEmail,
   parseIsoDate,
 } from "@/utils/inquiry.ts";
@@ -172,9 +172,9 @@ function syncDaysFromRange(payload: { endDate: string; startDate: string }) {
   if (!payload.startDate || !payload.endDate) {
     return;
   }
-  const spanDays = diffDays(payload.startDate, payload.endDate) + 1;
-  if (spanDays >= 3) {
-    days.value = clampDays(spanDays);
+  const delta = diffDays(payload.startDate, payload.endDate);
+  if (delta !== null && delta + 1 >= 3) {
+    days.value = clampDays(delta + 1);
   }
 }
 
@@ -209,7 +209,7 @@ const estimatedPerPersonEur = computed(() =>
 
 const estimatedTotalEur = computed(() => estimatedPerPersonEur.value * safeTravelers.value);
 
-const vehicleNote = computed(() => getVehicleNote(safeTravelers.value));
+const vehicleNote = computed(() => props.copy.vehicles[getVehicleTier(safeTravelers.value)]);
 
 const blueprintText = computed(() =>
   [

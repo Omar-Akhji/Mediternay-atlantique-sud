@@ -12,6 +12,10 @@ export function smootherstep(edge0: number, edge1: number, value: number): numbe
 }
 
 export function parsePx(raw: string, fallback: number): number {
-  const num = Number(raw.endsWith("px") ? raw.slice(0, -2) : raw);
+  const stripped = (raw.endsWith("px") ? raw.slice(0, -2) : raw).trim();
+  if (stripped.length === 0) {
+    return fallback;
+  }
+  const num = Number(stripped);
   return Number.isFinite(num) ? num : fallback;
 }

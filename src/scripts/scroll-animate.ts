@@ -6,12 +6,12 @@ const MAX_STAGGER_IDX = 5;
 let revealObserver: IntersectionObserver | undefined;
 const activeRevealTimers = new Map<ReturnType<typeof globalThis.setTimeout>, HTMLElement>();
 
-function markVisible(el: HTMLElement, batchIdx?: number): void {
+function markVisible(el: HTMLElement, batchIndex?: number): void {
   if (el.classList.contains("is-visible")) {
     return;
   }
-  if (batchIdx !== undefined && batchIdx > 0) {
-    el.dataset["staggerIdx"] = String(Math.min(batchIdx, MAX_STAGGER_IDX));
+  if (batchIndex !== undefined && batchIndex > 0) {
+    el.dataset["staggerIdx"] = String(Math.min(batchIndex, MAX_STAGGER_IDX));
   }
   el.classList.add("is-visible");
 
@@ -45,9 +45,9 @@ function createRevealObserver(): IntersectionObserver {
         const el = entry.target;
         const parent = el.parentElement;
         if (parent !== null && "stagger" in parent.dataset) {
-          const idx = parentCounts.get(parent) ?? 0;
-          parentCounts.set(parent, idx + 1);
-          markVisible(el, idx);
+          const index = parentCounts.get(parent) ?? 0;
+          parentCounts.set(parent, index + 1);
+          markVisible(el, index);
         } else {
           markVisible(el);
         }
