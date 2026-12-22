@@ -298,15 +298,15 @@ function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | n
 
     const settle = (): void => setPaused(Object.values(holds).some(Boolean));
 
-    paused = Object.values(holds).some(Boolean);
-
     toggle?.addEventListener(
       "click",
       () => {
-        holds.asked = false;
-        holds.userPaused = !holds.userPaused;
-        if (!holds.userPaused) {
+        if (paused) {
+          holds.userPaused = false;
           holds.motion = false;
+          holds.asked = false;
+        } else {
+          holds.userPaused = true;
         }
         settle();
       },

@@ -272,10 +272,23 @@ const row2 = reviews.slice(midpoint);
 )}
 
 <script>
-import { marqueeVelocityLoop } from "@/scripts/marquee-velocity.ts";
+import {
+  initMarqueeToggles,
+  marqueeVelocityLoop,
+  teardownMarqueeToggles,
+} from "@/scripts/marquee-velocity.ts";
 import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
 
-bindPageLifecycle(marqueeVelocityLoop);
+bindPageLifecycle({
+  init: () => {
+    marqueeVelocityLoop.init();
+    initMarqueeToggles();
+  },
+  teardown: () => {
+    teardownMarqueeToggles();
+    marqueeVelocityLoop.teardown();
+  },
+});
 </script>
 
 <style is:global>

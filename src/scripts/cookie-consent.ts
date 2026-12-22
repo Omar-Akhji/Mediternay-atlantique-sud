@@ -195,10 +195,17 @@ function commitConsentChoice(session: ConsentSession, choice: ConsentChoice): vo
 
   clearStatusMessage(session.dom.bannerStatusEl);
   session.dom.banner.hidden = true;
-  setStatusMessage(session.dom.statusEl, message);
   if (persisted && session.dom.dialog.open) {
+    clearStatusMessage(session.dom.statusEl);
     closeConsentDialog(session);
+    // Announce via the persistent live region outside the closed dialog.
+    const liveEl = document.querySelector<HTMLOutputElement>("[data-cookie-announce]");
+    if (liveEl) {
+      liveEl.textContent = message;
+    }
+    return;
   }
+  setStatusMessage(session.dom.statusEl, message);
 }
 
 function bindActionButtons(

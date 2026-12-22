@@ -73,9 +73,7 @@
     "vue-eslint-parser": "^10.5.1"
   },
   "packageManager": "bun@1.5.0",
-  "engines": {
-    "bun": ">=1.4.5"
-  },
+  "engines": { "bun": ">=1.4.5" },
   "lumos": {
     "version": "1.0.5",
     "commit": "beb916464f45d44230fceb42fcf945b1951cc318",

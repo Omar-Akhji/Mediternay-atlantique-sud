@@ -162,8 +162,12 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
     if (!secondSlide) {
       return first.width;
     }
-    return secondSlide.getBoundingClientRect().left - first.left;
+    return Math.abs(secondSlide.getBoundingClientRect().left - first.left);
   };
+
+  const isRtl = () => getComputedStyle(list).direction === "rtl";
+  const scrollOffset = () => (isRtl() ? -list.scrollLeft : list.scrollLeft);
+  const toScrollLeft = (offset: number) => (isRtl() ? -offset : offset);
 
   const view = () => {
     const box = getComputedStyle(list);
@@ -182,7 +186,7 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
 
   const current = () => {
     const step = stride();
-    return step > 0 ? Math.round(list.scrollLeft / step) : 0;
+    return step > 0 ? Math.round(scrollOffset() / step) : 0;
   };
 
   let drawn = 0;
@@ -199,7 +203,7 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
         marker.className = "slider_marker";
         marker.setAttribute("aria-label", `Go to slide ${i + 1}`);
         marker.addEventListener("click", () =>
-          list.scrollTo({ left: i * stride(), behavior: behavior() }),
+          list.scrollTo({ left: toScrollLeft(i * stride()), behavior: behavior() }),
         );
         return marker;
       }),
@@ -213,8 +217,9 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
     }
 
     const end = list.scrollWidth - list.clientWidth;
-    const atStart = list.scrollLeft <= 1;
-    const atEnd = list.scrollLeft >= end - 1;
+    const offset = scrollOffset();
+    const atStart = offset <= 1;
+    const atEnd = offset >= end - 1;
 
     for (const step of steps) {
       step.disabled = Number(step.dataset["step"]) < 0 ? atStart : atEnd;
@@ -231,17 +236,22 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
   };
 
   for (const step of steps) {
-    step.addEventListener("click", () =>
-      list.scrollBy({ left: Number(step.dataset["step"]) * stride(), behavior: behavior() }),
-    );
+    step.addEventListener("click", () => {
+      const delta = Number(step.dataset["step"]) * stride();
+      list.scrollBy({ left: toScrollLeft(delta), behavior: behavior() });
+    });
   }
 
   let origin = 0;
   let from = 0;
   let pressed = false;
   let dragged = false;
+  let restoreTimer: ReturnType<typeof globalThis.setTimeout> | undefined;
 
   const restore = () => {
+    globalThis.clearTimeout(restoreTimer);
+    restoreTimer = undefined;
+    list.removeEventListener("scrollend", restore);
     if (!pressed) {
       list.classList.remove("is-dragging");
     }
@@ -285,15 +295,18 @@ for (const slider of document.querySelectorAll<HTMLElement>(".slider_wrap")) {
     const step = stride();
     const wasDragged = dragged;
     if (wasDragged && step > 0) {
-      list.scrollTo({ left: Math.round(list.scrollLeft / step) * step, behavior: behavior() });
+      const snappedOffset = Math.round(scrollOffset() / step) * step;
+      list.scrollTo({ left: toScrollLeft(snappedOffset), behavior: behavior() });
     }
     if (wasDragged) {
-      setTimeout(() => {
+      globalThis.setTimeout(() => {
         dragged = false;
       }, 0);
     }
+    globalThis.clearTimeout(restoreTimer);
+    list.removeEventListener("scrollend", restore);
     list.addEventListener("scrollend", restore, { once: true });
-    setTimeout(restore, 400);
+    restoreTimer = globalThis.setTimeout(restore, 400);
   };
 
   list.addEventListener("pointerup", release);

@@ -75,7 +75,7 @@ function stepSingleMarquee(
 function bindMarqueePauseToggle(
   root: HTMLElement,
   signal: AbortSignal,
-  schedule: () => void,
+  schedule?: () => void,
 ): void {
   const toggle = root.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
   const label = root.querySelector<HTMLElement>("[data-marquee-toggle-label]");
@@ -99,11 +99,32 @@ function bindMarqueePauseToggle(
         ? (toggle.dataset["resumeLabel"] ?? "Resume")
         : (toggle.dataset["pauseLabel"] ?? "Pause");
       if (!nextPaused) {
-        schedule();
+        schedule?.();
       }
     },
     { signal },
   );
+}
+
+let toggleController: AbortController | null = null;
+
+/** Bind `[data-marquee-toggle]` buttons independently of the reduced-motion scroll gate. */
+export function initMarqueeToggles(schedule?: () => void): void {
+  if (typeof document === "undefined") {
+    return;
+  }
+  toggleController?.abort();
+  toggleController = new AbortController();
+  const { signal } = toggleController;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-testimonials-marquee]")) {
+    bindMarqueePauseToggle(root, signal, schedule);
+  }
+}
+
+export function teardownMarqueeToggles(): void {
+  toggleController?.abort();
+  toggleController = null;
 }
 
 /** Scroll-velocity playback boost and pause toggle controller on `[data-testimonials-marquee]`. */
@@ -123,7 +144,6 @@ export const marqueeVelocityLoop = createScrollLoop({
       observe(root, (visible) => {
         state.visible = visible;
       });
-      bindMarqueePauseToggle(root, signal, schedule);
       for (const row of root.querySelectorAll<HTMLElement>(".testimonials-marquee_row")) {
         row.addEventListener("pointerleave", schedule, { signal });
       }
