@@ -62,7 +62,6 @@ describe("Astro Container API component rendering", () => {
           cardVariant: "wide-light",
           publishedDate: "2026-12-07",
           readingTimeMinutes: 3,
-          coordinates: "34.03°N · 5.00°W",
           bestTime: "Apr to May & Sep to Oct",
           gettingThere: "Car-free Fes el-Bali",
           stayOrTip: "Try Pastilla",
@@ -102,7 +101,6 @@ describe("Astro Container API component rendering", () => {
           cardVariant: "lead",
           publishedDate: "2026-12-07",
           readingTimeMinutes: 3,
-          coordinates: "31.63°N · 7.98°W",
           bestTime: "Mar to May & Sep to Nov",
           gettingThere: "Walk the Medina",
           stayOrTip: "Medina Riad",
@@ -215,14 +213,15 @@ describe("Astro Container API component rendering", () => {
     expect(hiddenHtml).not.toContain("data-snake-card");
   });
 
-  it("renders Nav hero variant with /blog link, ChecklistCard in items mode, and localized DesertComparisonSection", async () => {
+  it("renders Nav hero variant without duplicate /blog link, ChecklistCard in items mode, and localized DesertComparisonSection", async () => {
     const container = await AstroContainer.create();
 
     const heroNavHtml = await container.renderToString(Nav, {
       props: { locale: "en", variant: "hero" },
     });
     expect(heroNavHtml).toContain("<header");
-    expect(heroNavHtml).toContain('href="/blog"');
+    expect(heroNavHtml).toContain('href="/destinations"');
+    expect(heroNavHtml).not.toContain('href="/blog"');
     expect(heroNavHtml).toContain('href="/tours"');
 
     const itemsHtml = await container.renderToString(ChecklistCard, {

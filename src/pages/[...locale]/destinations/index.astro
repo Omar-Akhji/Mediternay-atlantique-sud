@@ -2,11 +2,13 @@
 import { getCollection } from "astro:content";
 
 import heroAtlantic from "@/assets/images/hero-atlantic-south-legzira.webp";
+import BlogAtlasGrid from "@/components/content/BlogAtlasGrid.astro";
 import MoroccoRouteMap from "@/components/content/MoroccoRouteMap.astro";
 import PageHero from "@/components/content/PageHero.astro";
 import Card from "@/components/item/Card.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
 import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
@@ -31,8 +33,12 @@ interface Props {
 const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
 
-const rawDestinations = await getCollection("destinations");
+const [rawDestinations, rawCityGuides] = await Promise.all([
+  getCollection("destinations"),
+  getCollection("blog"),
+]);
 const destinations = rawDestinations.toSorted((a, b) => a.data.order - b.data.order);
+const cityGuides = rawCityGuides.toSorted((a, b) => a.data.order - b.data.order);
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },
@@ -43,10 +49,16 @@ const schema = [
   buildBreadcrumbSchema(breadcrumbs, Astro.site),
   buildItemListSchema(
     t.pages.destinations.heroTitle,
-    destinations.map((d) => ({
-      name: d.data.name,
-      path: localizePath(`/destinations/${d.id}`, locale),
-    })),
+    [
+      ...destinations.map((d) => ({
+        name: d.data.name,
+        path: localizePath(`/destinations/${d.id}`, locale),
+      })),
+      ...cityGuides.map((post) => ({
+        name: post.data.title,
+        path: localizePath(`/destinations/${post.id}`, locale),
+      })),
+    ],
     Astro.site,
   ),
 ];
@@ -89,6 +101,17 @@ const schema = [
         />
       ))}
     </Grid>
+  </Section>
+
+  <Section id="city-guides" paddingBottom="medium" paddingTop="medium" theme="light">
+    <ContentWrapper>
+      <Eyebrow>{t.pages.blog.catalogEyebrow}</Eyebrow>
+      <Heading tag="h2" variant="h3">
+        {t.pages.blog.catalogHeading}
+      </Heading>
+      <Paragraph maxWidth={62}>{t.pages.blog.catalogLead}</Paragraph>
+    </ContentWrapper>
+    <BlogAtlasGrid {locale} posts={cityGuides} />
   </Section>
 
   <Section paddingBottom="medium" paddingTop="medium" theme="dark">

@@ -37,7 +37,18 @@ const copy = t.contactDesk;
           </h2>
         </div>
 
-        <Form aria-labelledby="contact-form-title" {locale} name="contact-concierge">
+        <Form
+          action="/api/contact"
+          aria-labelledby="contact-form-title"
+          {locale}
+          name="contact-concierge"
+        >
+          <div aria-hidden="true" class="sr-only">
+            <label>
+              Website
+              <input autocomplete="off" name="website" tabindex="-1" type="text" />
+            </label>
+          </div>
           <div class="contact-form_fields">
             <fieldset class="contact-form_group">
               <legend class="contact-form_legend">{copy.personalLegend}</legend>
@@ -158,7 +169,6 @@ const copy = t.contactDesk;
           <div class="contact-section_ledger">
             <div class="contact-section_subhead">
               <h3 class="contact-section_subtitle">{copy.officeDetails}</h3>
-              <span class="contact-section_coords">31.63°N · 8.01°W</span>
             </div>
 
             <div class="contact-section_quick-grid">
@@ -711,14 +721,6 @@ const copy = t.contactDesk;
     font-size: 0.75rem;
     font-weight: var(--primary-semibold);
     color: var(--text);
-  }
-
-  .contact-section_coords {
-    font-family: var(--mono-family);
-    font-size: 0.6875rem;
-    font-weight: var(--primary-medium);
-    font-variant-numeric: tabular-nums;
-    color: var(--sahara-100);
   }
 
   .contact-section_quick-grid {

@@ -265,36 +265,6 @@ if (render && import.meta.env.DEV) {
 
     .stacked & {
       aspect-ratio: var(--_visual-ratio);
-
-      /* Subtle cartographic corner reticle ticks — theme-agnostic across light & dark sections */
-      &::before,
-      &::after {
-        content: "";
-        position: absolute;
-        z-index: 2;
-        width: 0.875rem;
-        height: 0.875rem;
-        pointer-events: none;
-        border-color: color-mix(in oklch, var(--light-100) 62%, transparent);
-        border-style: solid;
-        transition: border-color var(--hover-duration) var(--ease-snappy);
-      }
-
-      &::before {
-        inset-block-start: 0.75rem;
-        inset-inline-start: 0.75rem;
-        border-width: 0;
-        border-block-start-width: 0.0938rem;
-        border-inline-start-width: 0.0938rem;
-      }
-
-      &::after {
-        inset-block-end: 0.75rem;
-        inset-inline-end: 0.75rem;
-        border-width: 0;
-        border-block-end-width: 0.0938rem;
-        border-inline-end-width: 0.0938rem;
-      }
     }
 
     .cover & {

@@ -16,6 +16,10 @@ interface ResponsiveHeroImage {
 interface Props {
   bookingCopy: TranslationDictionary["bookingModal"];
   datePickerCopy: TranslationDictionary["datePicker"];
+  formErrorCopy: Pick<
+    TranslationDictionary["formUi"],
+    "errorFallback" | "errorNetwork" | "errorTimeout"
+  >;
   heroCopy: TranslationDictionary["hero"];
   images: {
     atlantic: ResponsiveHeroImage;
@@ -328,6 +332,7 @@ onBeforeUnmount(() => {
       v-if="hasOpenedBooking"
       :copy="props.bookingCopy"
       :date-picker-copy="props.datePickerCopy"
+      :error-copy="props.formErrorCopy"
       :open="bookingOpen"
       :locale="props.locale"
       :initial-destination="activeSlide.destination"

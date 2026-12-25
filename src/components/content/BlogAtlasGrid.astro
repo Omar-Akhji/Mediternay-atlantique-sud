@@ -102,7 +102,7 @@ const countOtherTemplate = t.showingGuides.other;
         const { data } = post;
         const isLead = idx === 0;
         const slot = resolveBlogCardSlot(idx, sortedPosts.length);
-        const href = localizePath(`/blog/${post.id}`, locale);
+        const href = localizePath(`/destinations/${post.id}`, locale);
         const categoryLabel = t.categories[data.category] ?? data.category;
         const readTimeLabel = formatMessage(t.readTimeTemplate, {
           minutes: data.readingTimeMinutes,
@@ -125,10 +125,6 @@ const countOtherTemplate = t.showingGuides.other;
                   <span class="blog-atlas_category">{categoryLabel}</span>
                   <span class="blog-atlas_readtime">{readTimeLabel}</span>
                 </div>
-                <span class="blog-atlas_coords">
-                  <span class="sr-only">{`${t.labelCoordinates}: `}</span>
-                  <bdi dir="ltr">{data.coordinates}</bdi>
-                </span>
               </header>
 
               <div class="blog-atlas_panel">
@@ -157,32 +153,18 @@ const countOtherTemplate = t.showingGuides.other;
                     </h3>
 
                     <p class="blog-atlas_desc">{data.description}</p>
-
-                    <dl class="blog-atlas_facts">
-                      <div class="blog-atlas_fact">
-                        <dt class="blog-atlas_fact-term">{t.labelBestTime}</dt>
-                        <dd class="blog-atlas_fact-val">{data.bestTime}</dd>
-                      </div>
-                      <div class="blog-atlas_fact">
-                        <dt class="blog-atlas_fact-term">{t.labelGettingThere}</dt>
-                        <dd class="blog-atlas_fact-val">{data.gettingThere}</dd>
-                      </div>
-                    </dl>
-
-                    <div class="blog-atlas_sights-group">
-                      <p class="blog-atlas_sights-label">{t.labelTopSights}</p>
-                      <ol aria-label={t.labelTopSights} class="blog-atlas_sights" role="list">
-                        {data.highlights.map((sight, sightIdx) => (
-                          <li class="blog-atlas_sight">
-                            <span aria-hidden="true" class="blog-atlas_sight-num">
-                              {String(sightIdx + 1).padStart(2, "0")}
-                            </span>
-                            <span class="blog-atlas_sight-name">{sight}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
                   </div>
+
+                  <dl class="blog-atlas_facts">
+                    <div class="blog-atlas_fact">
+                      <dt class="blog-atlas_fact-term">{t.labelBestTime}</dt>
+                      <dd class="blog-atlas_fact-val">{data.bestTime}</dd>
+                    </div>
+                    <div class="blog-atlas_fact">
+                      <dt class="blog-atlas_fact-term">{t.labelGettingThere}</dt>
+                      <dd class="blog-atlas_fact-val">{data.gettingThere}</dd>
+                    </div>
+                  </dl>
 
                   <footer class="blog-atlas_footer">
                     <time class="blog-atlas_date" datetime={data.publishedDate}>
@@ -368,7 +350,8 @@ const countOtherTemplate = t.showingGuides.other;
     --background-2: var(--dark-900);
     --text: var(--light-100);
     --text-2: color-mix(in lab, var(--light-100) 80%, transparent);
-    --border: color-mix(in lab, var(--light-100) 16%, transparent);
+    --border: color-mix(in lab, var(--light-100) 20%, transparent);
+    --card-border: var(--border-width) solid var(--border);
     --card-border-hover: color-mix(in oklch, var(--sahara-400) 64%, transparent);
     --gold: var(--sahara-400);
     --button-background: var(--light-100);
@@ -421,14 +404,6 @@ const countOtherTemplate = t.showingGuides.other;
     color: var(--text-2);
   }
 
-  .blog-atlas_coords {
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    font-variant-numeric: tabular-nums;
-    color: var(--gold);
-  }
-
   .blog-atlas_panel {
     display: flex;
     flex-direction: column;
@@ -439,16 +414,12 @@ const countOtherTemplate = t.showingGuides.other;
 
     @container blog-card (width >= 36rem) {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 38.2%) minmax(0, 61.8%);
       align-items: stretch;
     }
 
-    @container blog-card (width >= 44rem) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    }
-
     @container blog-card (width >= 56rem) {
-      grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 61.8%) minmax(0, 38.2%);
     }
   }
 
@@ -485,30 +456,82 @@ const countOtherTemplate = t.showingGuides.other;
   }
 
   .blog-atlas_content {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     flex: 1;
     min-inline-size: 0;
+    border-block-start: var(--border-width) dashed var(--border);
+
+    /* Semicircular ticket notches on the seam between image and content (matching TourFilter) */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(var(--border-width) * -0.5);
+      inline-size: 0.5rem;
+      block-size: 1rem;
+      background-color: var(--background);
+      border: 0;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    &::before {
+      inset-inline-start: 0;
+      border-radius: 0 var(--radius-round) var(--radius-round) 0;
+      box-shadow: -0.1875rem 0 0 0 var(--background);
+    }
+
+    &::after {
+      inset-inline-end: 0;
+      border-radius: var(--radius-round) 0 0 var(--radius-round);
+      box-shadow: 0.1875rem 0 0 0 var(--background);
+    }
+
+    @container blog-card (width >= 36rem) {
+      border-block-start: 0;
+      border-inline-start: var(--border-width) dashed var(--border);
+
+      &::before,
+      &::after {
+        inset-inline: calc(var(--border-width) * -0.5) auto;
+        inline-size: 1rem;
+        block-size: 0.5rem;
+        transform: translateX(-50%);
+      }
+
+      &:dir(rtl)::before,
+      &:dir(rtl)::after {
+        transform: translateX(50%);
+      }
+
+      &::before {
+        inset-block-start: 0;
+        border-radius: 0 0 var(--radius-round) var(--radius-round);
+        box-shadow: 0 -0.1875rem 0 0 var(--background);
+      }
+
+      &::after {
+        inset-block: auto 0;
+        border-radius: var(--radius-round) var(--radius-round) 0 0;
+        box-shadow: 0 0.1875rem 0 0 var(--background);
+      }
+    }
   }
 
   .blog-atlas_body {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-4);
     padding: var(--space-4);
     flex: 1;
     min-inline-size: 0;
 
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        gap: var(--space-2);
-        padding: var(--space-3) var(--space-4);
-      }
-    }
-
     @container blog-card (width >= 40rem) {
-      gap: var(--space-3);
-      padding: var(--space-4) var(--space-5);
+      gap: var(--space-4);
+      padding: var(--space-5);
     }
   }
 
@@ -555,38 +578,17 @@ const countOtherTemplate = t.showingGuides.other;
     color: var(--text-2);
     font-size: var(--text-small);
     line-height: var(--line-height-huge);
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        font-size: 0.8125rem;
-        line-height: 1.5;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        overflow: hidden;
-      }
-    }
+    text-wrap: pretty;
   }
 
   .blog-atlas_facts {
     margin: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding-block: var(--space-3);
-    border-block: var(--border-width) solid var(--border);
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        gap: var(--space-2) var(--space-3);
-        padding-block: var(--space-2);
-      }
-    }
+    border-block-start: var(--card-border);
 
     @container blog-card (width >= 20rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
     }
   }
 
@@ -595,6 +597,24 @@ const countOtherTemplate = t.showingGuides.other;
     flex-direction: column;
     gap: 0.25rem;
     min-inline-size: 0;
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+
+    & + .blog-atlas_fact {
+      border-block-start: var(--card-border);
+    }
+
+    @container blog-card (width >= 20rem) {
+      & + .blog-atlas_fact {
+        border-block-start: 0;
+        border-inline-start: var(--card-border);
+      }
+    }
+
+    @container blog-card (width >= 40rem) {
+      padding-block: var(--space-3);
+      padding-inline: var(--space-5);
+    }
   }
 
   .blog-atlas_fact-term {
@@ -609,96 +629,9 @@ const countOtherTemplate = t.showingGuides.other;
     font-family: var(--primary-family);
     font-size: 0.8125rem;
     font-weight: var(--primary-medium);
-    line-height: 1.4;
-    color: var(--text);
-    overflow-wrap: break-word;
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        font-size: 0.75rem;
-        line-height: 1.35;
-      }
-    }
-  }
-
-  .blog-atlas_sights-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        gap: 0.25rem;
-      }
-    }
-  }
-
-  .blog-atlas_sights-label {
-    margin: 0;
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    color: var(--text-2);
-
-    /* Desktop small cards keep <ol aria-label> for screen readers and omit the extra visual row */
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        display: none;
-      }
-    }
-  }
-
-  .blog-atlas_sights {
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1) var(--space-3);
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.125rem var(--space-3);
-      }
-    }
-
-    @container blog-card (width >= 26rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-2) var(--space-4);
-    }
-  }
-
-  .blog-atlas_sight {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-2);
-    font-size: 0.8125rem;
     line-height: 1.45;
     color: var(--text);
-    min-inline-size: 0;
     overflow-wrap: break-word;
-
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        gap: 0.25rem;
-        font-size: 0.75rem;
-        line-height: 1.35;
-      }
-    }
-  }
-
-  .blog-atlas_sight-num {
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-semibold);
-    font-variant-numeric: tabular-nums;
-    color: var(--gold);
-    flex: none;
-  }
-
-  .blog-atlas_sight-name {
-    min-inline-size: 0;
   }
 
   .blog-atlas_footer {
@@ -711,14 +644,8 @@ const countOtherTemplate = t.showingGuides.other;
     padding-inline: var(--space-4);
     border-block-start: var(--border-width) solid var(--border);
 
-    @media (width >= 64rem) {
-      .blog-atlas_item[data-slot="small"] & {
-        padding-block: var(--space-2);
-      }
-    }
-
     @container blog-card (width >= 40rem) {
-      padding-block: var(--space-3) var(--space-4);
+      padding-block: var(--space-3);
       padding-inline: var(--space-5);
     }
 

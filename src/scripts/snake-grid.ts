@@ -257,6 +257,8 @@ export function updateSnakeStates(
     const becameActive = state.el.dataset["snakeActive"] !== "true";
     if (becameActive) {
       state.el.dataset["snakeActive"] = "true";
+      // Read column-gap after [data-snake-active="true"] switches from the 0px inactive grid column-gap.
+      syncSnakeLayoutMetrics(state);
     }
 
     if (!forceAll && !becameActive && !state.visible) {

@@ -20,8 +20,8 @@ const KEY_ROUTES = [
   "/destinations",
   "/destinations/sahara-desert",
   "/faq",
-  "/blog",
-  "/blog/marrakech",
+  "/destinations",
+  "/destinations/marrakech",
 ];
 
 test.describe("Production build E2E verification (Rules 01–08)", () => {
@@ -186,14 +186,16 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await context.close();
   });
 
-  test("blog index renders Marrakech first and filters by category", async ({ page }) => {
+  test("destinations index renders city guides with Marrakech first and filters by category", async ({
+    page,
+  }) => {
     await page.goto("/", { waitUntil: "networkidle" });
 
-    const desktopBlogLink = page.locator('header nav[data-nav-menu] a[href="/blog"]');
-    await expect(desktopBlogLink).toBeVisible();
-    await desktopBlogLink.click();
-    await page.waitForURL("**/blog");
-    await expect(page.locator('header nav[data-nav-menu] a[href="/blog"]')).toHaveAttribute(
+    const desktopDestLink = page.locator('header nav[data-nav-menu] a[href="/destinations"]');
+    await expect(desktopDestLink).toBeVisible();
+    await desktopDestLink.click();
+    await page.waitForURL("**/destinations");
+    await expect(page.locator('header nav[data-nav-menu] a[href="/destinations"]')).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -217,20 +219,20 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await expect(page.locator("[data-blog-card]:not([hidden])")).toHaveCount(totalCount);
   });
 
-  test("blog index passes WCAG 2.2 AA, 200% zoom, RTL, and mobile layout checks", async ({
+  test("destinations index passes WCAG 2.2 AA, 200% zoom, RTL, and mobile layout checks", async ({
     page,
   }) => {
-    await page.goto("/blog", { waitUntil: "networkidle" });
+    await page.goto("/destinations", { waitUntil: "networkidle" });
 
-    const blogResults = await new AxeBuilder({ page })
+    const destResults = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
-      blogResults.violations.map(
+      destResults.violations.map(
         (v) =>
           `${v.id}: ${v.help} (${v.nodes.length}) -> ${v.nodes.map((n) => `${n.target.join(" ")} [${n.failureSummary ?? ""}]`).join(" | ")}`,
       ),
-      "WCAG 2.2 AA violations found on /blog",
+      "WCAG 2.2 AA violations found on /destinations",
     ).toEqual([]);
 
     await page.setViewportSize({ width: 640, height: 800 });
@@ -251,17 +253,19 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
       document.documentElement.dir = "ltr";
     });
     await page.setViewportSize({ width: 375, height: 812 });
-    const mobileBlogLink = page.locator('#mobile-bottom-nav a[href="/blog"]');
-    await expect(mobileBlogLink).toBeVisible();
-    await expect(mobileBlogLink).toHaveAttribute("aria-current", "page");
+    const mobileDestLink = page.locator('#mobile-bottom-nav a[href="/destinations"]');
+    await expect(mobileDestLink).toBeVisible();
+    await expect(mobileDestLink).toHaveAttribute("aria-current", "page");
     const mobileOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(mobileOverflow).toBeLessThanOrEqual(1);
   });
 
-  test("blog detail page renders sidebar index and main guide cards", async ({ page }) => {
-    await page.goto("/blog/marrakech", { waitUntil: "networkidle" });
+  test("city guide detail page under /destinations renders sidebar index and main guide cards", async ({
+    page,
+  }) => {
+    await page.goto("/destinations/marrakech", { waitUntil: "networkidle" });
     await expect(page.locator("aside line-sidebar-nav")).toBeVisible();
     await expect(page.locator("main .blog-cards_wrap")).toBeVisible();
     await expect(page.locator("aside .blog-cards_wrap")).toHaveCount(0);

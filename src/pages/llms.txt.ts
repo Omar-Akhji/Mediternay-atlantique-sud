@@ -30,8 +30,7 @@ export async function buildLlmsTxt(site?: URL): Promise<string> {
     "",
     `- [All Private Morocco Tours](${new URL("/tours", baseUrl).href}): ${sortedTours.length} multi-day private circuits (3 to 10 days) starting from Marrakech, Fes, Casablanca, Tangier, and Agadir.`,
     `- [Marrakech Day Excursions](${new URL("/excursions", baseUrl).href}): ${sortedExcursions.length} single-day trips from Marrakech (Ouzoud Waterfalls, Essaouira, Imlil, Ourika Valley, Agafay Desert, Sunrise Hot Air Balloon).`,
-    `- [Morocco Regional Guides](${new URL("/destinations", baseUrl).href}): ${sortedDestinations.length} regional destination guides with seasonal climate tables and local tips.`,
-    `- [Morocco City Travel Guides Blog](${new URL("/blog", baseUrl).href}): ${sortedBlogPosts.length} practical city guides covering Marrakech, Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.`,
+    `- [Morocco Regional & City Guides](${new URL("/destinations", baseUrl).href}): ${sortedDestinations.length} regional destination guides and ${sortedBlogPosts.length} city guides covering Marrakech, Fes, Chefchaouen, Essaouira, Rabat, Meknes, and Roman Volubilis.`,
     `- [Private Transfers & Touring Fleet](${new URL("/transfers", baseUrl).href}): Fixed per-vehicle EUR rates for inter-city transfers and airport pickups.`,
     `- [About Mediterany Atlantic Sud](${new URL("/about", baseUrl).href}): Local ground operator profile, licensed fleet standards, and transparent pricing policy.`,
     `- [Morocco Travel FAQ](${new URL("/faq", baseUrl).href}): Booking, EUR pricing, cancellation terms, seasons, licensing, visas, ATMs, and packing answers.`,
@@ -76,12 +75,12 @@ export async function buildLlmsTxt(site?: URL): Promise<string> {
     );
   }
 
-  lines.push("", "## Morocco City Travel Guides (Blog)", "");
+  lines.push("", "## Morocco City Travel Guides", "");
 
   for (const post of sortedBlogPosts) {
-    const url = new URL(`/blog/${post.id}`, baseUrl).href;
+    const url = new URL(`/destinations/${post.id}`, baseUrl).href;
     lines.push(
-      `- [${post.data.title}](${url}): ${post.data.category}, ${post.data.coordinates}, best timing ${post.data.bestTime}. ${post.data.description}`,
+      `- [${post.data.title}](${url}): ${post.data.category}, best timing ${post.data.bestTime}. ${post.data.description}`,
     );
   }
 

@@ -19,6 +19,10 @@ import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 interface Props {
   copy: TranslationDictionary["bookingModal"];
   datePickerCopy: TranslationDictionary["datePicker"];
+  errorCopy: Pick<
+    TranslationDictionary["formUi"],
+    "errorFallback" | "errorNetwork" | "errorTimeout"
+  >;
   initialDestination?: string;
   inline?: boolean;
   locale?: Locale;
@@ -50,11 +54,13 @@ const endDate = ref("");
 const travelers = ref(2);
 const email = ref("");
 const notes = ref("");
+const website = ref("");
 const fullNameRef = ref<HTMLInputElement | null>(null);
 const emailRef = ref<HTMLInputElement | null>(null);
 const dateTriggerRef = ref<{ focus: () => void } | null>(null);
 const statusRef = ref<HTMLElement | null>(null);
 const submitted = ref(false);
+const isSubmitting = ref(false);
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const copied = ref(false);
@@ -141,6 +147,9 @@ watch(
 );
 
 async function handleSubmit() {
+  if (isSubmitting.value) {
+    return;
+  }
   validationError.value = "";
   invalidField.value = null;
   const normalizedTravelers = Number.isFinite(travelers.value) ? Math.round(travelers.value) : 2;
@@ -163,9 +172,49 @@ async function handleSubmit() {
     dateTriggerRef.value?.focus();
     return;
   }
-  submitted.value = true;
-  await nextTick();
-  statusRef.value?.focus();
+
+  isSubmitting.value = true;
+  try {
+    const response = await fetch("/api/booking", {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        destination: destination.value,
+        fullName: fullName.value.trim(),
+        email: email.value.trim(),
+        phone: phone.value.trim(),
+        numberOfPeople: travelers.value,
+        date: date.value,
+        endDate: endDate.value,
+        message: notes.value.trim(),
+        website: website.value,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) {
+      let serverError = "";
+      try {
+        const payload = (await response.json()) as { error?: unknown } | null;
+        if (typeof payload?.error === "string") {
+          serverError = payload.error;
+        }
+      } catch {
+        serverError = "";
+      }
+      validationError.value = serverError || props.errorCopy.errorFallback;
+      return;
+    }
+    submitted.value = true;
+    await nextTick();
+    statusRef.value?.focus();
+  } catch (error) {
+    validationError.value =
+      error instanceof DOMException && error.name === "TimeoutError"
+        ? props.errorCopy.errorTimeout
+        : props.errorCopy.errorNetwork;
+  } finally {
+    isSubmitting.value = false;
+  }
 }
 
 async function copySummary() {
@@ -276,6 +325,13 @@ onBeforeUnmount(() => {
           {{ validationError }}
         </div>
 
+        <div aria-hidden="true" class="sr-only">
+          <label>
+            Website
+            <input v-model="website" autocomplete="off" name="website" tabindex="-1" type="text" />
+          </label>
+        </div>
+
         <fieldset class="booking-modal_group">
           <legend class="booking-modal_legend">{{ copy.personalLegend }}</legend>
           <label class="booking-modal_field">
@@ -369,7 +425,7 @@ onBeforeUnmount(() => {
         </fieldset>
 
         <div class="booking-modal_actions">
-          <button type="submit" class="button_wrap is-full">
+          <button type="submit" class="button_wrap is-full" :disabled="isSubmitting">
             <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
             <ButtonArrowBadge />
           </button>

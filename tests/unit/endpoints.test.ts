@@ -114,7 +114,6 @@ const MOCK_COLLECTIONS: Record<string, readonly unknown[]> = {
         title: "Marrakech Travel Guide",
         order: 1,
         category: "Imperial Cities",
-        coordinates: "31.63°N · 7.98°W",
         bestTime: "Mar to May",
         description: "Medina, palaces, and souks.",
       },

@@ -248,7 +248,6 @@ const blog = defineCollection({
       cardVariant: blogCardVariantEnum,
       publishedDate: z.iso.date(),
       readingTimeMinutes: z.number().int().min(1),
-      coordinates: z.string().min(1),
       bestTime: z.string().min(1),
       gettingThere: z.string().min(1),
       stayOrTip: z.string().min(1),

@@ -66,7 +66,7 @@ _(Filtered with `antislop` and `unslop` by Damir Sokolovsky / `@heydamir`, CC BY
   `1.618` body).
 - **Utility / Data / Controls:** `JetBrains Mono` (`--mono-family`) — used specifically for tabular
   numeric tariffs (`font-variant-numeric: tabular-nums`), durations, section counters, and compact
-  pill controls (AmsirarTrip button system), never as large display headings.
+  pill controls, never as large display headings.
 
 ## Layout & Rhythm (RHYTHM 3)
 
@@ -76,17 +76,16 @@ _(Filtered with `antislop` and `unslop` by Damir Sokolovsky / `@heydamir`, CC BY
 - **Section Variation:** Alternates full-viewport split hero, compact dark 4-pillar trust bar,
   asymmetric light editorial story, interactive filterable card catalog, asymmetric dark 6-region
   photo showcase, interactive split corridor map card, gateway directory, and closing CTA banner.
-- **Radius Variation (R-11) & 5-Rule Perfect Card System:**
-  1. **8pt Grid:** Every card spacing, padding, gap, icon, and button height snaps strictly to
+- **Radius Variation (R-11) & Card Spacing:**
+  1. **8pt Grid:** Card spacing, padding, gap, icon, and button height snap to
      `0.5rem` (`8px`) multiples (`0.5rem` = `8px`, `1rem` = `16px`, `1.5rem` = `24px`, `2rem` =
      `32px`, `3rem` = `48px`).
-  2. **`24px` (`1.5rem`) Padding Everywhere:** `--card-padding: 1.5rem` across all cards
-     (`TourFilter`, `Card`, `ChecklistCard`, `TrustStrip`, `ReviewCard`, `GoldenSpiralShowcase`).
-  3. **One Clear Hierarchy (Image → Title → Details):** Top media (`--card-inner-radius: 0.5rem`),
-     followed by title (`1rem` gap), followed by grouped details (`0.5rem` internal gap).
-  4. **Concentric Radius (`outer = inner + padding`):**
-     `--card-radius: calc(var(--card-inner-radius) + var(--card-padding))` (`0.5rem + 1.5rem = 2rem`
-     / `32px`).
+  2. **Consistent Card Padding:** Uses `--card-padding` (`1rem`) and `--card-shell-padding`
+     (`0.5rem`) across standard cards.
+  3. **Hierarchy (Image -> Title -> Details):** Top media (`--card-inner-radius`), followed by
+     title, followed by grouped details.
+  4. **Concentric Radius (`inner = outer - shell padding`):**
+     `--card-radius: 1rem` and `--card-inner-radius: calc(var(--card-radius) - var(--card-shell-padding))`.
   5. **One Primary Action:** At most one primary button per card (`3rem` / `48px` height), never
      multiple competing buttons or stacked action links.
 
@@ -95,9 +94,9 @@ _(Filtered with `antislop` and `unslop` by Damir Sokolovsky / `@heydamir`, CC BY
 - **Hero Split Frosted Glass (R-10):** Restricted strictly to the signature `6388967.psd` left hero
   blur pane and the booking modal backdrop overlay (<= 2 surfaces). Guarantees text legibility over
   varied landscape photographs while keeping the right half crisp.
-- **Kinetic Dual-Arrow Pill Buttons (R-08):** User-selected AmsirarTrip button system. Used on
-  primary/secondary action CTAs to signal navigation or modal trigger; dark petrol ink (`#063f4d`)
-  inside the Sahara gold circular badge keeps icon contrast crisp.
+- **Dual-Arrow Pill Buttons (R-08):** Used on primary/secondary action CTAs to signal navigation
+  or modal trigger; dark petrol ink (`#063f4d`) inside the Sahara gold circular badge keeps icon
+  contrast crisp.
 - **Sculpted Inverted-Scoop Cards with Original Borders (R-12/R-14):** User-selected card pattern
   combining grayscale-to-color hover reveal, concave corner category tab, 5-row subgrid alignment,
   and original rectangular border framing (`var(--border)` + `--radius-main`).
@@ -107,11 +106,9 @@ _(Filtered with `antislop` and `unslop` by Damir Sokolovsky / `@heydamir`, CC BY
 - **Interactive Scroll Progress Bar:** Replaces the hidden native scrollbar on the right viewport
   edge in the user-requested petrol-to-cyan sea-teal gradient, supporting pointer click and drag
   scrubbing.
-- **AmsirarTrip Section Header Rhythm & Accent Lead Bar (R-01/R-31):** User-directed section title
-  and subtitle positioning across the site: balanced display heading tightly paired (`0.5rem`) with
-  an inline-start Sahara gold (`0.125rem`) indented lead subtitle (`62ch`), bottom-aligned action
-  controls on tablet+, and a subtle bottom hairline divider (`1.5rem` / `2rem` padding) separating
-  the header from section content.
-- **AmsirarTrip Tactile Toggle Switches & Inset Modal Scrollbar:** User-directed physical recessed
-  groove switches (`TactileSwitch` and `Choice variant="toggle"`) and inset pill scrollbar inside
-  the cookie preferences dialog.
+- **Section Header Rhythm (R-01/R-31):** Balanced display heading tightly paired (`1rem`) with a
+  lead subtitle (`64ch`), bottom-aligned action controls on tablet+, and a subtle bottom hairline
+  divider (`1.5rem` / `2rem` padding) separating the header from section content. Decorative gold
+  left stripes were removed from general section subtitles.
+- **Tactile Toggle Switches & Inset Modal Scrollbar:** Recessed groove switches (`TactileSwitch`
+  and `Choice variant="toggle"`) and inset pill scrollbar inside the cookie preferences dialog.

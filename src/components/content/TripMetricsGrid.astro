@@ -18,7 +18,7 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
 
 {render && metrics.length > 0 && (
   <div class:list={["trip-manifest_wrap", className]} {...rest}>
-    <dl class="trip-manifest_list">
+    <dl class="trip-manifest_list" data-count={String(metrics.length)}>
       {metrics.map((metric, idx) => (
         <div class="trip-manifest_cell">
           <dt class="trip-manifest_label">
@@ -54,6 +54,14 @@ const { render = true, metrics, class: className, ...rest } = Astro.props;
 
     @container trip-manifest (width >= 44rem) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+
+      &[data-count="3"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &[data-count="2"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
   }
 

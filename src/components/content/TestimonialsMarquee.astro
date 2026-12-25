@@ -282,7 +282,7 @@ import { bindPageLifecycle } from "@/scripts/scroll-loop.ts";
 bindPageLifecycle({
   init: () => {
     marqueeVelocityLoop.init();
-    initMarqueeToggles();
+    initMarqueeToggles(marqueeVelocityLoop.schedule);
   },
   teardown: () => {
     teardownMarqueeToggles();

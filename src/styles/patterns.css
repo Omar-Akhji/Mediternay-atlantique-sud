@@ -1,4 +1,4 @@
-/* Section title, eyebrow & subtitle rhythm: Asymmetrical Fibonacci Vertical Proximity */
+/* Section title, eyebrow, and subtitle rhythm */
 .heading {
   text-wrap: balance;
 }
@@ -30,7 +30,12 @@
   margin-block-start: var(--space-6);
 }
 
-.layout:not(.centered) .heading + .text,
+.layout:not(.centered) .heading + .text {
+  margin-block-start: var(--space-4);
+  max-inline-size: min(var(--_mw, 60ch), 64ch);
+  color: var(--text-2);
+}
+
 .testimonials-marquee_subtitle {
   margin-block-start: var(--space-4);
   border-inline-start: 0.125rem solid var(--gold);
@@ -40,7 +45,7 @@
   color: var(--text-2);
 }
 
-/* Section header bottom divider matching AmsirarTrip (pb-6 sm:pb-8 + hairline rule) */
+/* Section header bottom divider */
 .container > .layout:has(.heading):not(:last-child) {
   padding-block-end: 1.5rem;
   border-block-end: var(--border-width) solid var(--border);

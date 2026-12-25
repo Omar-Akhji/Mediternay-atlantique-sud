@@ -40,7 +40,7 @@ describe("SEO utilities", () => {
 
   it("identifies noindex routes regardless of surrounding slashes", () => {
     expect(isNoindexRoute("/404")).toBe(true);
-    expect(isNoindexRoute("/example-components/")).toBe(true);
+    expect(isNoindexRoute("/404/")).toBe(true);
     expect(isNoindexRoute("/tours")).toBe(false);
   });
 });

@@ -105,6 +105,7 @@ function processIntersectionEntries(
 
 export interface ScrollLoopController {
   readonly init: () => void;
+  readonly schedule: () => void;
   readonly teardown: () => void;
 }
 
@@ -232,5 +233,5 @@ export function createScrollLoop(hooks: ScrollLoopHooks): ScrollLoopController {
     schedule();
   }
 
-  return { init, teardown };
+  return { init, schedule, teardown };
 }

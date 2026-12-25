@@ -305,6 +305,7 @@ function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | n
           holds.userPaused = false;
           holds.motion = false;
           holds.asked = false;
+          holds.focus = false;
         } else {
           holds.userPaused = true;
         }

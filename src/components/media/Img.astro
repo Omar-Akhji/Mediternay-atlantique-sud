@@ -108,7 +108,7 @@ if (src && (isPublicPath || isSvg) && import.meta.env.DEV) {
   }
   if (inert.length > 0) {
     const why = isPublicPath
-      ? `files in public/ are served as-is — import from src/assets to optimize`
+      ? `files in public/ are served as-is: import from src/assets to optimize`
       : `SVG sources are passed through unoptimized`;
     console.warn(`[lumos] <Img> ignores ${inert.join(", ")}: ${why}.`);
   }

@@ -5,7 +5,7 @@ export const SITE_NAME = "Mediterany Atlantic Sud";
 export const SITE_URL = "https://mediterany-atlanticsud.ma";
 
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
-export const NOINDEX_ROUTES: readonly string[] = ["/404", "/example-components"] as const;
+export const NOINDEX_ROUTES: readonly string[] = ["/404"] as const;
 
 /** Business contact, NAP, and Moroccan regulatory disclosure constants. */
 export const BUSINESS_INFO = {

@@ -9,7 +9,8 @@ Use **Bun** exclusively:
 
 - `bun install` — install dependencies
 - `bun run dev` — start the Astro dev server (`bunx astro dev --background` for background mode)
-- `bun run build` — build static production output into `dist/` and validate HTML
+- `bun run build` — build prerendered pages plus the standalone Node server into `dist/`
+- `bun run start` — run the built Node server (`dist/server/entry.mjs`)
 - `bun run preview` — preview the built site locally
 - `bun run check` — run `astro check && tsc --noEmit`
 - `bun run lint` — run `oxlint`, `biome check`, `eslint`, and `stylelint`
@@ -20,7 +21,10 @@ Use **Bun** exclusively:
 
 ## Architecture
 
-- `src/pages/[...locale]/` — localized static routes
+- `src/pages/[...locale]/` — localized prerendered routes
+- `src/pages/api/` — on-demand Nodemailer endpoints (`contact`, `booking`, `custom-trip`, `health`)
+- `src/lib/` — server-only form validation, rate limiting, and SMTP mailer
+- `src/middleware.ts` — security response headers for non-prerendered routes
 - `src/content/` — Content Layer collections (`tours`, `excursions`, `destinations`, `gateways`,
   `transfers`, `fleet`, `blog`) and i18n JSON dictionaries (`src/content/i18n/`)
 - `src/components/` — Lumos primitives, global chrome (`src/components/global/`), content blocks,

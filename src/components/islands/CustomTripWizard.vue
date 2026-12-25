@@ -29,6 +29,10 @@ import ButtonArrowBadge from "./ButtonArrowBadge.vue";
 interface Props {
   copy: TranslationDictionary["tripWizard"];
   datePickerCopy: TranslationDictionary["datePicker"];
+  errorCopy: Pick<
+    TranslationDictionary["formUi"],
+    "errorFallback" | "errorNetwork" | "errorTimeout"
+  >;
   locale?: Locale;
 }
 
@@ -75,10 +79,10 @@ type InvalidField = "fullName" | "email" | null;
 const step = ref(1);
 
 const wizardSteps = computed(() => [
-  { id: 1, num: "01", label: props.copy.stepLabels[0] },
-  { id: 2, num: "02", label: props.copy.stepLabels[1] },
-  { id: 3, num: "03", label: props.copy.stepLabels[2] },
-  { id: 4, num: "04", label: props.copy.stepLabels[3] },
+  { id: 1, label: props.copy.stepLabels[0] },
+  { id: 2, label: props.copy.stepLabels[1] },
+  { id: 3, label: props.copy.stepLabels[2] },
+  { id: 4, label: props.copy.stepLabels[3] },
 ]);
 
 const regionOptions = computed(() =>
@@ -119,7 +123,10 @@ const fullName = ref("");
 const email = ref("");
 const phone = ref("");
 const notes = ref("");
+const website = ref("");
 const submitted = ref(false);
+const isSubmitting = ref(false);
+const submitError = ref("");
 const validationError = ref("");
 const invalidField = ref<InvalidField>(null);
 const selectionHint = ref("");
@@ -295,7 +302,11 @@ function selectStep(next: number) {
 }
 
 async function handleSubmit() {
+  if (isSubmitting.value) {
+    return;
+  }
   validationError.value = "";
+  submitError.value = "";
   invalidField.value = null;
   if (!fullName.value.trim()) {
     invalidField.value = "fullName";
@@ -313,11 +324,55 @@ async function handleSubmit() {
     emailRef.value?.focus();
     return;
   }
-  copied.value = false;
-  copyStatus.value = "";
-  submitted.value = true;
-  await nextTick();
-  statusRef.value?.focus();
+
+  isSubmitting.value = true;
+  try {
+    const response = await fetch("/api/custom-trip", {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        arrivalCity: selectedArrivalLabel.value,
+        dates: formattedDateRange.value,
+        days: safeDays.value,
+        email: email.value.trim(),
+        estimate: `${formatPrice(estimatedPerPersonEur.value)} / person (${formatPrice(estimatedTotalEur.value)} total in EUR)`,
+        fullName: fullName.value.trim(),
+        message: notes.value.trim(),
+        phone: phone.value.trim(),
+        priorities: selectedInterestLabels.value,
+        regions: selectedRegionNames.value,
+        stayTier: selectedStayTierLabel.value,
+        travelers: safeTravelers.value,
+        website: website.value,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) {
+      let serverError = "";
+      try {
+        const payload = (await response.json()) as { error?: unknown } | null;
+        if (typeof payload?.error === "string") {
+          serverError = payload.error;
+        }
+      } catch {
+        serverError = "";
+      }
+      submitError.value = serverError || props.errorCopy.errorFallback;
+      return;
+    }
+    copied.value = false;
+    copyStatus.value = "";
+    submitted.value = true;
+    await nextTick();
+    statusRef.value?.focus();
+  } catch (error) {
+    submitError.value =
+      error instanceof DOMException && error.name === "TimeoutError"
+        ? props.errorCopy.errorTimeout
+        : props.errorCopy.errorNetwork;
+  } finally {
+    isSubmitting.value = false;
+  }
 }
 
 async function copyBlueprint() {
@@ -343,7 +398,6 @@ async function copyBlueprint() {
                     :aria-current="step === s.id ? 'step' : undefined"
                     @click="selectStep(s.id)"
                   >
-                    <span class="trip-wizard_step-num">{{ s.num }}</span>
                     <span>{{ s.label }}</span>
                     <svg
                       v-if="step > s.id"
@@ -373,10 +427,6 @@ async function copyBlueprint() {
               </template>
             </ol>
           </nav>
-
-          <progress class="sr-only" :aria-label="copy.progressAria" :value="step" max="4">
-            {{ formatMessage(copy.progressTemplate, { step }) }}
-          </progress>
         </div>
 
         <div v-if="submitted" class="trip-wizard_success" role="status">
@@ -858,6 +908,23 @@ async function copyBlueprint() {
                 :placeholder="copy.notesPlaceholder"
               />
             </div>
+
+            <div aria-hidden="true" class="sr-only">
+              <label>
+                Website
+                <input
+                  v-model="website"
+                  autocomplete="off"
+                  name="website"
+                  tabindex="-1"
+                  type="text"
+                />
+              </label>
+            </div>
+
+            <p v-if="submitError" class="trip-wizard_field-error" role="alert">
+              {{ submitError }}
+            </p>
           </fieldset>
 
           <p v-if="selectionHint" class="trip-wizard_inline-note">
@@ -884,7 +951,14 @@ async function copyBlueprint() {
               <span>{{ copy.backLabel }}</span>
             </button>
 
-            <span class="trip-wizard_nav-count">0{{ step }} / 04</span>
+            <progress
+              class="trip-wizard_progress"
+              :aria-label="copy.progressAria"
+              :value="step"
+              max="4"
+            >
+              {{ formatMessage(copy.progressTemplate, { step }) }}
+            </progress>
 
             <button
               v-if="step < 4"
@@ -896,7 +970,12 @@ async function copyBlueprint() {
               <ButtonArrowBadge />
             </button>
 
-            <button v-else type="submit" class="button_wrap trip-wizard_next-cta">
+            <button
+              v-else
+              type="submit"
+              class="button_wrap trip-wizard_next-cta"
+              :disabled="isSubmitting"
+            >
               <span class="button_text text-style-trim">{{ copy.submitLabel }}</span>
               <ButtonArrowBadge />
             </button>
@@ -907,7 +986,12 @@ async function copyBlueprint() {
       <aside class="trip-wizard_summary theme-dark" :aria-label="copy.summaryAria">
         <div class="trip-wizard_summary-head">
           <h2 class="trip-wizard_summary-title">{{ copy.summaryTitle }}</h2>
-          <span class="trip-wizard_draft-tag">0{{ step }} / 04</span>
+          <progress
+            aria-hidden="true"
+            class="trip-wizard_progress is-on-dark"
+            :value="step"
+            max="4"
+          />
         </div>
 
         <div class="trip-wizard_tariff">
@@ -1116,12 +1200,6 @@ async function copyBlueprint() {
         border-color: var(--gold);
       }
     }
-  }
-
-  .trip-wizard_step-num {
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-    font-weight: var(--primary-semibold);
   }
 
   .trip-wizard_step-check {
@@ -1808,12 +1886,50 @@ async function copyBlueprint() {
     }
   }
 
-  .trip-wizard_nav-count {
-    font-family: var(--mono-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-medium);
-    font-variant-numeric: tabular-nums;
-    color: var(--text-2);
+  .trip-wizard_progress {
+    --_track-bg: color-mix(in oklch, var(--text) 12%, transparent);
+    --_fill-bg: var(--sahara-400);
+
+    appearance: none;
+    inline-size: clamp(4.5rem, 12vw, 9rem);
+    block-size: 0.375rem;
+    flex: 0 1 auto;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background-color: var(--_track-bg);
+
+    &::-webkit-progress-bar {
+      background-color: var(--_track-bg);
+      border-radius: 0;
+    }
+
+    &::-webkit-progress-value {
+      background-color: var(--_fill-bg);
+      border-radius: 0;
+      transition: inline-size 220ms var(--ease-snappy);
+    }
+
+    &::-moz-progress-bar {
+      background-color: var(--_fill-bg);
+      border-radius: 0;
+      transition: inline-size 220ms var(--ease-snappy);
+    }
+
+    &.is-on-dark {
+      --_track-bg: color-mix(in oklch, var(--light-100) 18%, transparent);
+      --_fill-bg: var(--sahara-400);
+
+      inline-size: 4.5rem;
+      align-self: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::-webkit-progress-value,
+      &::-moz-progress-bar {
+        transition: none;
+      }
+    }
   }
 
   .trip-wizard_next-cta {
@@ -1972,7 +2088,7 @@ async function copyBlueprint() {
 
   .trip-wizard_summary-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
   }
@@ -1983,17 +2099,6 @@ async function copyBlueprint() {
     font-weight: var(--primary-semibold);
     line-height: 1.25;
     color: var(--light-100);
-  }
-
-  .trip-wizard_draft-tag {
-    padding: 0.25rem 0.5rem;
-    border: var(--border-width) solid color-mix(in oklch, var(--light-100) 20%, transparent);
-    border-radius: 0.375rem;
-    font-family: var(--primary-family);
-    font-size: 0.75rem;
-    font-weight: var(--primary-semibold);
-    font-variant-numeric: tabular-nums;
-    color: color-mix(in oklch, var(--light-100) 85%, transparent);
   }
 
   .trip-wizard_tariff {

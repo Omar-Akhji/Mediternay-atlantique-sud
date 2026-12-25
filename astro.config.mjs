@@ -1,7 +1,8 @@
 // @ts-check
 
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
+import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
 
@@ -11,6 +12,19 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
+  adapter: node({ mode: "standalone" }),
+  session: false,
+  env: {
+    schema: {
+      SMTP_HOST: envField.string({ context: "server", access: "secret", optional: true }),
+      SMTP_PORT: envField.number({ context: "server", access: "secret", default: 587 }),
+      SMTP_SECURE: envField.boolean({ context: "server", access: "secret", default: false }),
+      SMTP_USER: envField.string({ context: "server", access: "secret", optional: true }),
+      SMTP_PASS: envField.string({ context: "server", access: "secret", optional: true }),
+      MAIL_FROM: envField.string({ context: "server", access: "secret", optional: true }),
+      MAIL_TO: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
   i18n: {
     defaultLocale: "en",
     locales: ["en", "fr", "es", "de"],

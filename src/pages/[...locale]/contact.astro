@@ -81,6 +81,11 @@ const schema = [
       client:visible={{ rootMargin: "200px" }}
       copy={t.tripWizard}
       datePickerCopy={t.datePicker}
+      errorCopy={{
+        errorFallback: t.formUi.errorFallback,
+        errorNetwork: t.formUi.errorNetwork,
+        errorTimeout: t.formUi.errorTimeout,
+      }}
       {locale}
     />
   </Section>

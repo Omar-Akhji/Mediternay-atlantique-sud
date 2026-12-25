@@ -1,6 +1,6 @@
-/* Design tokens: 2026 Anti-Slop Golden Ratio (φ = 1.618) & OKLCH Editorial System */
+/* Core design tokens (OKLCH palette, spacing, type, motion, radii) */
 :root {
-  /* Core OKLCH palette: 61.8% Chalk Canvas, 23.6% Mist Structure, 14.6% Atlantic Ink & Sahara Focal (< 8%) */
+  /* Core OKLCH palette: chalk canvas, mist surface, deep petrol ink, and Sahara ochre accent */
   --light-100: oklch(98.2% 0.004 210deg);
   --light-200: oklch(95.4% 0.009 214deg);
   --light-300: oklch(91.2% 0.014 214deg);
@@ -66,7 +66,7 @@
   --primary-semibold: 600;
   --primary-bold: 700;
 
-  /* Golden Spiral (φ) & Racine Golden Spiral (√φ) mathematical constants */
+  /* Proportional layout constants */
   --phi: 1.618;
   --phi-root: 1.272;
   --phi-inv: 0.618;
@@ -102,7 +102,7 @@
   --focus-offset: 0.1875rem;
   --focus-offset-inner: calc(var(--focus-width) * -1);
 
-  /* Golden motion durations & editorial deceleration */
+  /* Motion durations and easing */
   --hover-duration: 236ms;
   --duration-base: 382ms;
   --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);

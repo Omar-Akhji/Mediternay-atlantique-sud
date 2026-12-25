@@ -3,11 +3,15 @@ import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 import Button from "@/components/Button.astro";
+import BlogGuideCards from "@/components/content/BlogGuideCards.astro";
 import ChecklistCard from "@/components/content/ChecklistCard.astro";
 import InfoTable from "@/components/content/InfoTable.astro";
+import LineSidebar from "@/components/content/LineSidebar.astro";
 import PageHero from "@/components/content/PageHero.astro";
+import TripDossier from "@/components/content/TripDossier.astro";
 import TripMetricsGrid from "@/components/content/TripMetricsGrid.astro";
 import TourFilter from "@/components/islands/TourFilter.vue";
+import Card from "@/components/item/Card.astro";
 import Eyebrow from "@/components/typography/Eyebrow.astro";
 import Heading from "@/components/typography/Heading.astro";
 import RichText from "@/components/typography/RichText.astro";
@@ -17,6 +21,7 @@ import Grid from "@/components/wrapper/Grid.astro";
 import Section from "@/components/wrapper/Section.astro";
 import {
   DEFAULT_LOCALE,
+  formatMessage,
   getTranslations,
   type Locale,
   localizePath,
@@ -26,152 +31,446 @@ import {
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   absoluteUrl,
+  buildBlogPostingSchema,
   buildBreadcrumbSchema,
   buildTouristDestinationSchema,
 } from "@/utils/schema.ts";
 import { serializeTour } from "@/utils/tours.ts";
 
 export async function getStaticPaths() {
-  const [destinations, allTours] = await Promise.all([
+  const [destinations, allTours, rawPosts] = await Promise.all([
     getCollection("destinations"),
     getCollection("tours"),
+    getCollection("blog"),
   ]);
   const serializedTours = allTours.map((tour) => serializeTour(tour));
-  return SUPPORTED_LOCALES.flatMap((locale) =>
-    destinations.map((destination) => ({
-      params: { locale: locale === DEFAULT_LOCALE ? undefined : locale, slug: destination.id },
-      props: { locale, destination, serializedTours },
-    })),
-  );
+  const sortedPosts = rawPosts.toSorted((a, b) => a.data.order - b.data.order);
+
+  const paths = [];
+  for (const locale of SUPPORTED_LOCALES) {
+    const localeParam = locale === DEFAULT_LOCALE ? undefined : locale;
+    for (const destination of destinations) {
+      paths.push({
+        params: { locale: localeParam, slug: destination.id },
+        props: {
+          kind: "region" as const,
+          locale,
+          destination,
+          serializedTours,
+          cityGuides: sortedPosts.filter((post) => post.data.regionSlug === destination.id),
+        },
+      });
+    }
+    for (const post of sortedPosts) {
+      paths.push({
+        params: { locale: localeParam, slug: post.id },
+        props: { kind: "city" as const, locale, post, allPosts: sortedPosts },
+      });
+    }
+  }
+  return paths;
 }
 
-interface Props {
-  locale?: Locale;
-  destination: CollectionEntry<"destinations">;
-  serializedTours: ReturnType<typeof serializeTour>[];
-}
+type Props =
+  | {
+      kind: "region";
+      locale?: Locale;
+      destination: CollectionEntry<"destinations">;
+      serializedTours: ReturnType<typeof serializeTour>[];
+      cityGuides: CollectionEntry<"blog">[];
+    }
+  | {
+      kind: "city";
+      locale?: Locale;
+      post: CollectionEntry<"blog">;
+      allPosts: CollectionEntry<"blog">[];
+    };
 
-const locale = Astro.props.locale ?? resolveLocale(Astro.currentLocale);
+const props = Astro.props;
+const locale = props.locale ?? resolveLocale(Astro.currentLocale);
 const t = getTranslations(locale);
-const { destination, serializedTours } = Astro.props;
+const destinationsHome = localizePath("/destinations", locale);
 
-const destPath = localizePath(`/destinations/${destination.id}`, locale);
+const post = props.kind === "city" ? props.post : undefined;
+
+const slug = props.kind === "region" ? props.destination.id : props.post.id;
+const entryPath = localizePath(`/destinations/${slug}`, locale);
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },
-  { name: t.nav.destinations, path: localizePath("/destinations", locale) },
-  { name: destination.data.name, path: destPath },
+  { name: t.nav.destinations, path: destinationsHome },
+  {
+    name: props.kind === "region" ? props.destination.data.name : props.post.data.shortTitle,
+    path: entryPath,
+  },
 ];
 
-const imageAbsoluteUrl = absoluteUrl(destination.data.heroImage.src, Astro.site);
+const image =
+  props.kind === "region" ? props.destination.data.heroImage : props.post.data.heroImage;
+const imageAbsoluteUrl = absoluteUrl(image.src, Astro.site);
 
-const schema = [
-  buildBreadcrumbSchema(breadcrumbs, Astro.site),
-  buildTouristDestinationSchema(
-    {
-      name: destination.data.name,
-      summary: destination.data.summary,
-      path: destPath,
-      highlights: destination.data.highlights,
-      touristTypes: destination.data.touristTypes,
-      inLanguage: locale,
-    },
-    imageAbsoluteUrl,
-    Astro.site,
-  ),
-];
+const schema =
+  props.kind === "region"
+    ? [
+        buildBreadcrumbSchema(breadcrumbs, Astro.site),
+        buildTouristDestinationSchema(
+          {
+            name: props.destination.data.name,
+            summary: props.destination.data.summary,
+            path: entryPath,
+            highlights: props.destination.data.highlights,
+            touristTypes: props.destination.data.touristTypes,
+            inLanguage: locale,
+          },
+          imageAbsoluteUrl,
+          Astro.site,
+        ),
+      ]
+    : [
+        buildBreadcrumbSchema(breadcrumbs, Astro.site),
+        buildBlogPostingSchema(
+          {
+            title: props.post.data.title,
+            description: props.post.data.description,
+            path: entryPath,
+            publishedDate: props.post.data.publishedDate,
+            tags: props.post.data.tags,
+            inLanguage: locale,
+          },
+          imageAbsoluteUrl,
+          Astro.site,
+        ),
+      ];
 
-const pageMetaDescription = destination.data.metaDescription;
-const { primaryGateway } = destination.data;
-
-const quickFacts = [
-  { label: "Best Season", value: destination.data.bestSeason },
-  { label: "Ideal Stay", value: destination.data.idealDuration },
-  { label: "Nearest Hubs", value: destination.data.nearestAirports },
-  { label: "Ideal For", value: destination.data.touristTypes[0] ?? "Private Travelers" },
-];
+const cityCategoryLabel = post
+  ? (t.pages.blog.categories[post.data.category] ?? post.data.category)
+  : "";
+const cityReadTimeLabel = post
+  ? formatMessage(t.pages.blog.readTimeTemplate, { minutes: post.data.readingTimeMinutes })
+  : "";
+const cityPageNumber = post ? String(post.data.order).padStart(2, "0") : "03";
+const cityDossierAnchors = post
+  ? [
+      { id: "overview", label: t.pages.detail.overview },
+      { id: "attractions", label: post.data.attractionsHeading },
+      { id: "practical-tips", label: post.data.tipsHeading },
+      { id: "field-notes", label: t.pages.blog.labelTopSights },
+      { id: "more-guides", label: t.pages.blog.relatedEyebrow },
+    ]
+  : [];
+const cityAttractionRows = post
+  ? post.data.attractions.map((item) => {
+      const bulletNotes =
+        item.bullets && item.bullets.length > 0
+          ? item.bullets.map((bullet) => `${bullet.label}: ${bullet.text}`).join(" ")
+          : "";
+      const details = bulletNotes ? `${item.description} ${bulletNotes}` : item.description;
+      return [item.title, details] as const;
+    })
+  : [];
+const cityPracticalTipRows = post
+  ? post.data.practicalTips.map((tip) => [tip.label, tip.text] as const)
+  : [];
+const relatedPosts =
+  props.kind === "city"
+    ? props.allPosts.filter((entry) => entry.id !== props.post.id).slice(0, 3)
+    : [];
 ---
 
-<BaseLayout
-  description={pageMetaDescription}
-  image={destination.data.heroImage.src}
-  imageAlt={destination.data.heroAlt}
-  imageHeight={destination.data.heroImage.height}
-  imageWidth={destination.data.heroImage.width}
-  {locale}
-  {schema}
-  title={`${destination.data.regionKey} Guide`}
->
-  <PageHero
-    {breadcrumbs}
-    ctaHref={`${localizePath("/contact", locale)}#custom-trip-planner`}
-    ctaLabel={t.footer.planCustomTrip}
-    description={destination.data.summary}
-    image={destination.data.heroImage}
-    imageAlt={destination.data.heroAlt}
-    kicker={destination.data.tagline}
-    pageNumber="03"
-    title={destination.data.name}
-    variant="dossier"
-  />
-
-  <Section paddingBottom="small" paddingTop="small" theme="dark">
-    <TripMetricsGrid metrics={quickFacts} />
-  </Section>
-
-  <Section paddingBottom="medium" paddingTop="medium" theme="light">
-    <ContentWrapper>
-      <Eyebrow>About this region</Eyebrow>
-      <Heading tag="h2" variant="h3">
-        {destination.data.name}
-      </Heading>
-      <RichText maxWidth={78}>
-        {destination.data.overview.map((paragraph) => <p>{paragraph}</p>)}
-      </RichText>
-    </ContentWrapper>
-    <ChecklistCard
-      heading={`${destination.data.name}: places to see`}
-      items={destination.data.highlights}
+{props.kind === "region" ? (
+  <BaseLayout
+    description={props.destination.data.metaDescription}
+    image={props.destination.data.heroImage.src}
+    imageAlt={props.destination.data.heroAlt}
+    imageHeight={props.destination.data.heroImage.height}
+    imageWidth={props.destination.data.heroImage.width}
+    {locale}
+    {schema}
+    title={`${props.destination.data.regionKey} Guide`}
+  >
+    <PageHero
+      {breadcrumbs}
+      ctaHref={`${localizePath("/contact", locale)}#custom-trip-planner`}
+      ctaLabel={t.footer.planCustomTrip}
+      description={props.destination.data.summary}
+      image={props.destination.data.heroImage}
+      imageAlt={props.destination.data.heroAlt}
+      kicker={props.destination.data.tagline}
+      pageNumber="03"
+      title={props.destination.data.name}
+      variant="dossier"
     />
-  </Section>
 
-  <Section paddingBottom="medium" paddingTop="medium" theme="dark">
-    <Grid variant="golden">
+    <Section paddingBottom="small" paddingTop="small" theme="dark">
+      <TripMetricsGrid
+        metrics={[
+          { label: "Best Season", value: props.destination.data.bestSeason },
+          { label: "Ideal Stay", value: props.destination.data.idealDuration },
+          { label: "Nearest Hubs", value: props.destination.data.nearestAirports },
+          {
+            label: "Ideal For",
+            value: props.destination.data.touristTypes[0] ?? "Private Travelers",
+          },
+        ]}
+      />
+    </Section>
+
+    <Section paddingBottom="medium" paddingTop="medium" theme="light">
       <ContentWrapper>
-        <Eyebrow>Weather and seasons</Eyebrow>
-        <Heading tag="h2" variant="h3"> When to visit {destination.data.name} </Heading>
-        <InfoTable
-          caption={`Seasonal travel guide for ${destination.data.name}`}
-          headers={["Season", "Weather", "Good for"]}
-          rows={destination.data.seasonalGuide.map((s) => [s.season, s.weather, s.bestFor])}
-        />
+        <Eyebrow>About this region</Eyebrow>
+        <Heading tag="h2" variant="h3">
+          {props.destination.data.name}
+        </Heading>
+        <RichText maxWidth={78}>
+          {props.destination.data.overview.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </RichText>
       </ContentWrapper>
-      <ChecklistCard heading="Local tips" items={destination.data.localTips} variant="dot" />
-    </Grid>
-  </Section>
+      <ChecklistCard
+        heading={`${props.destination.data.name}: places to see`}
+        items={props.destination.data.highlights}
+      />
+    </Section>
 
-  <Section paddingBottom="small" paddingTop="medium" theme="light">
-    <ContentWrapper>
-      <Eyebrow>Private tours</Eyebrow>
-      <Heading tag="h2" variant="h3"> Tours that visit {destination.data.name} </Heading>
-    </ContentWrapper>
-    <TourFilter
-      basePath={localizePath("/tours", locale)}
-      client:visible={{ rootMargin: "200px" }}
-      copy={t.tourFilter}
-      initialFilter={{ region: destination.data.regionKey }}
-      {locale}
-      tours={serializedTours}
+    {props.cityGuides.length > 0 && (
+      <Section id="city-guides" paddingBottom="medium" paddingTop="medium" theme="light">
+        <ContentWrapper>
+          <Eyebrow>{t.pages.blog.catalogEyebrow}</Eyebrow>
+          <Heading tag="h2" variant="h3">
+            {t.pages.blog.catalogHeading}
+          </Heading>
+        </ContentWrapper>
+        <Grid large={3} medium={2}>
+          {props.cityGuides.map((guide) => (
+            <Card
+              buttonHref={localizePath(`/destinations/${guide.id}`, locale)}
+              buttonLabel={guide.data.ctaLabel}
+              eyebrow={`${String(guide.data.order).padStart(2, "0")} · ${t.pages.blog.categories[guide.data.category] ?? guide.data.category}`}
+              heading={guide.data.shortTitle}
+              headingTag="h3"
+              image={guide.data.heroImage}
+              imageAlt={guide.data.heroAlt}
+              text={guide.data.description}
+              variant="stacked"
+            />
+          ))}
+        </Grid>
+      </Section>
+    )}
+
+    <Section paddingBottom="medium" paddingTop="medium" theme="dark">
+      <Grid variant="golden">
+        <ContentWrapper>
+          <Eyebrow>Weather and seasons</Eyebrow>
+          <Heading tag="h2" variant="h3">
+            When to visit {props.destination.data.name}
+          </Heading>
+          <InfoTable
+            caption={`Seasonal travel guide for ${props.destination.data.name}`}
+            headers={["Season", "Weather", "Good for"]}
+            rows={props.destination.data.seasonalGuide.map((s) => [s.season, s.weather, s.bestFor])}
+          />
+        </ContentWrapper>
+        <ChecklistCard
+          heading="Local tips"
+          items={props.destination.data.localTips}
+          variant="dot"
+        />
+      </Grid>
+    </Section>
+
+    <Section paddingBottom="small" paddingTop="medium" theme="light">
+      <ContentWrapper>
+        <Eyebrow>Private tours</Eyebrow>
+        <Heading tag="h2" variant="h3">
+          Tours that visit {props.destination.data.name}
+        </Heading>
+      </ContentWrapper>
+      <TourFilter
+        basePath={localizePath("/tours", locale)}
+        client:visible={{ rootMargin: "200px" }}
+        copy={t.tourFilter}
+        initialFilter={{ region: props.destination.data.regionKey }}
+        {locale}
+        tours={props.serializedTours}
+      />
+      <ButtonWrapper>
+        <Button
+          href={localizePath(`/tours/from/${props.destination.data.primaryGateway.slug}`, locale)}
+        >
+          {props.destination.data.primaryGateway.label}
+        </Button>
+        <Button emphasis="secondary" href={localizePath("/transfers", locale)}>
+          {t.nav.transfers}
+        </Button>
+        <Button emphasis="secondary" href={localizePath("/faq", locale)}>
+          {t.pages.detail.faq}
+        </Button>
+      </ButtonWrapper>
+    </Section>
+  </BaseLayout>
+) : (
+  <BaseLayout
+    description={props.post.data.description}
+    image={props.post.data.heroImage.src}
+    imageAlt={props.post.data.heroAlt}
+    imageHeight={props.post.data.heroImage.height}
+    imageWidth={props.post.data.heroImage.width}
+    {locale}
+    {schema}
+    schemaType="BlogPosting"
+    title={props.post.data.title}
+    type="article"
+  >
+    <PageHero
+      {breadcrumbs}
+      ctaHref={localizePath(`/destinations/${props.post.data.regionSlug}`, locale)}
+      ctaLabel={t.pages.blog.exploreRegionCta}
+      description={props.post.data.description}
+      image={props.post.data.heroImage}
+      imageAlt={props.post.data.heroAlt}
+      kicker={`${cityCategoryLabel} · ${cityReadTimeLabel}`}
+      pageNumber={cityPageNumber}
+      title={props.post.data.shortTitle}
+      variant="dossier"
     />
-    <ButtonWrapper>
-      <Button href={localizePath(`/tours/from/${primaryGateway.slug}`, locale)}>
-        {primaryGateway.label}
-      </Button>
-      <Button emphasis="secondary" href={localizePath("/transfers", locale)}>
-        {t.nav.transfers}
-      </Button>
-      <Button emphasis="secondary" href={localizePath("/faq", locale)}>
-        {t.pages.detail.faq}
-      </Button>
-    </ButtonWrapper>
-  </Section>
-</BaseLayout>
+
+    <Section paddingBottom="small" paddingTop="small" theme="dark">
+      <TripMetricsGrid
+        metrics={[
+          { label: t.pages.blog.labelRegion, value: cityCategoryLabel },
+          { label: t.pages.blog.labelBestTime, value: props.post.data.bestTime },
+          { label: t.pages.blog.labelGettingThere, value: props.post.data.gettingThere },
+        ]}
+      />
+    </Section>
+
+    <Section paddingBottom="medium" paddingTop="medium" theme="light">
+      <TripDossier
+        asideLabel={t.pages.blog.tocTitle}
+        dossierCode={`${cityPageNumber} · ${cityReadTimeLabel}`}
+        dossierTitle={props.post.data.title}
+      >
+        <section
+          aria-labelledby="overview-heading"
+          class="trip-dossier_chapter-first"
+          id="overview"
+        >
+          <div class="trip-dossier_chapter-bar">
+            <span class="trip-dossier_chapter-num">01</span>
+            <h3 class="trip-dossier_chapter-title text-style-h4" id="overview-heading">
+              {t.pages.detail.overview}
+            </h3>
+          </div>
+
+          <RichText maxWidth={56} variant="large">
+            <p>{props.post.data.intro}</p>
+          </RichText>
+
+          {props.post.data.tags.length > 0 && (
+            <ul class="trip-dossier_tags" role="list">
+              {props.post.data.tags.map((tag) => (
+                <li class="trip-dossier_tag">{tag}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section
+          aria-labelledby="attractions-heading"
+          class="trip-dossier_chapter"
+          id="attractions"
+        >
+          <div class="trip-dossier_chapter-bar">
+            <span class="trip-dossier_chapter-num">02</span>
+            <h3 class="trip-dossier_chapter-title text-style-h4" id="attractions-heading">
+              {props.post.data.attractionsHeading}
+            </h3>
+          </div>
+
+          <InfoTable
+            caption={props.post.data.attractionsHeading}
+            headers={[t.pages.blog.tableColAttraction, t.pages.blog.tableColDetails]}
+            rows={cityAttractionRows}
+          />
+        </section>
+
+        <section
+          aria-labelledby="practical-tips-heading"
+          class="trip-dossier_chapter"
+          id="practical-tips"
+        >
+          <div class="trip-dossier_chapter-bar">
+            <span class="trip-dossier_chapter-num">03</span>
+            <h3 class="trip-dossier_chapter-title text-style-h4" id="practical-tips-heading">
+              {props.post.data.tipsHeading}
+            </h3>
+          </div>
+
+          <InfoTable
+            caption={props.post.data.tipsHeading}
+            headers={[t.pages.blog.tableColTopic, t.pages.blog.tableColGuidance]}
+            rows={cityPracticalTipRows}
+          />
+        </section>
+
+        <section
+          aria-labelledby="field-notes-heading"
+          class="trip-dossier_chapter"
+          id="field-notes"
+        >
+          <div class="trip-dossier_chapter-bar">
+            <span class="trip-dossier_chapter-num">04</span>
+            <h3 class="trip-dossier_chapter-title text-style-h4" id="field-notes-heading">
+              {t.pages.blog.labelTopSights}
+            </h3>
+          </div>
+
+          <BlogGuideCards
+            categoryLabel={cityCategoryLabel}
+            highlights={props.post.data.highlights}
+            {locale}
+            stayOrTip={props.post.data.stayOrTip}
+            tags={props.post.data.tags}
+          />
+        </section>
+
+        <LineSidebar
+          align="end"
+          heading={t.pages.blog.tocTitle}
+          items={cityDossierAnchors}
+          slot="aside"
+        />
+      </TripDossier>
+    </Section>
+
+    <Section id="more-guides" paddingBottom="medium" paddingTop="medium" theme="dark">
+      <ContentWrapper>
+        <Eyebrow>{t.pages.blog.relatedEyebrow}</Eyebrow>
+        <Heading tag="h2" variant="h3">
+          {t.pages.blog.relatedHeading}
+        </Heading>
+      </ContentWrapper>
+
+      <Grid large={3} medium={2}>
+        {relatedPosts.map((related) => (
+          <Card
+            buttonHref={localizePath(`/destinations/${related.id}`, locale)}
+            buttonLabel={related.data.ctaLabel}
+            eyebrow={`${String(related.data.order).padStart(2, "0")} · ${t.pages.blog.categories[related.data.category] ?? related.data.category}`}
+            heading={related.data.shortTitle}
+            headingTag="h3"
+            image={related.data.heroImage}
+            imageAlt={related.data.heroAlt}
+            text={related.data.description}
+            variant="stacked"
+          />
+        ))}
+      </Grid>
+
+      <ButtonWrapper>
+        <Button href={destinationsHome}>{t.pages.blog.allGuidesCta}</Button>
+      </ButtonWrapper>
+    </Section>
+  </BaseLayout>
+)}

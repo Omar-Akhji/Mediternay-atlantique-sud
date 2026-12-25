@@ -322,7 +322,6 @@ const blogPageSchema = z.object({
   labelGettingThere: nonEmpty,
   labelLocalNote: nonEmpty,
   labelTopSights: nonEmpty,
-  labelCoordinates: nonEmpty,
   labelRegion: nonEmpty,
   leadBadge: nonEmpty,
   allGuidesCta: nonEmpty,

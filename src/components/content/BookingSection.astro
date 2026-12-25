@@ -30,6 +30,11 @@ const aside = t.bookingAside;
         client:visible={{ rootMargin: "200px" }}
         copy={t.bookingModal}
         datePickerCopy={t.datePicker}
+        errorCopy={{
+          errorFallback: t.formUi.errorFallback,
+          errorNetwork: t.formUi.errorNetwork,
+          errorTimeout: t.formUi.errorTimeout,
+        }}
         initialDestination={destination}
         inline
         {locale}

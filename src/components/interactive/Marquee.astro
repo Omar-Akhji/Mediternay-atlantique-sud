@@ -183,7 +183,7 @@ bindPageLifecycle({ init: initMarquees, teardown: teardownMarquees });
     --_item-height: 3rem;
 
     /* Seconds spent on each item, so a strip keeps its pace however many it
-         holds — the count comes in on the element. */
+         holds: the count comes in on the element. */
     --_speed: 4s;
     --_count: 1;
     --_duration: calc(var(--_count) * var(--_speed));
@@ -218,7 +218,7 @@ bindPageLifecycle({ init: initMarquees, teardown: teardownMarquees });
     display: flex;
 
     /* Sized by the two panels it holds, so half the track plus half the gap
-         is one panel and one gap — the distance the keyframe travels, which
+         is one panel and one gap (the distance the keyframe travels), which
          lands the copy exactly where the original began. */
     width: max-content;
     align-items: center;
@@ -259,7 +259,7 @@ bindPageLifecycle({ init: initMarquees, teardown: teardownMarquees });
     /* Media fills its container by default, which here is the whole strip.
          A height instead of a width keeps every item on one line and, with the
          ratio the markup already carries, holds the space before the file
-         arrives — a panel that changes width once an image loads would break
+         arrives: a panel that changes width once an image loads would break
          the loop. Override with --_item-height. */
     > :is(.image, .video) {
       width: auto;
