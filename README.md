@@ -9,8 +9,7 @@ Use **Bun** exclusively:
 
 - `bun install` — install dependencies
 - `bun run dev` — start the Astro dev server (`bunx astro dev --background` for background mode)
-- `bun run build` — build prerendered pages plus the standalone Node server into `dist/`
-- `bun run start` — run the built Node server (`dist/server/entry.mjs`)
+- `bun run build` — build prerendered pages and Vercel Functions into `.vercel/output/`
 - `bun run preview` — preview the built site locally
 - `bun run check` — run `astro check && tsc --noEmit`
 - `bun run lint` — run `oxlint`, `biome check`, `eslint`, and `stylelint`

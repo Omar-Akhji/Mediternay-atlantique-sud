@@ -2,8 +2,8 @@
 
 import { defineConfig, envField, fontProviders } from "astro/config";
 
-import node from "@astrojs/node";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 import vue from "@astrojs/vue";
 
 import { SITE_URL } from "./src/consts.ts";
@@ -12,7 +12,7 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
-  adapter: node({ mode: "standalone" }),
+  adapter: vercel({ staticHeaders: true }),
   session: false,
   env: {
     schema: {
