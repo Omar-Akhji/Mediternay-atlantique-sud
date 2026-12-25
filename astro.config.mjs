@@ -50,6 +50,10 @@ export default defineConfig({
           { resource: "'self'", kind: "element" },
           { resource: "'unsafe-inline'", kind: "attribute" },
         ],
+        hashes: [
+          // Matches <style is:inline>@layer ...</style> in BaseHead.astro so layer order runs before split CSS.
+          { hash: "sha256-IkHLLJnnkAotzWmMb1910FWxGHZhicvWBAgp2errfUw=", kind: "element" },
+        ],
       },
     },
   },
