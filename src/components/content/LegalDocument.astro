@@ -130,17 +130,22 @@ const legalMetrics = [
   /* Hairline sibling switcher matching .trip-dossier_nav */
   .legal-doc_bar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--fib-sm) var(--fib-md);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     inline-size: 100%;
     border-block: var(--border-width) solid var(--border);
+
+    @media (width >= 48rem) {
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--fib-sm) var(--fib-md);
+    }
   }
 
   .legal-doc_switcher {
     min-inline-size: 0;
-    overflow-x: auto;
   }
 
   .legal-doc_switcher-list {
@@ -148,41 +153,57 @@ const legalMetrics = [
     padding: 0;
     list-style: none;
     display: flex;
-    flex-wrap: nowrap;
-    gap: var(--fib-md);
+    flex-direction: column;
+    gap: 0;
 
     @media (width >= 48rem) {
-      flex-wrap: wrap;
+      flex-flow: row wrap;
       gap: var(--fib-lg);
     }
   }
 
   .legal-doc_tab {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: var(--fib-xs);
     min-block-size: 2.75rem;
     padding-block: var(--fib-xs);
+    padding-inline: var(--fib-sm) 0;
     color: var(--text-2);
     font-family: var(--mono-family);
     font-size: 0.8125rem;
     font-weight: var(--primary-medium);
     white-space: nowrap;
     text-decoration: none;
-    border-block-end: 0.125rem solid transparent;
+    border-inline-start: 0.125rem solid transparent;
+    border-block-end: var(--border-width) solid var(--border);
     transition:
       color var(--hover-duration) var(--ease-snappy),
-      border-color var(--hover-duration) var(--ease-snappy);
+      border-color var(--hover-duration) var(--ease-snappy),
+      background-color var(--hover-duration) var(--ease-snappy);
 
     &.is-active {
       color: var(--text);
-      border-color: var(--gold);
+      border-inline-start-color: var(--gold);
+      background-color: color-mix(in oklch, var(--gold) 8%, transparent);
+    }
+
+    @media (width >= 48rem) {
+      display: inline-flex;
+      padding-inline: 0;
+      border-inline-start: 0;
+      border-block-end: 0.125rem solid transparent;
+
+      &.is-active {
+        background-color: transparent;
+        border-block-end-color: var(--gold);
+      }
     }
 
     @media (hover: hover) {
       &:hover:not(.is-active) {
         color: var(--text);
-        border-color: var(--gold);
+        border-block-end-color: var(--gold);
       }
     }
   }
@@ -194,8 +215,9 @@ const legalMetrics = [
   }
 
   .legal-doc_print-btn {
+    align-self: flex-start;
     min-block-size: 2.75rem;
-    padding-inline: var(--fib-xs);
+    padding-inline: var(--fib-sm);
     border: 0;
     border-block-end: 0.125rem solid transparent;
     background-color: transparent;
@@ -208,6 +230,11 @@ const legalMetrics = [
     transition:
       color var(--hover-duration) var(--ease-snappy),
       border-color var(--hover-duration) var(--ease-snappy);
+
+    @media (width >= 48rem) {
+      align-self: auto;
+      padding-inline: var(--fib-xs);
+    }
 
     @media (hover: hover) {
       &:hover {

@@ -13,9 +13,9 @@
 
     @media (width < 48rem) {
       position: relative;
-      justify-content: flex-start;
+      justify-content: stretch;
       background-color: var(--dark-900);
-      padding-block: var(--space-3);
+      padding-block: var(--space-2);
     }
   }
 
@@ -23,6 +23,7 @@
     pointer-events: auto;
     inline-size: fit-content;
     max-inline-size: 100%;
+    min-inline-size: 0;
     background-color: color-mix(in oklch, var(--light-100) 10%, transparent);
     backdrop-filter: blur(2.5rem) saturate(1.4);
     color: var(--light-100);
@@ -43,8 +44,16 @@
     }
 
     @media (width < 48rem) {
-      padding-block: var(--space-2);
-      padding-inline: var(--space-3);
+      gap: var(--space-2);
+      padding-block: 0.375rem;
+      padding-inline: 0.5rem 0.375rem;
+    }
+  }
+
+  .nav_wrap .nav_pill {
+    @media (width < 48rem) {
+      inline-size: 100%;
+      justify-content: space-between;
     }
   }
 
@@ -52,7 +61,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-    flex-shrink: 0;
+    flex: 0 1 auto;
+    min-inline-size: 0;
     min-block-size: 2.75rem;
     color: var(--light-100);
     text-decoration: none;
@@ -87,7 +97,9 @@
     background-color: color-mix(in oklch, var(--light-100) 5%, transparent);
     border: var(--border-width) solid color-mix(in oklch, var(--light-100) 10%, transparent);
     box-shadow: 0 0.5rem 2rem color-mix(in oklch, var(--shadow-color) 12%, transparent);
+  }
 
+  .nav_pill .nav_menu {
     @media (width < 64rem) {
       display: none;
     }

@@ -54,7 +54,7 @@ function createRevealObserver(): IntersectionObserver {
         revealObserver?.unobserve(el);
       }
     },
-    { root: null, rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+    { root: null, rootMargin: "0px 0px -2% 0px", threshold: 0.01 },
   );
 }
 

@@ -1129,69 +1129,93 @@ async function copyBlueprint() {
 
   .trip-wizard_stepper-nav {
     min-inline-size: 0;
-    overflow-x: auto;
   }
 
   .trip-wizard_steps {
     margin: 0;
-    padding: 0;
+    padding: 0.25rem 0;
     list-style: none;
     inline-size: 100%;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: var(--fib-sm);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
 
     @container trip-wizard-form (width >= 34rem) {
+      padding: 0;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       gap: 0;
     }
   }
 
   .trip-wizard_step-item {
     display: flex;
-    flex: none;
-    justify-content: center;
+    min-inline-size: 0;
+    justify-content: stretch;
 
     @container trip-wizard-form (width >= 34rem) {
       flex: 1 1 0;
-      min-inline-size: 0;
+      justify-content: center;
     }
   }
 
   .trip-wizard_step-sep {
+    display: none;
     inline-size: var(--border-width);
     block-size: 1rem;
     flex: none;
     background-color: var(--border);
+
+    @container trip-wizard-form (width >= 34rem) {
+      display: block;
+    }
   }
 
   .trip-wizard_step-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    inline-size: 100%;
     gap: var(--fib-xs);
     min-block-size: 2.75rem;
     padding-block: var(--fib-xs);
-    padding-inline: 0;
+    padding-inline: 0.5rem;
     border: 0;
-    border-block-end: 0.125rem solid transparent;
+    border-radius: var(--radius-small);
+    border-block-end: 0;
     background-color: transparent;
     color: var(--text-2);
     font-family: var(--mono-family);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: var(--primary-medium);
     white-space: nowrap;
     cursor: pointer;
     transition:
       color var(--hover-duration) var(--ease-snappy),
-      border-color var(--hover-duration) var(--ease-snappy);
+      border-color var(--hover-duration) var(--ease-snappy),
+      background-color var(--hover-duration) var(--ease-snappy);
 
     &.is-active {
       color: var(--text);
-      border-color: var(--gold);
+      background-color: color-mix(in oklch, var(--gold) 14%, transparent);
     }
 
     &.is-done {
       color: var(--text);
+    }
+
+    @container trip-wizard-form (width >= 34rem) {
+      inline-size: auto;
+      padding-inline: 0;
+      border-radius: 0;
+      border-block-end: 0.125rem solid transparent;
+      font-size: 0.8125rem;
+
+      &.is-active {
+        background-color: transparent;
+        border-color: var(--gold);
+      }
     }
 
     @media (hover: hover) {

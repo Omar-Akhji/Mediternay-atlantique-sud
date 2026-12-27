@@ -45,67 +45,59 @@ const noteBadge = categoryLabel ?? t.labelRegion;
 
 {render && (
   <div class:list={["blog-cards_wrap", className]} {...rest}>
-    <div class="blog-cards_table-wrap">
-      <table class="blog-cards_table">
-        <caption class="sr-only">{`${t.labelTopSights} · ${t.labelLocalNote}`}</caption>
-        <thead>
-          <tr>
-            <th class="blog-cards_cell blog-cards_head-cell is-featured" scope="col">
-              <div class="blog-cards_head">
-                <span class="blog-cards_col-title">{t.labelTopSights}</span>
-                <span class="blog-cards_badge is-gold">{landmarksLabel}</span>
-              </div>
-            </th>
-            <th class="blog-cards_cell blog-cards_head-cell is-note theme-dark" scope="col">
-              <div class="blog-cards_head">
-                <span class="blog-cards_col-title">{t.labelLocalNote}</span>
-                <span class="blog-cards_badge">{noteBadge}</span>
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="blog-cards_cell blog-cards_body-cell is-featured" rowspan={2}>
-              <ul class="blog-cards_list" role="list">
-                {highlights.map((item) => (
-                  <li class="blog-cards_item">{item}</li>
-                ))}
-              </ul>
-            </td>
-            <td class="blog-cards_cell blog-cards_body-cell is-note theme-dark">
-              <p class="blog-cards_copy">{stayOrTip}</p>
-              <ul class="trip-dossier_tags" role="list">
-                {tags.map((tag) => (
-                  <li class="trip-dossier_tag">{tag}</li>
-                ))}
-              </ul>
-            </td>
-          </tr>
-          <tr>
-            <td class="blog-cards_cell blog-cards_foot-cell is-note theme-dark">
-              <div class="blog-cards_foot">
-                <span class="blog-cards_foot-label">{t.planJourneyEyebrow}</span>
-                <ButtonWrapper class="blog-cards_actions">
-                  <Button
-                    class="is-compact"
-                    href={`${localizePath("/contact", locale)}#custom-trip-planner`}
-                  >
-                    {t.planJourneyCta}
-                  </Button>
-                  <Button
-                    class="is-compact"
-                    emphasis="secondary"
-                    href={localizePath("/destinations", locale)}
-                  >
-                    {t.allGuidesCta}
-                  </Button>
-                </ButtonWrapper>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="blog-cards_grid">
+      <section class="blog-cards_panel is-featured">
+        <div class="blog-cards_cell">
+          <div class="blog-cards_head">
+            <span class="blog-cards_col-title">{t.labelTopSights}</span>
+            <span class="blog-cards_badge is-gold">{landmarksLabel}</span>
+          </div>
+        </div>
+        <div class="blog-cards_cell blog-cards_body-cell">
+          <ul class="blog-cards_list" role="list">
+            {highlights.map((item) => (
+              <li class="blog-cards_item">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="blog-cards_panel is-note theme-dark">
+        <div class="blog-cards_cell">
+          <div class="blog-cards_head">
+            <span class="blog-cards_col-title">{t.labelLocalNote}</span>
+            <span class="blog-cards_badge">{noteBadge}</span>
+          </div>
+        </div>
+        <div class="blog-cards_cell blog-cards_body-cell">
+          <p class="blog-cards_copy">{stayOrTip}</p>
+          <ul class="trip-dossier_tags" role="list">
+            {tags.map((tag) => (
+              <li class="trip-dossier_tag">{tag}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="blog-cards_cell">
+          <div class="blog-cards_foot">
+            <span class="blog-cards_foot-label">{t.planJourneyEyebrow}</span>
+            <ButtonWrapper class="blog-cards_actions">
+              <Button
+                class="is-compact"
+                href={`${localizePath("/contact", locale)}#custom-trip-planner`}
+              >
+                {t.planJourneyCta}
+              </Button>
+              <Button
+                class="is-compact"
+                emphasis="secondary"
+                href={localizePath("/destinations", locale)}
+              >
+                {t.allGuidesCta}
+              </Button>
+            </ButtonWrapper>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 )}
@@ -116,47 +108,67 @@ const noteBadge = categoryLabel ?? t.labelRegion;
     inline-size: 100%;
   }
 
-  .blog-cards_table-wrap {
+  .blog-cards_grid {
     inline-size: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     border-block: var(--border-width) solid var(--border);
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto;
+    }
   }
 
-  .blog-cards_table {
-    inline-size: 100%;
-    min-inline-size: 32rem;
-    table-layout: fixed;
-    border-collapse: collapse;
-    text-align: start;
+  .blog-cards_panel {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text);
+
+    @media (width >= 48rem) {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+
+    &.is-featured {
+      background-color: var(--background-3);
+
+      @media (width >= 48rem) {
+        & .blog-cards_body-cell {
+          grid-row: span 2;
+        }
+      }
+    }
+
+    & + .blog-cards_panel {
+      border-block-start: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        border-block-start: 0;
+        border-inline-start: var(--border-width) solid var(--border);
+      }
+    }
   }
 
   .blog-cards_cell {
     padding: var(--fib-sm);
     border-block-end: var(--border-width) solid var(--border);
-    border-inline-start: var(--border-width) solid var(--border);
-    vertical-align: top;
     text-align: start;
-    background-color: var(--background);
-    color: var(--text);
 
     @media (width >= 48rem) {
       padding: var(--fib-md);
     }
 
-    &.is-featured {
-      border-inline-start: 0;
-      background-color: var(--background-3);
-    }
-
-    &.is-note.theme-dark {
-      background-color: var(--background);
+    &:last-child {
+      border-block-end: 0;
     }
   }
 
-  .blog-cards_body-cell.is-featured,
-  .blog-cards_table tbody tr:last-child .blog-cards_cell {
-    border-block-end: 0;
+  .blog-cards_body-cell {
+    flex: 1;
   }
 
   .blog-cards_head {

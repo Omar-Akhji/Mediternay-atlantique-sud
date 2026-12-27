@@ -27,6 +27,7 @@ const trackRef = ref<HTMLElement | null>(null);
 const scrollProgress = ref(0);
 const smoothProgress = ref(0);
 const reducedMotion = ref(false);
+const isMobileLayout = ref(false);
 const manualStage = ref(0);
 
 const stages = computed(() => [
@@ -42,7 +43,7 @@ function stageToRatio(stageId: number): number {
 }
 
 const activeStage = computed(() => {
-  if (reducedMotion.value) {
+  if (reducedMotion.value || isMobileLayout.value) {
     return manualStage.value;
   }
   if (smoothProgress.value < 0.28) {
@@ -236,7 +237,8 @@ function ensureLerp() {
 
 function updateScroll() {
   scrollRaf = 0;
-  if (reducedMotion.value || globalThis.innerWidth < 1024) {
+  isMobileLayout.value = globalThis.innerWidth < 1024;
+  if (reducedMotion.value || isMobileLayout.value) {
     return;
   }
   const el = trackRef.value;
@@ -609,9 +611,10 @@ onBeforeUnmount(() => {
   .tourneo-stack_tab {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.375rem;
     min-height: 2.25rem;
-    padding: 0.375rem 0.875rem;
+    padding: 0.375rem 0.75rem;
     border-radius: var(--radius-round);
     font-family: var(--mono-family);
     font-size: 0.75rem;
@@ -620,6 +623,10 @@ onBeforeUnmount(() => {
     transition:
       background-color var(--hover-duration) var(--ease-snappy),
       color var(--hover-duration) var(--ease-snappy);
+
+    @media (width >= 48rem) {
+      padding: 0.375rem 0.875rem;
+    }
 
     @media (pointer: coarse) {
       min-height: 2.75rem;
@@ -689,16 +696,18 @@ onBeforeUnmount(() => {
 
   .tourneo-stack_bar-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.25rem 0.75rem;
     padding: 0.5rem 0.75rem 0.75rem;
   }
 
   .tourneo-stack_bar-title {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.25rem 0.375rem;
     min-width: 0;
     font-size: 0.8125rem;
   }
@@ -711,13 +720,18 @@ onBeforeUnmount(() => {
 
   .tourneo-stack_bar-slash {
     color: var(--border);
+
+    @media (width < 30rem) {
+      display: none;
+    }
   }
 
   .tourneo-stack_bar-view {
     color: var(--text-2);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+
+    @media (width < 30rem) {
+      flex-basis: 100%;
+    }
   }
 
   .tourneo-stack_bar-badge {
@@ -867,9 +881,10 @@ onBeforeUnmount(() => {
 
   .tourneo-stack_card-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.25rem 0.75rem;
     padding: 0.5rem 0.75rem 0.75rem;
     font-family: var(--mono-family);
     font-size: 0.75rem;

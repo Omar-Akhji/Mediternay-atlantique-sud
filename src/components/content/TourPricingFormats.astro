@@ -41,55 +41,47 @@ const {
 
       <div class="pricing-formats_section">
         <h4 class="pricing-formats_subheading">{formatComparisonTitle}</h4>
-        <div class="pricing-formats_table-wrap">
-          <table class="pricing-formats_table">
-            <caption class="sr-only">{formatComparisonTitle}</caption>
-            <tbody>
-              <tr>
-                <th class="pricing-formats_cell pricing-formats_head-cell is-featured" scope="col">
-                  <div class="pricing-formats_card-head">
-                    <span class="pricing-formats_card-title">Private departure</span>
-                    <span class="pricing-formats_badge is-gold">Dedicated vehicle</span>
-                  </div>
-                </th>
-                <th class="pricing-formats_cell pricing-formats_head-cell" scope="col">
-                  <div class="pricing-formats_card-head">
-                    <span class="pricing-formats_card-title">Small-group departure</span>
-                    <span class="pricing-formats_badge">Ask about availability</span>
-                  </div>
-                </th>
-              </tr>
+        <div class="pricing-formats_grid">
+          <article class="pricing-formats_card is-featured">
+            <div class="pricing-formats_cell">
+              <div class="pricing-formats_card-head">
+                <span class="pricing-formats_card-title">Private departure</span>
+                <span class="pricing-formats_badge is-gold">Dedicated vehicle</span>
+              </div>
+            </div>
+            <div class="pricing-formats_cell pricing-formats_desc-cell">
+              <p class="pricing-formats_card-desc">
+                Private air-conditioned vehicle and driver, with flexible departure times and photo
+                stops.
+              </p>
+            </div>
+            <div class="pricing-formats_cell pricing-formats_foot-cell">
+              <div class="pricing-formats_card-foot">
+                <span class="pricing-formats_foot-label">Private vehicle and driver</span>
+                <span class="pricing-formats_foot-price is-gold">{priceLabel}</span>
+              </div>
+            </div>
+          </article>
 
-              <tr>
-                <td class="pricing-formats_cell pricing-formats_desc-cell is-featured">
-                  <p class="pricing-formats_card-desc">
-                    Private air-conditioned vehicle and driver, with flexible departure times and
-                    photo stops.
-                  </p>
-                </td>
-                <td class="pricing-formats_cell pricing-formats_desc-cell">
-                  <p class="pricing-formats_card-desc">
-                    Ask us whether a shared departure is available for your dates.
-                  </p>
-                </td>
-              </tr>
-
-              <tr>
-                <td class="pricing-formats_cell pricing-formats_foot-cell is-featured">
-                  <div class="pricing-formats_card-foot">
-                    <span class="pricing-formats_foot-label">Private vehicle and driver</span>
-                    <span class="pricing-formats_foot-price is-gold">{priceLabel}</span>
-                  </div>
-                </td>
-                <td class="pricing-formats_cell pricing-formats_foot-cell">
-                  <div class="pricing-formats_card-foot">
-                    <span class="pricing-formats_foot-label">Group departures</span>
-                    <span class="pricing-formats_foot-price">Price on request</span>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <article class="pricing-formats_card">
+            <div class="pricing-formats_cell">
+              <div class="pricing-formats_card-head">
+                <span class="pricing-formats_card-title">Small-group departure</span>
+                <span class="pricing-formats_badge">Ask about availability</span>
+              </div>
+            </div>
+            <div class="pricing-formats_cell pricing-formats_desc-cell">
+              <p class="pricing-formats_card-desc">
+                Ask us whether a shared departure is available for your dates.
+              </p>
+            </div>
+            <div class="pricing-formats_cell pricing-formats_foot-cell">
+              <div class="pricing-formats_card-foot">
+                <span class="pricing-formats_foot-label">Group departures</span>
+                <span class="pricing-formats_foot-price">Price on request</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -144,46 +136,62 @@ const {
     margin: 0;
   }
 
-  .pricing-formats_table-wrap {
+  .pricing-formats_grid {
     inline-size: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     border-block: var(--border-width) solid var(--border);
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto;
+    }
   }
 
-  .pricing-formats_table {
-    inline-size: 100%;
-    min-inline-size: 32rem;
-    table-layout: fixed;
-    border-collapse: collapse;
-    text-align: start;
+  .pricing-formats_card {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+
+    @media (width >= 48rem) {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+
+    &.is-featured {
+      background-color: var(--background-3);
+    }
+
+    & + .pricing-formats_card {
+      border-block-start: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        border-block-start: 0;
+        border-inline-start: var(--border-width) solid var(--border);
+      }
+    }
   }
 
   .pricing-formats_cell {
     padding-block: var(--fib-sm);
     padding-inline: var(--fib-sm);
     border-block-end: var(--border-width) solid var(--border);
-    border-inline-start: var(--border-width) solid var(--border);
-    vertical-align: top;
     text-align: start;
-    background-color: var(--background);
 
     @media (width >= 48rem) {
       padding-block: var(--fib-md);
       padding-inline: var(--fib-md);
     }
 
-    &:first-child {
-      border-inline-start: 0;
-    }
-
-    &.is-featured {
-      background-color: var(--background-3);
+    &:last-child {
+      border-block-end: 0;
     }
   }
 
-  .pricing-formats_table tbody tr:last-child .pricing-formats_cell {
-    border-block-end: 0;
+  .pricing-formats_desc-cell {
+    flex: 1;
   }
 
   .pricing-formats_card-head {

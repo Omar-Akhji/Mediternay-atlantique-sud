@@ -355,12 +355,12 @@ onBeforeUnmount(() => {
 
     @media (width < 48rem) {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto 1fr auto;
       min-height: auto;
     }
   }
 
-  /* Left teal rail */
+  /* Left teal rail (desktop/tablet) -> bottom horizontal control bar (mobile) */
   .travel-hero_rail {
     grid-column: 1;
     grid-row: 1;
@@ -377,13 +377,13 @@ onBeforeUnmount(() => {
 
     @media (width < 48rem) {
       grid-column: 1;
-      grid-row: 1;
+      grid-row: 3;
       flex-direction: row;
-      justify-content: flex-end;
-      min-block-size: 4.25rem;
-      padding: var(--space-3) var(--site-margin);
+      justify-content: space-between;
+      min-block-size: 3.5rem;
+      padding: var(--space-2) var(--site-margin);
       border-inline-end: none;
-      border-block-end: var(--border-width) solid
+      border-block-start: var(--border-width) solid
         color-mix(in sRGB, var(--light-100) 10%, transparent);
     }
   }
@@ -397,11 +397,10 @@ onBeforeUnmount(() => {
 
     @media (width < 48rem) {
       flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      inline-size: 100%;
       margin-block: 0;
-      gap: 0.375rem;
-    }
-
-    @media (24rem <= width < 48rem) {
       gap: 0.5rem;
     }
   }
@@ -414,7 +413,7 @@ onBeforeUnmount(() => {
 
     @media (width < 48rem) {
       flex-direction: row;
-      gap: 0;
+      gap: 0.125rem;
     }
   }
 
@@ -425,15 +424,6 @@ onBeforeUnmount(() => {
     place-items: center;
     border-radius: var(--radius-round);
     background-color: transparent;
-
-    @media (width < 48rem) {
-      inline-size: 1.5rem;
-      block-size: 2.5rem;
-    }
-
-    @media (24rem <= width < 48rem) {
-      inline-size: 1.75rem;
-    }
   }
 
   .travel-hero_dot::after {
@@ -505,13 +495,7 @@ onBeforeUnmount(() => {
       background-color var(--hover-duration) var(--hover-ease);
 
     @media (width < 48rem) {
-      inline-size: 2rem;
-      block-size: 2rem;
-    }
-
-    @media (24rem <= width < 48rem) {
-      inline-size: 2.25rem;
-      block-size: 2.25rem;
+      margin-inline-start: auto;
     }
   }
 
@@ -526,27 +510,14 @@ onBeforeUnmount(() => {
   .travel-hero_pause-btn svg {
     width: 0.9375rem;
     height: 0.9375rem;
-
-    @media (width < 48rem) {
-      inline-size: 0.75rem;
-      block-size: 0.75rem;
-    }
   }
 
   .travel-hero_counter {
-    font-size: clamp(1.125rem, calc(0.95rem + 0.5vw), 1.5rem);
+    font-size: clamp(1rem, calc(0.9rem + 0.5vw), 1.5rem);
     font-weight: var(--primary-semibold);
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
     color: var(--sahara-400);
-
-    @media (width < 24rem) {
-      display: none;
-    }
-
-    @media (24rem <= width < 48rem) {
-      font-size: 0.9375rem;
-    }
   }
 
   /* Main Hero Stage */
@@ -563,7 +534,7 @@ onBeforeUnmount(() => {
     @media (width < 48rem) {
       grid-column: 1;
       grid-row: 2;
-      min-height: min(44rem, 86svh);
+      min-height: clamp(18rem, 48svh, 29rem);
     }
   }
 
@@ -635,7 +606,7 @@ onBeforeUnmount(() => {
   }
 
   /* Top floating header pill: visuals come from the shared .nav_pill rules in Nav.astro */
-  .travel-hero_header {
+  .nav_pill.travel-hero_header {
     grid-column: 2;
     grid-row: 1;
     position: relative;
@@ -646,9 +617,12 @@ onBeforeUnmount(() => {
     @media (width < 48rem) {
       grid-column: 1;
       grid-row: 1;
-      place-self: center start;
-      margin-block: 0;
-      margin-inline-start: var(--site-margin);
+      place-self: center stretch;
+      inline-size: auto;
+      max-inline-size: calc(100% - var(--site-margin) * 2);
+      justify-content: space-between;
+      margin-block: var(--space-2);
+      margin-inline: var(--site-margin);
     }
   }
 
@@ -662,8 +636,8 @@ onBeforeUnmount(() => {
     max-width: var(--max-width-main);
     margin-inline: auto;
     padding-inline: var(--site-margin);
-    padding-block: clamp(2rem, calc(1.25rem + 2.8svh), 3.75rem);
-    gap: 1.375rem;
+    padding-block: clamp(1.25rem, calc(0.85rem + 2.2svh), 3.75rem);
+    gap: clamp(1rem, calc(0.75rem + 1svh), 1.375rem);
     text-shadow: 0 0.125rem 1.25rem color-mix(in oklch, var(--dark-950) 42%, transparent);
 
     @media (width >= 48rem) {

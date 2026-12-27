@@ -20,7 +20,6 @@ const KEY_ROUTES = [
   "/destinations",
   "/destinations/sahara-desert",
   "/faq",
-  "/destinations",
   "/destinations/marrakech",
 ];
 
@@ -384,4 +383,42 @@ test.describe("Production build E2E verification (Rules 01–08)", () => {
     await expect(filterTabs.first()).toHaveAttribute("aria-pressed", "true");
     await expect(cards).toHaveCount(initialCount);
   });
+
+  for (const width of [320, 375]) {
+    test(`mobile responsive layout at ${width}px has zero header/rail collision, unclipped dock, and visible footer language switcher`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: width === 320 ? 568 : 812 });
+      await page.goto("/", { waitUntil: "networkidle" });
+
+      const metrics = await page.evaluate(() => {
+        const header = document.querySelector(".travel-hero_header");
+        const rail = document.querySelector(".travel-hero_rail");
+        const dock = document.querySelector(".mobile-dock_wrap");
+        const footerLang = document.querySelector(".lang-switcher_nav");
+        const headerRect = header?.getBoundingClientRect();
+        const railRect = rail?.getBoundingClientRect();
+        const overlaps =
+          headerRect !== undefined &&
+          railRect !== undefined &&
+          headerRect.right > railRect.left &&
+          headerRect.left < railRect.right &&
+          headerRect.bottom > railRect.top &&
+          headerRect.top < railRect.bottom;
+        return {
+          docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          headerRight: headerRect ? Math.round(headerRect.right) : 0,
+          headerOverlapsRail: overlaps,
+          dockClip: dock ? dock.scrollWidth - dock.clientWidth : 0,
+          footerLangVisible: footerLang ? getComputedStyle(footerLang).display !== "none" : false,
+        };
+      });
+
+      expect(metrics.docOverflow, `docOverflow at ${width}px`).toBeLessThanOrEqual(1);
+      expect(metrics.headerRight, `headerRight at ${width}px`).toBeLessThanOrEqual(width + 1);
+      expect(metrics.headerOverlapsRail, `hero header overlaps rail at ${width}px`).toBe(false);
+      expect(metrics.dockClip, `mobile dock clipped at ${width}px`).toBeLessThanOrEqual(1);
+      expect(metrics.footerLangVisible, `footer lang switcher hidden at ${width}px`).toBe(true);
+    });
+  }
 });

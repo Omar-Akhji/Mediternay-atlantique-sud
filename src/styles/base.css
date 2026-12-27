@@ -898,7 +898,7 @@ select:has(option[value=""]:checked) {
 }
 
 :focus-visible {
-  outline: var(--sahara-300) solid var(--focus-width);
+  outline: var(--gold) solid var(--focus-width);
   outline-offset: var(--focus-offset);
 }
 

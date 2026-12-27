@@ -903,7 +903,8 @@ defineExpose({
   .date-picker_grabber-btn {
     align-self: center;
     min-inline-size: 3.5rem;
-    min-block-size: 1.5rem;
+    min-block-size: 2.75rem;
+    margin-block: -0.625rem;
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -949,7 +950,7 @@ defineExpose({
     display: flex;
     align-items: center;
     min-inline-size: 0;
-    min-block-size: 2.5rem;
+    min-block-size: 2.75rem;
     padding: 0.5rem clamp(0.4375rem, calc(0.3rem + 0.9vw), 0.6875rem);
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-small);
@@ -1251,8 +1252,8 @@ defineExpose({
   .date-picker_day {
     position: relative;
     z-index: 1;
-    inline-size: clamp(2rem, calc(1.7rem + 1.5vw), 2.375rem);
-    block-size: clamp(2rem, calc(1.7rem + 1.5vw), 2.375rem);
+    inline-size: clamp(2.125rem, calc(1.75rem + 1.5vw), 2.5rem);
+    block-size: clamp(2.375rem, calc(2rem + 1.5vw), 2.75rem);
     border-radius: var(--radius-round);
     display: grid;
     place-items: center;
@@ -1373,7 +1374,7 @@ defineExpose({
   }
 
   .date-picker_clear-btn {
-    display: none;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     min-block-size: 2.75rem;
@@ -1384,10 +1385,6 @@ defineExpose({
     white-space: nowrap;
     color: var(--text-2);
     cursor: pointer;
-
-    @media (width >= 48rem) {
-      display: inline-flex;
-    }
 
     &:not(:disabled):active {
       transform: scale(0.96);

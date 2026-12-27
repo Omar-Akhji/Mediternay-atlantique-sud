@@ -1130,9 +1130,8 @@
   overflow: hidden;
 }
 
-/* Focus border highlight for bordered controls (highest cascade layer) */
+/* Focus border highlight for form inputs while preserving visible focus rings on all controls */
 :is(input, select, textarea):focus,
-:is(input, select, textarea, button, .button_wrap):focus-visible {
-  outline: 0;
-  border-color: var(--sahara-300);
+:is(input, select, textarea):focus-visible {
+  border-color: var(--gold);
 }

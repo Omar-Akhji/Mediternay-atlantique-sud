@@ -75,9 +75,17 @@ const breadcrumbAria = getTranslations(locale ?? resolveLocale(Astro.currentLoca
   }
 
   .breadcrumbs_link {
+    display: inline-flex;
+    align-items: center;
     color: var(--text-2);
     text-decoration: none;
     transition: color var(--hover-duration) var(--hover-ease);
+
+    @media (pointer: coarse) {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+      margin-block: -0.625rem;
+    }
 
     @media (hover: hover) {
       &:hover {

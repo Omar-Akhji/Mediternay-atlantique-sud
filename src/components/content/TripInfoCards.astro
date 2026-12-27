@@ -56,60 +56,44 @@ const hasTable = included.length > 0 || excluded.length > 0;
     </div>
 
     {hasTable && (
-      <div class="trip-folio_table-wrap">
-        <table class="trip-folio_table">
-          <caption class="sr-only">{copy.heading}</caption>
-          <thead>
-            <tr>
-              {included.length > 0 && (
-                <th
-                  class="trip-folio_cell trip-folio_th is-included theme-dark"
-                  id={`${idPrefix}-included-heading`}
-                  scope="col"
-                >
-                  {copy.includedTitle}
-                </th>
-              )}
-              {excluded.length > 0 && (
-                <th
-                  class="trip-folio_cell trip-folio_th"
-                  id={`${idPrefix}-excluded-heading`}
-                  scope="col"
-                >
-                  {copy.excludedTitle}
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              {included.length > 0 && (
-                <td class="trip-folio_cell is-included theme-dark">
-                  <ul class="trip-folio_list" role="list">
-                    {included.map((item) => (
-                      <li class="trip-folio_item">
-                        <Icon class="trip-folio_mark" src={checkIcon} />
-                        <span class="trip-folio_text">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </td>
-              )}
-              {excluded.length > 0 && (
-                <td class="trip-folio_cell">
-                  <ul class="trip-folio_list" role="list">
-                    {excluded.map((item) => (
-                      <li class="trip-folio_item">
-                        <Icon class="trip-folio_close" src={closeIcon} variant="small" />
-                        <span class="trip-folio_text is-muted">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </td>
-              )}
-            </tr>
-          </tbody>
-        </table>
+      <div class="trip-folio_grid">
+        {included.length > 0 && (
+          <section
+            aria-labelledby={`${idPrefix}-included-heading`}
+            class="trip-folio_panel is-included theme-dark"
+          >
+            <h4 class="trip-folio_panel-head" id={`${idPrefix}-included-heading`}>
+              {copy.includedTitle}
+            </h4>
+            <div class="trip-folio_panel-body">
+              <ul class="trip-folio_list" role="list">
+                {included.map((item) => (
+                  <li class="trip-folio_item">
+                    <Icon class="trip-folio_mark" src={checkIcon} />
+                    <span class="trip-folio_text">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+        {excluded.length > 0 && (
+          <section aria-labelledby={`${idPrefix}-excluded-heading`} class="trip-folio_panel">
+            <h4 class="trip-folio_panel-head" id={`${idPrefix}-excluded-heading`}>
+              {copy.excludedTitle}
+            </h4>
+            <div class="trip-folio_panel-body">
+              <ul class="trip-folio_list" role="list">
+                {excluded.map((item) => (
+                  <li class="trip-folio_item">
+                    <Icon class="trip-folio_close" src={closeIcon} variant="small" />
+                    <span class="trip-folio_text is-muted">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </div>
     )}
 
@@ -168,49 +152,61 @@ const hasTable = included.length > 0 || excluded.length > 0;
     color: var(--text);
   }
 
-  .trip-folio_table-wrap {
+  .trip-folio_grid {
     inline-size: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     border-block: var(--border-width) solid var(--border);
+
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+    }
   }
 
-  .trip-folio_table {
-    inline-size: 100%;
-    min-inline-size: 34rem;
-    table-layout: fixed;
-    border-collapse: collapse;
-    text-align: start;
-  }
-
-  .trip-folio_cell {
-    padding-block: var(--fib-sm);
-    padding-inline: var(--fib-sm);
-    border-block-end: var(--border-width) solid var(--border);
-    border-inline-start: var(--border-width) solid var(--border);
-    vertical-align: top;
-    text-align: start;
+  .trip-folio_panel {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
     background-color: var(--background);
 
     @media (width >= 48rem) {
-      padding-block: var(--fib-md);
-      padding-inline: var(--fib-md);
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
     }
 
-    &:first-child {
-      border-inline-start: 0;
+    & + .trip-folio_panel {
+      border-block-start: var(--border-width) solid var(--border);
+
+      @media (width >= 48rem) {
+        border-block-start: 0;
+        border-inline-start: var(--border-width) solid var(--border);
+      }
     }
   }
 
-  .trip-folio_table tbody .trip-folio_cell {
-    border-block-end: 0;
-  }
-
-  .trip-folio_th {
+  .trip-folio_panel-head {
+    margin: 0;
+    padding: var(--fib-sm);
+    border-block-end: var(--border-width) solid var(--border);
     font-size: 0.9375rem;
     font-weight: var(--primary-semibold);
     line-height: 1.35;
     color: var(--text);
+
+    @media (width >= 48rem) {
+      padding: var(--fib-md);
+    }
+  }
+
+  .trip-folio_panel-body {
+    padding: var(--fib-sm);
+    flex: 1;
+
+    @media (width >= 48rem) {
+      padding: var(--fib-md);
+    }
   }
 
   .trip-folio_block {

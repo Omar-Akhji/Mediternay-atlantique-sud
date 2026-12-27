@@ -72,24 +72,29 @@ const markSize = isFooter ? 72 : 44;
 
   /* Compact lockup for the transparent glass floating navigation pill */
   .brand-logo--nav {
-    gap: 0.5rem;
+    gap: 0.4375rem;
+    max-inline-size: 100%;
 
     & .brand-logo_mark {
-      inline-size: clamp(2.5rem, calc(2.25rem + 0.5vi), 2.875rem);
-      block-size: clamp(2.5rem, calc(2.25rem + 0.5vi), 2.875rem);
+      inline-size: clamp(1.875rem, calc(1.65rem + 1.15vi), 2.75rem);
+      block-size: clamp(1.875rem, calc(1.65rem + 1.15vi), 2.75rem);
     }
 
     & .brand-logo_title {
-      font-size: clamp(1rem, calc(0.9rem + 0.35vi), 1.1875rem);
+      font-size: clamp(0.75rem, calc(0.6rem + 0.9vi), 1.125rem);
+      letter-spacing: 0.015em;
       color: var(--light-100);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     & .brand-logo_subtitle {
-      font-size: 0.5625rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
       color: var(--sahara-300);
       white-space: nowrap;
 
-      @media (width < 36rem) {
+      @media (width < 48rem) {
         display: none;
       }
     }
