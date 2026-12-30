@@ -381,7 +381,6 @@ export async function parseRequestBody(request: Request): Promise<unknown> {
 
 const MS_PER_SECOND = 1000;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * MS_PER_SECOND;
-const RATE_LIMIT_MAX_REQUESTS = 5;
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -426,10 +425,7 @@ export function createRateLimiter(options: { maxRequests: number; windowMs: numb
 export type MailSendResult =
   { messageId: string; ok: true } | { code: "NOT_CONFIGURED" | "SEND_FAILED"; ok: false };
 
-const formRateLimiter = createRateLimiter({
-  maxRequests: RATE_LIMIT_MAX_REQUESTS,
-  windowMs: RATE_LIMIT_WINDOW_MS,
-});
+const formRateLimiter = createRateLimiter({ maxRequests: 5, windowMs: RATE_LIMIT_WINDOW_MS });
 
 function jsonResponse(
   body: Record<string, unknown>,
@@ -443,13 +439,7 @@ function jsonResponse(
 
 function getClientKey(request: Request, clientAddress: string | undefined): string {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim();
-  if (forwarded) {
-    return forwarded;
-  }
-  if (clientAddress) {
-    return clientAddress;
-  }
-  return "unknown";
+  return forwarded && forwarded.length > 0 ? forwarded : (clientAddress ?? "unknown");
 }
 
 export async function handleInquiryRequest<T extends { website?: string | undefined }>(options: {
