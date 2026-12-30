@@ -41,22 +41,32 @@ interface ConsentLabels {
 
 let consentController: AbortController | null = null;
 
+function readDataLabel(banner: HTMLElement | null, key: string, fallback: string): string {
+  return banner?.dataset[key] ?? fallback;
+}
+
 function getConsentLabels(banner: HTMLElement | null): ConsentLabels {
   return {
-    announceAll: banner?.dataset["announceAll"] ?? "All cookie categories saved.",
-    announceEssential: banner?.dataset["announceEssential"] ?? "Essential-only storage saved.",
-    announceSaved: banner?.dataset["announceSaved"] ?? "Your cookie preferences were saved.",
-    emptyTemplate:
-      banner?.dataset["summaryEmpty"] ??
+    announceAll: readDataLabel(banner, "announceAll", "All cookie categories saved."),
+    announceEssential: readDataLabel(banner, "announceEssential", "Essential-only storage saved."),
+    announceSaved: readDataLabel(banner, "announceSaved", "Your cookie preferences were saved."),
+    emptyTemplate: readDataLabel(
+      banner,
+      "summaryEmpty",
       "No consent choice saved yet. Only essential storage is active until you choose an option.",
-    savedTemplate:
-      banner?.dataset["summarySaved"] ??
+    ),
+    savedTemplate: readDataLabel(
+      banner,
+      "summarySaved",
       "Saved on {date}: strictly necessary active, experience preferences {preferences}, privacy-first analytics {analytics}.",
-    onLabel: banner?.dataset["statusOn"] ?? "enabled",
-    offLabel: banner?.dataset["statusOff"] ?? "off",
-    storageError:
-      banner?.dataset["statusStorageError"] ??
+    ),
+    onLabel: readDataLabel(banner, "statusOn", "enabled"),
+    offLabel: readDataLabel(banner, "statusOff", "off"),
+    storageError: readDataLabel(
+      banner,
+      "statusStorageError",
       "Applied for this visit only; browser storage is unavailable.",
+    ),
   };
 }
 

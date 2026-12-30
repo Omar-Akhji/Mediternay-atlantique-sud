@@ -68,40 +68,33 @@ function releaseScrubbing(
 
 function bindTrackScrubbing(track: HTMLElement, signal: AbortSignal): void {
   const state = { dragging: false };
-  const onStop = (event?: PointerEvent): void => {
+
+  function onStop(event?: PointerEvent): void {
     releaseScrubbing(track, state, event);
-  };
+  }
 
-  track.addEventListener(
-    "pointerdown",
-    (event: PointerEvent) => {
-      state.dragging = true;
-      track.setPointerCapture(event.pointerId);
-      scrollToPointer(track, event.clientY, true);
-    },
-    { signal },
-  );
+  function onPointerDown(event: PointerEvent): void {
+    state.dragging = true;
+    track.setPointerCapture(event.pointerId);
+    scrollToPointer(track, event.clientY, true);
+  }
 
-  track.addEventListener(
-    "pointermove",
-    (event: PointerEvent) => {
-      if (state.dragging) {
-        scrollToPointer(track, event.clientY, false);
-      }
-    },
-    { signal },
-  );
+  function onPointerMove(event: PointerEvent): void {
+    if (state.dragging) {
+      scrollToPointer(track, event.clientY, false);
+    }
+  }
 
+  function onBlur(): void {
+    onStop();
+  }
+
+  track.addEventListener("pointerdown", onPointerDown, { signal });
+  track.addEventListener("pointermove", onPointerMove, { signal });
   track.addEventListener("pointerup", onStop, { signal });
   track.addEventListener("pointercancel", onStop, { signal });
   track.addEventListener("lostpointercapture", onStop, { signal });
-  globalThis.addEventListener(
-    "blur",
-    () => {
-      onStop();
-    },
-    { signal },
-  );
+  globalThis.addEventListener("blur", onBlur, { signal });
 }
 
 export function teardownScrollProgress(): void {

@@ -379,6 +379,10 @@ export async function parseRequestBody(request: Request): Promise<unknown> {
   }
 }
 
+const MS_PER_SECOND = 1000;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * MS_PER_SECOND;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
 export interface RateLimitResult {
   allowed: boolean;
   retryAfterSeconds: number;
@@ -409,7 +413,7 @@ export function createRateLimiter(options: { maxRequests: number; windowMs: numb
       if (existing.count >= options.maxRequests) {
         return {
           allowed: false,
-          retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
+          retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / MS_PER_SECOND)),
         };
       }
 
@@ -422,7 +426,10 @@ export function createRateLimiter(options: { maxRequests: number; windowMs: numb
 export type MailSendResult =
   { messageId: string; ok: true } | { code: "NOT_CONFIGURED" | "SEND_FAILED"; ok: false };
 
-const formRateLimiter = createRateLimiter({ maxRequests: 5, windowMs: 15 * 60 * 1000 });
+const formRateLimiter = createRateLimiter({
+  maxRequests: RATE_LIMIT_MAX_REQUESTS,
+  windowMs: RATE_LIMIT_WINDOW_MS,
+});
 
 function jsonResponse(
   body: Record<string, unknown>,
