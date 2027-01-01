@@ -438,8 +438,12 @@ function jsonResponse(
 }
 
 function getClientKey(request: Request, clientAddress: string | undefined): string {
+  // Prefer adapter-provided clientAddress over spoofable leftmost X-Forwarded-For.
+  if (clientAddress) {
+    return clientAddress;
+  }
   const forwarded = request.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim();
-  return forwarded && forwarded.length > 0 ? forwarded : (clientAddress ?? "unknown");
+  return forwarded && forwarded.length > 0 ? forwarded : "unknown";
 }
 
 export async function handleInquiryRequest<T extends { website?: string | undefined }>(options: {

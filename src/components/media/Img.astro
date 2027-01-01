@@ -1,6 +1,6 @@
 ---
 import type { LocalImageProps, RemoteImageProps } from "astro:assets";
-import { Image, imageConfig } from "astro:assets";
+import { Image, imageConfig, Picture } from "astro:assets";
 import { isRemoteAllowed } from "astro/assets/utils";
 import type { HTMLAttributes } from "astro/types";
 
@@ -68,7 +68,7 @@ const {
   width,
   height,
   sizes,
-  quality = "high",
+  quality = "mid",
   transparent = false,
   loading = "lazy",
   fetchPriority = "auto",
@@ -142,7 +142,7 @@ const displayWidth = (width ?? VIEWPORT_MAX) / 16;
 
 const defaultSizes = `(min-width: ${displayWidth}rem) ${displayWidth}rem, 100vw`;
 
-const BREAKPOINTS = [640, 750, 828, 1080, 1280, 1668, 2048, 2560];
+const BREAKPOINTS = [400, 640, 750, 828, 1080, 1280, 1668, 2048, 2560];
 
 const source = typeof src === "string" ? undefined : src;
 const cropsToRatio = source !== undefined && width !== undefined && height !== undefined;
@@ -205,17 +205,18 @@ const classes = [
   className,
 ];
 
+const usePicture = !isPublicPath && !isSvg && !unoptimizedRemote;
+
 const shared = {
   src,
   alt,
   quality: quality === "high" ? undefined : quality,
   loading,
-  format: resolvedFormat,
+  ...(resolvedFormat !== undefined && { format: resolvedFormat }),
   ...(fetchPriority !== "auto" && { fetchpriority: fetchPriority }),
   ...sizing,
   ...srcset,
   ...attrs,
-  "class:list": classes,
 } as unknown as LocalImageProps | RemoteImageProps;
 ---
 
@@ -232,6 +233,22 @@ const shared = {
       {...attrs}
       class:list={classes}
     />
+  ) : usePicture ? (
+    <Picture
+      {...shared}
+      class:list={classes}
+      fallbackFormat="webp"
+      formats={["avif"]}
+      pictureAttributes={{ class: "image_picture" }}
+    />
   ) : (
-    <Image {...shared} />
+    <Image {...shared} class:list={classes} />
   ))}
+
+<style is:global>
+@layer components {
+  .image_picture {
+    display: contents;
+  }
+}
+</style>

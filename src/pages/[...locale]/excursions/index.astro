@@ -18,7 +18,7 @@ import {
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
-import { serializeExcursion } from "@/utils/tours.ts";
+import { serializeExcursionCard } from "@/utils/tour-images.ts";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -34,7 +34,9 @@ const t = getTranslations(locale);
 const rawExcursions = await getCollection("excursions");
 const excursions = rawExcursions.toSorted((a, b) => a.data.order - b.data.order);
 
-const serializedExcursions = excursions.map((exc) => serializeExcursion(exc));
+const serializedExcursions = await Promise.all(
+  excursions.map((exc) => serializeExcursionCard(exc)),
+);
 
 const breadcrumbs = [
   { name: t.nav.home, path: localizePath("/", locale) },

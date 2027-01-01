@@ -192,5 +192,3 @@ export const marqueeVelocityLoop = createScrollLoop({
     return needsMore;
   },
 });
-
-export const initMarqueeVelocity = marqueeVelocityLoop.init;

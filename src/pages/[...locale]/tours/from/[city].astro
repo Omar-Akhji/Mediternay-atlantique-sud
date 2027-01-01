@@ -27,7 +27,7 @@ import {
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildFaqPageSchema, buildItemListSchema } from "@/utils/schema.ts";
-import { serializeTour } from "@/utils/tours.ts";
+import { serializeTourCard } from "@/utils/tour-images.ts";
 
 export async function getStaticPaths() {
   const gatewayEntries = await getCollection("gateways");
@@ -51,7 +51,9 @@ const { gateway } = Astro.props;
 const allTours = await getCollection("tours");
 const matchingTours = allTours.filter((item) => item.data.departureCity === gateway.slug);
 const otherTours = allTours.filter((item) => item.data.departureCity !== gateway.slug);
-const orderedTours = [...matchingTours, ...otherTours].map((tour) => serializeTour(tour));
+const orderedTours = await Promise.all(
+  [...matchingTours, ...otherTours].map((tour) => serializeTourCard(tour)),
+);
 
 const cityPageTitle = formatMessage(t.pages.tours.toursFromCityTemplate, { city: gateway.city });
 

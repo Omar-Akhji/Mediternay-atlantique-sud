@@ -1,5 +1,11 @@
 import type { SerializedTour } from "@/types.ts";
 
+export interface ResponsiveCardImage {
+  readonly avifSrcset: string;
+  readonly src: string;
+  readonly webpSrcset: string;
+}
+
 export interface SerializableTourEntry {
   readonly data: {
     readonly departureCity: string;
@@ -28,7 +34,10 @@ export interface SerializableExcursionEntry {
   readonly id: string;
 }
 
-export function serializeTour(entry: SerializableTourEntry): SerializedTour {
+export function serializeTour(
+  entry: SerializableTourEntry,
+  responsiveImage?: ResponsiveCardImage,
+): SerializedTour {
   return {
     slug: entry.id,
     shortTitle: entry.data.shortTitle,
@@ -39,19 +48,30 @@ export function serializeTour(entry: SerializableTourEntry): SerializedTour {
     durationDays: entry.data.durationDays,
     priceEur: entry.data.priceEur,
     summary: entry.data.summary,
-    imageSrc: entry.data.heroImage.src,
+    imageSrc: responsiveImage?.src ?? entry.data.heroImage.src,
     imageAlt: entry.data.heroAlt,
+    ...(responsiveImage && {
+      imageAvifSrcset: responsiveImage.avifSrcset,
+      imageWebpSrcset: responsiveImage.webpSrcset,
+    }),
   };
 }
 
-export function serializeExcursion(entry: SerializableExcursionEntry): SerializedTour {
+export function serializeExcursion(
+  entry: SerializableExcursionEntry,
+  responsiveImage?: ResponsiveCardImage,
+): SerializedTour {
   return {
     slug: entry.id,
     shortTitle: entry.data.title,
     startCityLabel: entry.data.departureCity,
     priceEur: entry.data.priceEur,
     summary: entry.data.summary,
-    imageSrc: entry.data.heroImage.src,
+    imageSrc: responsiveImage?.src ?? entry.data.heroImage.src,
     imageAlt: entry.data.heroAlt,
+    ...(responsiveImage && {
+      imageAvifSrcset: responsiveImage.avifSrcset,
+      imageWebpSrcset: responsiveImage.webpSrcset,
+    }),
   };
 }

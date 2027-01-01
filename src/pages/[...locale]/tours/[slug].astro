@@ -37,7 +37,7 @@ import {
   buildFaqPageSchema,
   buildTouristTripSchema,
 } from "@/utils/schema.ts";
-import { serializeTour } from "@/utils/tours.ts";
+import { serializeTourCard } from "@/utils/tour-images.ts";
 
 export async function getStaticPaths() {
   const tours = await getCollection("tours");
@@ -117,6 +117,9 @@ const dossierAnchors = [
   { id: "booking", label: t.pages.detail.bookRoute },
   { id: "corridor", label: t.pages.detail.routeMap },
 ];
+const serializedRelatedTours = await Promise.all(
+  relatedTours.map((rel) => serializeTourCard(rel)),
+);
 const pageTabTitle = tour.data.metaTitle;
 const pageMetaDescription = tour.data.metaDescription;
 ---
@@ -284,7 +287,7 @@ const pageMetaDescription = tour.data.metaDescription;
       headingTag="h3"
       {locale}
       showControls={false}
-      tours={relatedTours.map((rel) => serializeTour(rel))}
+      tours={serializedRelatedTours}
     />
   </Section>
 </BaseLayout>

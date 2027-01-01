@@ -62,5 +62,3 @@ export const parallaxLoop = createScrollLoop({
     return needsMore;
   },
 });
-
-export const initParallax = parallaxLoop.init;

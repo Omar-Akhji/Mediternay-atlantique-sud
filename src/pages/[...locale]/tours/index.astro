@@ -23,7 +23,7 @@ import {
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBreadcrumbSchema, buildItemListSchema } from "@/utils/schema.ts";
-import { serializeTour } from "@/utils/tours.ts";
+import { serializeTourCard } from "@/utils/tour-images.ts";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -41,7 +41,7 @@ const [allTours, gatewayEntries] = await Promise.all([
   getCollection("gateways"),
 ]);
 const sortedTours = allTours.toSorted((a, b) => a.data.durationDays - b.data.durationDays);
-const serializedTours = sortedTours.map((tour) => serializeTour(tour));
+const serializedTours = await Promise.all(sortedTours.map((tour) => serializeTourCard(tour)));
 const gateways = gatewayEntries.map((entry) => entry.data);
 
 const breadcrumbs = [

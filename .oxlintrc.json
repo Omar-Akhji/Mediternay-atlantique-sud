@@ -61,7 +61,7 @@
     "no-plusplus": "off",
     "no-continue": "off",
     "no-bitwise": "off",
-    "capitalized-comments": "off",
+    "capitalized-comments": "warn",
     "no-inline-comments": "off",
     "no-warning-comments": "off",
     "func-style": "off",

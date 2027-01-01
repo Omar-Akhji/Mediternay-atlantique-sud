@@ -4,7 +4,7 @@ export interface ConsentRecord {
   readonly expiresAt: number;
   readonly preferences: boolean;
   readonly updatedAt: string;
-  readonly version: number;
+  readonly version: 1;
 }
 
 export interface WriteConsentResult {
@@ -24,11 +24,12 @@ const SECONDS_PER_DAY = 86_400;
 const MS_PER_SECOND = 1000;
 const MAX_AGE_MS = CONSENT_TTL_DAYS * SECONDS_PER_DAY * MS_PER_SECOND;
 
-function tryRemoveStoredConsent(): void {
+function tryRemoveStoredConsent(): boolean {
   try {
     globalThis.localStorage.removeItem(STORAGE_KEY);
+    return true;
   } catch {
-    // Ignore cleanup failures in restricted storage contexts.
+    return false;
   }
 }
 
@@ -48,7 +49,8 @@ export function isConsentRecord(value: unknown): value is ConsentRecord {
     "updatedAt" in value &&
     typeof value.updatedAt === "string" &&
     "expiresAt" in value &&
-    typeof value.expiresAt === "number"
+    typeof value.expiresAt === "number" &&
+    Number.isFinite(value.expiresAt)
   );
 }
 
@@ -129,11 +131,5 @@ export function writeConsentRecord(
 }
 
 export function clearConsentRecord(): { readonly cleared: boolean } {
-  let cleared = true;
-  try {
-    globalThis.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    cleared = false;
-  }
-  return { cleared };
+  return { cleared: tryRemoveStoredConsent() };
 }

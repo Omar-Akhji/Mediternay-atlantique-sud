@@ -8,10 +8,10 @@ dist/
 # dependencies
 node_modules/
 
-# non-bun lockfiles (root only, so sub-apps like studio/ keep theirs)
-/package-lock.json
-/yarn.lock
-/pnpm-lock.yaml
+# non-bun lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # environment variables
 .env
@@ -44,7 +44,8 @@ skills-lock.json
 .lighthouseci/
 tsconfig.tsbuildinfo
 .desloppify/
-.stacki/io/
+.stacki/
+studio/
 playwright-report/
 test-results/
 

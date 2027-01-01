@@ -4,9 +4,10 @@ const REVEAL_CLEANUP_TIMEOUT_MS = 2500;
 const MAX_STAGGER_IDX = 5;
 
 let revealObserver: IntersectionObserver | undefined;
+let revealController: AbortController | undefined;
 const activeRevealTimers = new Map<ReturnType<typeof globalThis.setTimeout>, HTMLElement>();
 
-function markVisible(el: HTMLElement, batchIndex?: number): void {
+function markVisible(el: HTMLElement, signal: AbortSignal, batchIndex?: number): void {
   if (el.classList.contains("is-visible")) {
     return;
   }
@@ -28,11 +29,11 @@ function markVisible(el: HTMLElement, batchIndex?: number): void {
       activeRevealTimers.delete(cleanupTimer);
       el.classList.add("is-done");
     },
-    { once: true },
+    { once: true, signal },
   );
 }
 
-function createRevealObserver(): IntersectionObserver {
+function createRevealObserver(signal: AbortSignal): IntersectionObserver {
   return new IntersectionObserver(
     (entries) => {
       // Group simultaneously entering stagger siblings by parent so each scrolled row starts at 0ms
@@ -47,9 +48,9 @@ function createRevealObserver(): IntersectionObserver {
         if (parent !== null && "stagger" in parent.dataset) {
           const index = parentCounts.get(parent) ?? 0;
           parentCounts.set(parent, index + 1);
-          markVisible(el, index);
+          markVisible(el, signal, index);
         } else {
-          markVisible(el);
+          markVisible(el, signal);
         }
         revealObserver?.unobserve(el);
       }
@@ -63,7 +64,8 @@ function startObserving(): void {
     return;
   }
 
-  revealObserver = createRevealObserver();
+  revealController = new AbortController();
+  revealObserver = createRevealObserver(revealController.signal);
 
   const staggerGroups = document.querySelectorAll<HTMLElement>("[data-stagger]");
   for (const group of staggerGroups) {
@@ -91,6 +93,8 @@ function startObserving(): void {
 }
 
 function cleanup(): void {
+  revealController?.abort();
+  revealController = undefined;
   revealObserver?.disconnect();
   revealObserver = undefined;
   for (const [timer, el] of activeRevealTimers) {

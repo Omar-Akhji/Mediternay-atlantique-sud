@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import type { HTMLAttributes } from "astro/types";
 
@@ -129,18 +129,22 @@ const countOtherTemplate = t.showingGuides.other;
 
               <div class="blog-atlas_panel">
                 <figure class="blog-atlas_media">
-                  <Image
+                  <Picture
                     alt={data.heroAlt}
                     class="blog-atlas_img"
                     decoding="async"
-                    loading={idx < 2 ? "eager" : "lazy"}
+                    fallbackFormat="webp"
+                    formats={["avif"]}
+                    loading="lazy"
+                    pictureAttributes={{ class: "blog-atlas_picture" }}
+                    quality="mid"
                     sizes={
                       slot === "small"
                         ? "(min-width: 64rem) 34vw, (min-width: 48rem) 46vw, 94vw"
                         : "(min-width: 64rem) 56vw, 94vw"
                     }
                     src={data.heroImage}
-                    widths={[480, 760, 1080]}
+                    widths={[400, 640, 960]}
                   />
                 </figure>
 
@@ -443,6 +447,10 @@ const countOtherTemplate = t.showingGuides.other;
       min-block-size: 18rem;
       block-size: 100%;
     }
+  }
+
+  .blog-atlas_picture {
+    display: contents;
   }
 
   /* Absolute fill prevents intrinsic <img> height from overriding aspect-ratio in flex columns */

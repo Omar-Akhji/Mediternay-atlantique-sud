@@ -41,6 +41,8 @@ const customTripHref = computed(
   () => `${localizePath("/contact", props.locale)}#custom-trip-planner`,
 );
 
+const CARD_IMAGE_SIZES = "(min-width: 64rem) 31vw, (min-width: 48rem) 46vw, 94vw";
+
 const regions = ["All", ...MOROCCO_REGIONS] as const;
 
 function getRegionLabel(region: (typeof regions)[number]): string {
@@ -132,25 +134,53 @@ function resetFilters() {
         <div class="tour-filter_panel">
           <!-- 1. Edge-to-Edge Media -->
           <figure class="tour-filter_media">
-            <img
-              :src="tour.imageSrc"
-              :alt="tour.imageAlt"
-              class="tour-filter_img is-base"
-              width="1200"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              :src="tour.imageSrc"
-              alt=""
-              aria-hidden="true"
-              class="tour-filter_img is-reveal"
-              width="1200"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture class="tour-filter_picture">
+              <source
+                v-if="tour.imageAvifSrcset"
+                type="image/avif"
+                :srcset="tour.imageAvifSrcset"
+                :sizes="CARD_IMAGE_SIZES"
+              />
+              <source
+                v-if="tour.imageWebpSrcset"
+                type="image/webp"
+                :srcset="tour.imageWebpSrcset"
+                :sizes="CARD_IMAGE_SIZES"
+              />
+              <img
+                :src="tour.imageSrc"
+                :alt="tour.imageAlt"
+                class="tour-filter_img is-base"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture class="tour-filter_picture">
+              <source
+                v-if="tour.imageAvifSrcset"
+                type="image/avif"
+                :srcset="tour.imageAvifSrcset"
+                :sizes="CARD_IMAGE_SIZES"
+              />
+              <source
+                v-if="tour.imageWebpSrcset"
+                type="image/webp"
+                :srcset="tour.imageWebpSrcset"
+                :sizes="CARD_IMAGE_SIZES"
+              />
+              <img
+                :src="tour.imageSrc"
+                alt=""
+                aria-hidden="true"
+                class="tour-filter_img is-reveal"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </figure>
 
           <!-- 2. Title & Description Band -->
@@ -376,6 +406,10 @@ function resetFilters() {
     border-radius: calc(var(--_inner-radius) - var(--border-width))
       calc(var(--_inner-radius) - var(--border-width)) 0 0;
     overflow: clip;
+  }
+
+  .tour-filter_picture {
+    display: contents;
   }
 
   .tour-filter_img {

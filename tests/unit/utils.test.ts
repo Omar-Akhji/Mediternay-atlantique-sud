@@ -270,5 +270,22 @@ describe("serializeTour and serializeExcursion", () => {
       imageSrc: "/_astro/ouzoud.webp",
       imageAlt: "Ouzoud Waterfalls",
     });
+
+    const responsive = {
+      avifSrcset: "/_astro/card-400.avif 400w, /_astro/card-640.avif 640w",
+      webpSrcset: "/_astro/card-400.webp 400w, /_astro/card-640.webp 640w",
+      src: "/_astro/card-640.webp",
+    };
+
+    expect(serializeTour(fakeTour, responsive)).toMatchObject({
+      imageSrc: responsive.src,
+      imageAvifSrcset: responsive.avifSrcset,
+      imageWebpSrcset: responsive.webpSrcset,
+    });
+    expect(serializeExcursion(fakeExcursion, responsive)).toMatchObject({
+      imageSrc: responsive.src,
+      imageAvifSrcset: responsive.avifSrcset,
+      imageWebpSrcset: responsive.webpSrcset,
+    });
   });
 });

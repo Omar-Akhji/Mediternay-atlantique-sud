@@ -120,7 +120,7 @@ const locals = `--_count: ${count}`;
       data-marquee-toggle
       element="button"
       emphasis="secondary"
-      pressed={true}
+      pressed={false}
       variant="play"
     />
   </div>
@@ -155,7 +155,7 @@ function initMarquees(): void {
 
     const setPlaying = (playing: boolean): void => {
       marquee.dataset["state"] = playing ? "playing" : "paused";
-      toggle.setAttribute("aria-pressed", String(playing));
+      toggle.setAttribute("aria-pressed", String(!playing));
       toggle.setAttribute("aria-label", playing ? "Pause" : "Play");
     };
 

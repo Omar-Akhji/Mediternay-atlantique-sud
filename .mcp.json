@@ -9,6 +9,14 @@
       "type": "http",
       "url": "https://mcp.context7.com/mcp",
       "tools": ["*"]
+    },
+    "Vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com"
+    },
+    "Cloudflare": {
+      "type": "http",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
     }
   }
 }

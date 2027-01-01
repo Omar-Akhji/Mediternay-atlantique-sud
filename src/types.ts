@@ -53,7 +53,9 @@ export interface SerializedTour {
   readonly departureCity?: string;
   readonly durationDays?: number;
   readonly imageAlt: string;
+  readonly imageAvifSrcset?: string;
   readonly imageSrc: string;
+  readonly imageWebpSrcset?: string;
   readonly priceEur: number;
   readonly region?: string;
   readonly regionsCovered?: readonly string[];

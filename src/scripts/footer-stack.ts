@@ -97,5 +97,3 @@ export const footerStackLoop = createScrollLoop({
     return needsMore;
   },
 });
-
-export const initFooterStack = footerStackLoop.init;

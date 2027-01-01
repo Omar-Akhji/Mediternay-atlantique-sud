@@ -12,6 +12,7 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: "never",
+  build: { inlineStylesheets: "always" },
   adapter: vercel({ staticHeaders: true }),
   session: false,
   env: {

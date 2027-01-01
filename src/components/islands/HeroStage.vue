@@ -35,6 +35,7 @@ const props = withDefaults(defineProps<Props>(), { locale: "en" });
 const AUTOPLAY_INTERVAL_MS = 4000;
 
 const activeIndex = ref(0);
+const mountedSlideIndices = ref<number[]>([0]);
 const bookingOpen = ref(false);
 const hasOpenedBooking = ref(false);
 const bookingLoadFailed = ref(false);
@@ -109,8 +110,16 @@ function stopAutoplay() {
   }
 }
 
+function ensureSlideMounted(index: number) {
+  if (!mountedSlideIndices.value.includes(index)) {
+    mountedSlideIndices.value = [...mountedSlideIndices.value, index];
+  }
+}
+
 function advanceSlide() {
-  activeIndex.value = (activeIndex.value + 1) % HERO_SLIDES.length;
+  const nextIndex = (activeIndex.value + 1) % HERO_SLIDES.length;
+  ensureSlideMounted(nextIndex);
+  activeIndex.value = nextIndex;
 }
 
 function restartAutoplay() {
@@ -122,6 +131,7 @@ function restartAutoplay() {
 }
 
 function selectSlide(index: number) {
+  ensureSlideMounted(index);
   activeIndex.value = index;
   restartAutoplay();
 }
@@ -257,22 +267,27 @@ onBeforeUnmount(() => {
 
     <!-- Main hero canvas -->
     <div class="travel-hero_stage">
-      <picture v-for="(slide, idx) in localizedSlides" :key="slide.id" class="travel-hero_picture">
-        <source type="image/avif" :srcset="props.images[slide.imageKey].avifSrcset" sizes="100vw" />
-        <source type="image/webp" :srcset="props.images[slide.imageKey].webpSrcset" sizes="100vw" />
-        <img
-          :src="props.images[slide.imageKey].src"
-          :alt="slide.alt"
-          :aria-hidden="idx !== activeIndex"
-          class="travel-hero_bg"
-          :class="{ 'is-active': idx === activeIndex }"
-          width="1600"
-          height="900"
-          :loading="idx === 0 ? 'eager' : 'lazy'"
-          :fetchpriority="idx === 0 ? 'high' : undefined"
-          :decoding="idx === 0 ? 'sync' : 'async'"
-        />
-      </picture>
+      <template v-for="(slide, idx) in localizedSlides" :key="slide.id">
+        <picture
+          v-if="idx === activeIndex || mountedSlideIndices.includes(idx)"
+          class="travel-hero_picture"
+        >
+          <source type="image/avif" :srcset="props.images[slide.imageKey].avifSrcset" sizes="100vw" />
+          <source type="image/webp" :srcset="props.images[slide.imageKey].webpSrcset" sizes="100vw" />
+          <img
+            :src="props.images[slide.imageKey].src"
+            :alt="slide.alt"
+            :aria-hidden="idx !== activeIndex"
+            class="travel-hero_bg"
+            :class="{ 'is-active': idx === activeIndex }"
+            width="1600"
+            height="900"
+            :loading="idx === 0 ? 'eager' : 'lazy'"
+            :fetchpriority="idx === 0 ? 'high' : undefined"
+            :decoding="idx === 0 ? 'sync' : 'async'"
+          />
+        </picture>
+      </template>
       <!-- Full-canvas translucent frosted glass over hero photo -->
       <div class="travel-hero_blur-pane" aria-hidden="true" />
       <svg class="travel-hero_texture-defs" aria-hidden="true" focusable="false">

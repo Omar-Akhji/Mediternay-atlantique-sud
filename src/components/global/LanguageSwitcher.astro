@@ -49,7 +49,7 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
   <nav aria-label={ariaLabel} class:list={["lang-switcher_wrap is-dropdown", className]} {...rest}>
     <details class="lang-switcher_details">
       <summary
-        aria-label={`${ariaLabel}: ${LOCALE_META[activeLocale].nativeName}`}
+        aria-label={`${LOCALE_META[activeLocale].code}, ${ariaLabel}: ${LOCALE_META[activeLocale].nativeName}`}
         class="lang-switcher_trigger"
       >
         <span class="lang-switcher_code">{LOCALE_META[activeLocale].code}</span>
@@ -106,8 +106,6 @@ const links = SUPPORTED_LOCALES.map((loc) => ({
     </div>
   </nav>
 )}
-
-<script src="../../scripts/nav-indicator.ts"></script>
 
 <style is:global>
 @layer components {

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
 
@@ -95,7 +95,19 @@ const hasKickerRow = Boolean(kicker || pageNumber);
 
       {isFullBleedPhoto && image && (
         <>
-          <Image alt={imageAlt} class="page-hero_bg" layout="full-width" priority src={image} />
+          <Picture
+            alt={imageAlt}
+            class="page-hero_bg"
+            fallbackFormat="webp"
+            formats={["avif"]}
+            layout="full-width"
+            pictureAttributes={{ class: "page-hero_picture" }}
+            priority
+            quality="mid"
+            sizes="100vw"
+            src={image}
+            widths={[480, 768, 1280, 1600]}
+          />
           <div aria-hidden="true" class="page-hero_scrim" />
         </>
       )}
@@ -140,10 +152,14 @@ const hasKickerRow = Boolean(kicker || pageNumber);
 
         {isInsetPhoto && image && (
           <figure class="page-hero_inset">
-            <Image
+            <Picture
               alt={imageAlt}
               class="page-hero_inset-img"
+              fallbackFormat="webp"
+              formats={["avif"]}
+              pictureAttributes={{ class: "page-hero_picture" }}
               priority
+              quality="mid"
               sizes="(min-width: 64rem) 34vw, 92vw"
               src={image}
               widths={[480, 760, 1080]}
@@ -202,6 +218,10 @@ const hasKickerRow = Boolean(kicker || pageNumber);
         padding-block: var(--space-5) var(--space-6);
       }
     }
+  }
+
+  .page-hero_picture {
+    display: contents;
   }
 
   .page-hero_bg {

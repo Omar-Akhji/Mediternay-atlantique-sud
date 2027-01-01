@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { clearConsent, initCookieConsent, writeConsent } from "@/scripts/cookie-consent.ts";
-import { initFooterStack } from "@/scripts/footer-stack.ts";
+import { footerStackLoop } from "@/scripts/footer-stack.ts";
 import { initLegalPrint } from "@/scripts/legal-print.ts";
-import { initMarqueeVelocity } from "@/scripts/marquee-velocity.ts";
+import { marqueeVelocityLoop } from "@/scripts/marquee-velocity.ts";
 import { initNavIndicators } from "@/scripts/nav-indicator.ts";
-import { initParallax } from "@/scripts/parallax.ts";
+import { parallaxLoop } from "@/scripts/parallax.ts";
 import { initScrollAnimations } from "@/scripts/scroll-animate.ts";
 import { createScrollLoop, isReducedMotionPreferred } from "@/scripts/scroll-loop.ts";
 import { initScrollProgress, teardownScrollProgress } from "@/scripts/scroll-progress.ts";
@@ -60,7 +60,7 @@ describe("snake-grid pure geometry and state transitions", () => {
 
 describe("cookie-consent record validation and storage reads", () => {
   const validRecord = {
-    version: 1,
+    version: 1 as const,
     essential: true as const,
     preferences: true,
     analytics: false,
@@ -71,6 +71,8 @@ describe("cookie-consent record validation and storage reads", () => {
   it("validates ConsentRecord shapes and resolves consent modes", () => {
     expect(isConsentRecord(validRecord)).toBe(true);
     expect(isConsentRecord({ ...validRecord, version: 2 })).toBe(false);
+    expect(isConsentRecord({ ...validRecord, expiresAt: Number("invalid") })).toBe(false);
+    expect(isConsentRecord({ ...validRecord, expiresAt: Number("Infinity") })).toBe(false);
     expect(isConsentRecord(null)).toBe(false);
 
     expect(resolveConsentMode({ ...validRecord, preferences: true, analytics: true })).toBe(
@@ -149,13 +151,13 @@ describe("client scripts non-DOM guards and Custom Element helpers", () => {
       teardownScrollProgress();
     }).not.toThrow();
     expect(() => {
-      initFooterStack();
+      footerStackLoop.init();
     }).not.toThrow();
     expect(() => {
-      initMarqueeVelocity();
+      marqueeVelocityLoop.init();
     }).not.toThrow();
     expect(() => {
-      initParallax();
+      parallaxLoop.init();
     }).not.toThrow();
     expect(() => {
       initSnakeGrid();

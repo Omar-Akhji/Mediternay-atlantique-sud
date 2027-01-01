@@ -87,7 +87,6 @@ const panels = await slotContent(Astro.slots);
   </div>
 )}
 
-{}
 <noscript>
   <style>
   @layer components {
@@ -137,10 +136,14 @@ function teardownTabs(): void {
 function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | null {
   const links = [...tabs.querySelectorAll<HTMLButtonElement>(".tabs_link")];
   const panelList = tabs.querySelector<HTMLElement>(".tabs_panels");
-  const panels = [...(panelList?.children ?? [])] as HTMLElement[];
+  const panels = [...(panelList?.children ?? [])].filter(
+    (child): child is HTMLElement => child instanceof HTMLElement,
+  );
   if (links.length === 0 || links.length !== panels.length) {
     return null;
   }
+
+  const leaveTimers = new Set<ReturnType<typeof globalThis.setTimeout>>();
 
   const uid = Math.random().toString(36).slice(2, 8);
   const auto = tabs.classList.contains("auto");
@@ -210,7 +213,11 @@ function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | n
       const leaving = panels[current];
       if (leaving) {
         leaving.classList.add("is-leaving");
-        globalThis.setTimeout(() => leaving.classList.remove("is-leaving"), SLIDE + 50);
+        const leaveTimer = globalThis.setTimeout(() => {
+          leaveTimers.delete(leaveTimer);
+          leaving.classList.remove("is-leaving");
+        }, SLIDE + 50);
+        leaveTimers.add(leaveTimer);
       }
     }
 
@@ -365,6 +372,10 @@ function setupTabGroup(tabs: HTMLElement, signal: AbortSignal): (() => void) | n
 
   return () => {
     globalThis.clearTimeout(timer);
+    for (const leaveTimer of leaveTimers) {
+      globalThis.clearTimeout(leaveTimer);
+    }
+    leaveTimers.clear();
     observer?.disconnect();
   };
 }

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
 
@@ -43,10 +43,14 @@ const {
 
 {render && heading && (
   <article class:list={["gateway-card_wrap theme-dark", className]} {...rest}>
-    <Image
+    <Picture
       alt={imageAlt}
       class="gateway-card_img"
       data-parallax
+      fallbackFormat="webp"
+      formats={["avif"]}
+      pictureAttributes={{ class: "gateway-card_picture" }}
+      quality="mid"
       sizes="(min-width: 80rem) 24vw, (min-width: 48rem) 46vw, 94vw"
       src={image}
       widths={[400, 640, 960]}
@@ -145,6 +149,10 @@ bindPageLifecycle(parallaxLoop);
         scale: 1.15;
       }
     }
+  }
+
+  .gateway-card_picture {
+    display: contents;
   }
 
   .gateway-card_img {
@@ -266,7 +274,11 @@ bindPageLifecycle(parallaxLoop);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .gateway-card_img {
+    .gateway-card_picture {
+    display: contents;
+  }
+
+  .gateway-card_img {
       scale: 1;
       transform: none;
     }

@@ -29,13 +29,14 @@ import {
   SUPPORTED_LOCALES,
 } from "@/i18n/index.ts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { SerializedTour } from "@/types.ts";
 import {
   absoluteUrl,
   buildBlogPostingSchema,
   buildBreadcrumbSchema,
   buildTouristDestinationSchema,
 } from "@/utils/schema.ts";
-import { serializeTour } from "@/utils/tours.ts";
+import { serializeTourCard } from "@/utils/tour-images.ts";
 
 export async function getStaticPaths() {
   const [destinations, allTours, rawPosts] = await Promise.all([
@@ -43,7 +44,7 @@ export async function getStaticPaths() {
     getCollection("tours"),
     getCollection("blog"),
   ]);
-  const serializedTours = allTours.map((tour) => serializeTour(tour));
+  const serializedTours = await Promise.all(allTours.map((tour) => serializeTourCard(tour)));
   const sortedPosts = rawPosts.toSorted((a, b) => a.data.order - b.data.order);
 
   const paths = [];
@@ -76,7 +77,7 @@ type Props =
       kind: "region";
       locale?: Locale;
       destination: CollectionEntry<"destinations">;
-      serializedTours: ReturnType<typeof serializeTour>[];
+      serializedTours: SerializedTour[];
       cityGuides: CollectionEntry<"blog">[];
     }
   | {

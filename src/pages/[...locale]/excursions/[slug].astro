@@ -36,7 +36,7 @@ import {
   buildFaqPageSchema,
   buildTouristTripSchema,
 } from "@/utils/schema.ts";
-import { serializeExcursion } from "@/utils/tours.ts";
+import { serializeExcursionCard } from "@/utils/tour-images.ts";
 
 export async function getStaticPaths() {
   const excursions = await getCollection("excursions");
@@ -111,7 +111,9 @@ const dossierAnchors = [
   { id: "more-trips", label: t.pages.detail.moreDayTrips },
 ];
 
-const serializedRelatedExcursions = relatedExcursions.map((rel) => serializeExcursion(rel));
+const serializedRelatedExcursions = await Promise.all(
+  relatedExcursions.map((rel) => serializeExcursionCard(rel)),
+);
 const pageTabTitle = excursion.data.metaTitle;
 const pageMetaDescription = excursion.data.metaDescription;
 ---

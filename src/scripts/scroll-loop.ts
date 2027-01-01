@@ -110,9 +110,9 @@ export interface ScrollLoopController {
 }
 
 /**
- * Shared scroll-driven animation lifecycle (IntersectionObserver, rAF lerp, prefers-reduced-motion,
- * and bfcache pagehide/pageshow recovery). Returns `{ init, teardown }` without registering global
- * listeners so callers bind lifecycle explicitly via `bindPageLifecycle(loop)`.
+ * Shared scroll-driven animation controller (IntersectionObserver, rAF lerp, and
+ * prefers-reduced-motion handling). Returns `{ init, schedule, teardown }` without registering
+ * global listeners so callers bind prerendering and bfcache recovery via `bindPageLifecycle(loop)`.
  */
 export function createScrollLoop(hooks: ScrollLoopHooks): ScrollLoopController {
   let lifecycleController: AbortController | null = null;
