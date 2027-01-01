@@ -8,14 +8,15 @@ dist/
 # dependencies
 node_modules/
 
-# non-bun lockfiles
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
+# non-bun lockfiles (root only, so sub-apps like studio/ keep theirs)
+/package-lock.json
+/yarn.lock
+/pnpm-lock.yaml
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
 # macOS-specific files
 .DS_Store
@@ -37,11 +38,13 @@ pnpm-lock.yaml
 .adal/skills/
 skills-lock.json
 
-# lint and type caches
+# lint, type, and tool caches
 .eslintcache
 .stylelintcache
+.lighthouseci/
 tsconfig.tsbuildinfo
 .desloppify/
+.stacki/io/
 playwright-report/
 test-results/
 
