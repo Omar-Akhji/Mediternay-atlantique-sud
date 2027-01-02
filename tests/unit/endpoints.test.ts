@@ -145,10 +145,14 @@ describe("Content collections and crawler text endpoints", () => {
     ]);
   });
 
-  it("emits robots.txt with NOINDEX_ROUTES disallows and SITE_URL sitemap fallback", () => {
+  it("emits an open robots.txt for all search and AI crawlers without disallowing noindex routes", () => {
     const body = buildRobotsTxt();
+    expect(body).toContain("User-agent: *");
+    expect(body).toContain("Allow: /");
+    expect(body).toContain("Content-Signal: ai-train=yes, search=yes, ai-input=yes");
+    expect(body).not.toMatch(/^Disallow:/mu);
     for (const route of NOINDEX_ROUTES) {
-      expect(body).toContain(`Disallow: ${route}`);
+      expect(body).not.toContain(`Disallow: ${route}`);
     }
     expect(body).toContain(`Sitemap: ${SITE_URL}/sitemap-index.xml`);
   });

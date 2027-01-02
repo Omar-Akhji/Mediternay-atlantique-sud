@@ -545,6 +545,7 @@ onBeforeUnmount(() => {
     justify-content: space-between;
     min-height: 100svh;
     isolation: isolate;
+    overflow: clip;
 
     @media (width < 48rem) {
       grid-column: 1;

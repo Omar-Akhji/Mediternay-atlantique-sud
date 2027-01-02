@@ -553,6 +553,9 @@
     --site-margin: clamp(0.625rem, calc(0.45rem + 0.8vw), 0.875rem);
     --site-margin-min: 10;
   }
+  .theme-light {
+    background-color: #fafafa;
+  }
 }
 
 @media (width >= 48rem) {
